@@ -30,11 +30,13 @@ Concrete Phase 1 items (realistic scope, D-005; start only after the user says G
 - [x] 13. (2026-12-18; closed by D-022: 497 items over four splits; second annotator still pending under STOP-C) In-domain growth to 200–300 tasks (more SEC filings, BLS/BEA releases, ALFRED vintages); second annotator on ≥ 20%
 - [x] 14. (2026-12-18; v1 frozen D-019; perturb2 1.00/0.96 vs QA 0.51; over-certifies schedules on real docs — D-021) LLM compiler v1 (spec: clock-time windows, explicit time-of-day anchors, purpose-scoped embargoes; fixes FRED/date-only), frozen before scoring; separate version. Optional LLM compiler v1 prompt (FRED real-time fix), frozen before item 12's split is scored, reported as a separate version
 - [x] 16. (2026-12-18; 120 items, 84 pairs; LLM compiler 0.68 vs QA 0.57 vs null 0.25 — D-017/D-018) Documentation-perturbation pairs (D-016): same record/query, doc text altered so gold flips; headline test for documentation reading; assumptions must not carry the perturbed fact
-- [ ] 17. **STOP-C. Human check of held-out (86), perturbation (120) and perturb2 (110) draft labels** — user action
+- [x] 17. (2026-12-18; user check, no changes — D-023) **STOP-C. Human check of held-out (86), perturbation (120) and perturb2 (110) draft labels** — user action
 - [x] 18. (2026-12-18; perturb2 110 items — D-020/D-021; compiler vs QA p < 0.001) Grow perturbation set (more templates/records) so compiler vs QA can reach significance
-- [~] 15. (2026-12-18: related work done with 5 newly verified refs; croushore/snodgrass verified; humanizer pass 2 done; remaining: agreement statistics and verified-label numbers after STOP-C) Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
+- [~] 15. (2026-12-18: verified-label numbers in place; only agreement statistic left, needs second annotator) (related work done with 5 newly verified refs; croushore/snodgrass verified; humanizer pass 2 done; remaining: agreement statistics and verified-label numbers after STOP-C) Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
 
 ## Open questions for the user
 - Where does DataTime live (repo/path)? Until answered, the "DataTime-style" baseline is a route-agnostic contract defined inside routepit (`docs/decision_log.md` D-002).
 - Standing authorisation for capped LLM runs on routepit?
 - SEC User-Agent contact string; go-ahead for interval-censored endpoint polling.
+
+- [ ] 19. **STOP-D. Second annotator fills benchmarks/second_annotator/sheet.csv (100 blind items); then scripts/score_agreement.py fills the paper's agreement slot** — user action

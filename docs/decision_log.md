@@ -128,3 +128,6 @@ Next (realistic): v1 spec + prompt with clock-time windows and anchor-explicit t
 
 ## D-022 (2026-12-18) Benchmark size: four splits, 497 items; no further in-domain growth for now
 Tracker 13 asked for 200–300 tasks (D-005). The benchmark now has 497 items in four splits (pilot 181, held-out 86, perturb 120, perturb2 110). More SEC/BLS/BEA records would add volume to the split whose answers the null contract already gets right (D-016), not new signal. Growth effort goes to the perturbation-style test instead, if anything. Item 13 is closed on that basis. The abstract and benchmark section now state these numbers; all remain on DRAFT labels for the three new splits until STOP-C.
+
+## D-023 (2026-12-18) STOP-C: held-out and perturbation labels verified by the user
+The user reported the held-out (86), perturb (120) and perturb2 (110) labels checked. The files were unchanged, so there were no corrections; `label_status` is now VERIFIED and every reported number stands. As with D-013, this is the user's attestation, not item-level annotation. With this, all 497 items have been checked by one annotator. The second-annotator ≥ 20% subset (D-005) is still outstanding; it is the only remaining input needed for the paper's agreement statistic.

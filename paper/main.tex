@@ -138,7 +138,7 @@ Each item therefore has two labels. The strict label uses documented guarantees 
 The list was frozen before any system was run.
 
 \paragraph{Annotation.}
-Labels are drafted from explicit rules with cited evidence and checked by human annotators. \pending{agreement statistics}
+Labels are drafted from explicit rules or hand-built contracts with cited evidence, and one annotator checked all 497 items. \pending{second-annotator agreement on a 20\% subset}
 
 \section{Experiments}
 \label{sec:experiments}
@@ -153,7 +153,7 @@ No metric uses an LLM judge.
 
 \section{Results}
 \label{sec:results}
-Table~\ref{tab:pilot} reports the pilot under the practical regime. With 30 base cases and labels checked by one annotator, we read these numbers for direction only.
+Table~\ref{tab:pilot} reports the pilot under the practical regime. With 30 base cases, we read these numbers for direction only.
 
 \begin{table}[t]
 \centering\small
@@ -193,7 +193,6 @@ We then revised the contract format to allow wall-clock times, whole-day interva
 On this fresh set the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
 One v1 success is spurious: it places a Friday batch window on the day of registration, and our cutoffs happen not to separate the two readings.
 On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, and its false-safe rate rises above zero. Telling a schedule from a guarantee is the open problem our results point to.
-\pending{full benchmark on verified labels}
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.

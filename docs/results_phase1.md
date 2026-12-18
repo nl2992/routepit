@@ -1,6 +1,6 @@
 # Phase 1 results: held-out providers and documentation perturbations (2026-12-18)
 
-All labels here are **DRAFT** (agent-drafted from hand contracts; human check pending). Read with the null-contract control (D-016) in mind.
+All labels here were drafted from hand contracts and **verified by the user on 2026-12-18 with no changes (D-023)**; second-annotator subset pending. Read with the null-contract control (D-016) in mind.
 
 ## 1. Held-out providers (tracker 11–12; D-015)
 86 items, 14 base cases: Treasury TIC, Census, Eurostat (synthetic dates), Alpha Vantage (synthetic prints). Frozen rule lexicon v0 and frozen LLM compiler v0; route descriptions written before any call. Files: `experiments/heldout/`.

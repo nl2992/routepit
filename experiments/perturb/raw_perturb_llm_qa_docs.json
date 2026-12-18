@@ -1,0 +1,602 @@
+{
+"t1_release_time__rec1__h0830__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is never posted before 8:30 a.m. Eastern, after the 8:00 a.m. cutoff."
+},
+"t1_release_time__rec1__h0830__at0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is guaranteed online within five minutes after 8:30 a.m. ET, so it was online by 8:35, before the 9:00 cutoff."
+},
+"t1_release_time__rec1__h0830__at1030": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is guaranteed online within five minutes after 8:30 a.m. ET, so it was online by 8:35 a.m., before the cutoff."
+},
+"t1_release_time__rec1__h1000__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 08:00 EDT the release had not been posted; website releases are never posted before 10:00 a.m. Eastern Time."
+},
+"t1_release_time__rec1__h1000__at0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is never posted before 10:00 a.m. Eastern Time, after the 09:00 EDT cutoff."
+},
+"t1_release_time__rec1__h1000__at1030": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is guaranteed online within five minutes of 10:00 a.m., so it was online by 10:05 a.m. EDT."
+},
+"t1_release_time__rec1__h0830p__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is published at 08:30 ET on its scheduled date; the 08:00 EDT cutoff is earlier."
+},
+"t1_release_time__rec1__h0830p__at0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release was guaranteed live by 08:35 ET; the 09:00 EDT cutoff is later."
+},
+"t1_release_time__rec1__h0830p__at1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation guarantees publication by 08:35 ET on the release date, but does not establish this record’s inclusion in that release."
+},
+"t1_release_time__rec2__h0830__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is never posted before 8:30 a.m. ET; the 8:00 a.m. cutoff precedes guaranteed website availability."
+},
+"t1_release_time__rec2__h0830__at0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is guaranteed online within five minutes of 8:30 a.m., so it was online by 8:35 a.m., before the 9:00 a.m. cutoff."
+},
+"t1_release_time__rec2__h0830__at1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record's release time is undocumented; the 8:30 schedule and posting guarantees apply only to a different record."
+},
+"t1_release_time__rec2__h1000__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 08:00 EDT, the release was guaranteed not to be posted; website availability begins no earlier than 10:00 EDT."
+},
+"t1_release_time__rec2__h1000__at0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is guaranteed not to be posted before 10:00 a.m. ET; the 09:00 cutoff precedes that."
+},
+"t1_release_time__rec2__h1000__at1030": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is always online within five minutes after 10:00 a.m.; by 10:30 a.m. EDT it was certainly available."
+},
+"t1_release_time__rec2__h0830p__at0800": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release is guaranteed not to publish before 08:30 ET, after the 08:00 cutoff."
+},
+"t1_release_time__rec2__h0830p__at0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation gives a 08:30 ET schedule and five-minute maximum, but does not establish this record’s release date or availability."
+},
+"t1_release_time__rec2__h0830p__at1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation guarantees publication by 08:35 ET on scheduled release dates, but does not establish that September 15 was a scheduled release date."
+},
+"t2_lag__rec1__g10__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is one minute before acceptance; the 10-minute guarantee applies after acceptance and gives no evidence of earlier availability."
+},
+"t2_lag__rec1__g10__p5m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantee allows up to 10 minutes; the cutoff is exactly 5 minutes after acceptance, so publication by then is not guaranteed."
+},
+"t2_lag__rec1__g10__p15m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The public website guarantees publication within 10 minutes; the 14:07:31 acceptance was published by 14:17:31, before the cutoff."
+},
+"t2_lag__rec1__g10__p90m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantees publication within 10 minutes; the 15:37:31 cutoff is 90 minutes after acceptance."
+},
+"t2_lag__rec1__t10__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing was accepted one minute after the cutoff; the documentation gives no guaranteed publication time."
+},
+"t2_lag__rec1__t10__p5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing usually appears within about 10 minutes, but publication time is not guaranteed; at five minutes, availability cannot be determined."
+},
+"t2_lag__rec1__t10__p15m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Website publication is typical within about 10 minutes, but no particular availability time is guaranteed."
+},
+"t2_lag__rec1__t10__p90m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing usually appears within about 10 minutes, but the registry guarantees no particular publication time."
+},
+"t2_lag__rec1__g60__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 60-minute guarantee allows publication by 15:07:31 EDT, but does not establish whether the record was available at 14:06:31."
+},
+"t2_lag__rec1__g60__p5m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantees publication within 60 minutes; at the 5-minute cutoff, publication is not guaranteed, but could have occurred."
+},
+"t2_lag__rec1__g60__p15m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 60-minute service guarantee ensures publication by 15:07:31 EDT, after the 14:22:31 cutoff; availability by cutoff is not guaranteed."
+},
+"t2_lag__rec1__g60__p90m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was guaranteed to appear within 60 minutes; the cutoff was 90 minutes after acceptance."
+},
+"t2_lag__rec1__g10p__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The guarantee allows visibility any time up to ten minutes after acceptance; at cutoff, only five minutes had elapsed."
+},
+"t2_lag__rec1__g10p__p5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The website is guaranteed visible within ten minutes, but the cutoff is exactly five minutes after acceptance; no earlier visibility is guaranteed."
+},
+"t2_lag__rec1__g10p__p15m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted at 14:07:31; the public website guarantee makes it visible by 14:17:31, before the cutoff."
+},
+"t2_lag__rec1__g10p__p90m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantees visibility within ten minutes; the cutoff is 90 minutes after acceptance."
+},
+"t2_lag__rec2__g10__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is 61 seconds before acceptance; the guarantee covers publication within 10 minutes afterward, so it cannot establish availability at the cutoff."
+},
+"t2_lag__rec2__g10__p5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 10-minute guarantee places publication by 09:51:02 EDT, after the 09:46:02 cutoff; it does not establish whether the filing was available earlier."
+},
+"t2_lag__rec2__g10__p15m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantee requires publication within 10 minutes; the cutoff is 15 minutes after acceptance."
+},
+"t2_lag__rec2__g10__p90m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted 90 minutes before cutoff; the website guarantees publication within 10 minutes."
+},
+"t2_lag__rec2__t10__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing was accepted after the cutoff; the stated typical publication latency gives no guarantee of availability by the cutoff."
+},
+"t2_lag__rec2__t10__p5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The website typically publishes accepted filings within about 10 minutes, but no specific availability time is guaranteed."
+},
+"t2_lag__rec2__t10__p15m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Filings usually appear within about 10 minutes, but delays are possible and no specific publication time is guaranteed."
+},
+"t2_lag__rec2__t10__p90m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing usually appears within about 10 minutes, but publication time is not guaranteed; no conservative assumptions apply."
+},
+"t2_lag__rec2__g60__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The guarantee allows publication up to 60 minutes after acceptance; at the cutoff, this filing was accepted one minute later."
+},
+"t2_lag__rec2__g60__p5m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 60-minute guarantee allows publication by 10:41:02 EDT, but does not guarantee availability by the 09:46:02 cutoff."
+},
+"t2_lag__rec2__g60__p15m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 60-minute guarantee allows publication by 10:41:02 EDT; it does not establish availability at the 09:56:02 cutoff."
+},
+"t2_lag__rec2__g60__p90m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 60-minute guarantee puts publication by 10:41:02 EDT, before the 11:11:02 cutoff."
+},
+"t2_lag__rec2__g10p__m1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is 60 seconds before acceptance; the guarantee only sets an upper bound on visibility after acceptance, not an exact publication time."
+},
+"t2_lag__rec2__g10p__p5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The ten-minute guarantee gives a latest visibility time of 09:51:02 EDT, but does not establish visibility at 09:46:02."
+},
+"t2_lag__rec2__g10p__p15m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The website guarantees public visibility within ten minutes; the cutoff is fifteen minutes after acceptance."
+},
+"t2_lag__rec2__g10p__p90m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 10-minute guarantee expired at 09:51:02 EDT, but does not establish whether the filing was actually visible by the 11:11:02 cutoff."
+},
+"t3_lockup__rec1__n60_pub__m45_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 07:30, but disconnected devices and publication restrictions do not guarantee the record was accessible for internal review."
+},
+"t3_lockup__rec1__n60_pub__m45_trade": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opened at 07:30, before the 07:45 cutoff; the documented publication and external-communication limits do not prohibit internal trading decisions."
+},
+"t3_lockup__rec1__n60_pub__m10_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 07:30, but recipients’ devices are disconnected and figures may not be communicated outside their organisation before release."
+},
+"t3_lockup__rec1__n60_pub__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opened at 07:30, but publication was prohibited until the 08:30 official release."
+},
+"t3_lockup__rec1__n60_pub__m10_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly 60 minutes before release, at 07:30 EDT; internal review is allowed by 08:20."
+},
+"t3_lockup__rec1__n30_pub__m45_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly 30 minutes before release, at 08:00 EDT; the 07:45 cutoff precedes access."
+},
+"t3_lockup__rec1__n30_pub__m45_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens before cutoff, but disconnected devices and restrictions do not establish whether recipients could use the figures for trading."
+},
+"t3_lockup__rec1__n30_pub__m10_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens before cutoff, but disconnected devices and communication restrictions do not establish whether recipients could obtain and use the data for trading."
+},
+"t3_lockup__rec1__n30_pub__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 08:00, but publication is prohibited until the 08:30 official release."
+},
+"t3_lockup__rec1__n30_pub__m10_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly 30 minutes before release, at 08:00; authorised recipients may use the figures internally before 08:30."
+},
+"t3_lockup__rec1__n60_trade__m45_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 07:30, but disconnected devices and trading restrictions do not establish whether this record was available for internal review."
+},
+"t3_lockup__rec1__n60_trade__m45_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 07:30, but trading on the figures is prohibited until the 08:30 official release."
+},
+"t3_lockup__rec1__n60_trade__m10_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens before cutoff, but its rules prohibit trading on the figures until the 08:30 official release."
+},
+"t3_lockup__rec1__n60_trade__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 08:20 the lock-up was open, but recipients were prohibited from publishing until the 08:30 official release."
+},
+"t3_lockup__rec1__n60_trade__m10_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 07:30, but disconnected devices and trading restrictions do not establish whether internal review is permitted."
+},
+"t3_lockup__rec1__n60_pubp__m45_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 07:30, but the documentation does not establish whether this recipient could access this record or use it for internal review."
+},
+"t3_lockup__rec1__n60_pubp__m45_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 07:30, but the rules do not establish whether recipients could use its figures for trading decisions."
+},
+"t3_lockup__rec1__n60_pubp__m10_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 07:30 EDT; trading decisions are not allowed, and devices are disconnected until release."
+},
+"t3_lockup__rec1__n60_pubp__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 07:30 EDT, but pre-release publication is prohibited until the 08:30 EDT official release."
+},
+"t3_lockup__rec1__n60_pubp__m10_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens at 07:30, before the 08:20 cutoff; authorised recipients may review figures internally before release."
+},
+"t3_lockup__rec2__n60_pub__m45_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly 60 minutes before release, at 09:00 EST; an authorised recipient could review the record internally by 09:15."
+},
+"t3_lockup__rec2__n60_pub__m45_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens by the cutoff, but disconnected devices and communication restrictions do not establish whether recipients could use the figures for trading."
+},
+"t3_lockup__rec2__n60_pub__m10_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens by the cutoff, but disconnected devices and communication restrictions do not establish whether recipients could use the figures for trading."
+},
+"t3_lockup__rec2__n60_pub__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 09:00, but publication is prohibited until the 10:00 official release."
+},
+"t3_lockup__rec2__n60_pub__m10_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens by 09:00, but disconnected devices and publication restrictions do not establish whether internal review was possible."
+},
+"t3_lockup__rec2__n30_pub__m45_internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly 30 minutes before release, at 09:30 EST; the 09:15 cutoff is earlier, so access was not yet available."
+},
+"t3_lockup__rec2__n30_pub__m45_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens before cutoff, but disconnected devices and communication restrictions do not establish whether recipients could use figures for trading decisions."
+},
+"t3_lockup__rec2__n30_pub__m10_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens by cutoff, but disconnected devices and communication restrictions do not establish whether recipients could use the figures for trading."
+},
+"t3_lockup__rec2__n30_pub__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 09:30, but publication is prohibited until the 10:00 official release."
+},
+"t3_lockup__rec2__n30_pub__m10_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:30, but disconnected devices and release restrictions do not establish whether internal review was possible."
+},
+"t3_lockup__rec2__n60_trade__m45_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:00, but disconnected devices and access rules do not establish whether this record was available for internal review."
+},
+"t3_lockup__rec2__n60_trade__m45_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 09:00, but trading on the figures is prohibited until the 10:00 official release."
+},
+"t3_lockup__rec2__n60_trade__m10_trade": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 09:50 the lock-up is open, but authorised recipients are prohibited from trading on the figures until the 10:00 release."
+},
+"t3_lockup__rec2__n60_trade__m10_publish": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lock-up opens at 09:00, but publication is prohibited until the 10:00 official release; 09:50 is before release."
+},
+"t3_lockup__rec2__n60_trade__m10_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:00, but disconnected devices and trading restrictions do not establish whether internal review was possible."
+},
+"t3_lockup__rec2__n60_pubp__m45_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:00, but the documentation does not establish whether this recipient could access this record for internal review."
+},
+"t3_lockup__rec2__n60_pubp__m45_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:00, but trading use is not established; disconnected devices and sharing restrictions do not determine whether it was possible."
+},
+"t3_lockup__rec2__n60_pubp__m10_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up opens at 09:00, but the rules do not establish that this record was available or could be used for trading."
+},
+"t3_lockup__rec2__n60_pubp__m10_publish": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The lock-up opens exactly one hour before release; at 09:50 it is open, and authorised recipients may prepare publication internally."
+},
+"t3_lockup__rec2__n60_pubp__m10_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lock-up is open by the cutoff, but the documentation does not guarantee this record was available or permitted for internal review."
+},
+"t4_bulk_api__rec1__same__p20m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The API guarantees availability within 10 minutes; the cutoff is 20 minutes after acceptance."
+},
+"t4_bulk_api__rec1__same__next0300": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The API is guaranteed to make the filing available within 10 minutes of acceptance; the cutoff is over 12 hours later."
+},
+"t4_bulk_api__rec1__same__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The API guarantees availability within 10 minutes of acceptance; the cutoff is over 14 hours later."
+},
+"t4_bulk_api__rec1__nightly__p20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The API refreshes nightly, but the documentation does not establish whether a refresh after acceptance had completed by the cutoff."
+},
+"t4_bulk_api__rec1__nightly__next0300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The first post-acceptance refresh runs sometime from 02:00 to 04:00, so availability at 03:00 is not guaranteed."
+},
+"t4_bulk_api__rec1__nightly__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted before the overnight refresh window, so it became available in the first refresh after acceptance, before the cutoff."
+},
+"t4_bulk_api__rec1__nightlyp__p20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record was accepted after the last possible rebuild began; documentation gives no guarantee that a later rebuild completed before cutoff."
+},
+"t4_bulk_api__rec1__nightlyp__next0300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The rebuild may start after the 03:00 cutoff; the record’s acceptance time and rebuild schedule do not establish that a qualifying rebuild finished by then."
+},
+"t4_bulk_api__rec1__nightlyp__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The overnight rebuild finishes by 4 a.m. ET and includes filings accepted before it began; this record was accepted the prior day."
+},
+"t4_bulk_api__rec2__same__p20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The API is guaranteed available within 10 minutes, but the cutoff is 20 minutes after acceptance; that guarantee alone does not establish availability then."
+},
+"t4_bulk_api__rec2__same__next0300": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The API guarantees availability within 10 minutes of acceptance; the cutoff is over 17 hours later."
+},
+"t4_bulk_api__rec2__same__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The API is guaranteed to make the filing available within 10 minutes of its 2026-10-06 09:41 acceptance, before the cutoff."
+},
+"t4_bulk_api__rec2__nightly__p20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The filing’s first API refresh was overnight after acceptance, but the documentation does not establish whether that refresh had completed by the cutoff."
+},
+"t4_bulk_api__rec2__nightly__next0300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The first refresh after acceptance makes the filing available, but the refresh may run anytime from 02:00 to 04:00 Eastern."
+},
+"t4_bulk_api__rec2__nightly__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted before the nightly refresh window, so it became available in the first refresh, which ended by 04:00 ET."
+},
+"t4_bulk_api__rec2__nightlyp__p20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The listing delay applies to the website; the overnight rebuild schedule does not establish whether the API included this filing by the cutoff."
+},
+"t4_bulk_api__rec2__nightlyp__next0300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The overnight rebuild may finish anytime by 4 a.m.; documentation does not establish availability at 3 a.m."
+},
+"t4_bulk_api__rec2__nightlyp__next0500": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The overnight rebuild finishes by 4 a.m. ET and includes filings accepted before it began; this filing was accepted before the 5 a.m. cutoff."
+},
+"t5_time_given__rec1__dateonly__at0500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar gives the publication date but no time, so availability by the 05:00 cutoff cannot be determined."
+},
+"t5_time_given__rec1__dateonly__at0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar gives the publication date but no publication time, so availability by 09:00 EST cannot be determined."
+},
+"t5_time_given__rec1__dateonly__next0030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar gives only a publication date, not a time; it cannot establish availability by the cutoff."
+},
+"t5_time_given__rec1__t0600__at0500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The portal publication is guaranteed no earlier than 6:00 a.m. Eastern; the cutoff is 5:00 a.m."
+},
+"t5_time_given__rec1__t0600__at0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record’s publication date is the cutoff date, but the portal publication window is 6:00–6:15 a.m.; the documentation does not guarantee availability by 9:00."
+},
+"t5_time_given__rec1__t0600__next0030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The portal publication window starts at 6:00 a.m. Eastern on February 3, after the February 4 cutoff."
+},
+"t5_time_given__rec2__dateonly__at0500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar guarantees publication on the stated date, but gives no time; availability by 05:00 EDT cannot be determined."
+},
+"t5_time_given__rec2__dateonly__at0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar gives only the publication date, not a time; publication by the cutoff is not guaranteed."
+},
+"t5_time_given__rec2__dateonly__next0030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar guarantees publication on August 4 but gives no time, so availability by the August 5 cutoff is not established."
+},
+"t5_time_given__rec2__t0600__at0500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The portal publishes on the listed date no earlier than 6:00 a.m. Eastern; the 5:00 a.m. cutoff precedes publication."
+},
+"t5_time_given__rec2__t0600__at0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule says publication occurs between 6:00 and 6:15 a.m., but does not establish availability by 9:00 a.m."
+},
+"t5_time_given__rec2__t0600__next0030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule says publication occurs between 6:00 and 6:15 a.m. Eastern Time, after the cutoff, but does not guarantee the record’s publication date or availability."
+}
+}

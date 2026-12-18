@@ -1,0 +1,2 @@
+llm_qa_docs {'accuracy': 0.567, 'false_safe_rate': 0.058, 'n_invalid': 0, 'flip_pair_accuracy': 0.5, 'flip_sensitivity': 0.708, 'paraphrase_invariance': 0.767, 'paraphrase_pair_accuracy': 0.433, 'n_flip_pairs': 24, 'n_paraphrase_pairs': 30} {'t1_release_time': 0.78, 't2_lag': 0.59, 't3_lockup': 0.4, 't4_bulk_api': 0.72, 't5_time_given': 0.5}
+{"model": "gpt-6-luna", "effort": "low", "max_calls": 125, "live_calls": 120, "cache_hits": 0}

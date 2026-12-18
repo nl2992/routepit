@@ -172,7 +172,13 @@ Under the strict regime the direct answers look safer, but only because they say
 Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
 \subsection{Documentation perturbations}
 \label{sec:perturb}
-\pending{perturbation-pair results (experiments/perturb); held-out providers (experiments/heldout); full benchmark on verified labels}
+To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
+
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs 0.57) and makes fewer false-safe calls (2 vs 7 of 120), but the difference is not significant at this size (exact McNemar $p \approx 0.07$). It is also less stable under paraphrase.
+Its errors are instructive. It anchors a clock time to the release time instead of midnight, widens an embargo on publication into a ban on all use, and reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+
+On four held-out providers (86 items), no system beats the null contract overall. On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
+\pending{compiler v1 with clock-time windows; larger perturbation set; full benchmark on verified labels}
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.

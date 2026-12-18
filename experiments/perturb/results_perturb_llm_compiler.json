@@ -1,0 +1,55 @@
+{
+  "status": "DRAFT labels",
+  "stage": "L6",
+  "budget": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "max_calls": 40,
+    "live_calls": 32,
+    "cache_hits": 0
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "accuracy": 0.6833333333333333,
+      "false_safe_rate": 0.016666666666666666,
+      "n_invalid": 0,
+      "flip_pair_accuracy": 0.5,
+      "flip_sensitivity": 0.5,
+      "paraphrase_invariance": 0.5333333333333333,
+      "paraphrase_pair_accuracy": 0.4,
+      "by_template": {
+        "t1_release_time": 0.8888888888888888,
+        "t2_lag": 0.875,
+        "t3_lockup": 0.6,
+        "t4_bulk_api": 0.2222222222222222,
+        "t5_time_given": 0.8333333333333334
+      },
+      "n_flip_pairs": 24,
+      "n_paraphrase_pairs": 30,
+      "evidence_quotes_verbatim": 0.9545454545454546,
+      "parse_errors": 0
+    },
+    {
+      "repeat": 1,
+      "accuracy": 0.6833333333333333,
+      "false_safe_rate": 0.016666666666666666,
+      "n_invalid": 0,
+      "flip_pair_accuracy": 0.5833333333333334,
+      "flip_sensitivity": 0.5833333333333334,
+      "paraphrase_invariance": 0.6666666666666666,
+      "paraphrase_pair_accuracy": 0.4,
+      "by_template": {
+        "t1_release_time": 0.8888888888888888,
+        "t2_lag": 0.75,
+        "t3_lockup": 0.7,
+        "t4_bulk_api": 0.2222222222222222,
+        "t5_time_given": 0.8333333333333334
+      },
+      "n_flip_pairs": 24,
+      "n_paraphrase_pairs": 30,
+      "evidence_quotes_verbatim": 1.0,
+      "parse_errors": 0
+    }
+  ]
+}

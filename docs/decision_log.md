@@ -99,3 +99,10 @@ Consequences:
 | L7 | Direct LLM QA with the document (frozen prompt; assumption list "none"), 120 items | 125 |
 | **Total** | | **165** |
 Non-LLM systems: null contract (anchor only), frozen rule lexicon v0 (generic plumbing as in D-015). Primary metrics: accuracy, false-safe, and on pairs: flip accuracy (both items right on perturbation pairs whose gold differs), sensitivity (prediction changes when gold changes), paraphrase invariance (same prediction on paraphrase pairs).
+
+## D-018 (2026-12-18) Perturbation and held-out results; what the paper can claim now
+652 of 697 declared calls used to date, no cap hit. Details in `docs/results_phase1.md`.
+- Perturbations (the test where anchor + assumptions cannot help): null and frozen rules 0.25, 0/24 flip pairs. LLM compiler 0.68, false-safe 0.017, flip pairs 0.50–0.58, paraphrase invariance 0.53–0.67. Direct QA with the document 0.57, false-safe 0.058, flip pairs 0.50, invariance 0.77. Compiler vs QA McNemar 32/18, p ≈ 0.07.
+- Held-out providers: no system beats the null contract overall (0.88); on the small documentation-dependent subset the frozen rules score 0.00, the LLM compiler 0.20–0.60, QA 0.30.
+Claims the evidence supports today (directional, draft labels): (1) route, recipient and purpose change the correct answer (pilot, 64% of swaps); (2) fixed rules do not transfer to unseen documentation, LLM extraction partly does; (3) an LLM compiler + resolver is more accurate and safer than direct LLM answers on documentation it must actually read, but less paraphrase-stable; its main limits are anchor confusion, over-broad embargo scope and a spec that cannot express clock-time windows. Not supported: any claim of a large or significant compiler advantage.
+Next (realistic): v1 spec + prompt with clock-time windows and anchor-explicit times (tracker 14), frozen before re-scoring, reported as a separate version; grow the perturbation set (more templates, more records) so compiler-vs-QA can reach significance; human check of held-out and perturbation labels.

@@ -9,5 +9,6 @@
 | **Total (D-011)** | | | **412** | **390** | no cap hit; no usage-limit event |
 | 2026-12-18 | L4 held-out LLM compiler | gpt-6-luna / low | 30 | 24 | 8 routes x 3; D-015 |
 | 2026-12-18 | L5 held-out direct QA + docs | gpt-6-luna / low | 90 | 86 | 0 invalid; D-015 |
-| 2026-12-18 | L6 perturbation LLM compiler | gpt-6-luna / low | 40 | (pending) | D-017 |
-| 2026-12-18 | L7 perturbation direct QA + docs | gpt-6-luna / low | 125 | (pending) | D-017 |
+| 2026-12-18 | L6 perturbation LLM compiler | gpt-6-luna / low | 40 | 32 | 16 docs x 2; D-017 |
+| 2026-12-18 | L7 perturbation direct QA + docs | gpt-6-luna / low | 125 | 120 | 0 invalid; D-017 |
+| **Total to date** | | | **697** | **652** | no cap hit |

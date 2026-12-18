@@ -60,3 +60,38 @@ Use what you know about how this data source publishes data.
 
 Reply with only this JSON: {{"strict": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "practical": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "reason": "<= 25 words"}}
 """
+
+# ---------------------------------------------------------------------------------------------------------------
+# v1 (D-019). Written after the v0 error analysis on the pilot and the first perturbation set; frozen before any v1 call
+# and before the fresh perturbation set (perturb2) was written. v0 above is unchanged.
+COMPILER_V1 = """You extract a machine-readable temporal contract for ONE access route of a data source, using ONLY the documentation below.
+
+Data source family: {family}
+Route: {route_desc}
+Recipient class on this route: {recipient}
+Anchor time: {anchor_desc}
+Anchor timezone: {tz}
+
+Times. Every time you give is a TIME object, one of:
+  {{"kind": "offset", "minutes": N}}                       N minutes after the anchor (negative = before)
+  {{"kind": "clock", "time": "HH:MM", "day": D}}            a wall-clock time in the anchor timezone, where D is
+       "anchor_day" (the calendar date of the anchor), "next_day" (the day after it) or "previous_working_day" (the last Monday-Friday before it).
+Use "clock" whenever the documentation states a time of day (e.g. "8:30 a.m.", "half past eight", "between 02:00 and 04:00 nightly"); use "offset" for durations ("within 10 minutes", "60 minutes before").
+
+Rules:
+- "route_availability" says when a record first becomes obtainable on THIS route.
+- state "interval": the documentation GUARANTEES both a not-before time (lower) and a by time (upper). An exact time ("opens exactly at T") is an interval with lower = upper = T.
+- If the documentation gives only a date (no time of day) for publication on this route, the record appears at some point during that date: state "interval", lower = clock 00:00 anchor_day, upper = clock 00:00 next_day.
+- state "typical": a usual or approximate latency, an unguaranteed estimate, or only a not-before time. Set lower only if the documentation says the record is NOT available before some time. Never set an upper bound from a typical or hedged latency.
+- state "unknown": no usable timing for this route. Give unknown_reason.
+- Ignore statements about other routes. Do not use outside knowledge.
+- "policies": restrictions on USE. rule is "embargo_until_public_release", "no_external_use_before_release" or "licence_restricted". purposes lists ONLY the uses the text actually forbids, from ["research_backtest","trading_decision","publication","internal_review"]: "may not publish or communicate outside the organisation" forbids ["publication"] only; add "trading_decision" only if trading is forbidden; use [] only if the text forbids every use. recipient_classes from ["public","registered_api_user","subscriber","authorised_prerelease","internal_system"]. effective_until is "anchor" if the restriction ends at the anchor time, else "none".
+- Every claim needs evidence_quote: a short verbatim quote (<= 30 words) copied exactly from the documentation.
+
+Reply with only this JSON:
+{{"route_availability": {{"state": "interval|typical|unknown", "lower": TIME or null, "upper": TIME or null, "typical_latency": string or null, "unknown_reason": string or null, "evidence_quote": string or null}},
+ "policies": [{{"rule": "...", "recipient_classes": ["..."], "purposes": ["..."], "effective_until": "anchor|none", "evidence_quote": "..."}}]}}
+
+Documentation:
+{docs}
+"""

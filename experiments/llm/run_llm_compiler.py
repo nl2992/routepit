@@ -26,12 +26,12 @@ def fields(c, route):
             "upper": tv.upper.isoformat() if tv and tv.upper else None, "n_policy": len(c.policy)}
 
 
-def score(items, specs):
+def score(items, specs, version="v0"):
     preds = {"strict": {}, "practical": {}}
     agree, seen = {k: 0 for k in ("present", "state", "lower", "upper", "n_policy")}, set()
     for i in items:
         q = i["query"]
-        c = compile_item_llm(i, specs)
+        c = compile_item_llm(i, specs, version)
         for reg in preds:
             preds[reg][i["id"]] = resolve(c, q["route"], q["recipient"], q["purpose"], datetime.fromisoformat(q["cutoff"]),
                                           ASSUMPTIONS.get(q["route"]) if reg == "practical" else None)
@@ -48,14 +48,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-calls", type=int, required=True)
     ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--version", choices=["v0", "v1"], default="v0")
     a = ap.parse_args()
     items = [json.loads(l) for l in (ROOT / "benchmarks/pilot/cases.jsonl").read_text(encoding="utf-8").splitlines()]
     ra = json.loads((BASE / "preds_pilot_route_agnostic.json").read_text())
     cx = Codex(max_calls=a.max_calls)
+    sfx = "" if a.version == "v0" else "_v1"
     runs = []
     for rep in range(a.repeats):
-        specs = compile_specs(cx, rep)
-        preds, agree = score(items, specs)
+        specs = compile_specs(cx, rep, a.version)
+        preds, agree = score(items, specs, a.version)
         res = {"repeat": rep, "field_agreement_with_reference": agree, "resolution": {}}
         for reg, p in preds.items():
             m = point_metrics(items, p, reg)
@@ -66,12 +68,12 @@ def main():
         res["evidence_quotes_verbatim"] = sum(q) / len(q) if q else None
         res["parse_errors"] = sum("parse_error" in s for s in specs.values())
         runs.append(res)
-        (OUT / f"specs_llm_compiler_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
-        (OUT / f"preds_pilot_llm_compiler_r{rep}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
+        (OUT / f"specs_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
+        (OUT / f"preds_pilot_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
         print(rep, json.dumps({reg: {k: round(v, 3) for k, v in m.items() if isinstance(v, float)} for reg, m in res["resolution"].items()}),
               "quotes", res["evidence_quotes_verbatim"], "agree", {k: round(v, 2) for k, v in agree.items()})
     out = {"status": "DRAFT-PILOT (labels unverified)", "stage": "L1", "budget": cx.summary(), "runs": runs}
-    (OUT / "results_llm_compiler.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    (OUT / f"results_llm_compiler{sfx}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(cx.summary()))
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from routepit.compilation import rule_compiler as R
-from routepit.compilation.llm_compiler import _quote_check, spec_to_tv
+from routepit.compilation.llm_compiler import _quote_check, spec_to_tv, spec_to_tv_v1
 from routepit.contract import TemporalContract
 from routepit.llm import prompts
 from routepit.llm.codex_chat import BudgetExceeded, Codex, UsageLimit, parse_json
@@ -22,9 +22,10 @@ from routepit.resolution.resolver import resolve
 ROOT = Path(__file__).resolve().parents[2]
 B = ROOT / "benchmarks/perturb"
 OUT = ROOT / "experiments/perturb"
+SFX = ""
 ET = ZoneInfo("America/New_York")
 VALID = {"AVAILABLE", "UNAVAILABLE", "UNRESOLVED"}
-META = json.loads((B / "templates.json").read_text(encoding="utf-8"))
+META = {}
 
 
 def doc(doc_id):
@@ -79,16 +80,16 @@ def rule_contract(i):
     return contract(i, tv or null_tv(i), pol, "rule_compiler_v0")
 
 
-def compiler_prompt(doc_id, template, repeat):
+def compiler_prompt(doc_id, template, repeat, version="v0"):
     m = META[template]
-    p = prompts.COMPILER.format(family=m["provider"], route_desc=m["route_desc"], recipient=m["recipient"], anchor_desc=m["anchor_desc"],
-                                docs=f"=== {doc_id} ===\n{doc(doc_id)}")
+    kw = dict(family=m["provider"], route_desc=m["route_desc"], recipient=m["recipient"], anchor_desc=m["anchor_desc"], docs=f"=== {doc_id} ===\n{doc(doc_id)}")
+    p = prompts.COMPILER.format(**kw) if version == "v0" else prompts.COMPILER_V1.format(tz="America/New_York", **kw)
     return p + f"\n(run {repeat})\n" if repeat else p
 
 
-def llm_contract(i, spec):
+def llm_contract(i, spec, version="v0"):
     a = anchor_of(i)
-    tv = spec_to_tv(spec, a, i["doc_id"])
+    tv = spec_to_tv(spec, a, i["doc_id"]) if version == "v0" else spec_to_tv_v1(spec, a, i["doc_id"], ET)
     pols = []
     for k, p in enumerate(spec.get("policies") or []):
         if p.get("rule") not in ("embargo_until_public_release", "no_external_use_before_release", "licence_restricted"):
@@ -98,7 +99,7 @@ def llm_contract(i, spec):
                      "applies_to": {"recipient_classes": [x for x in p.get("recipient_classes") or [] if isinstance(x, str)],
                                     "purposes": [x for x in p.get("purposes") or [] if isinstance(x, str)]},
                      "rule": p["rule"], "evidence": [{"doc_id": i["doc_id"], "doc_sha256": "0" * 64, "span": (p.get("evidence_quote") or "llm")[:300]}]})
-    return contract(i, tv, pols, "llm_compiler_v0")
+    return contract(i, tv, pols, f"llm_compiler_{version}")
 
 
 def score(items, pairs, pred):
@@ -132,7 +133,13 @@ def main():
     ap.add_argument("--max-calls", type=int, default=0)
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--version", choices=["v0", "v1"], default="v0")
+    ap.add_argument("--set", choices=["perturb", "perturb2"], default="perturb")
     a = ap.parse_args()
+    global B, META, SFX
+    B = ROOT / "benchmarks" / a.set
+    META = json.loads((B / "templates.json").read_text(encoding="utf-8"))
+    SFX = ("" if a.set == "perturb" else "_p2") + ("" if a.version == "v0" else "_v1")
     items = [json.loads(l) for l in (B / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
     pairs = [json.loads(l) for l in (B / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
     if a.systems == "base":
@@ -140,9 +147,9 @@ def main():
         for name, fn in (("null_contract", lambda i: contract(i, null_tv(i), [], "null")), ("rule_compiler", rule_contract)):
             p = predict(items, fn)
             res[name] = score(items, pairs, p)
-            (OUT / f"preds_perturb_{name}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
+            (OUT / f"preds_perturb{SFX}_{name}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
             show(name, res[name])
-        (OUT / "results_perturb_base.json").write_text(json.dumps({"status": "DRAFT labels", **res}, indent=2), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_base.json").write_text(json.dumps({"status": "DRAFT labels", **res}, indent=2), encoding="utf-8")
         return
     cx = Codex(max_calls=a.max_calls)
     if a.systems == "compiler":
@@ -153,7 +160,7 @@ def main():
             for d, t in docs:
                 raw = ""
                 try:
-                    raw = cx.ask(compiler_prompt(d, t, rep))
+                    raw = cx.ask(compiler_prompt(d, t, rep, a.version))
                     spec = parse_json(raw)
                 except (BudgetExceeded, UsageLimit):
                     raise
@@ -161,16 +168,16 @@ def main():
                     spec = {"parse_error": f"{type(e).__name__}: {e}"[:300], "raw": raw[:500]}
                 spec["quotes_verbatim"] = _quote_check(spec, doc(d))
                 specs[d] = spec
-            p = predict(items, lambda i: llm_contract(i, specs[i["doc_id"]]))
+            p = predict(items, lambda i: llm_contract(i, specs[i["doc_id"]], a.version))
             r = score(items, pairs, p)
             qs = [x for s in specs.values() for x in s.get("quotes_verbatim", [])]
             r["evidence_quotes_verbatim"] = sum(qs) / len(qs) if qs else None
             r["parse_errors"] = sum("parse_error" in s for s in specs.values())
             runs.append({"repeat": rep, **r})
-            (OUT / f"specs_perturb_llm_compiler_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
-            (OUT / f"preds_perturb_llm_compiler_r{rep}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
+            (OUT / f"specs_perturb{SFX}_llm_compiler_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
+            (OUT / f"preds_perturb{SFX}_llm_compiler_r{rep}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
             show(f"llm_compiler r{rep}", r)
-        (OUT / "results_perturb_llm_compiler.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L6", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_llm_compiler.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L6", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
     else:
         ablock = prompts.ASSUMPTION_BLOCK.format(assumptions="  (none for this question set)")
 
@@ -188,9 +195,9 @@ def main():
             raw = dict(ex.map(one, items))
         p = {k: (v.get("strict") if v.get("strict") in VALID else "INVALID") for k, v in raw.items()}
         r = score(items, pairs, p)
-        (OUT / "raw_perturb_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
-        (OUT / "preds_perturb_llm_qa_docs.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
-        (OUT / "results_perturb_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L7", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
+        (OUT / f"raw_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
+        (OUT / f"preds_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L7", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
         show("llm_qa_docs", r)
     print(json.dumps(cx.summary()))
 

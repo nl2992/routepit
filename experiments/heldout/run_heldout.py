@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_heldout import assumption_for  # noqa: E402
 
 from routepit.compilation import rule_compiler as R  # noqa: E402  (frozen lexicon v0)
-from routepit.compilation.llm_compiler import _quote_check, spec_to_tv  # noqa: E402
+from routepit.compilation.llm_compiler import _quote_check, spec_to_tv, spec_to_tv_v1  # noqa: E402
 from routepit.contract import TemporalContract  # noqa: E402
 from routepit.evaluation.metrics import cluster_bootstrap, mcnemar_exact, point_metrics  # noqa: E402
 from routepit.llm import prompts  # noqa: E402
@@ -110,17 +110,18 @@ def rule_tv(item):
 
 
 # ---------------------------------------------------------------- LLM compiler v0 (frozen prompt) ----------------------
-def compiler_prompt(route, repeat):
+def compiler_prompt(route, repeat, version="v0"):
     fam, docs, _ch, recip, desc = ROUTES[route]
     block = "\n\n".join(f"=== {d} ===\n{doc_text(d)}" for d in docs)
-    p = prompts.COMPILER.format(family=fam, route_desc=desc, recipient=recip, anchor_desc=ANCHOR[fam], docs=block)
+    kw = dict(family=fam, route_desc=desc, recipient=recip, anchor_desc=ANCHOR[fam], docs=block)
+    p = prompts.COMPILER.format(**kw) if version == "v0" else prompts.COMPILER_V1.format(tz="Europe/Luxembourg" if fam == "EUROSTAT" else "America/New_York", **kw)
     return (p + f"\n(run {repeat})\n" if repeat else p), " ".join(doc_text(d) for d in docs)
 
 
-def compile_specs(cx, repeat):
+def compile_specs(cx, repeat, version="v0"):
     specs = {}
     for route in ROUTES:
-        p, full = compiler_prompt(route, repeat)
+        p, full = compiler_prompt(route, repeat, version)
         raw = ""
         try:
             raw = cx.ask(p)
@@ -134,10 +135,11 @@ def compile_specs(cx, repeat):
     return specs
 
 
-def llm_contract(item, spec):
+def llm_contract(item, spec, version="v0"):
     a = anchor_of(item)
-    doc = ROUTES[item["query"]["route"]][1][0]
-    tv = spec_to_tv(spec, a, doc)
+    route = item["query"]["route"]
+    doc = ROUTES[route][1][0]
+    tv = spec_to_tv(spec, a, doc) if version == "v0" else spec_to_tv_v1(spec, a, doc, CET if ROUTES[route][0] == "EUROSTAT" else ET)
     pol = []
     for k, p in enumerate(spec.get("policies") or []):
         if p.get("rule") not in ("embargo_until_public_release", "no_external_use_before_release", "licence_restricted"):
@@ -193,6 +195,7 @@ def main():
     ap.add_argument("--max-calls", type=int, default=0)
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--version", choices=["v0", "v1"], default="v0")
     a = ap.parse_args()
     items = [json.loads(l) for l in (ROOT / "benchmarks/heldout/cases.jsonl").read_text(encoding="utf-8").splitlines()]
     ra_path = OUT / "preds_heldout_route_agnostic.json"
@@ -210,18 +213,19 @@ def main():
     ra = json.loads(ra_path.read_text())
     cx = Codex(max_calls=a.max_calls)
     if a.systems == "compiler":
+        sfx = "" if a.version == "v0" else "_v1"
         runs = []
         for rep in range(a.repeats):
-            specs = compile_specs(cx, rep)
-            preds = resolve_all(items, lambda i: llm_contract(i, specs[i["query"]["route"]]))
+            specs = compile_specs(cx, rep, a.version)
+            preds = resolve_all(items, lambda i: llm_contract(i, specs[i["query"]["route"]], a.version))
             m = metrics(items, preds, ra)
             qs = [x for s in specs.values() for x in s.get("quotes_verbatim", [])]
             runs.append({"repeat": rep, "resolution": m, "evidence_quotes_verbatim": sum(qs) / len(qs) if qs else None,
                          "parse_errors": sum("parse_error" in s for s in specs.values())})
-            (OUT / f"specs_heldout_llm_compiler_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
-            (OUT / f"preds_heldout_llm_compiler_r{rep}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
+            (OUT / f"specs_heldout_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
+            (OUT / f"preds_heldout_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
             show(f"llm_compiler r{rep}", m)
-        (OUT / "results_heldout_llm_compiler.json").write_text(json.dumps({"status": "DRAFT labels (held-out)", "stage": "L4", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
+        (OUT / f"results_heldout_llm_compiler{sfx}.json").write_text(json.dumps({"status": "DRAFT labels (held-out)", "stage": "L4", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
     else:
         asm = json.loads((ROOT / "benchmarks/heldout/assumptions.json").read_text(encoding="utf-8"))
         ablock = prompts.ASSUMPTION_BLOCK.format(assumptions="\n".join(f"  {k}: {v}" for k, v in asm.items()))

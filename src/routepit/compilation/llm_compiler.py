@@ -46,20 +46,20 @@ def docs_block(family: str, route: str) -> tuple[str, str]:
     return "\n\n".join(parts), " ".join(doc_text(d) for d in ids)
 
 
-def compiler_prompt(family: str, route: str, repeat: int = 0) -> tuple[str, str]:
+def compiler_prompt(family: str, route: str, repeat: int = 0, version: str = "v0") -> tuple[str, str]:
     _f, _r, recip, _ch, _k = ROUTES[(family, route)]
     block, full = docs_block(family, route)
-    p = prompts.COMPILER.format(family=family, route_desc=ROUTE_DESC[(family, route)], recipient=recip,
-                                anchor_desc=ANCHOR_DESC[family], docs=block)
+    kw = dict(family=family, route_desc=ROUTE_DESC[(family, route)], recipient=recip, anchor_desc=ANCHOR_DESC[family], docs=block)
+    p = prompts.COMPILER.format(**kw) if version == "v0" else prompts.COMPILER_V1.format(tz="America/New_York", **kw)
     if repeat:  # distinct cache key per repeat; codex exec exposes no seed/temperature
         p += f"\n(run {repeat})\n"
     return p, full
 
 
-def compile_specs(cx, repeat: int = 0) -> dict:
+def compile_specs(cx, repeat: int = 0, version: str = "v0") -> dict:
     specs = {}
     for fam, route in COMPILER_ROUTES:
-        p, full = compiler_prompt(fam, route, repeat)
+        p, full = compiler_prompt(fam, route, repeat, version)
         raw = ""
         try:
             raw = cx.ask(p)
@@ -98,7 +98,7 @@ def spec_to_tv(spec: dict, anchor: datetime | None, doc: str) -> dict:
     return {"state": "unknown", "unknown_reason": str(ra.get("unknown_reason") or "no usable timing"), "evidence": ev}
 
 
-def compile_item_llm(item: dict, specs: dict) -> TemporalContract:
+def compile_item_llm(item: dict, specs: dict, version: str = "v0") -> TemporalContract:
     r, q, fam = item["record"], item["query"], item["family"]
     access, policy, clocks = [], [], {}
     if fam == "SEC":
@@ -118,7 +118,7 @@ def compile_item_llm(item: dict, specs: dict) -> TemporalContract:
         spec = specs.get(f"{fam}|{q['route']}", {})
         _f, _r, recip, channel, _k = ROUTES[(fam, q["route"])]
         doc = route_docs(fam, q["route"])[0]
-        tv = spec_to_tv(spec, anchor, doc)
+        tv = spec_to_tv(spec, anchor, doc) if version == "v0" else spec_to_tv_v1(spec, anchor, doc, ET)
         if fam == "FRED":
             clocks = {"source_publication": tv}
         access.append({"route": {"provider": fam, "channel": channel, "endpoint": q["route"]}, "recipient_class": recip,
@@ -134,4 +134,49 @@ def compile_item_llm(item: dict, specs: dict) -> TemporalContract:
     return TemporalContract.model_validate({
         "record": {"source": fam, "dataset": r.get("dataset", "filings"), "record_id": r["record_id"], "version": r.get("version", "original")},
         "clocks": clocks, "access": access, "policy": policy,
-        "provenance": {"compiled_by": "llm_compiler_v0", "label_status": "model_output", "documents": []}})
+        "provenance": {"compiled_by": f"llm_compiler_{version}", "label_status": "model_output", "documents": []}})
+
+
+# ------------------------------------------------------------------------------------------------ v1 (D-019) ---------
+def _v1_time(t, anchor: datetime, tz):
+    """Resolve a v1 TIME object to an aware datetime, or None if malformed."""
+    if not isinstance(t, dict):
+        return None
+    try:
+        if t.get("kind") == "offset":
+            return anchor + timedelta(minutes=float(t["minutes"]))
+        if t.get("kind") == "clock":
+            hh, mm = (int(x) for x in str(t["time"]).split(":")[:2])
+            d = anchor.astimezone(tz).date()
+            day = t.get("day", "anchor_day")
+            if day == "next_day":
+                d += timedelta(days=1)
+            elif day == "previous_working_day":
+                d -= timedelta(days=1)
+                while d.weekday() >= 5:
+                    d -= timedelta(days=1)
+            if hh == 24:
+                return datetime(d.year, d.month, d.day, tzinfo=tz) + timedelta(days=1)
+            return datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz)
+    except (KeyError, ValueError, TypeError):
+        return None
+    return None
+
+
+def spec_to_tv_v1(spec: dict, anchor: datetime | None, doc: str, tz) -> dict:
+    ra = spec.get("route_availability") or {}
+    st = ra.get("state")
+    ev = _ev(doc, ra.get("evidence_quote"))
+    if anchor is None:
+        return {"state": "unknown", "unknown_reason": "no anchor", "evidence": ev}
+    lo, hi = _v1_time(ra.get("lower"), anchor, tz), _v1_time(ra.get("upper"), anchor, tz)
+    if st == "interval" and lo is not None and hi is not None and lo <= hi:
+        if lo == hi:  # exact instant: available from that instant on
+            lo = lo - timedelta(microseconds=1)
+        return {"state": "interval", "lower": lo.isoformat(), "upper": hi.isoformat(), "evidence": ev}
+    if st in ("interval", "typical"):
+        tv = {"state": "typical", "typical_latency": str(ra.get("typical_latency") or "llm"), "evidence": ev}
+        if lo is not None:
+            tv["lower"] = lo.isoformat()
+        return tv
+    return {"state": "unknown", "unknown_reason": str(ra.get("unknown_reason") or "no usable timing"), "evidence": ev}

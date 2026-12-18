@@ -9,8 +9,8 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 2. (2026-12-17) Formal problem definition — refine `docs/problem_definition.md` with the verified sources
 - [x] 3. (2026-12-17, schema v1 frozen) Freeze temporal contract schema — Pydantic models in `src/routepit/contract.py` matching `schemas/temporal_contract.schema.json`; tests
 - [x] 4. (2026-12-17) Source registry — `docs/source_registry.md` + `data/source_registry.yaml` (route, view mode, recipient classes, evidence docs, policy versions)
-- [ ] 5. Draft the first 30 pilot cases (10 SEC, 10 BLS/BEA, 10 FRED/ALFRED/USGS) — status DRAFT
-- [ ] 6. Paired counterfactuals (route, recipient, cutoff, data version, policy version, precision) — label synthetic
+- [x] 5. (2026-12-17; 30 bases, USGS deferred to E6 — D-008) Draft the first 30 pilot cases (10 SEC, 10 BLS/BEA, 10 FRED/ALFRED/USGS) — status DRAFT
+- [x] 6. (2026-12-17; 181 items, two label regimes — D-007) Paired counterfactuals (route, recipient, cutoff, data version, policy version, precision) — label synthetic
 - [ ] 9. Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
 - [ ] 7. Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
 - [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration

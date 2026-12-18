@@ -23,3 +23,12 @@ Supersedes the stricter thresholds in plan §11 and pilot_protocol.md.
 
 ## D-006 (2026-12-17) Snapshot store
 Raw documents are content-addressed and committed byte-exact (`.gitattributes`: `-text`). Manifest is append-only; the `bls_release_policy` row points to a deleted file (bls.gov/bls/pss.htm turned out to be a privacy page, not a release policy) and is ignored. The USGS provisional-data statement returns 403 to the generic snapshot client; its text was read via browser fetch only.
+
+## D-007 (2026-12-17) Two label regimes for gold
+Taken literally, official documentation almost never *guarantees* availability (SEC: lag "not guaranteed"; BLS posting lag undocumented). A strict-only benchmark would be mostly UNRESOLVED, which helps nobody (D-005). Every item therefore carries two labels:
+- **strict**: only documented guarantees.
+- **practical** (primary): strict plus named, conservative assumptions A1–A6 (`benchmarks/pilot/assumptions.json`), e.g. A1 "SEC website availability ≤ acceptance + 24h".
+Systems are scored on both; practical is headline, strict is reported as the evidence-discipline view (E3). The assumption list is fixed before any system is run.
+
+## D-008 (2026-12-17) Pilot composition
+30 base cases: 10 SEC (real filings from data.sec.gov submissions JSON), 5 BLS Employment Situation releases, 5 BEA GDP releases (times from snapshotted schedules), 10 FRED/ALFRED (real vintages; 4 are version/view-mode cases). USGS is left out of the pilot because its latency claim is not grounded; it returns for E6. 181 items in total, single-dimension variants only (route, cutoff, purpose/recipient, view mode, scalar precision). Drafted labels come from `scripts/build_pilot.py` (annotator aid, independent of `src/routepit`), and all are DRAFT. SEC `acceptanceDateTime` in the submissions JSON is true UTC (checked: index header 18:33:55 ET = JSON 23:33:55Z).

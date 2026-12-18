@@ -13,3 +13,8 @@
 - {doc_id: usgs_provisional_statement, family: USGS, url: "https://waterdata.usgs.gov/provisional-data-statement/"}
 - {doc_id: usgs_water_api_docs, family: USGS, url: "https://api.waterdata.usgs.gov/docs/"}
 - {doc_id: bea_security_release_procedures, family: BEA, url: "https://www.bea.gov/system/files/2025-12/Security-and-Release-Procedures.pdf"}
+- {doc_id: bls_schedule_2026_09, family: BLS, url: "https://www.bls.gov/schedule/2026/09_sched.htm"}
+- {doc_id: bls_schedule_2026_10, family: BLS, url: "https://www.bls.gov/schedule/2026/10_sched.htm"}
+- {doc_id: bls_schedule_2026_11, family: BLS, url: "https://www.bls.gov/schedule/2026/11_sched.htm"}
+- {doc_id: bls_schedule_2026_12, family: BLS, url: "https://www.bls.gov/schedule/2026/12_sched.htm"}
+- {doc_id: bea_schedule_full, family: BEA, url: "https://www.bea.gov/news/schedule/full"}

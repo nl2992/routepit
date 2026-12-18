@@ -41,3 +41,16 @@ The rule-based compiler reaches 0.97 practical accuracy on the pilot, but in-sam
 
 ## D-010 (2026-12-18) Held-out documentation set
 13 pages from Census, Treasury (TIC, Fiscal Data), Eurostat and Alpha Vantage snapshotted to `data/heldout_documents/` (ECB API page errored). Not used for rules, prompts or examples; a test fails if `src/` references the folder. They seed the E6 documentation-disjoint split after GO. Snapshot client gained `--out`.
+
+## D-011 (2026-12-18) DECLARATION: capped LLM runs (user: "Yes, run them capped")
+Backend: local Codex CLI (`codex exec`, ChatGPT-plan quota, no API keys), model `gpt-6-luna`, reasoning effort `low`, read-only sandbox, ephemeral, no user config. Responses cached on disk by prompt hash (`experiments/llm_cache/`, gitignored), so re-runs cost nothing. Each stage has a hard `--max-calls`; hitting it stops the stage, the event is logged here, and partial results are not analysed.
+
+| Stage | What | Hard cap |
+|---|---|---|
+| L0 | smoke test (model name, output file) | 2 |
+| L1 | LLM compiler: route-level temporal spec from the route's registered docs, 9 (family, route) pairs × 3 repeats | 30 |
+| L2 | Direct LLM QA with the same docs, 181 pilot items, one call each, strict + practical answer in one JSON | 190 |
+| L3 | Closed-book LLM QA (no docs), 181 items | 190 |
+| **Total** | | **412** |
+
+Fixed before any call: prompts live in `src/routepit/llm/prompts.py` and are committed before L1; the assumptions A1–A6 are given to the QA baselines because they are part of the practical task definition; labels and oracle contracts are never shown to the model; no LLM judges anything (scoring is exact match). Held-out documentation (D-010) is NOT opened in this round. Results are DRAFT-PILOT, like the labels.

@@ -8,3 +8,6 @@ DataTime (named as RoutePIT's predecessor) is not present in `ACL-27/` or in the
 
 ## D-003 (2026-12-17) Authorisation status
 No standing authorisation for LLM runs on routepit yet (grants for other repos do not transfer). Items 1–6 and 9 need no LLM calls. LLM stages wait for a declaration and the user's OK.
+
+## D-004 (2026-12-17) Novelty verification (item 1b)
+N1–N5, S1–S3 verified against arXiv / sec.gov pages (see NOVELTY_DOSSIER.md). Two corrections to the plan: BuySideFlow tasks are Chinese-language; LAF is a type-and-effect system. N6 (Run EDGAR Run) not yet located; do not cite until found.

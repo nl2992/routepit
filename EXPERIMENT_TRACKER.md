@@ -4,7 +4,7 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 
 ## Phase 0 — Week 1: definition and novelty audit
 - [x] 1. Create the routepit repository (README, pyproject, layout) — 2026-12-17
-- [ ] 1b. Verify competitor papers (arXiv 2607.04958, 2608.09988, 2611.12966, FinFIRST, BIRD-History), BuySideFlow numbers, SEC PDS 2027-01-01 transition; update NOVELTY_DOSSIER.md (VERIFIED / NOT FOUND / DIFFERS)
+- [x] 1b. (2026-12-17; N6 Run EDGAR Run still unlocated) Verify competitor papers (arXiv 2607.04958, 2608.09988, 2611.12966, FinFIRST, BIRD-History), BuySideFlow numbers, SEC PDS 2027-01-01 transition; update NOVELTY_DOSSIER.md (VERIFIED / NOT FOUND / DIFFERS)
 - [ ] 1c. Verify the SEC/BLS/BEA/FRED/USGS documentation claims in plan §1.1 and §3 against live pages; snapshot pages into `data/raw_documents/` with hashes
 - [ ] 2. Formal problem definition — refine `docs/problem_definition.md` with the verified sources
 - [ ] 3. Freeze temporal contract schema — Pydantic models in `src/routepit/contract.py` matching `schemas/temporal_contract.schema.json`; tests

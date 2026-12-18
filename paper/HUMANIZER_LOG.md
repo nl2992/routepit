@@ -7,3 +7,6 @@ Audit of paper/main.tex (body, figure captions excluded):
 Rewrites (meaning, numbers and cite keys unchanged): split each long sentence into two or three. Abstract (3), Introduction (3), contribution (2), Problem (1), Contracts (1), Benchmark (2), Metrics (1).
 
 Not changed: the claim-evidence discipline items wait for real results (every empirical claim will need a number, a table and a run ID).
+
+## Pass 2 (2026-12-18)
+Scope: text added since pass 1 (abstract results, benchmark splits, results, perturbation section, related work). Checks: no em-dashes, no listed hype words. Four sentences over 30 words split; no numbers or citations changed.

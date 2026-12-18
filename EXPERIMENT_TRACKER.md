@@ -32,7 +32,7 @@ Concrete Phase 1 items (realistic scope, D-005; start only after the user says G
 - [x] 16. (2026-12-18; 120 items, 84 pairs; LLM compiler 0.68 vs QA 0.57 vs null 0.25 — D-017/D-018) Documentation-perturbation pairs (D-016): same record/query, doc text altered so gold flips; headline test for documentation reading; assumptions must not carry the perturbed fact
 - [ ] 17. **STOP-C. Human check of held-out (86), perturbation (120) and perturb2 (110) draft labels** — user action
 - [x] 18. (2026-12-18; perturb2 110 items — D-020/D-021; compiler vs QA p < 0.001) Grow perturbation set (more templates/records) so compiler vs QA can reach significance
-- [~] 15. (2026-12-18: related work done with 5 newly verified refs; croushore/snodgrass verified; remaining: benchmark-size/agreement placeholders after STOP-C, humanizer pass 2) Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
+- [~] 15. (2026-12-18: related work done with 5 newly verified refs; croushore/snodgrass verified; humanizer pass 2 done; remaining: agreement statistics and verified-label numbers after STOP-C) Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
 
 ## Open questions for the user
 - Where does DataTime live (repo/path)? Until answered, the "DataTime-style" baseline is a route-agnostic contract defined inside routepit (`docs/decision_log.md` D-002).

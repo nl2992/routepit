@@ -130,7 +130,7 @@ Restricted routes are modelled only from public policy documents.
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
-The benchmark has four splits, 497 items in all: the pilot (30 base cases, 181 items) over SEC, BLS, BEA and ALFRED; a held-out split of 86 items over four providers the rules and prompts never saw (Treasury TIC, Census, Eurostat and a market-data vendor); and two documentation-perturbation sets of 120 and 110 items over fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system.
+The benchmark has four splits and 497 items in all. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system.
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
@@ -185,11 +185,11 @@ Whether a system reads documentation is tested in \S\ref{sec:perturb} by documen
 \label{sec:perturb}
 To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
 
-The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs 0.57) and makes fewer false-safe calls (2 vs 7 of 120), but the difference is not significant at this size (exact McNemar $p \approx 0.07$). It is also less stable under paraphrase.
-Its errors are instructive. It anchors a clock time to the release time instead of midnight, widens an embargo on publication into a ban on all use, and reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs 0.57) and makes fewer false-safe calls (2 vs 7 of 120). At this size the difference is not significant (exact McNemar $p \approx 0.07$). It is also less stable under paraphrase.
+Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
 
 On four held-out providers (86 items), no system beats the null contract overall. On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
-We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1), froze it, and only afterwards wrote a second set of 110 items for five new fictional providers.
+We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers.
 On this fresh set the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
 One v1 success is spurious: it places a Friday batch window on the day of registration, and our cutoffs happen not to separate the two readings.
 On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, and its false-safe rate rises above zero. Telling a schedule from a guarantee is the open problem our results point to.

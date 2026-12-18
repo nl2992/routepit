@@ -1,0 +1,60 @@
+# RoutePIT source registry (item 4). Every route/policy lists the snapshotted doc_ids that ground it.
+# status: grounded = verified doc span exists; partial = some claims unverified; ungrounded = do not use for gold.
+families:
+  SEC_EDGAR:
+    datasets: [filings_index, submissions_json, companyfacts_xbrl]
+    clocks: [source_publication (acceptanceDateTime, exact, second, America/New_York), supersession (amendment acceptance)]
+    routes:
+      - {id: sec_website, provider: SEC, channel: website, endpoint: "www.sec.gov/Archives/edgar", recipients: [public],
+         availability: "typical 1-3 min after acceptance, not guaranteed, not recorded -> unknown/typical; interval only from our own observation",
+         docs: [sec_webmaster_faq], status: grounded}
+      - {id: sec_data_api, provider: SEC, channel: api, endpoint: "data.sec.gov", recipients: [public],
+         availability: "per EDGAR API docs; latency to be read from sec_edgar_apis",
+         docs: [sec_edgar_apis], status: partial}
+      - {id: sec_pds, provider: SEC, channel: feed, endpoint: "PDS", recipients: [subscriber],
+         availability: "after website since 2025 spec updates (no figure)", docs: [sec_pds_system], status: grounded}
+    policies:
+      - {id: pds_website_first_2025, effective_from: "2025-05-19", rule: "website before PDS", docs: [sec_pds_system]}
+      - {id: pds_operator_inadev_2027, effective_from: "2027-01-01", rule: "operator change Maximus -> Inadev", docs: [sec_pds_system]}
+    view_modes: [current]
+
+  BLS:
+    datasets: [cpi, employment_situation, ppi]
+    clocks: [scheduled_release (calendar, ET), source_publication]
+    routes:
+      - {id: bls_website, provider: BLS, channel: website, recipients: [public],
+         availability: "scheduled release time from calendar; 'within seconds' claim NOT grounded", docs: [bls_release_calendar], status: partial}
+      - {id: bls_api_v1, provider: BLS, channel: api, recipients: [public], availability: "unregistered tier", docs: [bls_api_faq], status: partial}
+      - {id: bls_api_v2, provider: BLS, channel: api, recipients: [registered_api_user], availability: "registered tier", docs: [bls_api_faq], status: partial}
+    policies: []
+    view_modes: [current]
+
+  BEA:
+    datasets: [gdp, personal_income_outlays, international_transactions]
+    clocks: [scheduled_release (8:30 ET typical), source_publication]
+    routes:
+      - {id: bea_website, provider: BEA, channel: website, recipients: [public], availability: "official release time", docs: [bea_release_schedule, bea_embargo_policy], status: grounded}
+      - {id: bea_prerelease, provider: BEA, channel: other, endpoint: "secure environment", recipients: [authorised_prerelease],
+         availability: "no earlier than 30 min before release", docs: [bea_embargo_policy, bea_security_release_procedures], status: grounded}
+    policies:
+      - {id: bea_no_external_comm, rule: no_external_use_before_release, applies_to: [authorised_prerelease], docs: [bea_embargo_policy]}
+    view_modes: [current]
+
+  FRED_ALFRED:
+    datasets: [GDPC1, UNRATE, CPIAUCSL, PAYEMS]
+    clocks: [reference_period, source_publication (vintage date, day precision)]
+    routes:
+      - {id: fred_api, provider: StLouisFed, channel: api, recipients: [registered_api_user], availability: "vintage date (day)", docs: [fred_api_overview, fred_realtime_period], status: grounded}
+      - {id: fred_website, provider: StLouisFed, channel: website, recipients: [public], availability: "vintage date (day)", docs: [alfred_about], status: partial}
+    policies: []
+    view_modes: [current, real_time_period, vintage]   # view mode is NOT a route (plan §3)
+
+  USGS:
+    datasets: [instantaneous_values, daily_values]
+    clocks: [observation_time, validation_complete (approval), local_receipt]
+    routes:
+      - {id: usgs_water_api, provider: USGS, channel: api, endpoint: "api.waterdata.usgs.gov", recipients: [public],
+         availability: "telemetry latency NOT grounded; approval status field exists", docs: [usgs_water_api_docs], status: partial}
+    policies:
+      - {id: usgs_provisional, rule: "provisional subject to revision until approved", docs: [usgs_provisional_statement]}
+    view_modes: [current]

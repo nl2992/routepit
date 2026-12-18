@@ -11,7 +11,7 @@ Target venue: ACL / EMNLP main. Status: **Phase 0 (definition and novelty audit)
 ## Layout
 - `docs/research_plan_v1.md` — the plan (source of truth)
 - `docs/problem_definition.md`, `docs/temporal_ontology.md`, `docs/pilot_protocol.md` — specification
-- `schemas/temporal_contract.schema.json` — draft contract schema (v0, not frozen)
+- `schemas/temporal_contract.schema.json` — contract schema v1 (frozen 2026-12-17)
 - `EXPERIMENT_TRACKER.md` — checklist driving the work loop
 - `NOVELTY_DOSSIER.md` — prior work and claims still to verify
 - `src/routepit/` — ingestion, extraction, compilation, resolution, verification, repair, adapters

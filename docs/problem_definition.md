@@ -31,3 +31,18 @@ Exact time is the degenerate interval. A *typical* latency ("usually within 1–
 
 ## Scope exclusions
 No restricted or paid content is accessed. Subscriber routes are modelled only from public policy documents. No legal advice.
+
+## Grounding in verified documentation (2026-12-17; see NOVELTY_DOSSIER.md)
+Each motivating distinction below is backed by a snapshotted official page (`data/raw_documents/manifest.jsonl`).
+
+| Distinction | Source (doc_id) | What it licenses |
+|---|---|---|
+| `source_publication` ≠ `route_availability` for SEC website | `sec_webmaster_faq` (S1) | acceptance time is exact; sec.gov availability has **no timestamp** and a typical, unguaranteed 1–3 min lag → `route_availability.state = typical/unknown`, never `exact` |
+| Route order changes with policy version | `sec_pds_system` (S2) | from the 2025 PDS spec updates, website precedes PDS; earlier versions may differ → policy versioning with `effective_from` |
+| Policy operator change as a version boundary | `sec_pds_system` (S3) | 2027-01-01 Inadev replaces Maximus; a natural before/after policy-version case |
+| Recipient ≠ public, access ≠ permission | `bea_embargo_policy` (S5) | authorised officials may access ≤ 30 min before release, but external communication is prohibited → `A` true, `P` false for disclosure/trading purposes |
+| Recipient tiers on one route | `bls_api_faq` | registered (v2) vs unregistered (v1) API users differ in limits and features → recipient class changes what is retrievable |
+| View mode ≠ route | `fred_realtime_period` (S6) | real-time period = when information was known; FRED current vs ALFRED vintage are views over one provider |
+| Validation clock | `usgs_provisional_statement` (S7, partial) | provisional data are subject to revision until approved → `V` for tasks requiring approved data |
+
+Not yet grounded (do not use as motivation until found): BLS "within seconds" posting and lock-up; USGS telemetry-dependent latency; the 2017 PDS-advantage study.

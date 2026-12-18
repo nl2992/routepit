@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "routepit/temporal_contract.schema.json",
-  "title": "RoutePIT temporal contract (draft v0, not frozen)",
+  "title": "RoutePIT temporal contract v1 (frozen 2026-12-17; changes need a decision_log entry)",
   "type": "object",
   "required": ["record", "clocks", "access", "policy", "provenance"],
   "additionalProperties": false,

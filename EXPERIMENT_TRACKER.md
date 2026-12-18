@@ -6,9 +6,9 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 1. Create the routepit repository (README, pyproject, layout) — 2026-12-17
 - [x] 1b. (2026-12-17; N6 Run EDGAR Run still unlocated) Verify competitor papers (arXiv 2607.04958, 2608.09988, 2611.12966, FinFIRST, BIRD-History), BuySideFlow numbers, SEC PDS 2027-01-01 transition; update NOVELTY_DOSSIER.md (VERIFIED / NOT FOUND / DIFFERS)
 - [x] 1c. (2026-12-17; 16 snapshots in data/raw_documents/manifest.jsonl; BLS 'within seconds' + USGS telemetry latency not found, USGS statement 403s our client) Verify the SEC/BLS/BEA/FRED/USGS documentation claims in plan §1.1 and §3 against live pages; snapshot pages into `data/raw_documents/` with hashes
-- [ ] 2. Formal problem definition — refine `docs/problem_definition.md` with the verified sources
-- [ ] 3. Freeze temporal contract schema — Pydantic models in `src/routepit/contract.py` matching `schemas/temporal_contract.schema.json`; tests
-- [ ] 4. Source registry — `docs/source_registry.md` + `data/source_registry.yaml` (route, view mode, recipient classes, evidence docs, policy versions)
+- [x] 2. (2026-12-17) Formal problem definition — refine `docs/problem_definition.md` with the verified sources
+- [x] 3. (2026-12-17, schema v1 frozen) Freeze temporal contract schema — Pydantic models in `src/routepit/contract.py` matching `schemas/temporal_contract.schema.json`; tests
+- [x] 4. (2026-12-17) Source registry — `docs/source_registry.md` + `data/source_registry.yaml` (route, view mode, recipient classes, evidence docs, policy versions)
 - [ ] 5. Draft the first 30 pilot cases (10 SEC, 10 BLS/BEA, 10 FRED/ALFRED/USGS) — status DRAFT
 - [ ] 6. Paired counterfactuals (route, recipient, cutoff, data version, policy version, precision) — label synthetic
 - [ ] 9. Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics

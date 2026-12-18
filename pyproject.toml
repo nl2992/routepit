@@ -1,0 +1,19 @@
+[project]
+name = "routepit"
+version = "0.0.1"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6", "duckdb>=1.0", "pandas>=2.2", "pyyaml>=6", "jsonschema>=4.21", "numpy>=1.26", "scipy>=1.12", "matplotlib>=3.8"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/routepit"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

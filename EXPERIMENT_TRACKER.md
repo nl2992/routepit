@@ -1,0 +1,27 @@
+# RoutePIT experiment tracker (loop state file)
+
+The `/loop` reads this file each iteration, takes the first unchecked item whose prerequisites are met, does it, ticks it, commits and pushes. Items marked **STOP** end the loop until the user responds.
+
+## Phase 0 — Week 1: definition and novelty audit
+- [x] 1. Create the routepit repository (README, pyproject, layout) — 2026-12-17
+- [ ] 1b. Verify competitor papers (arXiv 2607.04958, 2608.09988, 2611.12966, FinFIRST, BIRD-History), BuySideFlow numbers, SEC PDS 2027-01-01 transition; update NOVELTY_DOSSIER.md (VERIFIED / NOT FOUND / DIFFERS)
+- [ ] 1c. Verify the SEC/BLS/BEA/FRED/USGS documentation claims in plan §1.1 and §3 against live pages; snapshot pages into `data/raw_documents/` with hashes
+- [ ] 2. Formal problem definition — refine `docs/problem_definition.md` with the verified sources
+- [ ] 3. Freeze temporal contract schema — Pydantic models in `src/routepit/contract.py` matching `schemas/temporal_contract.schema.json`; tests
+- [ ] 4. Source registry — `docs/source_registry.md` + `data/source_registry.yaml` (route, view mode, recipient classes, evidence docs, policy versions)
+- [ ] 5. Draft the first 30 pilot cases (10 SEC, 10 BLS/BEA, 10 FRED/ALFRED/USGS) — status DRAFT
+- [ ] 6. Paired counterfactuals (route, recipient, cutoff, data version, policy version, precision) — label synthetic
+- [ ] 9. Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
+- [ ] 7. Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
+- [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
+- [ ] **STOP-A. Human annotation of the 30 pilot cases** (two annotators + adjudication) — user action
+- [ ] 10. Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria
+- [ ] **STOP-B. GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
+
+## Phase 1+ (only after GO)
+Adapters (SEC, BLS, BEA, FRED/ALFRED, USGS) → full benchmark (400–600 tasks) → verifier/repair (E4) → ablations (E5) → generalisation (E6) → downstream (E7) → robustness (E8) → paper.
+
+## Open questions for the user
+- Where does DataTime live (repo/path)? Until answered, the "DataTime-style" baseline is a route-agnostic contract defined inside routepit (`docs/decision_log.md` D-002).
+- Standing authorisation for capped LLM runs on routepit?
+- SEC User-Agent contact string; go-ahead for interval-censored endpoint polling.

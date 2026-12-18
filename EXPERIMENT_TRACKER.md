@@ -27,7 +27,7 @@ Adapters (SEC, BLS, BEA, FRED/ALFRED, USGS) → full benchmark (400–600 tasks)
 Concrete Phase 1 items (realistic scope, D-005; start only after the user says GO):
 - [x] 11. (2026-12-18; 86 items, DRAFT labels — D-015) Documentation-disjoint split (E6/D-009): routes + drafted labels for the held-out providers (Census, Treasury TIC/Fiscal Data, Eurostat, Alpha Vantage), ~10 base cases; human check
 - [x] 12. (2026-12-18; docs/results_phase1.md — D-018) Run frozen rules + frozen LLM compiler v0 on the split (declare cap first); decides paper framing
-- [ ] 13. In-domain growth to 200–300 tasks (more SEC filings, BLS/BEA releases, ALFRED vintages); second annotator on ≥ 20%
+- [x] 13. (2026-12-18; closed by D-022: 497 items over four splits; second annotator still pending under STOP-C) In-domain growth to 200–300 tasks (more SEC filings, BLS/BEA releases, ALFRED vintages); second annotator on ≥ 20%
 - [x] 14. (2026-12-18; v1 frozen D-019; perturb2 1.00/0.96 vs QA 0.51; over-certifies schedules on real docs — D-021) LLM compiler v1 (spec: clock-time windows, explicit time-of-day anchors, purpose-scoped embargoes; fixes FRED/date-only), frozen before scoring; separate version. Optional LLM compiler v1 prompt (FRED real-time fix), frozen before item 12's split is scored, reported as a separate version
 - [x] 16. (2026-12-18; 120 items, 84 pairs; LLM compiler 0.68 vs QA 0.57 vs null 0.25 — D-017/D-018) Documentation-perturbation pairs (D-016): same record/query, doc text altered so gold flips; headline test for documentation reading; assumptions must not carry the perturbed fact
 - [ ] 17. **STOP-C. Human check of held-out (86), perturbation (120) and perturb2 (110) draft labels** — user action

@@ -27,7 +27,9 @@ That timestamp is often borrowed from a related clock.
 The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
 We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
 We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages. In each pair, changing only the route, recipient or purpose can change the correct answer.
-\pending{headline results: route-blind vs route-aware vs compiled contracts; false-safe rate; transfer to unseen documentation}
+Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs, and every route-blind system answers all such pairs identically.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. There, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy, $p < 0.001$) without a single false-safe answer. Fixed rules transfer to none of it.
+The open problem is telling a scheduled time from a guaranteed one.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -128,7 +130,7 @@ Restricted routes are modelled only from public policy documents.
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
-The pilot has 30 base cases and 181 items. \pending{full benchmark size and splits}
+The benchmark has four splits, 497 items in all: the pilot (30 base cases, 181 items) over SEC, BLS, BEA and ALFRED; a held-out split of 86 items over four providers the rules and prompts never saw (Treasury TIC, Census, Eurostat and a market-data vendor); and two documentation-perturbation sets of 120 and 110 items over fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system.
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.

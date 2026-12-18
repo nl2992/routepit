@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+% Skeleton marker: every \pending{} must be gone before submission (paper/OUTLINE.md tracks them).
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\title{When Could This Data Actually Be Used?\\Compiling Route-Conditioned Point-in-Time Semantics from Data Documentation}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Point-in-time (PIT) research pipelines usually attach one availability timestamp to each record and admit the record once the decision time passes it.
+That timestamp is often borrowed from a related clock.
+The SEC, for example, records when EDGAR accepts a filing but states that there is no timestamp for when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
+We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time, and that its meaning has to be read out of natural-language documentation.
+We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved), and build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages in which changing only the route, recipient or purpose can change the correct answer.
+\pending{headline results: route-blind vs route-aware vs compiled contracts; false-safe rate; transfer to unseen documentation}
+\end{abstract}
+
+\section{Introduction}
+
+A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
+A common implementation stamps each filing with its EDGAR acceptance time and admits it once the backtest clock passes that stamp.
+Recent PIT systems for LLM agents do exactly this, with a gate of the form $ts_{\text{available}} \le T$ and filings stamped by EDGAR's \texttt{acceptanceDateTime} \citep{cai2026openpm}.
+
+The SEC's own documentation describes a looser relationship.
+Filings are often on sec.gov within one to three minutes of acceptance, the SEC does not guarantee or predict the lag, and no timestamp records when a filing first appears on the website \citep{sec2026faq}.
+The data API is updated in real time with a typical delay under a second, while the bulk archive of the same data is republished nightly at about 3:00 a.m.\ ET \citep{sec2026apis}.
+Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
+One filing therefore has several availability times, one per route, and most of them are known only as bounds.
+
+Macroeconomic data show the same structure with a different twist.
+BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
+For those recipients the data are accessible but not usable for most purposes.
+ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
+
+These distinctions live in prose.
+Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
+We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
+
+\paragraph{Contributions.}
+(1) A contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
+(2) RoutePIT, a benchmark of paired questions built from real filings, releases and vintages, labelled under a strict regime (documented guarantees only) and a practical regime (plus a fixed list of named assumptions) (\S\ref{sec:benchmark}).
+(3) An evaluation of route-blind gates, route-aware rule compilers and LLM compilers, including transfer to documentation the rules were not written for (\S\ref{sec:experiments}).
+We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
+
+\section{Related Work}
+
+\paragraph{PIT correctness for agents and backtests.}
+\citet{fonseca2026laf} formalises look-ahead freedom as temporal non-interference and gives a type-and-effect system that is sound and decidable in linear time on a value-independent fragment covering joins, PIT and vintage reads and agentic retrieval.
+It takes availability semantics as given; RoutePIT supplies them, and its contracts can feed such a checker.
+OpenPM gates every record on an availability timestamp and stamps filings by acceptance time and macro series by ALFRED vintage \citep{cai2026openpm}.
+We use this scalar gate as a baseline, not as a target of criticism: it is the natural design when route-level evidence is not modelled.
+BuySideFlow shows that result checks miss PIT errors, with violations in 193 of the 380 runs that passed result checks on its Chinese-language investment-research tasks \citep{bo2026buysideflow}.
+RoutePIT addresses one upstream source of such errors, the temporal assumptions given to the pipeline.
+
+\paragraph{Sourcing, traceability and history-aware data access.}
+FinFIRST scores financial search agents on both answers and cited evidence \citep{wang2026finfirst}, and BIRD-History recovers business knowledge from historical SQL logs for text-to-SQL \citep{zhou2026birdhistory}.
+Neither compiles access and use policies into executable contracts.
+
+\paragraph{Temporal databases and real-time data.}
+Valid time versus transaction time \citep{snodgrass1999developing} and real-time macroeconomic vintages \citep{croushore2001realtime} are long established.
+Our contribution is upstream of both: inferring which clock a documented route provides, and with what certainty.
+\pending{semantic parsing to executable specifications; documentation-grounded IE; abstention / selective prediction}
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+Let $x$ be a record version, $r$ an access route, $p$ a recipient class, $q$ a purpose and $t$ a decision time.
+We separate three predicates:
+$A(x,r,p,t)$, the record was accessible via $r$ to $p$ by $t$;
+$P(x,r,p,q,t)$, documented policy permits use for $q$ at $t$;
+$V(x,r,t)$, any required validation is complete.
+Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over evidence, so each predicate and $U$ take values in \{true, false, unknown\}, reported as \textsc{available}, \textsc{unavailable} and \textsc{unresolved}.
+
+Availability through a route is an interval $(\ell, u]$.
+Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
+A typical latency yields no upper bound, and a schedule alone proves nothing.
+When documentation gives no lower bound, the record's publication clock does, since no route serves a record before its source publishes it.
+An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
+
+\section{Route-Conditioned Temporal Contracts}
+\label{sec:contracts}
+
+A contract holds the record identity, a set of clocks (reference period, observation, source publication, scheduled release, provider and local receipt, validation, supersession), one access entry per documented route and recipient, versioned policies with effective dates, and provenance.
+Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
+Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API.
+The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
+\pending{Figure 1: one SEC filing, five routes, five availability intervals}
+
+\section{The RoutePIT Benchmark}
+\label{sec:benchmark}
+
+\paragraph{Sources.}
+Documentation is snapshotted with SHA-256 hashes and never overwritten.
+Records come from public endpoints: SEC submissions data for five issuers, BLS Employment Situation and BEA GDP release times from the agencies' schedules, and ALFRED vintages for payrolls, unemployment and real GDP.
+Restricted routes are modelled only from public policy documents.
+
+\paragraph{Items and variants.}
+Each base case is a record with a question about one route, recipient, purpose and cutoff.
+Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
+The pilot has 30 base cases and 181 items. \pending{full benchmark size and splits}
+
+\paragraph{Two label regimes.}
+Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
+Each item therefore has a strict label (documented guarantees only) and a practical label that adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+The list was frozen before any system was run.
+
+\paragraph{Annotation.}
+Labels are drafted from explicit rules with cited evidence and checked by human annotators. \pending{agreement statistics}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Systems.}
+A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; LLM compilers (schema-only, direct, retrieval-augmented); and hand-built reference contracts as a ceiling.
+
+\paragraph{Metrics.}
+Accuracy, false-safe rate, false-certification rate, accuracy on route-swap pairs, and the rate at which a system gives the same answer to both members of a pair whose gold labels differ.
+Confidence intervals use a cluster bootstrap over base cases, and paired comparisons use exact McNemar tests.
+No metric uses an LLM judge.
+
+\section{Results}
+\pending{pilot and full-benchmark tables from experiments/baselines/*.json; route-blind systems answer every gold-differing swap pair identically by construction}
+
+\section{Limitations}
+Availability through paid or restricted routes is inferred from public policy only.
+The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
+The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
+We encode documented restrictions and give no legal advice.
+
+\bibliography{references}
+
+\end{document}

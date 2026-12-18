@@ -13,3 +13,4 @@ models/
 *.synctex.gz
 paper/main.pdf
 paper/supplement_anon.zip
+paper/build.log

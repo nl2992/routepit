@@ -1,0 +1,15 @@
+# D-009 held-out documentation: snapshot only; NEVER used to write or tune rules or prompts. Opened only for the E6 documentation-disjoint split.
+- {doc_id: census_econ_indicators, family: CENSUS, url: "https://www.census.gov/economic-indicators/"}
+- {doc_id: census_calendar_2027, family: CENSUS, url: "https://www.census.gov/economic-indicators/calendar-listview.html"}
+- {doc_id: census_calendar_2026, family: CENSUS, url: "https://www.census.gov/economic-indicators/calendar-listview-2026.html"}
+- {doc_id: treasury_tic_home, family: TREASURY, url: "https://home.treasury.gov/data/treasury-international-capital-tic-system"}
+- {doc_id: treasury_tic_release_dates, family: TREASURY, url: "https://home.treasury.gov/data/treasury-international-capital-tic-system/release-dates-of-tic-data"}
+- {doc_id: fiscaldata_api_docs, family: TREASURY, url: "https://fiscaldata.treasury.gov/api-documentation/"}
+- {doc_id: fiscaldata_release_calendar, family: TREASURY, url: "https://fiscaldata.treasury.gov/release-calendar/"}
+- {doc_id: ecb_data_api_overview, family: ECB, url: "https://data.ecb.europa.eu/help/api/overview"}
+- {doc_id: eurostat_release_calendar, family: EUROSTAT, url: "https://ec.europa.eu/eurostat/news/release-calendar"}
+- {doc_id: eurostat_revision_policy, family: EUROSTAT, url: "https://ec.europa.eu/eurostat/web/main/data/data-revision-policy"}
+- {doc_id: eurostat_dissemination, family: EUROSTAT, url: "https://ec.europa.eu/eurostat/about-us/communicating-disseminating-statistics"}
+- {doc_id: eurostat_impartiality_protocol, family: EUROSTAT, url: "https://ec.europa.eu/eurostat/web/main/about-us/impartiality-protocol"}
+- {doc_id: alphavantage_docs, family: VENDOR, url: "https://www.alphavantage.co/documentation/"}
+- {doc_id: alphavantage_realtime_policy, family: VENDOR, url: "https://www.alphavantage.co/realtime_data_policy/"}

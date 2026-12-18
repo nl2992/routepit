@@ -38,3 +38,6 @@ The rule-based compiler reaches 0.97 practical accuracy on the pilot, but in-sam
 1. The pilot supports the route-conditioning claim (route-aware ≫ route-agnostic; McNemar 55/0) independent of any LLM.
 2. The NLP claim (an LLM compiler is needed) must be tested on documentation the rules were not written for: new providers (e.g. Census, Treasury, ECB, Eurostat, a vendor API doc), paraphrased and conflicting doc variants, and older policy versions. The full benchmark adds these and freezes the rule lexicon now (v0, commit of this entry) so it cannot be tuned on them.
 3. If the frozen rules still match LLMs on unseen docs, the paper reframes toward the benchmark and contract semantics (still publishable) rather than claiming an LLM compiler advantage. Not a kill condition.
+
+## D-010 (2026-12-18) Held-out documentation set
+13 pages from Census, Treasury (TIC, Fiscal Data), Eurostat and Alpha Vantage snapshotted to `data/heldout_documents/` (ECB API page errored). Not used for rules, prompts or examples; a test fails if `src/` references the folder. They seed the E6 documentation-disjoint split after GO. Snapshot client gained `--out`.

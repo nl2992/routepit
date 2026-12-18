@@ -30,19 +30,19 @@ def fetch(url: str) -> tuple[int, bytes, str]:
         return -1, str(e).encode(), ""
 
 
-def snapshot(doc_id: str, url: str) -> dict:
+def snapshot(doc_id: str, url: str, raw: Path = RAW) -> dict:
     status, body, ctype = fetch(url)
     row = {"doc_id": doc_id, "url": url, "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "status": status}
     if status == 200 and body:
         sha = hashlib.sha256(body).hexdigest()
         ext = "pdf" if "pdf" in ctype else "html"
-        out = RAW / doc_id / f"{sha}.{ext}"
+        out = raw / doc_id / f"{sha}.{ext}"
         out.parent.mkdir(parents=True, exist_ok=True)
         if not out.exists():
             out.write_bytes(body)
         row |= {"sha256": sha, "path": out.relative_to(ROOT).as_posix(), "bytes": len(body)}
-    with MANIFEST.open("a", encoding="utf-8") as f:
+    with (raw / "manifest.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(row) + "\n")
     return row
 
@@ -51,11 +51,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default=str(ROOT / "data" / "doc_sources.yaml"))
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--out", default=str(RAW), help="snapshot root (held-out docs use data/heldout_documents)")
     a = ap.parse_args()
     for d in yaml.safe_load(open(a.sources, encoding="utf-8")):
         if a.only and d["doc_id"] not in a.only:
             continue
-        r = snapshot(d["doc_id"], d["url"])
+        out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
+        r = snapshot(d["doc_id"], d["url"], out)
         print(r["status"], d["doc_id"], r.get("sha256", "")[:12])
         time.sleep(1.0)  # polite
 

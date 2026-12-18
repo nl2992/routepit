@@ -1,2 +1,3 @@
 data/raw_documents/** -text
 data/observed_events/** -text
+data/heldout_documents/** -text

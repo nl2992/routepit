@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Primer on the policies and regulations on realtime US market data">
+
+    <title>Market Data Policies</title>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="/static/scripts/theDocs.all.min.js" type="text/javascript"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FQEDGD32JV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-FQEDGD32JV');
+    </script>
+
+    <!-- Styles -->
+    <link href="/static/css/theDocs.all.min.css" rel="stylesheet">
+    <link href="/static/css/custom.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Raleway:100,300,400,500%7CLato:300,400' rel='stylesheet' type='text/css'>
+
+    <!-- Favicons -->
+    <link rel="icon" href="/static/img/favicon.ico">
+
+
+  </head>
+
+  <body data-spy="scroll" data-target=".sidebar" data-offset="200">
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar sidebar-boxed sidebar-dark">
+
+      <ul class="nav sidenav">
+        <li id="support-page-top"><a href="#">Data Policies</a>
+        <li>
+          <a href="#takeaways">Key Takeaways & FAQs</a>
+        </li>
+      </ul>
+
+    </aside>
+    <!-- END Sidebar -->
+
+
+    <header class="site-header navbar-transparent">
+
+      <!-- Top navbar & branding -->
+      <nav class="navbar navbar-default">
+        <div class="container-fluid">
+
+          <!-- Toggle buttons and brand -->
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar" aria-expanded="true" aria-controls="navbar">
+              <span class="glyphicon glyphicon-option-vertical"></span>
+            </button>
+
+            <button type="button" class="navbar-toggle for-sidebar" data-toggle="offcanvas">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+
+          </div>
+          <!-- END Toggle buttons and brand -->
+
+          <!-- Top navbar -->
+          <div id="navbar" class="navbar-collapse collapse" aria-expanded="true" role="banner">
+            <ul class="nav navbar-nav navbar-right">
+              <li><a href="https://www.alphavantage.co/" target="_blank">Stock API Home</a></li>
+              <li><a href="https://www.alphavantage.co/documentation/" target="_blank">Documentation</a></li>
+              <li><a href="https://mcp.alphavantage.co/" target="_blank">✨MCP + AI Agents</a></li>
+              <li><a href="https://www.alphavantage.co/spreadsheets/" target="_blank">Spreadsheets</a></li>
+              <li><a href="https://www.alphavantage.co/academy/" target="_blank">Academy</a></li>
+              <li><a href="https://www.alphavantage.co/support/#support" target="_blank">Support</a></li>
+            </ul>
+          </div>
+          <!-- END Top navbar -->
+
+        </div>
+      </nav>
+      <!-- END Top navbar & branding -->
+
+      <!-- Banner -->
+      <div class="banner auto-size" style="background-color: #5cc7b2">
+        <div class="container-fluid text-white">
+          <h1><strong>Market Data Policy</strong> Overview</h1>
+        </div>
+      </div>
+      <!-- END Banner -->
+
+    </header>
+
+    <main class="container-fluid">
+
+      <!-- Main content -->
+      <article class="main-content" role="main">
+
+        <section>
+
+          <h4 id="takeaways">Regulatory Policies on Realtime & 15-minute Delayed US Market Data</h4>
+          <h5><i>Key things you need to know as a data consumer</i></h5>
+
+            <br>
+
+            <p><b>If you only have 30 seconds for this article, please read the following:</b></p>
+            <ul>
+                <li>Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see <a href="https://www.nasdaqtrader.com/content/AdministrationSupport/Policy/USEquitiesandOptionsDataPolicies.pdf" target="_blank">policies from Nasdaq</a>), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you.</li>
+                <li>Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data. Based on our internal benchmarks, we also provide one of the most affordable exchange-licensed data offerings in the industry.</li>
+                <li>If you find other data sources that offer “free” realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies.</li>
+              <li>By sourcing data from Alpha Vantage, you will enjoy our industry-leading data quality, affordability, and legal compliance all in one.
+                <ul>
+                  <li>For personal, non-commercial use → <a href="https://www.alphavantage.co/premium/" target="_blank">subscribe here</a></li>
+                  <li>For business/commercial use → please <a href="/cdn-cgi/l/email-protection#40333530302f323400212c30282136212e342127256e232f" target="_blank">contact us</a> and we will walk you through the data onboarding process</li>
+                </ul>
+              </li>
+            </ul>
+
+
+
+            <br>
+
+            <p><b>Please read on for more detailed FAQs.</b></p>
+
+            <p style="color:darkblue;"><i>❚ Question: I have found a data provider that offers “free” realtime US market data. What's happening there? Can I trust it?</i></p>
+            <p>Below are two likely scenarios.</p>
+            <p><u>Scenario #1</u> (high probability): that provider is illegally redistributing real-time and/or 15-minute delayed US market data. This typically happens when a data provider is stealing or scraping data from a legitimate data source or from a public website. The unlicensed provider is bound to be shut down by the exchanges (or by the data sources it is stealing/scraping the data from) in the near future. The data quality and system stability of those unlicensed providers are also typically low or non-existent. Please stay away from these providers as best as you can.</p>
+            <p><u>Scenario #2</u> (less common): in addition to NASDAQ and NYSE, there are actually 10+ other stock exchanges in the United States, and some of them may offer free realtime data for trading activities that take place on their own exchanges. Even if such data may be free, please note that these smaller exchanges typically cover <u>less than 5% of the total trading volume in the US market</u>. Such a low market coverage can make their data <u>vastly different / inaccurate</u> when compared to the official market data. In fact, making investment decisions off of low-market-coverage datasets (i.e., one that doesn't include NASDAQ or NYSE trading activities) could incur significant financial loss to you due to data inaccuracies and false patterns.</p>
+          <hr style="height:1px;border:none;color:lightblue;background-color:lightblue;">
+          <p>💡 By sourcing data from an exchange-licensed provider such as Alpha Vantage, you will avoid both scenarios above and enjoy our industry-leading data quality, affordability, and legal compliance all in one.</p>
+          <p><img style="width:40%; height: auto;" src="/static/img/nasdaq_banner.jpg"></p>
+          <p style="font-size:90%;"><i>@ Nasdaq Tower, Time Square, New York City</i></p>
+
+            <br>
+
+            <p style="color:darkblue;"><i>❚ Question: Alright, I hear you. How do I check if a particular data provider is actually licensed by the exchanges or not?</i></p>
+            <p>One proven way is to go to the official <a href="https://www.nasdaqtrader.com/trader.aspx?id=MarketDataVendorsList" target="_blank">Nasdaq Vendor List</a>. You will see our company (Alpha Vantage Inc.) listed on row #6 as a licensed data provider there.</p>
+            <p>If the data provider you are interested in is not listed there, it is still possible that the provider may be a legitimate one, but an “alarm bell” in your mind should start ringing and you are advised to be extra, extra careful to minimize any fees, penalties, or other potential legal liabilities to yourself.</p>
+
+            <br>
+
+            <p style="color:darkblue;"><i>❚ Question: Got it! I would like to get started with Alpha Vantage. What are the next steps?</i></p>
+            <p>Alpha Vantage provides one of the most affordable exchange-licensed data offerings in the industry. Getting started is easy.</p>
+            <p>If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our <a href="https://www.alphavantage.co/premium/" target="_blank">premium membership plans</a>. Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal.</p>
+            <p>If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please <a href="/cdn-cgi/l/email-protection#b5c6c0c5c5dac7c1f5d4d9c5ddd4c3d4dbc1d4d2d09bd6da" target="_blank">contact us</a> and we will walk you through the data onboarding process.</p>
+
+
+        </section>
+      </article>
+      <!-- END Main content -->
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container-fluid">
+        <a id="scroll-up" href="#"><i class="fa fa-angle-up"></i></a>
+
+        <div class="row">
+          <div class="col-md-6 col-sm-6">
+            <p>Copyright &copy; Alpha Vantage Inc. 2017-2026</p>
+          </div>
+          <div class="col-md-6 col-sm-6">
+            <ul class="footer-menu">
+              <li><a href="https://www.alphavantage.co/terms_of_service/" target="_blank">Terms of Service</a></li>
+              <li><a href="https://www.alphavantage.co/privacy/" target="_blank">Privacy Policy</a></li>
+              <li><a href="/cdn-cgi/l/email-protection#6b181e1b1b04191f2b0a071b030a1d0a051f0a0c0e450804">Contact us</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- END Footer -->
+
+
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"64572c4044354af7bd12ef6002904e0c","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

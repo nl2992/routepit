@@ -20,7 +20,7 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 8. (2026-12-18; LLM compiler 0.84–0.90 practical, false-safe 0, 27 calls — D-012) Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
 - [x] **STOP-A.** (2026-12-18; user attests all checked, no changes — D-013; second annotator still outstanding) **Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action
 - [x] 10. (2026-12-18; labels unchanged, numbers stand) Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria
-- [x] **STOP-B.** (2026-12-18; recommendation GO, awaiting user decision — docs/go_no_go_pilot.md) **GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
+- [x] **STOP-B.** (2026-12-18; GO approved by user — D-014) **GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
 
 ## Phase 1+ (only after GO)
 Adapters (SEC, BLS, BEA, FRED/ALFRED, USGS) → full benchmark (400–600 tasks) → verifier/repair (E4) → ablations (E5) → generalisation (E6) → downstream (E7) → robustness (E8) → paper.

@@ -64,3 +64,18 @@ Supported claim (pilot, directional): **compile-then-resolve beats answering dir
 
 ## D-013 (2026-12-18) Pilot labels verified by the user
 The user reported the pilot labels checked ("its checked"), with no corrections. All 181 items keep their drafted labels; `label_status` is now VERIFIED. The per-item human columns of `annotation_sheet.csv` were not filled in, so this is recorded as the user's attestation, not as item-level annotation. The second-annotator ≥ 20% subset (D-005) is not on record: it is needed before any agreement statistic is reported and is required for the paper's test split. It does not block the pilot GO/NO-GO.
+
+## D-014 (2026-12-18) GO
+User approved GO on the E0 pilot ("Yes, all approve, please continue"). Phase 1 starts with tracker items 11–15, in that order of priority.
+
+## D-015 (2026-12-18) Held-out split built; DECLARATION for held-out LLM runs
+`scripts/build_heldout.py` → `benchmarks/heldout/cases.jsonl`: 86 items, 14 base cases over Treasury TIC (4 observed 2026 releases + a 2014/2026 release-time policy-version pair), Census (4 observed releases, two same-day 08:30/10:00 pairs), Eurostat (2 synthetic publication dates, one a Monday so ECB pre-release falls on the Friday) and Alpha Vantage (2 synthetic prints, realtime vs 15-minute delayed). Labels: hand contracts + shared resolver, regimes as in D-007, new practical assumptions H1–H5 (`benchmarks/heldout/assumptions.json`) fixed before any system runs. All DRAFT until a human checks them.
+
+Systems: scalar, route-agnostic, frozen rule lexicon v0 (patterns unchanged; only the plumbing that picks a route's documents is generalised, with no keyword filter), frozen LLM compiler v0 (prompt unchanged; route descriptions and anchors for the new routes written in `experiments/heldout/run_heldout.py` and committed before any call), direct LLM QA with docs (prompt unchanged).
+
+| Stage | What | Hard cap |
+|---|---|---|
+| L4 | LLM compiler v0, 8 held-out routes × 3 repeats | 30 |
+| L5 | Direct LLM QA with docs, 86 items | 90 |
+| **Total** | | **120** |
+Same backend, model and effort as D-011 (gpt-6-luna, low).

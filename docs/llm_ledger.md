@@ -6,4 +6,6 @@
 | 2026-12-18 | L1 LLM compiler | gpt-6-luna / low | 30 | 27 | 9 routes x 3 repeats; 0 parse errors; results_llm_compiler.json |
 | 2026-12-18 | L2 direct QA + docs | gpt-6-luna / low | 190 | 181 | 2-item check + 179 in full run; 0 invalid, 0 infra errors |
 | 2026-12-18 | L3 closed-book QA | gpt-6-luna / low | 190 | 181 | 0 invalid, 0 infra errors |
-| **Total** | | | **412** | **390** | no cap hit; no usage-limit event |
+| **Total (D-011)** | | | **412** | **390** | no cap hit; no usage-limit event |
+| 2026-12-18 | L4 held-out LLM compiler | gpt-6-luna / low | 30 | (pending) | D-015 |
+| 2026-12-18 | L5 held-out direct QA + docs | gpt-6-luna / low | 90 | (pending) | D-015 |

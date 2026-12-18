@@ -1,0 +1,7 @@
+{
+  "H1": "Scheduled official website release (TIC press release, Census indicator) is available in [scheduled time, +5 min] (same form as A4)",
+  "H2": "TIC data files: posted 'with or soon after the press release' -> available in [press release time, +2 h]",
+  "H3": "Eurostat pre-release access is delivered within 15 min of its stated time (ECB: 16:00 CET previous working day; NSI: 10:00 CET on the day)",
+  "H4": "Alpha Vantage realtime entitlement: available within 1 min of the print",
+  "H5": "Alpha Vantage 15-minute delayed entitlement: available within 16 min of the print (15 min delay + 1 min)"
+}

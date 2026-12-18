@@ -18,12 +18,18 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 8c. (2026-12-18; paper/figures/fig1_routes.pdf, answers computed by the resolver) Figure 1 (one filing, five routes, five availability intervals) in figures4papers style
 - [x] 8d. (2026-12-18; 13 pages, guard test — D-010) Held-out documentation set for D-009: snapshot release/dissemination docs from new providers (Census, Treasury, ECB, Eurostat, one vendor API); store only, never use for rules
 - [x] 8. (2026-12-18; LLM compiler 0.84–0.90 practical, false-safe 0, 27 calls — D-012) Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
-- [ ] **STOP-A. Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action
-- [ ] 10. Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria
-- [ ] **STOP-B. GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
+- [x] **STOP-A.** (2026-12-18; user attests all checked, no changes — D-013; second annotator still outstanding) **Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action
+- [x] 10. (2026-12-18; labels unchanged, numbers stand) Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria
+- [x] **STOP-B.** (2026-12-18; recommendation GO, awaiting user decision — docs/go_no_go_pilot.md) **GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
 
 ## Phase 1+ (only after GO)
 Adapters (SEC, BLS, BEA, FRED/ALFRED, USGS) → full benchmark (400–600 tasks) → verifier/repair (E4) → ablations (E5) → generalisation (E6) → downstream (E7) → robustness (E8) → paper.
+Concrete Phase 1 items (realistic scope, D-005; start only after the user says GO):
+- [ ] 11. Documentation-disjoint split (E6/D-009): routes + drafted labels for the held-out providers (Census, Treasury TIC/Fiscal Data, Eurostat, Alpha Vantage), ~10 base cases; human check
+- [ ] 12. Run frozen rules + frozen LLM compiler v0 on the split (declare cap first); decides paper framing
+- [ ] 13. In-domain growth to 200–300 tasks (more SEC filings, BLS/BEA releases, ALFRED vintages); second annotator on ≥ 20%
+- [ ] 14. Optional LLM compiler v1 prompt (FRED real-time fix), frozen before item 12's split is scored, reported as a separate version
+- [ ] 15. Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
 
 ## Open questions for the user
 - Where does DataTime live (repo/path)? Until answered, the "DataTime-style" baseline is a route-agnostic contract defined inside routepit (`docs/decision_log.md` D-002).

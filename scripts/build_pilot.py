@@ -1,7 +1,7 @@
 """Build E0 pilot cases (items 5-6): 30 base records + single-dimension variants, with DRAFT labels.
 
 Labels are drafted by the explicit annotation rules below (an annotator aid, NOT the RoutePIT system; the system
-lives in src/routepit and never imports this file). Every label is DRAFT until a human verifies it (D-005).
+lives in src/routepit and never imports this file). Every label is DRAFT until a human verifies it (D-005). Rebuilding resets label_status to DRAFT; the 2026-12-18 verification (D-013) covers the committed cases.jsonl only.
 Two regimes (D-007): strict = only documented guarantees; practical = adds the named assumptions A1-A6.
 """
 from __future__ import annotations

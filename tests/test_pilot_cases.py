@@ -8,7 +8,7 @@ LABELS = {"AVAILABLE", "UNAVAILABLE", "UNRESOLVED"}
 
 def test_thirty_bases_and_draft_status():
     assert len({i["base_id"] for i in ITEMS}) == 30
-    assert all(i["label_status"].startswith("DRAFT") for i in ITEMS)
+    assert all(i["label_status"].startswith(("DRAFT", "VERIFIED")) for i in ITEMS)
 
 
 def test_labels_and_ids():

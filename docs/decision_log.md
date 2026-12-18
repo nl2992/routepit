@@ -122,3 +122,6 @@ Next (realistic): v1 spec + prompt with clock-time windows and anchor-explicit t
 | L12 | v1 on perturb2 (test), 17 docs × 2 | 40 |
 | L13 | Direct QA with the document on perturb2, 110 items | 115 |
 | **Total** | | **270** |
+
+## D-021 (2026-12-18) v1 and perturb2 results
+896 of 967 declared calls used, no cap hit. On the fresh perturbation set (perturb2, written after v1 froze): v1 0.96–1.00, v0 0.79–0.83, direct QA 0.51, null/rules 0.11; compiler vs QA McNemar p < 0.001 for both versions; no compiler false-safe calls. v1's weekly-batch score is right for the wrong reason (window placed on the registration day); disclosed, not patched by adding items. On real documents v1 over-certifies schedules (pilot false-safe 0.028 practical / 0.055 strict; held-out strict 0.16). Claim now supported (directional, draft labels): compile-then-resolve beats direct LLM answers on documentation that must be read, by a wide and significant margin on the fresh set; the open problem is schedule-versus-guarantee on real calendars. v0 stays the primary reported compiler for real documentation; v1 is reported as a separate version.

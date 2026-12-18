@@ -1,0 +1,163 @@
+{
+ "SEC|sec_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "1–3 minutes after acceptance",
+   "unknown_reason": null,
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load. We don’t guarantee and cannot predict this lag."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_submissions_api": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "XBRL APIs have a typical processing delay of under a minute after filings are disseminated; delays may be longer during peak filing times.",
+   "unknown_reason": null,
+   "evidence_quote": "the xbrl APIs are updated with a typical processing delay of under a minute"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_bulk_zip": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "Updated and republished nightly at approximately 3:00 a.m. ET.",
+   "unknown_reason": null,
+   "evidence_quote": "This ZIP file is updated and republished nightly at approximately 3:00 a.m. ET."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_pds": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "As soon as reasonably feasible following receipt of filing data by PDS.",
+   "unknown_reason": null,
+   "evidence_quote": "as soon as reasonably feasible following receipt of filing data by PDS"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The calendar gives scheduled release times but does not state when the news release page makes records obtainable.",
+   "evidence_quote": "All times on calendar are Eastern Time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation gives no timing for when data becomes available through the Public Data API relative to the scheduled release time.",
+   "evidence_quote": "The BLS Public Data API allows such users to access and manipulate published BLS survey data."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BEA|website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "December 18 8:30 AM"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "data are not disseminated before the official release time"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "BEA|prerelease": {
+  "route_availability": {
+   "state": "typical",
+   "lower": {
+    "kind": "offset",
+    "minutes": -30
+   },
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "FRED|fred_api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation explains how to select a real-time period but gives no timing for when records become obtainable through the API.",
+   "evidence_quote": "The real-time period can be specified by setting the realtime_start and realtime_end variables."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

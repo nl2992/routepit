@@ -1,0 +1,27 @@
+{
+  "status": "DRAFT labels",
+  "stage": "qa",
+  "budget": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "max_calls": 115,
+    "live_calls": 110,
+    "cache_hits": 0
+  },
+  "accuracy": 0.509090909090909,
+  "false_safe_rate": 0.05454545454545454,
+  "n_invalid": 0,
+  "flip_pair_accuracy": 0.3333333333333333,
+  "flip_sensitivity": 0.625,
+  "paraphrase_invariance": 0.6875,
+  "paraphrase_pair_accuracy": 0.1875,
+  "by_template": {
+    "p1_clock24": 0.5,
+    "p2_delay": 0.875,
+    "p3_journalists": 0.5,
+    "p4_weekly": 0.2777777777777778,
+    "p5_noon": 0.2777777777777778
+  },
+  "n_flip_pairs": 24,
+  "n_paraphrase_pairs": 32
+}

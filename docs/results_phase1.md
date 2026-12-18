@@ -50,3 +50,32 @@ LLM compiler error modes (from its specs):
 2. **Embargo scope over-generalised**: "may not publish or communicate externally" becomes a no-external-use rule over *all* purposes, blocking internal review and trading that the text allows.
 3. **Clock-time windows are not expressible**: "refreshed nightly between 02:00 and 04:00 ET" has no fixed offset from the acceptance time, so the spec format itself cannot hold it (it falls back to unknown). This is a limit of the v0 spec, not only of the model.
 4. **Date-only publication read as "no usable timing"** instead of a whole-day interval (the same failure as FRED on the pilot).
+
+## 3. LLM compiler v1 and the fresh perturbation set (tracker 14, 18; D-019, D-020)
+v1 adds wall-clock times (incl. previous working day), whole-day intervals for date-only publication, and purpose-scoped embargoes. It was frozen before perturb2 was written. v1 numbers on the pilot and perturbation set 1 are development numbers (v1 was designed from their errors).
+
+**perturb2 (test; 110 items, 5 new templates, 24 flip pairs, 32 paraphrase pairs):**
+
+| System | Acc | False-safe | Flip pairs right | Paraphrase invariance |
+|---|---|---|---|---|
+| Null contract / frozen rules | 0.11 | 0.00 | 0.00 | 1.00 |
+| Direct LLM QA with the document | 0.51 | 0.055 | 0.33 | 0.69 |
+| LLM compiler v0 (r0 / r1) | 0.83 / 0.79 | 0.00 | 0.71 / 0.71 | 1.00 / 0.88 |
+| LLM compiler v1 (r0 / r1) | 1.00 / 0.96 | 0.00 | 1.00 / 0.83 | 1.00 / 0.88 |
+
+Exact McNemar vs direct QA: v0 37/2 and 34/3; v1 54/0 and 50/0 (all p < 0.001).
+
+**Caveat (right for the wrong reason):** on the weekly-batch template v1 writes the Friday 18:00–20:00 window on the *registration* day, not the next Friday (the v1 format has no "next Friday"). The template's cutoffs (mid-day, following Saturday) cannot tell these apart, so v1's 1.00 there is not evidence; a cutoff on the registration evening would have made it a false-safe error. v0 instead gave a wide interval or "unknown", which is safe. Excluding that template, v1 is still 1.00 / 0.98.
+
+**v1 on real documentation (development / held-out):**
+
+| Split | v0 | v1 |
+|---|---|---|
+| Pilot, practical acc / false-safe | 0.84–0.90 / 0.00 | 0.87 / 0.028 |
+| Pilot, strict acc / false-safe | 0.79–0.90 / 0.00 | 0.84 / 0.055 |
+| Held-out, practical acc / false-safe | 0.79–0.88 / 0.00–0.05 | 0.83 / 0.05–0.07 |
+| Held-out, strict acc / false-safe | 0.60–0.84 / 0.02–0.17 | 0.60 / 0.16 |
+
+v1's new error on real documents is **over-certification**: it turns a scheduled time ("8:30 AM" on a release calendar, "released at 4 pm") into a guaranteed exact instant, and once put an embargo on the public website route. The perturbation documents state guarantees explicitly ("never earlier", "exactly"), which suits v1; real calendars state schedules, which the task treats as no guarantee. FRED remains at 0.46 in v1 (the real-time-period text is not a date-only publication statement). We do not patch v1 on these data; any v2 needs its own fresh test documents.
+
+**Summary.** On documentation it must read, compiling then resolving clearly beats asking the model directly (perturb2: 0.79–1.00 vs 0.51, McNemar p < 0.001), and both compiler versions make no false-safe calls there. On real release calendars the remaining hard problem is telling a schedule from a guarantee: v1 is better at reading times and worse at that distinction.

@@ -178,7 +178,11 @@ The null contract and the frozen rules score 0.25 and get none of the flip pairs
 Its errors are instructive. It anchors a clock time to the release time instead of midnight, widens an embargo on publication into a ban on all use, and reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
 
 On four held-out providers (86 items), no system beats the null contract overall. On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
-\pending{compiler v1 with clock-time windows; larger perturbation set; full benchmark on verified labels}
+We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1), froze it, and only afterwards wrote a second set of 110 items for five new fictional providers.
+On this fresh set the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
+One v1 success is spurious: it places a Friday batch window on the day of registration, and our cutoffs happen not to separate the two readings.
+On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, and its false-safe rate rises above zero. Telling a schedule from a guarantee is the open problem our results point to.
+\pending{full benchmark on verified labels}
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.

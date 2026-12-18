@@ -1,0 +1,176 @@
+{
+ "tic_press_release": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Beginning September 16, 2014, the monthly Treasury International Capital (TIC) data are released at 4:00 PM Eastern time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "tic_data_files": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "16:00",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "census_website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The calendar gives scheduled release times but does not state when records become obtainable on the public Census website route.",
+   "evidence_quote": "Economic Indicator Release Schedule"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation does not specify when a release first becomes obtainable on the public website route.",
+   "evidence_quote": null
+  },
+  "policies": [],
+  "quotes_verbatim": []
+ },
+ "eurostat_prerelease_ecb": {
+  "route_availability": {
+   "state": "typical",
+   "lower": {
+    "kind": "clock",
+    "time": "16:00",
+    "day": "previous_working_day"
+   },
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "they should not disclose the statistics, or any part of a publication containing those statistics"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "eurostat_prerelease_nsi": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "at 10 am CET on the day of publication"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "av_realtime": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation describes entitlement access after subscription but gives no timing for when a trade print becomes obtainable on this route.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "av_delayed15": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation identifies a 15-minute delayed data entitlement but gives no timing for when trade prints become obtainable on this route.",
+   "evidence_quote": "15-minute delayed US stock market data"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

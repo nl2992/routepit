@@ -1,0 +1,368 @@
+{
+ "t1_release_time__h0830": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": 5
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Releases are never posted before that time and are always online within 5 minutes after it."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t1_release_time__h0830p": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "08:35",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "indicators go live on the public website at half past eight in the morning (ET)"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t1_release_time__h1000": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": 605
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Releases are never posted before that time and are always online within 5 minutes after it."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t2_lag__g10": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": 10
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Every accepted filing appears on the public website within 10 minutes of its acceptance time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t2_lag__g10p": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation gives a guaranteed by time but no guaranteed not-before time; the specified states do not represent an upper bound alone.",
+   "evidence_quote": "visible on our public website no later than ten minutes after we accept it"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t2_lag__g60": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": 60
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Every accepted filing appears on the public website within 60 minutes of its acceptance time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t2_lag__t10": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "within about 10 minutes of acceptance",
+   "unknown_reason": null,
+   "evidence_quote": "Accepted filings usually appear on the public website within about 10 minutes of acceptance"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t3_lockup__n30_pub": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": -30
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": -30
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 30 minutes before the official release time"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Until the official release, recipients may not publish the figures or communicate them outside their organisation."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "t3_lockup__n60_pub": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "the lock-up, which opens exactly 60 minutes before the official release time"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Until the official release, recipients may not publish the figures or communicate them outside their organisation."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "t3_lockup__n60_pubp": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "The secure lock-up opens one hour ahead of the official release, no earlier and no later."
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Before the release, nobody in the lock-up may make the figures public or share them with anyone outside their own organisation."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "t3_lockup__n60_trade": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "the lock-up, which opens exactly 60 minutes before the official release time"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Until the official release, recipients may not publish the figures, communicate them outside their organisation, or trade on them."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "t4_bulk_api__nightly": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "02:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "04:00",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "the refresh runs between 02:00 and 04:00 Eastern Time, and a filing becomes available through the API in the first refresh after its acceptance"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t4_bulk_api__nightlyp": {
+  "route_availability": {
+   "state": "typical",
+   "lower": {
+    "kind": "clock",
+    "time": "02:00",
+    "day": "next_day"
+   },
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "it is rebuilt overnight, starting no earlier than 2 a.m. and finishing by 4 a.m. ET"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t4_bulk_api__same": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": {
+    "kind": "offset",
+    "minutes": 10
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "the bulk API is updated at the same time as the website, so a filing is available through the API within 10 minutes of acceptance as well"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t5_time_given__dateonly": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "00:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "00:00",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "publishes each dataset on its portal on the publication date shown in the calendar. The calendar lists dates only; no publication time is given."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "t5_time_given__t0600": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "06:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "06:15",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "between 6:00 and 6:15 a.m. Eastern Time, and never earlier"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

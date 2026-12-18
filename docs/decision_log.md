@@ -32,3 +32,9 @@ Systems are scored on both; practical is headline, strict is reported as the evi
 
 ## D-008 (2026-12-17) Pilot composition
 30 base cases: 10 SEC (real filings from data.sec.gov submissions JSON), 5 BLS Employment Situation releases, 5 BEA GDP releases (times from snapshotted schedules), 10 FRED/ALFRED (real vintages; 4 are version/view-mode cases). USGS is left out of the pilot because its latency claim is not grounded; it returns for E6. 181 items in total, single-dimension variants only (route, cutoff, purpose/recipient, view mode, scalar precision). Drafted labels come from `scripts/build_pilot.py` (annotator aid, independent of `src/routepit`), and all are DRAFT. SEC `acceptanceDateTime` in the submissions JSON is true UTC (checked: index header 18:33:55 ET = JSON 23:33:55Z).
+
+## D-009 (2026-12-18) Risk: rules may suffice on the pilot documents
+The rule-based compiler reaches 0.97 practical accuracy on the pilot, but in-sample (lexicon written from the same docs). Consequences:
+1. The pilot supports the route-conditioning claim (route-aware ≫ route-agnostic; McNemar 55/0) independent of any LLM.
+2. The NLP claim (an LLM compiler is needed) must be tested on documentation the rules were not written for: new providers (e.g. Census, Treasury, ECB, Eurostat, a vendor API doc), paraphrased and conflicting doc variants, and older policy versions. The full benchmark adds these and freezes the rule lexicon now (v0, commit of this entry) so it cannot be tuned on them.
+3. If the frozen rules still match LLMs on unseen docs, the paper reframes toward the benchmark and contract semantics (still publishable) rather than claiming an LLM compiler advantage. Not a kill condition.

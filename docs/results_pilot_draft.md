@@ -17,3 +17,15 @@ Reading:
 - Under the strict regime nearly everything is UNRESOLVED, so all route-blind systems over-certify. This supports reporting strict as the evidence-discipline view and practical as the headline (D-007).
 
 Not yet run: LLM baselines (schema-only, direct, RAG) and the compiler. Both need a declared, capped run (AGENTS.md).
+
+## Rule-based compiler (tracker 8a, 2026-12-18)
+`experiments/baselines/results_rule_compiler.json`. Contracts compiled from snapshot text with a fixed regex lexicon, then resolved.
+
+| Regime | Acc | False-safe | FCR | RouteSwapAcc | vs route-agnostic (McNemar b/c) |
+|---|---|---|---|---|---|
+| practical | 0.97 | 0.00 | 0.08 | 1.00 | 55 / 0 |
+| strict | 0.95 | 0.00 | 0.04 | 1.00 | 125 / 5 |
+
+Field agreement with the reference contracts: route present 1.00, state 0.94, lower bound 0.94, upper 1.00, policy count 0.94 (16 record-route pairs). The one systematic miss is BEA website: the "30 minutes ahead" prerelease sentence also matches the website keywords, so the compiler gives the public website a lower bound 30 minutes early. That is a route-confusion error, the kind the paper is about.
+
+**Caveat, and it matters:** the lexicon was written after reading these same seven documents, so this is in-sample. It shows that *route-aware* contracts beat route-blind ones (the main hypothesis). It does not show that an LLM compiler is needed. That needs heterogeneous, unseen documentation (E6 documentation-disjoint split), where fixed rules should break. See decision_log D-009.

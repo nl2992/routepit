@@ -1,67 +1,68 @@
 {
-  "status": "DRAFT labels (held-out)",
-  "stage": "L5",
-  "budget": {
-    "model": "gpt-6-luna",
-    "effort": "low",
-    "max_calls": 90,
-    "live_calls": 86,
-    "cache_hits": 0
-  },
-  "n_invalid": {
-    "strict": 0,
-    "practical": 0
-  },
-  "resolution": {
-    "strict": {
-      "n": 86,
-      "accuracy": 0.7674418604651163,
-      "false_safe_rate": 0.023255813953488372,
-      "fcr": 0.09090909090909091,
-      "route_swap_accuracy": 0.4166666666666667,
-      "same_answer_when_gold_differs": 0.5,
-      "n_swap_pairs": 12,
-      "n_gold_differs": 8,
-      "ci95": {
-        "accuracy": [
-          0.631578947368421,
-          0.9
-        ],
-        "false_safe_rate": [
-          0.0,
-          0.05063291139240506
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 44,
-        "c": 14,
-        "p": 0.00010049669926914806
-      }
+    "status": "DRAFT labels (held-out)",
+    "stage": "L5",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 90,
+        "live_calls": 86,
+        "cache_hits": 0
     },
-    "practical": {
-      "n": 86,
-      "accuracy": 0.6046511627906976,
-      "false_safe_rate": 0.20930232558139536,
-      "fcr": 0.65,
-      "route_swap_accuracy": 0.25,
-      "same_answer_when_gold_differs": 0.5,
-      "n_swap_pairs": 12,
-      "n_gold_differs": 12,
-      "ci95": {
-        "accuracy": [
-          0.5339805825242718,
-          0.6888888888888889
-        ],
-        "false_safe_rate": [
-          0.17117117117117117,
-          0.24175824175824176
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 20,
-        "c": 16,
-        "p": 0.617719317029696
-      }
-    }
-  }
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 86,
+            "accuracy": 0.7674418604651163,
+            "false_safe_rate": 0.023255813953488372,
+            "fcr": 0.09090909090909091,
+            "route_swap_accuracy": 0.4166666666666667,
+            "same_answer_when_gold_differs": 0.5,
+            "n_swap_pairs": 12,
+            "n_gold_differs": 8,
+            "ci95": {
+                "accuracy": [
+                    0.631578947368421,
+                    0.9
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.05063291139240506
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 44,
+                "c": 14,
+                "p": 0.00010049669926914806
+            }
+        },
+        "practical": {
+            "n": 86,
+            "accuracy": 0.6046511627906976,
+            "false_safe_rate": 0.20930232558139536,
+            "fcr": 0.65,
+            "route_swap_accuracy": 0.25,
+            "same_answer_when_gold_differs": 0.5,
+            "n_swap_pairs": 12,
+            "n_gold_differs": 12,
+            "ci95": {
+                "accuracy": [
+                    0.5339805825242718,
+                    0.6888888888888889
+                ],
+                "false_safe_rate": [
+                    0.17117117117117117,
+                    0.24175824175824176
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 20,
+                "c": 16,
+                "p": 0.617719317029696
+            }
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

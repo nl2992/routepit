@@ -27,8 +27,8 @@ That timestamp is often borrowed from a related clock.
 The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
 We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
 We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages. In each pair, changing only the route, recipient or purpose can change the correct answer.
-Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs, and every route-blind system answers all such pairs identically.
-A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. There, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy, $p < 0.001$) without a single false-safe answer. Fixed rules transfer to none of it.
+Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy, $p < 0.001$) without a single false-safe answer. Fixed rules get none of the flipped pairs right.
 The open problem is telling a scheduled time from a guaranteed one.
 \end{abstract}
 
@@ -177,7 +177,7 @@ Reference contracts & 1.00 & 0.00 & 0.00 \\
 \end{table}
 
 Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
-A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score reflects the resolver and the assumptions, not its reading of the documentation.
+A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
 What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
 Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
 Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
@@ -188,7 +188,7 @@ To test reading directly, we pair short documents for four fictional providers t
 The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs 0.57) and makes fewer false-safe calls (2 vs 7 of 120). At this size the difference is not significant (exact McNemar $p \approx 0.07$). It is also less stable under paraphrase.
 Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
 
-On four held-out providers (86 items), no system beats the null contract overall. On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
+On four held-out providers (86 items), no system beats the null contract under practical labels (0.88), and only one strict-regime compiler run edges past it (0.84 vs.\ 0.81). On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
 We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers.
 On this fresh set the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
 One v1 success is spurious: it places a Friday batch window on the day of registration, and our cutoffs happen not to separate the two readings.
@@ -198,7 +198,7 @@ On real release calendars v1 is not better. It treats a scheduled time as a guar
 Availability through paid or restricted routes is inferred from public policy only.
 The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
 The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
-All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 20\% sample for a second annotator is released with the benchmark.
+All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 100-item sample (20\% of each split) for a second annotator is released with the benchmark.
 We encode documented restrictions and give no legal advice.
 
 \bibliography{references}

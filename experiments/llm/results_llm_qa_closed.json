@@ -1,71 +1,72 @@
 {
-  "status": "DRAFT-PILOT (labels unverified)",
-  "stage": "L3",
-  "mode": "closed",
-  "budget": {
-    "model": "gpt-6-luna",
-    "effort": "low",
-    "max_calls": 190,
-    "live_calls": 181,
-    "cache_hits": 0
-  },
-  "n_infra_errors": 0,
-  "n_invalid": {
-    "strict": 0,
-    "practical": 0
-  },
-  "resolution": {
-    "strict": {
-      "n": 181,
-      "accuracy": 0.7458563535911602,
-      "false_safe_rate": 0.03314917127071823,
-      "fcr": 0.022727272727272728,
-      "route_swap_accuracy": 0.7627118644067796,
-      "same_answer_when_gold_differs": 1.0,
-      "n_swap_pairs": 59,
-      "n_gold_differs": 10,
-      "ci95": {
-        "accuracy": [
-          0.6971428571428572,
-          0.798941798941799
-        ],
-        "false_safe_rate": [
-          0.011235955056179775,
-          0.06043956043956044
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 117,
-        "c": 33,
-        "p": 3.2064017750873968e-12
-      },
-      "fcr_excluding_invalid": 0.022727272727272728
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L3",
+    "mode": "closed",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 190,
+        "live_calls": 181,
+        "cache_hits": 0
     },
-    "practical": {
-      "n": 181,
-      "accuracy": 0.5138121546961326,
-      "false_safe_rate": 0.3756906077348066,
-      "fcr": 0.7258064516129032,
-      "route_swap_accuracy": 0.4576271186440678,
-      "same_answer_when_gold_differs": 0.8,
-      "n_swap_pairs": 59,
-      "n_gold_differs": 35,
-      "ci95": {
-        "accuracy": [
-          0.4539877300613497,
-          0.5661375661375662
-        ],
-        "false_safe_rate": [
-          0.33495145631067963,
-          0.42696629213483145
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 12,
-        "c": 40,
-        "p": 0.0001275387838557407
-      },
-      "fcr_excluding_invalid": 0.7258064516129032
-    }
-  }
+    "n_infra_errors": 0,
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 181,
+            "accuracy": 0.7458563535911602,
+            "false_safe_rate": 0.03314917127071823,
+            "fcr": 0.022727272727272728,
+            "route_swap_accuracy": 0.7627118644067796,
+            "same_answer_when_gold_differs": 1.0,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 10,
+            "ci95": {
+                "accuracy": [
+                    0.6971428571428572,
+                    0.798941798941799
+                ],
+                "false_safe_rate": [
+                    0.011235955056179775,
+                    0.06043956043956044
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 117,
+                "c": 33,
+                "p": 3.2064017750873968e-12
+            },
+            "fcr_excluding_invalid": 0.022727272727272728
+        },
+        "practical": {
+            "n": 181,
+            "accuracy": 0.5138121546961326,
+            "false_safe_rate": 0.3756906077348066,
+            "fcr": 0.7258064516129032,
+            "route_swap_accuracy": 0.4576271186440678,
+            "same_answer_when_gold_differs": 0.8,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 35,
+            "ci95": {
+                "accuracy": [
+                    0.4539877300613497,
+                    0.5661375661375662
+                ],
+                "false_safe_rate": [
+                    0.33495145631067963,
+                    0.42696629213483145
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 12,
+                "c": 40,
+                "p": 0.0001275387838557407
+            },
+            "fcr_excluding_invalid": 0.7258064516129032
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

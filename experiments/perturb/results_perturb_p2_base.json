@@ -1,39 +1,40 @@
 {
-  "status": "DRAFT labels",
-  "null_contract": {
-    "accuracy": 0.10909090909090909,
-    "false_safe_rate": 0.0,
-    "n_invalid": 0,
-    "flip_pair_accuracy": 0.0,
-    "flip_sensitivity": 0.0,
-    "paraphrase_invariance": 1.0,
-    "paraphrase_pair_accuracy": 0.0,
-    "by_template": {
-      "p1_clock24": 0.0,
-      "p2_delay": 0.25,
-      "p3_journalists": 0.0,
-      "p4_weekly": 0.1111111111111111,
-      "p5_noon": 0.2222222222222222
+    "status": "DRAFT labels",
+    "null_contract": {
+        "accuracy": 0.10909090909090909,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.0,
+        "by_template": {
+            "p1_clock24": 0.0,
+            "p2_delay": 0.25,
+            "p3_journalists": 0.0,
+            "p4_weekly": 0.1111111111111111,
+            "p5_noon": 0.2222222222222222
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 32
     },
-    "n_flip_pairs": 24,
-    "n_paraphrase_pairs": 32
-  },
-  "rule_compiler": {
-    "accuracy": 0.10909090909090909,
-    "false_safe_rate": 0.0,
-    "n_invalid": 0,
-    "flip_pair_accuracy": 0.0,
-    "flip_sensitivity": 0.0,
-    "paraphrase_invariance": 1.0,
-    "paraphrase_pair_accuracy": 0.0,
-    "by_template": {
-      "p1_clock24": 0.0,
-      "p2_delay": 0.25,
-      "p3_journalists": 0.0,
-      "p4_weekly": 0.1111111111111111,
-      "p5_noon": 0.2222222222222222
+    "rule_compiler": {
+        "accuracy": 0.10909090909090909,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.0,
+        "by_template": {
+            "p1_clock24": 0.0,
+            "p2_delay": 0.25,
+            "p3_journalists": 0.0,
+            "p4_weekly": 0.1111111111111111,
+            "p5_noon": 0.2222222222222222
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 32
     },
-    "n_flip_pairs": 24,
-    "n_paraphrase_pairs": 32
-  }
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

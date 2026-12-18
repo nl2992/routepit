@@ -1,210 +1,211 @@
 {
-  "status": "DRAFT-PILOT (labels unverified)",
-  "n_items": 181,
-  "systems": {
-    "scalar": {
-      "strict": {
-        "n": 181,
-        "accuracy": 0.19337016574585636,
-        "false_safe_rate": 0.7237569060773481,
-        "fcr": 1.0,
-        "route_swap_accuracy": 0.0,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 10,
-        "ci95": {
-          "accuracy": [
-            0.1443850267379679,
-            0.24719101123595505
-          ],
-          "false_safe_rate": [
-            0.6494252873563219,
-            0.7884615384615384
-          ]
+    "status": "DRAFT-PILOT (labels unverified)",
+    "n_items": 181,
+    "systems": {
+        "scalar": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.19337016574585636,
+                "false_safe_rate": 0.7237569060773481,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.1443850267379679,
+                        0.24719101123595505
+                    ],
+                    "false_safe_rate": [
+                        0.6494252873563219,
+                        0.7884615384615384
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.580110497237569,
+                "false_safe_rate": 0.39226519337016574,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.3389830508474576,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.5369127516778524,
+                        0.6132075471698113
+                    ],
+                    "false_safe_rate": [
+                        0.3671497584541063,
+                        0.4276315789473684
+                    ]
+                }
+            }
+        },
+        "scalar_filingdate": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.14917127071823205,
+                "false_safe_rate": 0.7569060773480663,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.08673469387755102,
+                        0.22142857142857142
+                    ],
+                    "false_safe_rate": [
+                        0.664179104477612,
+                        0.84
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.5359116022099447,
+                "false_safe_rate": 0.425414364640884,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.3389830508474576,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.5067567567567568,
+                        0.5620915032679739
+                    ],
+                    "false_safe_rate": [
+                        0.3891625615763547,
+                        0.46308724832214765
+                    ]
+                }
+            }
+        },
+        "route_agnostic": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.281767955801105,
+                "false_safe_rate": 0.6353591160220995,
+                "fcr": 0.9090909090909091,
+                "route_swap_accuracy": 0.06779661016949153,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.1989795918367347,
+                        0.3835616438356164
+                    ],
+                    "false_safe_rate": [
+                        0.5174825174825175,
+                        0.7253886010362695
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.6685082872928176,
+                "false_safe_rate": 0.30386740331491713,
+                "fcr": 0.8064516129032258,
+                "route_swap_accuracy": 0.4067796610169492,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.6270270270270271,
+                        0.7189542483660131
+                    ],
+                    "false_safe_rate": [
+                        0.2621951219512195,
+                        0.3333333333333333
+                    ]
+                }
+            }
+        },
+        "oracle_routepit": {
+            "strict": {
+                "n": 181,
+                "accuracy": 1.0,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 1.0,
+                "same_answer_when_gold_differs": 0.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        1.0,
+                        1.0
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 1.0,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 1.0,
+                "same_answer_when_gold_differs": 0.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        1.0,
+                        1.0
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            }
         }
-      },
-      "practical": {
-        "n": 181,
-        "accuracy": 0.580110497237569,
-        "false_safe_rate": 0.39226519337016574,
-        "fcr": 1.0,
-        "route_swap_accuracy": 0.3389830508474576,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 35,
-        "ci95": {
-          "accuracy": [
-            0.5369127516778524,
-            0.6132075471698113
-          ],
-          "false_safe_rate": [
-            0.3671497584541063,
-            0.4276315789473684
-          ]
-        }
-      }
     },
-    "scalar_filingdate": {
-      "strict": {
-        "n": 181,
-        "accuracy": 0.14917127071823205,
-        "false_safe_rate": 0.7569060773480663,
-        "fcr": 1.0,
-        "route_swap_accuracy": 0.0,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 10,
-        "ci95": {
-          "accuracy": [
-            0.08673469387755102,
-            0.22142857142857142
-          ],
-          "false_safe_rate": [
-            0.664179104477612,
-            0.84
-          ]
+    "mcnemar_vs_route_agnostic": {
+        "strict": {
+            "scalar": {
+                "b": 0,
+                "c": 16,
+                "p": 3.0517578125e-05
+            },
+            "scalar_filingdate": {
+                "b": 0,
+                "c": 24,
+                "p": 1.1920928955078125e-07
+            },
+            "oracle_routepit": {
+                "b": 130,
+                "c": 0,
+                "p": 1.4693679385278594e-39
+            }
+        },
+        "practical": {
+            "scalar": {
+                "b": 0,
+                "c": 16,
+                "p": 3.0517578125e-05
+            },
+            "scalar_filingdate": {
+                "b": 0,
+                "c": 24,
+                "p": 1.1920928955078125e-07
+            },
+            "oracle_routepit": {
+                "b": 60,
+                "c": 0,
+                "p": 1.734723475976807e-18
+            }
         }
-      },
-      "practical": {
-        "n": 181,
-        "accuracy": 0.5359116022099447,
-        "false_safe_rate": 0.425414364640884,
-        "fcr": 1.0,
-        "route_swap_accuracy": 0.3389830508474576,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 35,
-        "ci95": {
-          "accuracy": [
-            0.5067567567567568,
-            0.5620915032679739
-          ],
-          "false_safe_rate": [
-            0.3891625615763547,
-            0.46308724832214765
-          ]
-        }
-      }
     },
-    "route_agnostic": {
-      "strict": {
-        "n": 181,
-        "accuracy": 0.281767955801105,
-        "false_safe_rate": 0.6353591160220995,
-        "fcr": 0.9090909090909091,
-        "route_swap_accuracy": 0.06779661016949153,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 10,
-        "ci95": {
-          "accuracy": [
-            0.1989795918367347,
-            0.3835616438356164
-          ],
-          "false_safe_rate": [
-            0.5174825174825175,
-            0.7253886010362695
-          ]
-        }
-      },
-      "practical": {
-        "n": 181,
-        "accuracy": 0.6685082872928176,
-        "false_safe_rate": 0.30386740331491713,
-        "fcr": 0.8064516129032258,
-        "route_swap_accuracy": 0.4067796610169492,
-        "same_answer_when_gold_differs": 1.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 35,
-        "ci95": {
-          "accuracy": [
-            0.6270270270270271,
-            0.7189542483660131
-          ],
-          "false_safe_rate": [
-            0.2621951219512195,
-            0.3333333333333333
-          ]
-        }
-      }
-    },
-    "oracle_routepit": {
-      "strict": {
-        "n": 181,
-        "accuracy": 1.0,
-        "false_safe_rate": 0.0,
-        "fcr": 0.0,
-        "route_swap_accuracy": 1.0,
-        "same_answer_when_gold_differs": 0.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 10,
-        "ci95": {
-          "accuracy": [
-            1.0,
-            1.0
-          ],
-          "false_safe_rate": [
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "practical": {
-        "n": 181,
-        "accuracy": 1.0,
-        "false_safe_rate": 0.0,
-        "fcr": 0.0,
-        "route_swap_accuracy": 1.0,
-        "same_answer_when_gold_differs": 0.0,
-        "n_swap_pairs": 59,
-        "n_gold_differs": 35,
-        "ci95": {
-          "accuracy": [
-            1.0,
-            1.0
-          ],
-          "false_safe_rate": [
-            0.0,
-            0.0
-          ]
-        }
-      }
-    }
-  },
-  "mcnemar_vs_route_agnostic": {
-    "strict": {
-      "scalar": {
-        "b": 0,
-        "c": 16,
-        "p": 3.0517578125e-05
-      },
-      "scalar_filingdate": {
-        "b": 0,
-        "c": 24,
-        "p": 1.1920928955078125e-07
-      },
-      "oracle_routepit": {
-        "b": 130,
-        "c": 0,
-        "p": 1.4693679385278594e-39
-      }
-    },
-    "practical": {
-      "scalar": {
-        "b": 0,
-        "c": 16,
-        "p": 3.0517578125e-05
-      },
-      "scalar_filingdate": {
-        "b": 0,
-        "c": 24,
-        "p": 1.1920928955078125e-07
-      },
-      "oracle_routepit": {
-        "b": 60,
-        "c": 0,
-        "p": 1.734723475976807e-18
-      }
-    }
-  }
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

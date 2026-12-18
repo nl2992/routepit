@@ -1,27 +1,28 @@
 {
-  "status": "DRAFT labels",
-  "stage": "L7",
-  "budget": {
-    "model": "gpt-6-luna",
-    "effort": "low",
-    "max_calls": 125,
-    "live_calls": 120,
-    "cache_hits": 0
-  },
-  "accuracy": 0.5666666666666667,
-  "false_safe_rate": 0.058333333333333334,
-  "n_invalid": 0,
-  "flip_pair_accuracy": 0.5,
-  "flip_sensitivity": 0.7083333333333334,
-  "paraphrase_invariance": 0.7666666666666667,
-  "paraphrase_pair_accuracy": 0.43333333333333335,
-  "by_template": {
-    "t1_release_time": 0.7777777777777778,
-    "t2_lag": 0.59375,
-    "t3_lockup": 0.4,
-    "t4_bulk_api": 0.7222222222222222,
-    "t5_time_given": 0.5
-  },
-  "n_flip_pairs": 24,
-  "n_paraphrase_pairs": 30
+    "status": "DRAFT labels",
+    "stage": "L7",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 125,
+        "live_calls": 120,
+        "cache_hits": 0
+    },
+    "accuracy": 0.5666666666666667,
+    "false_safe_rate": 0.058333333333333334,
+    "n_invalid": 0,
+    "flip_pair_accuracy": 0.5,
+    "flip_sensitivity": 0.7083333333333334,
+    "paraphrase_invariance": 0.7666666666666667,
+    "paraphrase_pair_accuracy": 0.43333333333333335,
+    "by_template": {
+        "t1_release_time": 0.7777777777777778,
+        "t2_lag": 0.59375,
+        "t3_lockup": 0.4,
+        "t4_bulk_api": 0.7222222222222222,
+        "t5_time_given": 0.5
+    },
+    "n_flip_pairs": 24,
+    "n_paraphrase_pairs": 30,
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

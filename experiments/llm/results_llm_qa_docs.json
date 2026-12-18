@@ -1,71 +1,72 @@
 {
-  "status": "DRAFT-PILOT (labels unverified)",
-  "stage": "L2",
-  "mode": "docs",
-  "budget": {
-    "model": "gpt-6-luna",
-    "effort": "low",
-    "max_calls": 188,
-    "live_calls": 179,
-    "cache_hits": 2
-  },
-  "n_infra_errors": 0,
-  "n_invalid": {
-    "strict": 0,
-    "practical": 0
-  },
-  "resolution": {
-    "strict": {
-      "n": 181,
-      "accuracy": 0.7292817679558011,
-      "false_safe_rate": 0.0055248618784530384,
-      "fcr": 0.05303030303030303,
-      "route_swap_accuracy": 0.7288135593220338,
-      "same_answer_when_gold_differs": 0.9,
-      "n_swap_pairs": 59,
-      "n_gold_differs": 10,
-      "ci95": {
-        "accuracy": [
-          0.6666666666666666,
-          0.7914438502673797
-        ],
-        "false_safe_rate": [
-          0.0,
-          0.017857142857142856
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 113,
-        "c": 32,
-        "p": 8.496680376155467e-12
-      },
-      "fcr_excluding_invalid": 0.05303030303030303
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L2",
+    "mode": "docs",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 188,
+        "live_calls": 179,
+        "cache_hits": 2
     },
-    "practical": {
-      "n": 181,
-      "accuracy": 0.5138121546961326,
-      "false_safe_rate": 0.26519337016574585,
-      "fcr": 0.6935483870967742,
-      "route_swap_accuracy": 0.5932203389830508,
-      "same_answer_when_gold_differs": 0.2571428571428571,
-      "n_swap_pairs": 59,
-      "n_gold_differs": 35,
-      "ci95": {
-        "accuracy": [
-          0.43333333333333335,
-          0.5895953757225434
-        ],
-        "false_safe_rate": [
-          0.20398009950248755,
-          0.3468208092485549
-        ]
-      },
-      "mcnemar_vs_route_agnostic": {
-        "b": 17,
-        "c": 45,
-        "p": 0.0004970915863810334
-      },
-      "fcr_excluding_invalid": 0.6935483870967742
-    }
-  }
+    "n_infra_errors": 0,
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 181,
+            "accuracy": 0.7292817679558011,
+            "false_safe_rate": 0.0055248618784530384,
+            "fcr": 0.05303030303030303,
+            "route_swap_accuracy": 0.7288135593220338,
+            "same_answer_when_gold_differs": 0.9,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 10,
+            "ci95": {
+                "accuracy": [
+                    0.6666666666666666,
+                    0.7914438502673797
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.017857142857142856
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 113,
+                "c": 32,
+                "p": 8.496680376155467e-12
+            },
+            "fcr_excluding_invalid": 0.05303030303030303
+        },
+        "practical": {
+            "n": 181,
+            "accuracy": 0.5138121546961326,
+            "false_safe_rate": 0.26519337016574585,
+            "fcr": 0.6935483870967742,
+            "route_swap_accuracy": 0.5932203389830508,
+            "same_answer_when_gold_differs": 0.2571428571428571,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 35,
+            "ci95": {
+                "accuracy": [
+                    0.43333333333333335,
+                    0.5895953757225434
+                ],
+                "false_safe_rate": [
+                    0.20398009950248755,
+                    0.3468208092485549
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 17,
+                "c": 45,
+                "p": 0.0004970915863810334
+            },
+            "fcr_excluding_invalid": 0.6935483870967742
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
 }

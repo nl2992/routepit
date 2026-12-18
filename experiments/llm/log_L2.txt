@@ -1,0 +1,3 @@
+strict {'accuracy': 0.729, 'false_safe_rate': 0.006, 'fcr': 0.053, 'route_swap_accuracy': 0.729, 'same_answer_when_gold_differs': 0.9} {'b': 113, 'c': 32, 'p': 8.496680376155467e-12}
+practical {'accuracy': 0.514, 'false_safe_rate': 0.265, 'fcr': 0.694, 'route_swap_accuracy': 0.593, 'same_answer_when_gold_differs': 0.257} {'b': 17, 'c': 45, 'p': 0.0004970915863810334}
+{'strict': 0, 'practical': 0} {"model": "gpt-6-luna", "effort": "low", "max_calls": 188, "live_calls": 179, "cache_hits": 2}

@@ -1,0 +1,3 @@
+strict {'accuracy': 0.746, 'false_safe_rate': 0.033, 'fcr': 0.023, 'route_swap_accuracy': 0.763, 'same_answer_when_gold_differs': 1.0, 'fcr_excluding_invalid': 0.023} {'b': 117, 'c': 33, 'p': 3.2064017750873968e-12}
+practical {'accuracy': 0.514, 'false_safe_rate': 0.376, 'fcr': 0.726, 'route_swap_accuracy': 0.458, 'same_answer_when_gold_differs': 0.8, 'fcr_excluding_invalid': 0.726} {'b': 12, 'c': 40, 'p': 0.0001275387838557407}
+invalid {'strict': 0, 'practical': 0} infra 0 {"model": "gpt-6-luna", "effort": "low", "max_calls": 190, "live_calls": 181, "cache_hits": 0}

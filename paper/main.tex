@@ -133,7 +133,7 @@ Labels are drafted from explicit rules with cited evidence and checked by human 
 \label{sec:experiments}
 
 \paragraph{Systems.}
-A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; LLM compilers (schema-only, direct, retrieval-augmented); and hand-built reference contracts as a ceiling.
+A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; an LLM compiler that reads each route's documentation into a contract, which the resolver then evaluates; the same LLM answering each question directly, with and without the documentation in its prompt; and hand-built reference contracts as a ceiling. All LLM systems use one small model at low reasoning effort with frozen prompts.
 
 \paragraph{Metrics.}
 We report accuracy, false-safe rate, false-certification rate and accuracy on route-swap pairs. We also report how often a system gives the same answer to both members of a pair whose gold labels differ.
@@ -141,7 +141,35 @@ Confidence intervals use a cluster bootstrap over base cases, and paired compari
 No metric uses an LLM judge.
 
 \section{Results}
-\pending{pilot and full-benchmark tables from experiments/baselines/*.json; route-blind systems answer every gold-differing swap pair identically by construction}
+\label{sec:results}
+Table~\ref{tab:pilot} reports the pilot under the practical regime. The labels are still drafts awaiting human verification, so we read these numbers for direction only.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+System & Acc & False-safe & Same$\neq$ \\
+\midrule
+Scalar gate & 0.58 & 0.39 & 1.00 \\
+Route-agnostic contract & 0.67 & 0.30 & 1.00 \\
+Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
+Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
+LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
+Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
+Reference contracts & 1.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Pilot, practical regime, 181 items on draft labels. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90).}
+\label{tab:pilot}
+\end{table}
+
+Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
+Compiling the documentation first and then resolving it works far better than asking the question directly. With the same model and the same documents, accuracy rises from 0.51 to 0.88 and the false-safe rate falls from 0.27 to zero.
+Answering directly, the model often treats a stated upper bound as proof that the record is already out.
+Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items; they then answer 90\% of gold-differing pairs identically.
+The LLM compiler's main error is on ALFRED, where it reads the real-time period as giving no usable timing.
+The frozen rules still beat it, but they were written from these documents.
+\pending{full benchmark on verified labels; documentation-disjoint split, where the rules-versus-LLM comparison is meaningful}
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.

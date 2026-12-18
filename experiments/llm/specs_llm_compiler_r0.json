@@ -1,0 +1,139 @@
+{
+ "SEC|sec_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Often available within 1–3 minutes; lag can increase significantly under high server load.",
+   "unknown_reason": null,
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load. We don’t guarantee and cannot predict this lag."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_submissions_api": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "under a minute",
+   "unknown_reason": null,
+   "evidence_quote": "the xbrl APIs are updated with a typical processing delay of under a minute"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_bulk_zip": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation gives a nightly approximate republishing time for the bulk ZIP but no timing relative to a filing’s acceptance time.",
+   "evidence_quote": "This ZIP file is updated and republished nightly at approximately 3:00 a.m. ET."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_pds": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "As soon as reasonably feasible after PDS receives filing data; PDS is made available only after the filing is available on the SEC website.",
+   "unknown_reason": null,
+   "evidence_quote": "as soon as reasonably feasible following receipt of filing data by PDS"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation lists scheduled publication times but does not say when a release first becomes obtainable on the public BLS news release page.",
+   "evidence_quote": "The BLS calendar contains publication dates for most news releases scheduled to be issued by the BLS national office"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation gives no timing for when data becomes obtainable through the BLS Public Data API relative to the scheduled public release time.",
+   "evidence_quote": "The data you requested is currently not available."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BEA|website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The schedule lists the public release time but does not say when the record first becomes obtainable on the public website route.",
+   "evidence_quote": "December 18 8:30 AM"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BEA|prerelease": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": -30,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "FRED|fred_api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation explains how to query a specified real-time period but gives no timing for when records become obtainable through the API.",
+   "evidence_quote": "ALFRED® users can change the real-time period to retrieve information that was known as of a past period of history."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

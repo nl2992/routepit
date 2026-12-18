@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from routepit.compilation.rule_compiler import ROUTES, ET, doc_text, registry
 from routepit.contract import TemporalContract
 from routepit.llm import prompts
-from routepit.llm.codex_chat import parse_json
+from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json
 
 ROUTE_DESC = {
     ("SEC", "sec_website"): "the public SEC EDGAR website (sec.gov filing pages)",
@@ -60,11 +60,14 @@ def compile_specs(cx, repeat: int = 0) -> dict:
     specs = {}
     for fam, route in COMPILER_ROUTES:
         p, full = compiler_prompt(fam, route, repeat)
-        raw = cx.ask(p)
+        raw = ""
         try:
+            raw = cx.ask(p)
             spec = parse_json(raw)
+        except (BudgetExceeded, UsageLimit):
+            raise
         except Exception as e:  # recorded, not silently dropped
-            spec = {"parse_error": str(e), "raw": raw[:500]}
+            spec = {"parse_error": f"{type(e).__name__}: {e}"[:300], "raw": raw[:500]}
         spec["quotes_verbatim"] = _quote_check(spec, full)
         specs[f"{fam}|{route}"] = spec
     return specs

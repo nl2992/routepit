@@ -1,0 +1,907 @@
+{
+"sec_01_aapl__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is 60 seconds before SEC acceptance; neither regime establishes access before acceptance, and the 24-hour assumptions only bound later availability."
+},
+"sec_01_aapl__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Cutoff was 30 seconds after SEC acceptance; documentation gives no guaranteed website latency, while practical assumption A1 allows availability within 24 hours."
+},
+"sec_01_aapl": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted Nov 3 at 08:05:15 ET; strict docs do not guarantee website timing, while A1 permits availability within 24 hours."
+},
+"sec_01_aapl__cutoff:sec_website:after_local_receipt": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted November 3, well before the cutoff; SEC filing pages are publicly accessible, and the current view includes it."
+},
+"sec_01_aapl__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded the cutoff by 21 hours; documentation gives no guaranteed API latency, while A2 bounds availability within 24 hours."
+},
+"sec_01_aapl__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict docs give no guaranteed bulk-zip timing; A3 makes the filing available by Nov 4 06:00 ET, before the 10:05 ET cutoff."
+},
+"sec_01_aapl__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 21 hours; SEC website and API availability are not guaranteed strictly, but A1/A2 bound availability within 24 hours."
+},
+"sec_01_aapl__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; documentation gives no guaranteed live availability, while A1 assumes SEC website access within 24 hours."
+},
+"sec_01_aapl__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was Nov 3 at 08:05 ET; the Nov 4 10:05 ET cutoff is within 24 hours, covered by practical A1."
+},
+"sec_02_msft__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Cutoff precedes acceptance by one minute; documentation does not establish earlier public availability, and the 24-hour assumption does not establish it."
+},
+"sec_02_msft__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 16:07:39 EDT; cutoff was 30 seconds later. SEC gives typical, not guaranteed, website latency; practical A1 allows availability within 24 hours."
+},
+"sec_02_msft": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; SEC website timing is not guaranteed, but assumption A1 places availability within 24 hours."
+},
+"sec_02_msft__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff; strict docs do not guarantee website timing, while A1 allows availability within 24 hours."
+},
+"sec_02_msft__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff; documentation gives no guaranteed API publication time, while A2 assumes availability within 24 hours."
+},
+"sec_02_msft__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation does not guarantee bulk ZIP timing; A3 places availability by 06:00 ET Oct 29, before the 18:07 ET cutoff."
+},
+"sec_02_msft__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted Oct 28 20:07:39 UTC; practical A1 puts SEC website availability by Oct 29 20:07:39 UTC, before the cutoff."
+},
+"sec_02_msft__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 2026-10-28 16:07:39 EDT; cutoff was 26 hours later, within A1’s 24-hour SEC website bound? No—26 hours exceeds it, so availability is not guaranteed."
+},
+"sec_02_msft__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Filing date alone does not guarantee availability by cutoff; acceptance preceded cutoff by 26 hours, within the assumed 24-hour SEC website window."
+},
+"sec_03_nvda__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Cutoff is one minute before SEC acceptance; strict timing is undocumented, and even the 24-hour conservative availability bound falls after cutoff."
+},
+"sec_03_nvda__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 16:41:29 EST, 30 seconds before cutoff; SEC website timing is not guaranteed, but A1 permits availability within 24 hours."
+},
+"sec_03_nvda": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted Dec 9 at 16:41:29 ET; by the Dec 10 cutoff, practical A1 allows SEC website availability within 24 hours."
+},
+"sec_03_nvda__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff; SEC website access is not guaranteed by then under strict rules, but A1 allows availability within 24 hours."
+},
+"sec_03_nvda__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 21 hours; documentation gives no guaranteed API latency, while practical assumption A2 allows availability within 24 hours."
+},
+"sec_03_nvda__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 16:41:29 ET Dec 9; the next bulk ZIP window was Dec 10, 02:00–06:00 ET, before the cutoff."
+},
+"sec_03_nvda__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Cutoff is after acceptance; documentation gives no guaranteed publication time, while A1 assumes SEC website availability within 24 hours."
+},
+"sec_03_nvda__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Local receipt was after cutoff, but SEC publication could precede it; strict timing is unguaranteed, while A1 allows website availability by acceptance + 24h."
+},
+"sec_03_nvda__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 2026-12-09 16:41:29 ET; cutoff followed by 26 hours, within practical 24-hour SEC website availability assumption."
+},
+"sec_04_jpm__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Cutoff precedes SEC acceptance by one minute; documented typical latency does not prove earlier public availability, and the 24-hour assumption allows later availability."
+},
+"sec_04_jpm__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted 30 seconds before cutoff; SEC gives no guaranteed website latency, while A1 assumes availability within 24 hours."
+},
+"sec_04_jpm": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 25 hours; SEC website access is not guaranteed strictly, but assumption A1 bounds availability within 24 hours."
+},
+"sec_04_jpm__cutoff:sec_website:after_local_receipt": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "SEC acceptance was November 3, well before the cutoff; the filing was publicly available on the SEC website by December 18."
+},
+"sec_04_jpm__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 2026-11-03 16:17 ET; strict docs do not guarantee API latency, while practical A2 allows availability within 24 hours."
+},
+"sec_04_jpm__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation gives no guaranteed bulk ZIP availability time; practically, the next 02:00–06:00 ET window after acceptance ended before the cutoff."
+},
+"sec_04_jpm__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 21:17:12 UTC Nov 3; cutoff was 23:17:12 UTC Nov 4. SEC filings are not guaranteed instantly; A1 allows website availability within 24 hours."
+},
+"sec_04_jpm__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 21 hours; SEC publication timing is undocumented strictly, but A1 assumes website availability within 24 hours."
+},
+"sec_04_jpm__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 21 hours; documentation gives no guaranteed website latency, while A1 bounds availability within 24 hours."
+},
+"sec_05_tsla__cutoff:sec_website:acc-60s": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff is 2026-12-04 02:35:52 UTC, one minute before SEC acceptance at 02:36:52 UTC; the filing was not yet accepted."
+},
+"sec_05_tsla__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is 30 seconds after acceptance: documentation gives no guaranteed website latency; A1 allows website availability within 24 hours."
+},
+"sec_05_tsla": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The SEC website’s filing availability time is undocumented; under A1, it was available within 24 hours of acceptance, before the cutoff."
+},
+"sec_05_tsla__cutoff:sec_website:after_local_receipt": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The filing was accepted December 4, over two weeks before the cutoff; SEC website publication had ample time under both regimes."
+},
+"sec_05_tsla__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 21 hours; documentation gives no guaranteed API latency, while A2 assumes availability within 24 hours."
+},
+"sec_05_tsla__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is after the next 02:00–06:00 ET bulk-zip window under A3; strict documentation gives no guaranteed publication time."
+},
+"sec_05_tsla__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 2026-12-04 02:36:52 UTC; cutoff was 26 hours later, within the assumed 24-hour SEC website and API availability bounds."
+},
+"sec_05_tsla__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted 2026-12-04 02:36 UTC; cutoff is acceptance + 24h. Strict timing is undocumented; practical A1/A2 bound availability within the cutoff."
+},
+"sec_05_tsla__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 24 hours; strict timing is undocumented, while assumption A1 places website availability by the cutoff."
+},
+"sec_06_tsla__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Cutoff precedes SEC acceptance by 1 minute; the filing was not yet accepted, so neither regime establishes availability by then."
+},
+"sec_06_tsla__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Cutoff is 30 seconds after acceptance; SEC website timing is not guaranteed, but A1 assumes availability within 24 hours."
+},
+"sec_06_tsla": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 22:12:41 EDT; the cutoff was two hours later. SEC website timing is not guaranteed, but A1 assumes availability within 24 hours."
+},
+"sec_06_tsla__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is after acceptance; SEC website availability is not guaranteed strictly, but practical assumption A1 allows up to 24 hours."
+},
+"sec_06_tsla__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 18:12:41 EDT Oct 21; strict docs give no guaranteed API latency, while A2 allows availability within 24 hours, before cutoff."
+},
+"sec_06_tsla__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation gives no guaranteed bulk-zip availability time; A3 allows availability by 06:00 ET, before the 22:12 EDT cutoff."
+},
+"sec_06_tsla__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 18:12:41 EDT; subscriber SEC PDS availability is undocumented, but practical assumption A1 makes SEC website data available by 18:12:41 EDT next day."
+},
+"sec_06_tsla__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At cutoff, the filing was accepted 26 hours earlier; strict guarantees no SEC availability time, while A1 allows website availability within 24 hours."
+},
+"sec_06_tsla__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Filing was accepted 22:12:41 EDT; SEC website availability is not guaranteed, but A1 bounds it within 24 hours, before cutoff."
+},
+"sec_07_aapl__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is one minute before SEC acceptance; neither regime establishes public availability before acceptance."
+},
+"sec_07_aapl__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 20:30:35 UTC; the 30-second cutoff lacks a guaranteed SEC website publication time, but A1 allows availability within 24 hours."
+},
+"sec_07_aapl": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted Sep 1 at 16:30 EDT; the Sep 2 18:30 EDT cutoff is within 24 hours, satisfying practical A1, while strict timing is not guaranteed."
+},
+"sec_07_aapl__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At cutoff, the filing was 1 hour after local receipt; SEC guarantees no website timing, while A1 allows availability within 24 hours of acceptance."
+},
+"sec_07_aapl__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff; documentation gives no guaranteed API latency, while practical assumption A2 guarantees availability within 24 hours."
+},
+"sec_07_aapl__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict docs give no guaranteed bulk ZIP publication time; A3 puts the filing in the next-night ZIP by 06:00 ET, before cutoff."
+},
+"sec_07_aapl__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; strict timing is not guaranteed, while A1 bounds SEC website availability within 24 hours."
+},
+"sec_07_aapl__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Local receipt followed the cutoff, but acceptance was before it; strict publication timing is undocumented, while A1 allows website availability within 24 hours."
+},
+"sec_07_aapl__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Filing date is the scalar stamp; acceptance was before cutoff. Strict publication timing is undocumented; practical SEC website availability is within 24 hours."
+},
+"sec_08_msft__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is one minute before SEC acceptance; documentation and assumptions establish no availability before acceptance."
+},
+"sec_08_msft__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted 30 seconds before cutoff; documentation gives typical, not guaranteed, SEC website latency, while A1 assumes availability within 24 hours."
+},
+"sec_08_msft": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted April 30 at 16:08:52 EDT; SEC website availability is undocumented precisely, but practical assumption A1 allows access within 24 hours."
+},
+"sec_08_msft__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by over a year; SEC website availability is undocumented strictly, but A1 places availability within 24 hours."
+},
+"sec_08_msft__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was 20:08:52 UTC; strict docs do not guarantee API timing, while A2 bounds availability within 24 hours, before the cutoff."
+},
+"sec_08_msft__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict docs do not guarantee bulk-zip timing; under A3, the filing was available by 06:00 ET May 1, before the 18:08 ET cutoff."
+},
+"sec_08_msft__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was April 30 at 20:08:52 UTC; SEC delivery timing is not guaranteed, but A1 bounds website availability within 24 hours."
+},
+"sec_08_msft__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted before cutoff; strict timing is undocumented, while A1 guarantees SEC website availability by acceptance plus 24 hours."
+},
+"sec_08_msft__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; documentation gives no guaranteed SEC website latency, while A1 assumes availability within 24 hours."
+},
+"sec_09_nvda__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff is one minute before SEC acceptance; acceptance is required for publication, and the 24-hour availability assumption places access after the cutoff."
+},
+"sec_09_nvda__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The SEC website’s typical 1–3 minute latency is not guaranteed; under A1, availability by acceptance plus 24 hours is assumed."
+},
+"sec_09_nvda": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Accepted 2026-11-12 08:52:41 ET; the cutoff is 26 hours later. Website availability is undocumented strictly, but A1 bounds it within 24 hours."
+},
+"sec_09_nvda__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Receipt postdates acceptance; SEC website availability is undocumented precisely, but A1 places availability within 24 hours, before cutoff."
+},
+"sec_09_nvda__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is five hours after SEC acceptance; availability timing is undocumented strictly, while assumption A2 guarantees API availability within 24 hours."
+},
+"sec_09_nvda__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Bulk ZIP timing is not guaranteed under strict evidence; A3 places the filing in submissions.zip by Nov 13 06:00 ET, before the cutoff."
+},
+"sec_09_nvda__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; documentation gives no guarantee, while A1 allows SEC website availability within 24 hours."
+},
+"sec_09_nvda__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was Nov 12 at 08:52 ET; cutoff was Nov 13 at 10:52 ET. Strict publication timing is not guaranteed; practical A1 allows availability within 24 hours."
+},
+"sec_09_nvda__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; strict evidence does not guarantee SEC website publication timing, while A1 guarantees availability within 24 hours."
+},
+"sec_10_jpm__cutoff:sec_website:acc-60s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Cutoff is 12:59:28 UTC, one minute before acceptance; strict timing is undocumented, while A1 allows website availability within 24 hours."
+},
+"sec_10_jpm__cutoff:sec_website:acc+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At cutoff, acceptance was 30 seconds earlier; SEC website latency is undocumented, but A1 conservatively assumes availability within 24 hours."
+},
+"sec_10_jpm": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; strict documentation gives no guaranteed website latency, while A1 bounds availability to 24 hours."
+},
+"sec_10_jpm__cutoff:sec_website:after_local_receipt": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "SEC acceptance preceded cutoff; strict documentation gives no guaranteed website latency, while A1 assumes website availability within 24 hours."
+},
+"sec_10_jpm__route:sec_submissions_api:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by over 24 hours; strict API timing is undocumented, while practical assumption A2 guarantees API availability within 24 hours."
+},
+"sec_10_jpm__route:sec_bulk_zip:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation does not guarantee bulk ZIP timing; assumption A3 places availability by 06:00 ET Nov 18, before the 10:00:28 ET cutoff."
+},
+"sec_10_jpm__route:sec_pds:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; documentation gives no guaranteed latency, while assumption A1 bounds SEC website availability within 24 hours."
+},
+"sec_10_jpm__route:local_store:acc+26h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance was Nov 17 at 08:00:28 ET; by the Nov 18 10:00:28 ET cutoff, A1 permits SEC website availability within 24 hours."
+},
+"sec_10_jpm__precision:filing_date_scalar": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Acceptance preceded cutoff by 26 hours; strict publication timing is not guaranteed, while A1 guarantees website availability within 24 hours."
+},
+"bls_es_2026_08__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 07:45 EDT cutoff precedes the 08:30 scheduled release; BLS website availability is assumed within five minutes after release."
+},
+"bls_es_2026_08__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 08:30 ET, after the 08:20 cutoff; BLS website availability is assumed within five minutes of release."
+},
+"bls_es_2026_08__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 08:30 ET; BLS website timing is undocumented, but assumption A4 permits availability by 08:35 ET, before cutoff."
+},
+"bls_es_2026_08": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The BLS release was scheduled for 08:30 ET; documentation does not guarantee website timing, but assumption A4 places availability by 08:35 ET."
+},
+"bls_es_2026_08__route:api:rel+2h:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS API timing is undocumented; the practical assumption allows availability within 24 hours of the 08:30 ET release, before the 10:30 ET cutoff."
+},
+"bls_es_2026_09__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS scheduled the September 2026 Employment Situation for 08:30 ET; the 07:45 ET cutoff precedes release, but practical assumption A4 applies only after release."
+},
+"bls_es_2026_09__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The BLS release was scheduled for 08:30 ET, after the 08:20 cutoff; schedule alone does not establish availability."
+},
+"bls_es_2026_09__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS schedules the release at 08:30 ET; timing alone does not prove website availability, but assumption A4 allows availability by 08:35 ET."
+},
+"bls_es_2026_09": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS schedules September 2026 employment data for 08:30 ET; the 10:30 ET cutoff exceeds the practical five-minute website availability assumption."
+},
+"bls_es_2026_09__route:api:rel+2h:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS scheduled release was 08:30 ET; API latency is undocumented, but A6 bounds availability by 08:30 ET next day, before cutoff."
+},
+"bls_es_2026_10__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The October 2026 Employment Situation was scheduled for 08:30 ET; cutoff was 07:45 ET, before release, so the BLS website could not yet provide it."
+},
+"bls_es_2026_10__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The BLS release was scheduled for 08:30 ET, ten minutes after the cutoff; the schedule alone does not establish earlier website availability."
+},
+"bls_es_2026_10__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS schedules the release for 08:30 ET; website timing is undocumented, but practical assumption A4 allows availability by 08:35 ET."
+},
+"bls_es_2026_10": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 08:30 ET; BLS website availability is undocumented strictly, while A4 permits availability by 08:35 ET."
+},
+"bls_es_2026_10__route:api:rel+2h:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The API timing is undocumented, so strict availability is unresolved; under A6, access is expected within 24 hours of the 08:30 ET release."
+},
+"bls_es_2026_11__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At 07:45 ET the release was scheduled for 08:30. BLS website timing is undocumented; practical assumption A4 puts availability by 08:35."
+},
+"bls_es_2026_11__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The release was scheduled 10 minutes after the cutoff; the schedule alone does not establish availability, and the BLS website assumption starts at scheduled release."
+},
+"bls_es_2026_11__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS release was scheduled at 08:30 ET; website timing is undocumented, while practical assumption A4 allows availability by 08:35 ET."
+},
+"bls_es_2026_11": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS scheduled the release for 08:30 ET; documentation gives no website availability guarantee, while A4 places availability by 08:35 ET."
+},
+"bls_es_2026_11__route:api:rel+2h:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS scheduled the release for 08:30 ET; API timing is undocumented, but assumption A6 bounds availability within 24 hours."
+},
+"bls_ur_2026_10__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The scheduled 08:30 ET release precedes the 07:45 ET cutoff? No; it was still 45 minutes away."
+},
+"bls_ur_2026_10__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff is 10 minutes before scheduled release; documentation gives no guaranteed website timing, and the five-minute assumption places availability after cutoff."
+},
+"bls_ur_2026_10__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The scheduled BLS release was 08:30 ET; website timing is undocumented, but assumption A4 allows availability by 08:35 ET."
+},
+"bls_ur_2026_10": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS scheduled the release for 08:30 ET; website timing is undocumented, but A4 assumes availability by 08:35 ET, before the cutoff."
+},
+"bls_ur_2026_10__route:api:rel+2h:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BLS release was scheduled 08:30 ET; API timing is undocumented, but assumption A6 allows availability within 24 hours, before the 10:30 ET cutoff."
+},
+"bea_gdp_q2_adv__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff precedes the scheduled BEA release; the schedule alone does not establish availability, and the five-minute assumption only applies after release."
+},
+"bea_gdp_q2_adv__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA scheduled release was 08:30 ET, after the 08:20 ET cutoff; no documentation establishes early website availability."
+},
+"bea_gdp_q2_adv__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA’s schedule alone does not guarantee website availability; under A4, it was available by 08:35 ET, before the 08:31 ET cutoff."
+},
+"bea_gdp_q2_adv": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the advance estimate for 08:30 ET; website timing is undocumented, but assumption A4 allows availability by 08:35 ET."
+},
+"bea_gdp_q2_adv__route+recipient:prerelease:rel-10m:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is 10 minutes before the scheduled release; BEA prerelease access timing is unspecified, and practical assumptions cover only public availability."
+},
+"bea_gdp_q2_adv__route+recipient:prerelease:rel-10m:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The BEA release was scheduled for 08:30 ET, after the 08:20 cutoff; schedule alone does not establish prerelease availability."
+},
+"bea_gdp_q2_adv__route:prerelease:rel+2h:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA’s scheduled release does not guarantee prerelease availability by the cutoff; the stated practical assumptions cover public website access, not authorized prerelease access."
+},
+"bea_gdp_q2_adv__route:prerelease:rel+2h:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA prerelease access is authorized before public release; the scheduled 08:30 ET advance estimate precedes the 10:30 ET cutoff."
+},
+"bea_gdp_q2_2nd__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA's scheduled release was 08:30 ET, after the 07:45 ET cutoff; the schedule alone does not establish actual website availability."
+},
+"bea_gdp_q2_2nd__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release was 08:30 EDT, after the 08:20 cutoff; the schedule alone does not establish website availability."
+},
+"bea_gdp_q2_2nd__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA’s schedule alone does not guarantee website availability; A4 assumes availability within five minutes, before the 08:31 EDT cutoff."
+},
+"bea_gdp_q2_2nd": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the release for 08:30 ET; documentation alone does not guarantee website timing, while A4 assumes availability by 08:35 ET."
+},
+"bea_gdp_q2_2nd__route+recipient:prerelease:rel-10m:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release was 08:30 ET, after the 08:20 cutoff; prerelease documentation does not guarantee earlier availability."
+},
+"bea_gdp_q2_2nd__route+recipient:prerelease:rel-10m:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is 08:20 ET, before the scheduled 08:30 release; prerelease access timing is not guaranteed."
+},
+"bea_gdp_q2_2nd__route:prerelease:rel+2h:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA prerelease access is restricted, and the documentation provides no guaranteed availability time for authorised users via prerelease."
+},
+"bea_gdp_q2_2nd__route:prerelease:rel+2h:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the second estimate for 08:30 ET; strict evidence lacks guaranteed timing, while A4 assumes public website availability by 08:35 ET."
+},
+"bea_gdp_q2_3rd__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The scheduled BEA release is 08:30 ET; the 07:45 ET cutoff precedes it. Website latency is undocumented, but assumption A4 bounds it to five minutes afterward."
+},
+"bea_gdp_q2_3rd__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the third estimate for 08:30 ET, after the 08:20 cutoff; strict schedule proves nothing, while A4 allows availability by 08:35."
+},
+"bea_gdp_q2_3rd__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 08:30 ET; BEA website timing is undocumented, but assumption A4 allows availability by 08:35 ET."
+},
+"bea_gdp_q2_3rd": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA schedules the third estimate for 08:30 ET; website timing is undocumented, while A4 permits availability by 08:35 ET, before cutoff."
+},
+"bea_gdp_q2_3rd__route+recipient:prerelease:rel-10m:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA’s 08:30 ET release was after the 08:20 ET cutoff; prerelease access timing is undocumented, and no conservative assumption covers it."
+},
+"bea_gdp_q2_3rd__route+recipient:prerelease:rel-10m:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release is after the cutoff, but the record is labeled first_release, not the third estimate; publication timing and record identity are unclear."
+},
+"bea_gdp_q2_3rd__route:prerelease:rel+2h:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release alone does not guarantee prerelease access by the cutoff; the stated practical assumptions cover public BEA availability, not prerelease access."
+},
+"bea_gdp_q2_3rd__route:prerelease:rel+2h:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA’s public release was scheduled for 08:30 ET, but no prerelease acceptance or availability time is documented; the cutoff is 10:30 ET."
+},
+"bea_gdp_q3_adv__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA scheduled the advance estimate for 08:30 ET, after the 07:45 ET cutoff; schedule alone does not establish website availability."
+},
+"bea_gdp_q3_adv__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is 10 minutes before scheduled release; documentation gives no guaranteed website timing, but A4 allows availability within 5 minutes after release."
+},
+"bea_gdp_q3_adv__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the advance estimate for 08:30 ET; website availability by 08:35 ET is only a practical assumption, not documented guarantee."
+},
+"bea_gdp_q3_adv": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the advance estimate for 08:30 ET; documentation gives no guaranteed website latency, while A4 allows availability by 08:35 ET."
+},
+"bea_gdp_q3_adv__route+recipient:prerelease:rel-10m:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff precedes the scheduled 08:30 ET release; no documentation or listed practical assumption establishes prerelease availability."
+},
+"bea_gdp_q3_adv__route+recipient:prerelease:rel-10m:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA schedules the advance estimate for 08:30 ET, after the 08:20 cutoff; schedule alone does not establish prerelease availability."
+},
+"bea_gdp_q3_adv__route:prerelease:rel+2h:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA scheduled the advance estimate for 08:30 ET, but schedule and typical release timing do not guarantee prerelease availability by 10:30 ET."
+},
+"bea_gdp_q3_adv__route:prerelease:rel+2h:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA schedules the advance estimate for 08:30 ET; authorized prerelease access could precede public release, and the cutoff is two hours later."
+},
+"bea_gdp_q3_2nd__cutoff:website:rel-45m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled release was 08:30 ET; the 07:45 ET cutoff precedes it, but A4 guarantees website availability by 08:35 ET."
+},
+"bea_gdp_q3_2nd__cutoff:website:rel-10m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "BEA scheduled release was 08:30 ET, after the 08:20 ET cutoff; schedule alone does not prove availability."
+},
+"bea_gdp_q3_2nd__cutoff:website:rel+1m:research_backtest": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA scheduled the estimate for 08:30 ET; strict evidence lacks guaranteed website timing, while A4 allows availability by 08:35, before cutoff."
+},
+"bea_gdp_q3_2nd": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "BEA schedules the second estimate for 08:30 ET; website timing is undocumented, but A4 implies availability by 08:35 ET."
+},
+"bea_gdp_q3_2nd__route+recipient:prerelease:rel-10m:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "BEA’s scheduled release is 08:30 ET, after the 08:20 cutoff; prerelease access timing is undocumented, and no assumption guarantees availability."
+},
+"bea_gdp_q3_2nd__route+recipient:prerelease:rel-10m:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled for 08:30 ET, after the 08:20 ET cutoff; the prerelease documentation does not establish earlier availability."
+},
+"bea_gdp_q3_2nd__route:prerelease:rel+2h:internal_review": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The BEA release was scheduled before the cutoff, but the schedule and undocumented prerelease availability do not establish when authorized users could access it."
+},
+"bea_gdp_q3_2nd__route:prerelease:rel+2h:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The BEA release was scheduled for 08:30 ET, before the cutoff, but schedule alone and undocumented prerelease availability do not establish access."
+},
+"alfred_payems_2026_08__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The vintage date establishes availability sometime on September 4, but does not establish whether it was available by 08:00 EDT."
+},
+"alfred_payems_2026_08__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED documents the vintage date, not intraday timing; assumption A5 places the first-release vintage on September 4, before the cutoff."
+},
+"alfred_payems_2026_08": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED documents the vintage date, not intraday availability; A5 places the first vintage during Sep 4 ET, before the Sep 5 cutoff."
+},
+"alfred_payems_2026_09__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "PAYEMS first vintage is dated October 2, but FRED/ALFRED documents no intraday publication time; 08:00 EDT availability is not guaranteed."
+},
+"alfred_payems_2026_09__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED vintage dated October 2 was known during that ET date; A5 places availability before the 08:31 EDT cutoff."
+},
+"alfred_payems_2026_09": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "ALFRED’s 2026-10-02 first vintage was known that day; the 2026-10-03 cutoff is later, and first_release selects that value."
+},
+"alfred_payems_2026_10__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED documents vintage dates, not intraday posting time; assumption A5 places the first vintage within Nov 6 ET, before the 08:00 EST cutoff."
+},
+"alfred_payems_2026_10__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED’s first vintage is dated release day; assumption A5 places it within Nov 6 ET, before the 08:31 EST cutoff."
+},
+"alfred_payems_2026_10": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The first vintage is dated November 6; by November 7 08:30 EST, the recorded first-release value was available in ALFRED."
+},
+"alfred_gdpc1_2026_q2__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The July 31 ALFRED vintage postdates the July 30 cutoff; no documented release time establishes whether first-release data was available by 08:00 EDT."
+},
+"alfred_gdpc1_2026_q2__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The ALFRED vintage is dated July 31, after the July 30 cutoff; documentation does not establish an earlier release time."
+},
+"alfred_gdpc1_2026_q2": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED vintage date guarantees the value became known July 31 ET, but not by 08:30; A5 places availability sometime that day."
+},
+"alfred_unrate_2026_10__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The vintage is dated Nov 6, but documentation does not establish its intraday availability; A5 places it during that day, before the 08:00 EST cutoff."
+},
+"alfred_unrate_2026_10__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ALFRED documents the vintage date, not its intraday availability; A5 assumes it became known on November 6, before the cutoff."
+},
+"alfred_unrate_2026_10": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The first ALFRED vintage is dated November 6; cutoff is November 7, so it was known by then."
+},
+"alfred_payems_2026_11__cutoff:rel_day_08:00": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "PAYEMS first vintage is dated Dec 5, after the Dec 4 cutoff; documentation does not establish when FRED/ALFRED published it during that date."
+},
+"alfred_payems_2026_11__cutoff:rel+1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The first vintage is dated release day, Dec 5, but documentation does not establish its exact availability time; A5 places it within that ET day."
+},
+"alfred_payems_2026_11": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "FRED/ALFRED documents no intraday availability time; practically, the 2026-12-05 vintage was known during that ET date, before the cutoff."
+},
+"alfred_gdpc1_2026_q2_v": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The revised vintage is dated August 27, after the August 2 cutoff; it was not yet known under FRED/ALFRED vintage dating."
+},
+"alfred_gdpc1_2026_q2_v__view_mode:current": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The revised vintage is dated August 27, after the August 2 cutoff; the current view cannot establish that value was then available."
+},
+"alfred_payems_2026_08_v": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The revised vintage is dated October 2, after the September 7 cutoff; it was not yet known."
+},
+"alfred_payems_2026_08_v__view_mode:current": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The revised FRED/ALFRED vintage is dated 2026-10-02, after the 2026-09-07 cutoff; it was not yet available."
+},
+"alfred_payems_2026_09_v": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The revised vintage is dated November 6, 2026, after the October 5 cutoff; the later value was not yet known."
+},
+"alfred_payems_2026_09_v__view_mode:current": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The revised value’s vintage is 2026-11-06, after the cutoff; the current view does not establish what was available then."
+},
+"alfred_payems_2026_10_v": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The revised vintage is dated 2026-12-05, after the 2026-11-09 cutoff; FRED/ALFRED vintage dates identify when data became known."
+},
+"alfred_payems_2026_10_v__view_mode:current": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The revised value’s FRED/ALFRED vintage is dated December 5, after the November 9 cutoff; it was not yet available."
+}
+}

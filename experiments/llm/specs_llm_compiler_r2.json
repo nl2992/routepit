@@ -1,0 +1,150 @@
+{
+ "SEC|sec_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Often available within 1–3 minutes; lag can increase significantly under high server load.",
+   "unknown_reason": null,
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load. We don’t guarantee and cannot predict this lag."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_submissions_api": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Submissions API: typical processing delay of less than a second; may be longer during peak filing times.",
+   "unknown_reason": null,
+   "evidence_quote": "The submissions API is updated with a typical processing delay of less than a second; the xbrl APIs are updated with a typical processing delay of under a minute."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_bulk_zip": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation says submission.zip is recompiled nightly but gives no timing relative to a filing’s acceptance time.",
+   "evidence_quote": "The submission.zip file contains the public EDGAR filing history for all filers from the Submissions API"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "SEC|sec_pds": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "As soon as reasonably feasible following receipt of filing data by PDS; no guaranteed offset from acceptance time is stated.",
+   "unknown_reason": null,
+   "evidence_quote": "as soon as reasonably feasible following receipt of filing data by PDS"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation gives scheduled calendar times but no timing for when a record becomes obtainable on the public news release page.",
+   "evidence_quote": "All times on calendar are Eastern Time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BLS|api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation describes API access and errors but gives no timing for when records become available relative to the scheduled public release.",
+   "evidence_quote": "The data you requested is currently not available."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "BEA|website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The schedule lists release times but does not say when the public website makes a record obtainable relative to those times.",
+   "evidence_quote": "Release December 18 8:30 AM"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "data are not disseminated before the official release time"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "BEA|prerelease": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": -30,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "FRED|fred_api": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation explains how to query a real-time period but gives no timing for when a vintage first becomes obtainable through the API.",
+   "evidence_quote": "ALFRED® users can change the real-time period to retrieve information that was known as of a past period of history."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

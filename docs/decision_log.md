@@ -54,3 +54,10 @@ Backend: local Codex CLI (`codex exec`, ChatGPT-plan quota, no API keys), model 
 | **Total** | | **412** |
 
 Fixed before any call: prompts live in `src/routepit/llm/prompts.py` and are committed before L1; the assumptions A1–A6 are given to the QA baselines because they are part of the practical task definition; labels and oracle contracts are never shown to the model; no LLM judges anything (scoring is exact match). Held-out documentation (D-010) is NOT opened in this round. Results are DRAFT-PILOT, like the labels.
+
+## D-012 (2026-12-18) LLM pilot results (DRAFT labels) and what they do and do not support
+390 of 412 declared calls used; no stage hit its cap. Outcomes on the 181 DRAFT items (practical / strict accuracy):
+- LLM compiler + resolver (L1, 3 repeats): 0.84–0.90 / 0.79–0.90, **false-safe 0.00** in all repeats, all evidence quotes verbatim. Main error: it marks the FRED real-time period as "unknown timing", so FRED items drop to 0.46. It also gives BLS/BEA website no "not before release" lower bound. One repeat invents a PDS embargo (repeat variance is real: route-swap accuracy 0.76–0.93).
+- Direct LLM QA with the same documents (L2): 0.51 / 0.73, false-safe 0.27 (practical). Worse than the route-agnostic gate on practical (McNemar 17/45). In strict mode it is right mostly by answering UNRESOLVED (166/181) and gives the same answer on 90% of gold-differing swap pairs.
+- Closed-book LLM QA (L3): 0.51 / 0.75, false-safe 0.38 (practical); same answer on 80% / 100% of gold-differing swap pairs.
+Supported claim (pilot, directional): **compile-then-resolve beats answering directly**, with the same model and the same documents (0.89 vs 0.51 practical, false-safe 0 vs 0.27). Not supported: an LLM compiler beating the frozen rules (rules 0.97, in-sample; D-009). That comparison waits for the held-out documentation. The LLM compiler's non-model parts (anchor choice, per-record instantiation, local_store bypass, route descriptions) are hand-coded and are disclosed as such. Prompts stay frozen: the FRED miss is reported, not tuned away.

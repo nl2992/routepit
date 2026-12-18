@@ -1,0 +1,184 @@
+{
+ "tic_press_release": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Data are posted with or soon after the press release.",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "tic_data_files": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Data files are posted with or soon after the scheduled 4 p.m. release; no guaranteed bounds are stated.",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "census_website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The calendar lists scheduled release dates and times but does not say when records become obtainable on the public website route.",
+   "evidence_quote": "Indicator Release Date Time Period Covered"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "11 am CET on publication day",
+   "unknown_reason": null,
+   "evidence_quote": "publish Eurostat first data releases at 11 am CET"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_prerelease_ecb": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "After 4 pm CET on the working day before publication; flash estimates of HICP, GDP and employment are available three hours before publication.",
+   "unknown_reason": null,
+   "evidence_quote": "For the European Central Bank (ECB), pre-release access to statistical data and news releases is provided to a limited number of designated recipients ... It is given after 4 pm CET on the working day before publication. For flash estimates of HICP, GDP and employment, Eurostat gives access to statistical data three hours prior to their publication."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "those institutions and those persons who are given pre-release access to Eurostat’s first-time statistics releases must, ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   }
+  ],
+  "quotes_verbatim": [
+   false,
+   true,
+   true
+  ]
+ },
+ "eurostat_prerelease_nsi": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -840,
+   "upper_offset_minutes": -840,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "at 10 am CET on the day of publication"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "they should not disclose the statistics, or any part of a publication"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "av_realtime": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation describes subscription and entitlement access but gives no timing relative to the trade print.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions"
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [
+     "trading_decision",
+     "publication"
+    ],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "av_delayed15": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation describes a 15-minute delayed data entitlement but does not say when a trade print first becomes obtainable on this subscriber route.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data"
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [
+     "trading_decision",
+     "publication"
+    ],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+Getting filings in bulk. The website lists a filing no more than ten minutes after we accept it. The bulk API works differently: it is rebuilt overnight, starting no earlier than 2 a.m. and finishing by 4 a.m. ET, and each rebuild picks up every filing accepted before it began.

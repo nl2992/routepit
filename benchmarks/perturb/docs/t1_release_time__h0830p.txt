@@ -1,0 +1,1 @@
+How releases are published. On each scheduled release date, our indicators go live on the public website at half past eight in the morning (ET). Nothing is published earlier than that, and every release is up no more than five minutes later. E-mail alerts follow once a release is live, but their timing is not fixed.

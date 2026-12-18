@@ -1,0 +1,42 @@
+{
+  "t1_release_time": {
+    "provider": "Eastbrook Statistics Office",
+    "route": "eso_website",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "00:00 America/New_York on the scheduled release date",
+    "route_desc": "the public Eastbrook Statistics Office website release"
+  },
+  "t2_lag": {
+    "provider": "Harbor Filings Registry",
+    "route": "hfr_website",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "the filing's acceptance time recorded by the registry",
+    "route_desc": "the public Harbor Filings Registry website (filing pages)"
+  },
+  "t3_lockup": {
+    "provider": "Lakeside Economic Bureau",
+    "route": "leb_lockup",
+    "recipient": "authorised_prerelease",
+    "channel": "other",
+    "anchor_desc": "the official public release time",
+    "route_desc": "Lakeside Economic Bureau lock-up (pre-release) access for authorised recipients"
+  },
+  "t4_bulk_api": {
+    "provider": "Harbor Filings Registry",
+    "route": "hfr_bulk_api",
+    "recipient": "registered_api_user",
+    "channel": "api",
+    "anchor_desc": "the filing's acceptance time recorded by the registry",
+    "route_desc": "the Harbor Filings Registry bulk API for registered users"
+  },
+  "t5_time_given": {
+    "provider": "Northgate Data Service",
+    "route": "nds_portal",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "00:00 America/New_York on the publication date",
+    "route_desc": "the public Northgate Data Service data portal"
+  }
+}

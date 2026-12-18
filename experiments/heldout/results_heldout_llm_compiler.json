@@ -1,0 +1,184 @@
+{
+  "status": "DRAFT labels (held-out)",
+  "stage": "L4",
+  "budget": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "max_calls": 30,
+    "live_calls": 24,
+    "cache_hits": 0
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "resolution": {
+        "strict": {
+          "n": 86,
+          "accuracy": 0.813953488372093,
+          "false_safe_rate": 0.023255813953488372,
+          "fcr": 0.18181818181818182,
+          "route_swap_accuracy": 0.3333333333333333,
+          "same_answer_when_gold_differs": 0.75,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 8,
+          "ci95": {
+            "accuracy": [
+              0.6831683168316832,
+              0.948051948051948
+            ],
+            "false_safe_rate": [
+              0.0,
+              0.05063291139240506
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 40,
+            "c": 6,
+            "p": 3.1028037028590916e-07
+          }
+        },
+        "practical": {
+          "n": 86,
+          "accuracy": 0.8372093023255814,
+          "false_safe_rate": 0.0,
+          "fcr": 0.1,
+          "route_swap_accuracy": 0.3333333333333333,
+          "same_answer_when_gold_differs": 0.5,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 12,
+          "ci95": {
+            "accuracy": [
+              0.7184466019417476,
+              0.9565217391304348
+            ],
+            "false_safe_rate": [
+              0.0,
+              0.0
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 34,
+            "c": 10,
+            "p": 0.00038813090293388086
+          }
+        }
+      },
+      "evidence_quotes_verbatim": 0.9285714285714286,
+      "parse_errors": 0
+    },
+    {
+      "repeat": 1,
+      "resolution": {
+        "strict": {
+          "n": 86,
+          "accuracy": 0.8372093023255814,
+          "false_safe_rate": 0.046511627906976744,
+          "fcr": 0.06060606060606061,
+          "route_swap_accuracy": 0.3333333333333333,
+          "same_answer_when_gold_differs": 0.75,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 8,
+          "ci95": {
+            "accuracy": [
+              0.7070707070707071,
+              0.9701492537313433
+            ],
+            "false_safe_rate": [
+              0.0,
+              0.10126582278481013
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 42,
+            "c": 6,
+            "p": 1.0087482138487758e-07
+          }
+        },
+        "practical": {
+          "n": 86,
+          "accuracy": 0.8837209302325582,
+          "false_safe_rate": 0.0,
+          "fcr": 0.0,
+          "route_swap_accuracy": 0.3333333333333333,
+          "same_answer_when_gold_differs": 0.3333333333333333,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 12,
+          "ci95": {
+            "accuracy": [
+              0.801980198019802,
+              0.9701492537313433
+            ],
+            "false_safe_rate": [
+              0.0,
+              0.0
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 32,
+            "c": 4,
+            "p": 1.941574737429619e-06
+          }
+        }
+      },
+      "evidence_quotes_verbatim": 0.9285714285714286,
+      "parse_errors": 0
+    },
+    {
+      "repeat": 2,
+      "resolution": {
+        "strict": {
+          "n": 86,
+          "accuracy": 0.6046511627906976,
+          "false_safe_rate": 0.1744186046511628,
+          "fcr": 0.45454545454545453,
+          "route_swap_accuracy": 0.0,
+          "same_answer_when_gold_differs": 0.75,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 8,
+          "ci95": {
+            "accuracy": [
+              0.5046728971962616,
+              0.71875
+            ],
+            "false_safe_rate": [
+              0.07407407407407407,
+              0.27058823529411763
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 20,
+            "c": 4,
+            "p": 0.001543879508972168
+          }
+        },
+        "practical": {
+          "n": 86,
+          "accuracy": 0.7906976744186046,
+          "false_safe_rate": 0.046511627906976744,
+          "fcr": 0.4,
+          "route_swap_accuracy": 0.3333333333333333,
+          "same_answer_when_gold_differs": 0.5,
+          "n_swap_pairs": 12,
+          "n_gold_differs": 12,
+          "ci95": {
+            "accuracy": [
+              0.6590909090909091,
+              0.9012345679012346
+            ],
+            "false_safe_rate": [
+              0.011904761904761904,
+              0.08139534883720931
+            ]
+          },
+          "mcnemar_vs_route_agnostic": {
+            "b": 26,
+            "c": 6,
+            "p": 0.0005350527353584766
+          }
+        }
+      },
+      "evidence_quotes_verbatim": 1.0,
+      "parse_errors": 0
+    }
+  ]
+}

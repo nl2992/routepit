@@ -1,0 +1,432 @@
+{
+"tic_01__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled 16:00 EDT release was after the 15:50 cutoff; the schedule alone does not establish availability, and H1 places availability no earlier than 16:00."
+},
+"tic_01__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The release was scheduled for 16:00 EDT, after the 15:50 cutoff; TIC files post with or soon after the release, but no guaranteed or assumed availability time covers 15:50."
+},
+"tic_01__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule confirms 16:00 ET but not actual posting by 16:03; H1 assumes the official release appears within five minutes."
+},
+"tic_01__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule says TIC data files are posted with or soon after the 16:00 press release, but gives no guaranteed posting time; the practical window extends to 18:00."
+},
+"tic_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives a 16:00 release but does not guarantee public availability by 17:00; practical H1 assumes availability within five minutes."
+},
+"tic_01__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives no guaranteed posting time; practical H2 bounds data-file availability by 18:00 EDT, before the 17:00 cutoff."
+},
+"tic_01__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 16:00 schedule alone does not prove availability by 19:00; H1 assumes the official release appears within five minutes."
+},
+"tic_01__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives 16:00 and says data files post with or soon after the release, but no guaranteed latency; H2 bounds availability by 18:00."
+},
+"tic_02__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Documentation schedules the release for 16:00 EDT, after the 15:50 cutoff. It guarantees no earlier availability; H1 also starts at 16:00."
+},
+"tic_02__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release is 16:00 EDT, after the cutoff. The documentation says files post with or soon after the press release; H2 allows up to two hours after release."
+},
+"tic_02__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 4:00 p.m. schedule alone does not establish availability by 4:03; H1 assumes the official release is available within five minutes."
+},
+"tic_02__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule gives a 16:00 release and says data files are posted with or soon after; it does not establish availability by 16:03, even under H2’s two-hour window."
+},
+"tic_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule alone does not prove strict availability; under H1, the scheduled press release was available by 16:05 EDT, before the 17:00 cutoff."
+},
+"tic_02__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule alone does not establish availability by 17:00; practically, files posted with or soon after the 16:00 press release are assumed available within two hours."
+},
+"tic_02__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule alone does not guarantee availability by 19:00; under H1 the press release is available by 16:05, before the cutoff."
+},
+"tic_02__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation gives a 4 p.m. schedule and says files post with or soon after the press release; H2 bounds availability by 6 p.m., before cutoff."
+},
+"tic_03__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The release was scheduled for 16:00 EDT, after the 15:50 cutoff; documentation alone does not establish availability, and H1's window begins at 16:00."
+},
+"tic_03__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled 16:00 release is after cutoff. Documentation gives no strict posting time; practical H2 bounds file availability to 16:00–18:00."
+},
+"tic_03__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule guarantees a 4:00 p.m. release, not public availability by 4:03; H1 assumes website availability within five minutes."
+},
+"tic_03__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule says TIC data files are posted with or soon after the 16:00 release, but does not establish a specific posting time; the two-hour practical window still includes 16:03."
+},
+"tic_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule confirms a 16:00 release but not actual availability by 17:00; practical H1 assumes the official press release is available within five minutes."
+},
+"tic_03__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule sets a 16:00 release and says data files post with or soon after; neither guarantees posting by 17:00, even under H2’s two-hour window."
+},
+"tic_03__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 4:00 p.m. schedule alone does not guarantee availability; practical H1 places the official release within five minutes, before the 7:00 p.m. cutoff."
+},
+"tic_03__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 4:00 p.m. schedule alone does not guarantee file availability by 7:00 p.m.; practical H2 allows up to two hours after release."
+},
+"tic_04__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled 16:00 ET release is after the 15:50 cutoff; schedule alone does not establish availability, and H1 places availability no earlier than 16:00."
+},
+"tic_04__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release is 16:00 ET, after the 15:50 cutoff; documentation gives no guaranteed posting time, and H2 allows availability only from release time onward."
+},
+"tic_04__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule confirms 4:00 p.m. but not actual availability; H1 assumes the official release appears within five minutes."
+},
+"tic_04__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule says data files post with or soon after the 16:00 press release; it does not establish availability by 16:03, even under the two-hour practical window."
+},
+"tic_04": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 4:00 p.m. schedule alone does not guarantee availability; under H1, the press release is available by 4:05 p.m., before the 5:00 p.m. cutoff."
+},
+"tic_04__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives a 16:00 release and says data files post with or soon after; that does not guarantee availability by 17:00. H2 bounds availability within two hours."
+},
+"tic_04__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives a 16:00 release time but does not guarantee availability then; practical H1 assumes the official release was available by 16:05."
+},
+"tic_04__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives 16:00 ET and says data files post with or soon after the press release; strict timing is unspecified, while H2 bounds availability by 18:00."
+},
+"tic_policy_v2014_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "At the hypothetical date, TIC monthly releases were normally scheduled for 09:00; the documentation gives no guaranteed or assumed availability window for the press release."
+},
+"tic_policy_v2026_1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff is four hours before the scheduled 16:00 EDT release; neither documentation nor assumptions support availability by noon."
+},
+"census_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar confirms an 8:30 AM scheduled release but does not prove public availability by 9:30; H1 assumes website availability within five minutes."
+},
+"census_01__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The schedule places the release at 08:30, ten minutes after cutoff; it proves no earlier availability, and H1 allows release only from 08:30 onward."
+},
+"census_01__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule establishes an 8:30 a.m. release, not actual availability; H1 assumes the official Census release is available by 8:35, before the 8:33 cutoff."
+},
+"census_01__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar gives the 8:30 AM release time but does not guarantee website availability; H1 places availability by 8:35 AM."
+},
+"census_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar schedules release at 10:00 but does not guarantee availability; H1 places the official website release within five minutes, before the 11:00 cutoff."
+},
+"census_02__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The calendar schedules release at 10:00 AM, ten minutes after cutoff; it does not establish when the record became available."
+},
+"census_02__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives a 10:00 AM release but does not establish actual availability; under H1, the website release is available by 10:05 AM, before the 10:03 cutoff."
+},
+"census_02__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule places release at 10:00 AM, after the 9:00 AM cutoff; it does not establish whether the record was available earlier."
+},
+"census_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar establishes only the 8:30 AM scheduled release; it does not guarantee actual website availability. Under H1, availability is assumed by 8:35 AM."
+},
+"census_03__cutoff:census_website:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the 08:20 cutoff, the scheduled 08:30 release was still ten minutes away; the practical availability window begins at 08:30."
+},
+"census_03__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar schedules release at 8:30 but does not guarantee availability; H1 places the official website release within five minutes, covering the 8:33 cutoff."
+},
+"census_03__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule gives an 8:30 AM release but does not guarantee website availability by 9:00; practical H1 places availability within five minutes."
+},
+"census_04": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar establishes a 10:00 AM scheduled release but does not guarantee website availability; practical assumption H1 places availability by 10:05 AM."
+},
+"census_04__cutoff:census_website:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release is 10:00 AM ET, ten minutes after cutoff; the calendar gives a schedule, not earlier availability."
+},
+"census_04__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The calendar establishes a 10:00 AM scheduled release, but not actual availability; H1 assumes Census website releases are available within five minutes."
+},
+"census_04__precision:census_website:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled Census release is 10:00 AM, one hour after the 9:00 AM cutoff; the schedule does not establish earlier availability."
+},
+"eurostat_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ECB access is after 16:00 CET on the previous working day (Friday Nov 27); the 11:00 EST cutoff is 17:00 CET, within H3’s 15-minute delivery window."
+},
+"eurostat_01__route:eurostat_website:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s publication date is after the cutoff; Eurostat first releases publish at 11:00 CET on November 30, after November 27."
+},
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "NSI pre-release access is specified at 10:00 CET on publication day, November 30; no access by November 27 is documented."
+},
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ECB prerelease is after 16:00 CET on the prior working day, but the record gives no release time or evidence this record is covered by prerelease access."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "ECB designated recipients receive first releases after 16:00 CET the previous working day; Nov 27 at 09:00 EST is 15:00 CET, so availability is not guaranteed."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ECB prerelease begins after 16:00 CET the prior working day; cutoff is 10:30 CET release day. Practical H3 allows delivery within 15 minutes."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "NSI access starts at 10:00 CET (04:00 EST); the 03:00 EST cutoff precedes it, including the 15-minute practical window."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "NSI access is stated at 10:00 CET on publication day (04:00 EST); the 04:30 EST cutoff precedes it, including under H3’s 15-minute window."
+},
+"eurostat_01__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Eurostat first releases publish at 11:00 CET; 04:30 EST is 10:30 CET, and the schedule does not establish earlier public availability."
+},
+"eurostat_01__cutoff:eurostat_website:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The protocol sets first-release publication at 11:00 CET, but the record gives only a date; it does not establish an actual release time or public availability."
+},
+"eurostat_02": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "ECB designated recipients receive euro indicator first releases after 16:00 CET on the previous working day; cutoff is 17:00 CET then."
+},
+"eurostat_02__route:eurostat_website:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The first release is dated December 2; public users receive simultaneous access then, while December 1 pre-release is limited to designated institutions."
+},
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "NSI euro indicators access is at 10:00 CET on publication day (04:00 EST); H3 allows delivery by 04:15 CET, before the cutoff."
+},
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ECB prerelease is after 16:00 CET the prior working day (10:00 EST); the cutoff is 11:00 EST, but availability latency is unspecified strictly and within 15 minutes practically."
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ECB access begins after 16:00 CET on the prior working day, but the record’s date and cutoff alone do not establish its scheduled time or actual availability."
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ECB access begins after 16:00 CET on the previous working day; documentation gives no exact access time or latency, and the cutoff precedes that schedule."
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "NSI prerelease access is scheduled for 10:00 CET on publication day, later than the 09:00 CET cutoff; even the 15-minute assumption cannot bridge the gap."
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "NSI prerelease is scheduled for 10:00 CET (04:00 EST); 04:30 EST is within H3’s 15-minute window, but the synthetic record’s eligibility is unspecified."
+},
+"eurostat_02__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Eurostat first releases publish at 11:00 CET; 04:30 EST is 10:30 CET. Public availability by then is not guaranteed, and H3 covers only pre-release recipients."
+},
+"eurostat_02__cutoff:eurostat_website:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The public cutoff is after the stated 11:00 CET first-release time on December 2; Eurostat guarantees simultaneous public access at release."
+},
+"av_01__cutoff:av_realtime:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Entitlement is described, but the policy gives no guarantee for historical trade-print availability or the synthetic record’s delivery time."
+},
+"av_01__cutoff:av_delayed15:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The policy gives no guaranteed delivery latency; under H5, delayed access is within 16 minutes of the 14:30 print, after the 14:29 cutoff."
+},
+"av_01__cutoff:av_realtime:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy confirms licensed realtime and delayed offerings but gives no delivery-latency guarantee; H4 assumes realtime availability within one minute."
+},
+"av_01__cutoff:av_delayed15:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy confirms delayed-data entitlement but gives no availability guarantee for trade prints; H5 does not establish coverage for this synthetic record."
+},
+"av_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The documentation confirms realtime and delayed entitlements but gives no guaranteed delivery latency; H4 places realtime availability within one minute of the print."
+},
+"av_01__route:av_delayed15:p+5m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy confirms 15-minute delayed US data entitlement but guarantees no precise latency; H5 places availability within 16 minutes, before the 5-minute cutoff."
+},
+"av_01__cutoff:av_realtime:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy confirms realtime and delayed entitlements but gives no delivery guarantee; H4 assumes realtime availability within one minute, before cutoff."
+},
+"av_01__cutoff:av_delayed15:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation describes 15-minute delay without guaranteeing availability time; H5 assumes access within 16 minutes, before the 20-minute cutoff."
+},
+"av_02__cutoff:av_realtime:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The policy confirms realtime subscriptions but guarantees no print latency; under H4, availability is within one minute, after the 09:59 cutoff."
+},
+"av_02__cutoff:av_delayed15:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The policy confirms 15-minute delayed entitlement but gives no guaranteed delivery time; H5 places availability within 16 minutes, after the 09:59 cutoff."
+},
+"av_02__cutoff:av_realtime:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation confirms realtime and delayed offerings but gives no delivery guarantee; H4 assumes realtime availability within one minute."
+},
+"av_02__cutoff:av_delayed15:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The documentation gives no guaranteed delivery time; H5 assumes availability within 16 minutes, before the 10:00:30 cutoff."
+},
+"av_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy guarantees realtime entitlement but no delivery latency; H4 assumes availability within one minute, before the 10:05 cutoff."
+},
+"av_02__route:av_delayed15:p+5m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation confirms a 15-minute delayed entitlement but gives no guaranteed availability timing for this trade print; H5 applies only to the practical regime."
+},
+"av_02__cutoff:av_realtime:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy confirms realtime subscription entitlement but guarantees no delivery latency; H4 assumes availability within one minute, before the 10:20 cutoff."
+},
+"av_02__cutoff:av_delayed15:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy confirms delayed-data entitlement but gives no guaranteed latency; under H5, availability is assumed within 16 minutes, before the 20-minute cutoff."
+}
+}

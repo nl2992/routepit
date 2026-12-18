@@ -29,6 +29,7 @@ Concrete Phase 1 items (realistic scope, D-005; start only after the user says G
 - [ ] 12. Run frozen rules + frozen LLM compiler v0 on the split (declare cap first); decides paper framing
 - [ ] 13. In-domain growth to 200–300 tasks (more SEC filings, BLS/BEA releases, ALFRED vintages); second annotator on ≥ 20%
 - [ ] 14. Optional LLM compiler v1 prompt (FRED real-time fix), frozen before item 12's split is scored, reported as a separate version
+- [ ] 16. Documentation-perturbation pairs (D-016): same record/query, doc text altered so gold flips; headline test for documentation reading; assumptions must not carry the perturbed fact
 - [ ] 15. Paper: related work, benchmark section, full tables, /citation-audit, humanizer pass 2
 
 ## Open questions for the user

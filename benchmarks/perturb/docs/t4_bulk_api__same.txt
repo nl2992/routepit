@@ -1,0 +1,1 @@
+Bulk API. Registered users can download filings through the bulk API. The website shows each accepted filing within 10 minutes of acceptance, and the bulk API is updated at the same time as the website, so a filing is available through the API within 10 minutes of acceptance as well.

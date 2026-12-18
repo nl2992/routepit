@@ -1,0 +1,185 @@
+{
+ "tic_press_release": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 0,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "All data releases occur at 4 p.m. Washington, D.C. time*"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "tic_data_files": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Data files are posted with or soon after the 4 p.m. Washington, D.C. release.",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "census_website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The calendar lists scheduled release times but does not say when records become obtainable on the public website route.",
+   "evidence_quote": "Indicator Release Date Time Period Covered"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 660,
+   "upper_offset_minutes": 660,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "publish Eurostat first data releases at 11 am CET."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_prerelease_ecb": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -480,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "must, ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "they should not disclose the statistics, or any part of a publication containing those statistics"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "eurostat_prerelease_nsi": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 600,
+   "upper_offset_minutes": 600,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "at 10 am CET on the day of publication"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "av_realtime": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation describes realtime data entitlement upon subscription but gives no timing for when trade prints become obtainable relative to the trade event.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "av_delayed15": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation identifies a 15-minute-delayed data entitlement but does not say when a trade print first becomes obtainable on this subscriber route.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [
+     "trading_decision",
+     "publication"
+    ],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ }
+}

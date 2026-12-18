@@ -1,0 +1,2 @@
+llm_qa_docs {'strict': {'accuracy': 0.767, 'false_safe_rate': 0.023, 'fcr': 0.091, 'route_swap_accuracy': 0.417, 'same_answer_when_gold_differs': 0.5}, 'practical': {'accuracy': 0.605, 'false_safe_rate': 0.209, 'fcr': 0.65, 'route_swap_accuracy': 0.25, 'same_answer_when_gold_differs': 0.5}}
+{"model": "gpt-6-luna", "effort": "low", "max_calls": 90, "live_calls": 86, "cache_hits": 0}

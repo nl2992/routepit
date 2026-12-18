@@ -1,0 +1,183 @@
+{
+ "tic_press_release": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Data are posted with or soon after the press release.",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "tic_data_files": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Data files are posted with or soon after the scheduled 4 p.m. release.",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "census_website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The calendar lists scheduled release dates and times but does not state when the record becomes obtainable on the public website route.",
+   "evidence_quote": "Indicator Release Date Time Period Covered"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_website": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation says public users have simultaneous access but does not specify when the public website release becomes obtainable relative to the publication-time anchor.",
+   "evidence_quote": "All users have equal, simultaneous access to statistical releases"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "eurostat_prerelease_ecb": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -480,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "For the European Central Bank (ECB), pre-release access to statistical data and news releases is provided to a limited number of designated recipients... It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   }
+  ],
+  "quotes_verbatim": [
+   false,
+   true,
+   true
+  ]
+ },
+ "eurostat_prerelease_nsi": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 600,
+   "upper_offset_minutes": 600,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Pre-release access to Eurostat’s euro indicators is also given to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "must, ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "av_realtime": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation says the route provides realtime data, but gives no timing relative to the trade print for when a record becomes obtainable.",
+   "evidence_quote": "Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data."
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "av_delayed15": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "15-minute delayed US market data"
+  },
+  "policies": [
+   {
+    "rule": "licence_restricted",
+    "recipient_classes": [
+     "subscriber"
+    ],
+    "purposes": [
+     "research_backtest",
+     "trading_decision",
+     "publication",
+     "internal_review"
+    ],
+    "effective_until": "none",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ }
+}

@@ -79,3 +79,23 @@ Systems: scalar, route-agnostic, frozen rule lexicon v0 (patterns unchanged; onl
 | L5 | Direct LLM QA with docs, 86 items | 90 |
 | **Total** | | **120** |
 Same backend, model and effort as D-011 (gpt-6-luna, low).
+
+## D-016 (2026-12-18) Null-contract control: most of the contract systems' score is scaffolding, not documentation reading
+`experiments/analysis/null_contract.py`. The null contract keeps the record's anchor clock (SEC acceptance, scheduled release, print time; record metadata, not documentation; FRED's day interval is cleared because it comes from documentation; the local_store receipt log is kept) and says nothing else: route availability "unknown", no policies. It is resolved with the same route-keyed assumptions.
+- Pilot: null scores 0.90 practical / 0.84 strict, false-safe 0, route-swap accuracy 0.93. The LLM compiler (0.84–0.90) does not beat it. Always-UNRESOLVED scores 0.73 strict, so direct QA's 0.73 strict is no better than a constant.
+- Documentation-dependent subset (items the null contract gets wrong; defined independently of every evaluated system): pilot practical n = 19 (14 FRED, 5 BEA), strict n = 29; held-out practical n = 10 (6 Eurostat, 4 Alpha Vantage), strict n = 16. On the pilot practical subset: route-agnostic 1.00, rules 1.00 (in-sample), LLM compiler 0.26 in all three runs, direct QA with docs 0.74, closed-book 0.47. On held-out the frozen rules score 0.00 on this subset.
+Consequences:
+1. **Withdrawn**: the D-012 claim "compile-then-resolve beats answering directly" as evidence of documentation reading, and GO report claim 2 as worded. What the data supports is narrower: *a deterministic resolver applying stated bounds beats an LLM applying the same bounds in context* (the model reads an upper bound such as A1 as proof the record is out). The route-conditioning claim (claim 1) and the D-005 GO criteria are unaffected.
+2. Every results table now carries the null-contract and always-UNRESOLVED rows, and documentation-dependent subset accuracy next to overall accuracy. Subset numbers are small-n and indicative.
+3. The TIC 2014/2026 policy pair is solved by `scheduled_release_et` in the record, so it does not test reading the policy change; noted as such.
+4. **Fix (within D-009's approved plan, "paraphrased and conflicting doc variants")**: documentation-perturbation pairs: same record and query, documentation text altered (lag, release time, pre-release window, embargo scope) so that the gold label flips. Anchor + assumptions cannot solve these. They become the headline test for any claim that a system reads documentation (tracker item 16).
+
+## D-017 (2026-12-18) Documentation-perturbation set built; DECLARATION for its LLM runs
+`scripts/build_perturb.py` → `benchmarks/perturb/` (cases.jsonl, pairs.jsonl, docs/*.txt, templates.json): 120 items, 16 short documents for 4 fictional providers, 5 templates (release time; guaranteed vs typical lag and lag size; lock-up window and embargo scope; bulk-API refresh cadence; stated time vs date only), 2 records each. 54 perturbation pairs (24 flip gold) and 30 paraphrase pairs (0 flip). One regime, `doc`: only what the variant text states; the record carries only the anchor; no assumptions. Labels from hand contracts generated with the text from the same parameters, via the shared resolver. DRAFT until a human checks them. Fictional providers keep closed-book knowledge and the pilot's route-keyed assumptions out of play.
+
+| Stage | What | Hard cap |
+|---|---|---|
+| L6 | LLM compiler v0 (frozen prompt), 16 documents × 2 repeats | 40 |
+| L7 | Direct LLM QA with the document (frozen prompt; assumption list "none"), 120 items | 125 |
+| **Total** | | **165** |
+Non-LLM systems: null contract (anchor only), frozen rule lexicon v0 (generic plumbing as in D-015). Primary metrics: accuracy, false-safe, and on pairs: flip accuracy (both items right on perturbation pairs whose gold differs), sensitivity (prediction changes when gold changes), paraphrase invariance (same prediction on paraphrase pairs).

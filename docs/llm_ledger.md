@@ -7,5 +7,7 @@
 | 2026-12-18 | L2 direct QA + docs | gpt-6-luna / low | 190 | 181 | 2-item check + 179 in full run; 0 invalid, 0 infra errors |
 | 2026-12-18 | L3 closed-book QA | gpt-6-luna / low | 190 | 181 | 0 invalid, 0 infra errors |
 | **Total (D-011)** | | | **412** | **390** | no cap hit; no usage-limit event |
-| 2026-12-18 | L4 held-out LLM compiler | gpt-6-luna / low | 30 | (pending) | D-015 |
-| 2026-12-18 | L5 held-out direct QA + docs | gpt-6-luna / low | 90 | (pending) | D-015 |
+| 2026-12-18 | L4 held-out LLM compiler | gpt-6-luna / low | 30 | 24 | 8 routes x 3; D-015 |
+| 2026-12-18 | L5 held-out direct QA + docs | gpt-6-luna / low | 90 | 86 | 0 invalid; D-015 |
+| 2026-12-18 | L6 perturbation LLM compiler | gpt-6-luna / low | 40 | (pending) | D-017 |
+| 2026-12-18 | L7 perturbation direct QA + docs | gpt-6-luna / low | 125 | (pending) | D-017 |

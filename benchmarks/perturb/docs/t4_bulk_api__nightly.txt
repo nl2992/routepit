@@ -1,0 +1,1 @@
+Bulk API. Registered users can download filings through the bulk API. The website shows each accepted filing within 10 minutes of acceptance. The bulk API is refreshed once a night: the refresh runs between 02:00 and 04:00 Eastern Time, and a filing becomes available through the API in the first refresh after its acceptance.

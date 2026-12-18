@@ -131,3 +131,6 @@ Tracker 13 asked for 200–300 tasks (D-005). The benchmark now has 497 items in
 
 ## D-023 (2026-12-18) STOP-C: held-out and perturbation labels verified by the user
 The user reported the held-out (86), perturb (120) and perturb2 (110) labels checked. The files were unchanged, so there were no corrections; `label_status` is now VERIFIED and every reported number stands. As with D-013, this is the user's attestation, not item-level annotation. With this, all 497 items have been checked by one annotator. The second-annotator ≥ 20% subset (D-005) is still outstanding; it is the only remaining input needed for the paper's agreement statistic.
+
+## D-024 (2026-12-18) Second-annotator agreement deferred
+User: "Skip agreement for now." The paper's agreement placeholder is replaced by a plain statement that all labels were checked by one annotator, repeated in Limitations. The blind sheet (benchmarks/second_annotator/) and scorer stay in the repo; if a second annotator is found before submission, rerun scripts/score_agreement.py and restore the statistic.

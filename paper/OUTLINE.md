@@ -1,6 +1,6 @@
 # Paper outline and open items (skeleton v0, 2026-12-18)
 
-Draft: `paper/main.tex` (compiles to 4 pages with `latexmk -pdf main.tex`). Prose written plainly; a humanizer pass is still due before any external review.
+Draft: `paper/main.tex` (compiles to 4 pages with `latexmk -pdf main.tex`). Humanizer pass 1 done (paper/HUMANIZER_LOG.md); repeat after results are added.
 
 ## Story
 1. Concrete failure: one filing, one acceptance stamp, five routes with different availability (SEC FAQ / API docs / PDS page).

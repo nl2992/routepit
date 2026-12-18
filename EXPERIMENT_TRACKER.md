@@ -14,7 +14,7 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 9. (2026-12-17; oracle resolver reproduces all 181 drafted labels) Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
 - [~] 7. (non-LLM part done 2026-12-17: scalar, filingDate scalar, route-agnostic — docs/results_pilot_draft.md) Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
 - [x] 8a. (2026-12-18; in-sample 0.97 practical acc; lexicon frozen — D-009) Rule-based compiler (documentation text -> contract, no LLM; E1 'rule-based parser' baseline)
-- [x] 8b. (2026-12-18; paper/main.tex 4pp skeleton, verified bib; humanizer + Figure 1 pending) Paper skeleton: outline, related work from VERIFIED dossier entries only, method + benchmark sections (humanizer pass)
+- [x] 8b. (2026-12-18; paper/main.tex 4pp skeleton, verified bib; Figure 1 and humanizer pass 1 done) Paper skeleton: outline, related work from VERIFIED dossier entries only, method + benchmark sections (humanizer pass)
 - [x] 8c. (2026-12-18; paper/figures/fig1_routes.pdf, answers computed by the resolver) Figure 1 (one filing, five routes, five availability intervals) in figures4papers style
 - [x] 8d. (2026-12-18; 13 pages, guard test — D-010) Held-out documentation set for D-009: snapshot release/dissemination docs from new providers (Census, Treasury, ECB, Eurostat, one vendor API); store only, never use for rules
 - [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration

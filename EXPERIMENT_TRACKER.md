@@ -11,8 +11,10 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [x] 4. (2026-12-17) Source registry — `docs/source_registry.md` + `data/source_registry.yaml` (route, view mode, recipient classes, evidence docs, policy versions)
 - [x] 5. (2026-12-17; 30 bases, USGS deferred to E6 — D-008) Draft the first 30 pilot cases (10 SEC, 10 BLS/BEA, 10 FRED/ALFRED/USGS) — status DRAFT
 - [x] 6. (2026-12-17; 181 items, two label regimes — D-007) Paired counterfactuals (route, recipient, cutoff, data version, policy version, precision) — label synthetic
-- [ ] 9. Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
-- [ ] 7. Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
+- [x] 9. (2026-12-17; oracle resolver reproduces all 181 drafted labels) Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
+- [~] 7. (non-LLM part done 2026-12-17: scalar, filingDate scalar, route-agnostic — docs/results_pilot_draft.md) Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
+- [ ] 8a. Rule-based compiler (documentation text -> contract, no LLM; E1 'rule-based parser' baseline)
+- [ ] 8b. Paper skeleton: outline, related work from VERIFIED dossier entries only, method + benchmark sections (humanizer pass)
 - [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
 - [ ] **STOP-A. Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action
 - [ ] 10. Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria

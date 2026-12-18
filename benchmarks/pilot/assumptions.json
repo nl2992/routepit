@@ -3,6 +3,6 @@
   "A2": "SEC submissions/XBRL API availability <= acceptance + 24h (SEC: typical <1 s / <1 min, may be longer)",
   "A3": "SEC submissions.zip bulk file: not before next 02:00 ET after acceptance, available by next 06:00 ET (SEC: republished nightly ~03:00 ET)",
   "A4": "BLS/BEA public website availability <= scheduled release + 5 min",
-  "A5": "FRED/ALFRED vintage dated D available by end of D (ET); not before D 00:00 ET",
+  "A5": "(restates documentation) FRED/ALFRED vintage dated D became known during D (ET)",
   "A6": "BLS public API availability <= scheduled release + 24h (timing undocumented)"
 }

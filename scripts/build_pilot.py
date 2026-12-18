@@ -25,7 +25,7 @@ ASSUMPTIONS = {
     "A2": "SEC submissions/XBRL API availability <= acceptance + 24h (SEC: typical <1 s / <1 min, may be longer)",
     "A3": "SEC submissions.zip bulk file: not before next 02:00 ET after acceptance, available by next 06:00 ET (SEC: republished nightly ~03:00 ET)",
     "A4": "BLS/BEA public website availability <= scheduled release + 5 min",
-    "A5": "FRED/ALFRED vintage dated D available by end of D (ET); not before D 00:00 ET",
+    "A5": "(restates documentation) FRED/ALFRED vintage dated D became known during D (ET)",
     "A6": "BLS public API availability <= scheduled release + 24h (timing undocumented)",
 }
 
@@ -193,8 +193,10 @@ def vintage_window(release_day: str):
     d = datetime.fromisoformat(release_day).date()
     start = datetime.combine(d, time(0), ET).astimezone(UTC)
     end = datetime.combine(d + timedelta(days=1), time(0), ET).astimezone(UTC)
-    return {"strict": Window(start, INF, "vintage date only (day precision)", ["fred_realtime_period"]),
-            "practical": Window(start, end, "A5", ["fred_realtime_period"])}
+    # realtime_start = the date the value became known (fred_realtime_period): documented to day precision,
+    # so availability lies within that ET day in both regimes (A5 only restates this).
+    w = Window(start, end, "vintage date = day the value became known (day precision)", ["fred_realtime_period"])
+    return {"strict": w, "practical": w}
 
 
 # ------------------------------------------------------------------ build ------------------------------------------------------------------
@@ -219,7 +221,7 @@ def build():
     for k, rec in enumerate(sec_records()):
         base_id = f"sec_{k + 1:02d}_{rec['ticker'].lower()}"
         record = {"source": "SEC_EDGAR", "dataset": "filings", "record_id": rec["accession"], "version": "amendment" if "/A" in rec["form"] else "original",
-                  "form": rec["form"], "acceptance_utc": rec["acceptance"].isoformat(), "filing_date": rec["filing_date"], "report_date": rec["report_date"],
+                  "form": rec["form"], "local_receipt_utc": rec["local_receipt"].isoformat(), "acceptance_utc": rec["acceptance"].isoformat(), "filing_date": rec["filing_date"], "report_date": rec["report_date"],
                   "observation_sha256": rec["obs_sha"]}
         cuts = sec_cutoffs(rec)
         for route, recip in SEC_ROUTES.items():
@@ -268,7 +270,7 @@ def build():
         val1, sha1 = alfred_value(series, v1, obs)
         val2, sha2 = alfred_value(series, v2, obs) if v2 else (None, None)
         record = {"source": "FRED_ALFRED", "dataset": series, "record_id": f"{series}@{obs}", "first_vintage": v1, "first_value": val1,
-                  "revised_vintage": v2, "revised_value": val2, "observation_sha256": [s for s in (sha1, sha2) if s]}
+                  "revised_vintage": v2, "revised_value": val2, "release_day_et": et(rel_s).astimezone(ET).date().isoformat(), "observation_sha256": [s for s in (sha1, sha2) if s]}
         vw = vintage_window(rel.astimezone(ET).date().isoformat())
         if base_id.endswith("_v") and v2:
             # version question: was the REVISED value usable at a cutoff between first release and revision?

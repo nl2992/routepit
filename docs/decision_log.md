@@ -20,3 +20,6 @@ Pilot (E0) is a directional feasibility check, not a significance test; 30 cases
 - Benchmark size: 200–300 tasks is an acceptable paper target (plan said 400–600); fixtures scale with variants, not a fixed 1,500.
 - Downstream (E7) and USGS (E6) are nice-to-have: keep one of each small; drop before compromising the core E1–E3.
 Supersedes the stricter thresholds in plan §11 and pilot_protocol.md.
+
+## D-006 (2026-12-17) Snapshot store
+Raw documents are content-addressed and committed byte-exact (`.gitattributes`: `-text`). Manifest is append-only; the `bls_release_policy` row points to a deleted file (bls.gov/bls/pss.htm turned out to be a privacy page, not a release policy) and is ignored. The USGS provisional-data statement returns 403 to the generic snapshot client; its text was read via browser fetch only.

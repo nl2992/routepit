@@ -81,7 +81,16 @@ Neither compiles access and use policies into executable contracts.
 \paragraph{Temporal databases and real-time data.}
 Valid time versus transaction time \citep{snodgrass1999developing} and real-time macroeconomic vintages \citep{croushore2001realtime} are long established.
 Our contribution is upstream of both: inferring which clock a documented route provides, and with what certainty.
-\pending{semantic parsing to executable specifications; documentation-grounded IE; abstention / selective prediction}
+\paragraph{Context-dependent and time-sensitive QA.}
+SituatedQA shows that many open-domain questions change answer with when or where they are asked \citep{zhang2021situatedqa}, and TimeQA tests reasoning over facts that change over time \citep{chen2021timeqa}.
+In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another.
+
+\paragraph{From documents to executable specifications.}
+nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
+We sit between the two: the input is operational documentation, as in policy QA, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+
+\paragraph{Abstention.}
+Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
 
 \section{Problem Formulation}
 \label{sec:problem}

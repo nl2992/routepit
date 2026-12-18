@@ -1,0 +1,15 @@
+# Official documentation to snapshot (item 1c). Add new versions by re-running; files are content-addressed.
+- {doc_id: sec_webmaster_faq, family: SEC, url: "https://www.sec.gov/os/webmaster-faq"}
+- {doc_id: sec_pds_system, family: SEC, url: "https://www.sec.gov/search-filings/public-dissemination-service-system-contact"}
+- {doc_id: sec_edgar_apis, family: SEC, url: "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"}
+- {doc_id: sec_accessing_edgar, family: SEC, url: "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data"}
+- {doc_id: bls_release_calendar, family: BLS, url: "https://www.bls.gov/schedule/news_release/"}
+- {doc_id: bls_api_faq, family: BLS, url: "https://www.bls.gov/developers/api_faqs.htm"}
+- {doc_id: bea_embargo_policy, family: BEA, url: "https://www.bea.gov/about/policies-and-information/data-dissemination"}
+- {doc_id: bea_release_schedule, family: BEA, url: "https://www.bea.gov/news/schedule"}
+- {doc_id: fred_realtime_period, family: FRED, url: "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html"}
+- {doc_id: alfred_about, family: FRED, url: "https://alfred.stlouisfed.org/"}
+- {doc_id: fred_api_overview, family: FRED, url: "https://fred.stlouisfed.org/docs/api/fred/"}
+- {doc_id: usgs_provisional_statement, family: USGS, url: "https://waterdata.usgs.gov/provisional-data-statement/"}
+- {doc_id: usgs_water_api_docs, family: USGS, url: "https://api.waterdata.usgs.gov/docs/"}
+- {doc_id: bea_security_release_procedures, family: BEA, url: "https://www.bea.gov/system/files/2025-12/Security-and-Release-Procedures.pdf"}

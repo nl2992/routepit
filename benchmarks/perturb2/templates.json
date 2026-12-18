@@ -1,0 +1,42 @@
+{
+  "p1_clock24": {
+    "provider": "Ridgeway Survey Unit",
+    "route": "rsu_website",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "00:00 America/New_York on the scheduled publication date",
+    "route_desc": "the public Ridgeway Survey Unit website"
+  },
+  "p2_delay": {
+    "provider": "Cobalt Market Data",
+    "route": "cmd_delayed_feed",
+    "recipient": "subscriber",
+    "channel": "feed",
+    "anchor_desc": "the time the trade was executed on the exchange",
+    "route_desc": "Cobalt Market Data's delayed trade feed for subscribers"
+  },
+  "p3_journalists": {
+    "provider": "Millbrook Statistical Agency",
+    "route": "msa_media_embargo",
+    "recipient": "authorised_prerelease",
+    "channel": "other",
+    "anchor_desc": "the official publication time",
+    "route_desc": "Millbrook Statistical Agency embargoed copies for accredited journalists"
+  },
+  "p4_weekly": {
+    "provider": "Westfield Land Registry",
+    "route": "wlr_search",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "the time the record was registered",
+    "route_desc": "the public Westfield Land Registry online search"
+  },
+  "p5_noon": {
+    "provider": "Harrowgate Statistics Board",
+    "route": "hsb_portal",
+    "recipient": "public",
+    "channel": "website",
+    "anchor_desc": "00:00 America/New_York on the publication date",
+    "route_desc": "the public Harrowgate Statistics Board data portal"
+  }
+}

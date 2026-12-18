@@ -109,3 +109,16 @@ Next (realistic): v1 spec + prompt with clock-time windows and anchor-explicit t
 
 ## D-019 (2026-12-18) LLM compiler v1 frozen
 `prompts.COMPILER_V1` + `spec_to_tv_v1`. Changes from v0, all from the v0 error analysis (pilot FRED, perturbation set 1): times may be wall-clock (`{"kind": "clock", "time", "day": anchor_day | next_day | previous_working_day}`) as well as offsets; a date-only publication is a whole-day interval; an exact instant is an interval with lower = upper; embargo `purposes` must list only the uses the text forbids. v0 is unchanged and stays the reported baseline. Because v1 was designed from perturbation set 1 and the pilot, v1 scores there are **development** numbers. The test for v1 is a fresh perturbation set (perturb2) written after this commit.
+
+## D-020 (2026-12-18) Fresh perturbation set (perturb2) built; DECLARATION for v1 and perturb2 runs
+`scripts/build_perturb2.py` → `benchmarks/perturb2/`: 110 items, 17 documents, 5 new templates and fictional providers (24-hour clock time; exact vs typical feed delay; journalist embargo delivered on the previous working day, embargo scope; weekly Friday batch, not expressible in v1; guaranteed noon window vs date only). 24 flip pairs, 32 paraphrase pairs. Written after v1 was frozen (D-019). DRAFT labels.
+
+| Stage | What | Hard cap |
+|---|---|---|
+| L8 | v1 on pilot (dev), 9 routes × 2 | 20 |
+| L9 | v1 on held-out providers, 8 routes × 2 | 20 |
+| L10 | v1 on perturbation set 1 (dev), 16 docs × 2 | 35 |
+| L11 | v0 on perturb2, 17 docs × 2 | 40 |
+| L12 | v1 on perturb2 (test), 17 docs × 2 | 40 |
+| L13 | Direct QA with the document on perturb2, 110 items | 115 |
+| **Total** | | **270** |

@@ -200,9 +200,9 @@ def contract(t, rec, a, vid):
         "policy": pols, "provenance": {"compiled_by": "perturb-hand-v1", "label_status": "draft", "documents": []}})
 
 
-def build():
+def build(templates=None):
     items, docs, pairs = [], {}, []
-    for t in T:
+    for t in (templates or T):
         for vid, (text, *_r) in t["variants"].items():
             docs[f"{t['tid']}__{vid}"] = text
         for ri, a in enumerate(t["records"]):
@@ -231,16 +231,17 @@ def build():
     return items, docs, pairs
 
 
-def main():
-    items, docs, pairs = build()
-    OUT.mkdir(parents=True, exist_ok=True)
+def main(templates=None, out=None):
+    templates, out = templates or T, out or OUT
+    items, docs, pairs = build(templates)
+    (out / "docs").mkdir(parents=True, exist_ok=True)
     for d, text in docs.items():
-        (OUT / "docs" / f"{d}.txt").write_text(text + "\n", encoding="utf-8")
-    (OUT / "cases.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
-    (OUT / "pairs.jsonl").write_text("".join(json.dumps(p) + "\n" for p in pairs), encoding="utf-8")
+        (out / "docs" / f"{d}.txt").write_text(text + "\n", encoding="utf-8")
+    (out / "cases.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
+    (out / "pairs.jsonl").write_text("".join(json.dumps(p) + "\n" for p in pairs), encoding="utf-8")
     meta = {t["tid"]: {"provider": t["provider"], "route": t["route"], "recipient": t["recipient"], "channel": t["channel"],
-                       "anchor_desc": t["anchor_desc"], "route_desc": t["route_desc"]} for t in T}
-    (OUT / "templates.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+                       "anchor_desc": t["anchor_desc"], "route_desc": t["route_desc"]} for t in templates}
+    (out / "templates.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     from collections import Counter
     print(len(items), "items;", len(docs), "documents;", len(pairs), "pairs", Counter(i["labels"]["doc"] for i in items))
     for kind in ("perturb", "paraphrase"):

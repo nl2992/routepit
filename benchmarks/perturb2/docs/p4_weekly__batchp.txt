@@ -1,0 +1,1 @@
+The online search is refreshed once a week: each Friday evening a batch job, starting no earlier than 6 p.m. and finished by 8 p.m. Eastern, loads every registration made before it began. Paper copies with certification are available on request.

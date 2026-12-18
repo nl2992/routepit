@@ -12,3 +12,9 @@
 | 2026-12-18 | L6 perturbation LLM compiler | gpt-6-luna / low | 40 | 32 | 16 docs x 2; D-017 |
 | 2026-12-18 | L7 perturbation direct QA + docs | gpt-6-luna / low | 125 | 120 | 0 invalid; D-017 |
 | **Total to date** | | | **697** | **652** | no cap hit |
+| 2026-12-18 | L8 v1 pilot (dev) | gpt-6-luna / low | 20 | (pending) | D-020 |
+| 2026-12-18 | L9 v1 held-out | gpt-6-luna / low | 20 | (pending) | D-020 |
+| 2026-12-18 | L10 v1 perturb1 (dev) | gpt-6-luna / low | 35 | (pending) | D-020 |
+| 2026-12-18 | L11 v0 perturb2 | gpt-6-luna / low | 40 | (pending) | D-020 |
+| 2026-12-18 | L12 v1 perturb2 (test) | gpt-6-luna / low | 40 | (pending) | D-020 |
+| 2026-12-18 | L13 QA perturb2 | gpt-6-luna / low | 115 | (pending) | D-020 |

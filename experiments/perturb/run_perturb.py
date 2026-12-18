@@ -25,6 +25,7 @@ OUT = ROOT / "experiments/perturb"
 SFX = ""
 ET = ZoneInfo("America/New_York")
 VALID = {"AVAILABLE", "UNAVAILABLE", "UNRESOLVED"}
+EVENT_KEYS = ("acceptance_time", "execution_time", "registration_time")  # the record cannot exist before these
 META = {}
 
 
@@ -34,7 +35,7 @@ def doc(doc_id):
 
 def anchor_of(i):
     r = i["record"]
-    for k in ("acceptance_time", "official_release_time"):
+    for k in ("acceptance_time", "official_release_time", "execution_time", "registration_time", "official_publication_time"):
         if k in r:
             return datetime.fromisoformat(r[k])
     d = date.fromisoformat(r.get("release_date") or r["publication_date"])
@@ -43,7 +44,7 @@ def anchor_of(i):
 
 def contract(i, tv, pols, by):
     m = META[i["template"]]
-    clocks = {"source_publication": {"state": "exact", "value": anchor_of(i).isoformat(), "precision": "second"}} if "acceptance_time" in i["record"] else {}
+    clocks = {"source_publication": {"state": "exact", "value": anchor_of(i).isoformat(), "precision": "second"}} if any(k in i["record"] for k in EVENT_KEYS) else {}
     return TemporalContract.model_validate({
         "record": {"source": m["provider"], "dataset": i["template"], "record_id": i["record"]["record_id"], "version": "first_release"},
         "clocks": clocks, "access": [{"route": {"provider": m["provider"], "channel": m["channel"], "endpoint": m["route"]},
@@ -177,7 +178,7 @@ def main():
             (OUT / f"specs_perturb{SFX}_llm_compiler_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
             (OUT / f"preds_perturb{SFX}_llm_compiler_r{rep}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
             show(f"llm_compiler r{rep}", r)
-        (OUT / f"results_perturb{SFX}_llm_compiler.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L6", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_llm_compiler.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "compiler", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
     else:
         ablock = prompts.ASSUMPTION_BLOCK.format(assumptions="  (none for this question set)")
 
@@ -197,7 +198,7 @@ def main():
         r = score(items, pairs, p)
         (OUT / f"raw_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
         (OUT / f"preds_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
-        (OUT / f"results_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "L7", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "qa", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
         show("llm_qa_docs", r)
     print(json.dumps(cx.summary()))
 

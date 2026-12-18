@@ -15,7 +15,7 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [~] 7. (non-LLM part done 2026-12-17: scalar, filingDate scalar, route-agnostic — docs/results_pilot_draft.md) Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
 - [x] 8a. (2026-12-18; in-sample 0.97 practical acc; lexicon frozen — D-009) Rule-based compiler (documentation text -> contract, no LLM; E1 'rule-based parser' baseline)
 - [x] 8b. (2026-12-18; paper/main.tex 4pp skeleton, verified bib; humanizer + Figure 1 pending) Paper skeleton: outline, related work from VERIFIED dossier entries only, method + benchmark sections (humanizer pass)
-- [ ] 8c. Figure 1 (one filing, five routes, five availability intervals) in figures4papers style
+- [x] 8c. (2026-12-18; paper/figures/fig1_routes.pdf, answers computed by the resolver) Figure 1 (one filing, five routes, five availability intervals) in figures4papers style
 - [ ] 8d. Held-out documentation set for D-009: snapshot release/dissemination docs from new providers (Census, Treasury, ECB, Eurostat, one vendor API); store only, never use for rules
 - [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
 - [ ] **STOP-A. Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action

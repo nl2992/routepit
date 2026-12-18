@@ -30,6 +30,13 @@ We define route-conditioned temporal contracts with explicit uncertainty and thr
 \pending{headline results: route-blind vs route-aware vs compiled contracts; false-safe rate; transfer to unseen documentation}
 \end{abstract}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_routes.pdf}
+\caption{One SEC filing (an Apple 10-K accepted at 08:05:15 ET) reaches users through five routes with five different availability windows, each read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. At a cutoff 30 seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits the filing on every route, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. Answers are produced by the resolver code over the reference contract (practical regime). Time axis not to scale.}
+\label{fig:routes}
+\end{figure*}
+
 \section{Introduction}
 
 A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
@@ -40,7 +47,7 @@ The SEC's own documentation describes a looser relationship.
 Filings are often on sec.gov within one to three minutes of acceptance, the SEC does not guarantee or predict the lag, and no timestamp records when a filing first appears on the website \citep{sec2026faq}.
 The data API is updated in real time with a typical delay under a second, while the bulk archive of the same data is republished nightly at about 3:00 a.m.\ ET \citep{sec2026apis}.
 Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
-One filing therefore has several availability times, one per route, and most of them are known only as bounds.
+One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
 
 Macroeconomic data show the same structure with a different twist.
 BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
@@ -99,7 +106,7 @@ A contract holds the record identity, a set of clocks (reference period, observa
 Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
 Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API.
 The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
-\pending{Figure 1: one SEC filing, five routes, five availability intervals}
+Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
 
 \section{The RoutePIT Benchmark}
 \label{sec:benchmark}

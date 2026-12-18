@@ -12,7 +12,6 @@ Draft: `paper/main.tex` (compiles to 4 pages with `latexmk -pdf main.tex`). Pros
 ## \pending items in main.tex
 - Abstract headline results.
 - Related work: semantic parsing to executable specs, documentation-grounded IE, abstention. Only VERIFIED or audited citations.
-- Figure 1 (figures4papers style via ../shared/figstyle.py; look at the Misc schematics first).
 - Full benchmark size/splits; annotation agreement.
 - Results tables from `experiments/baselines/*.json`.
 

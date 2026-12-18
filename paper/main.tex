@@ -156,20 +156,23 @@ Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
 Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
 LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
 Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
+\midrule
+Null contract (control) & 0.90 & 0.00 & 0.00 \\
 Reference contracts & 1.00 & 0.00 & 0.00 \\
 \bottomrule
 \end{tabular}
-\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90).}
+\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90). Null contract: the record's anchor clock and the route's named assumptions, with no content from the documentation.}
 \label{tab:pilot}
 \end{table}
 
 Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
-Compiling the documentation first and then resolving it works far better than asking the question directly. With the same model and the same documents, accuracy rises from 0.51 to 0.88 and the false-safe rate falls from 0.27 to zero.
-Answering directly, the model often treats a stated upper bound as proof that the record is already out.
-Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items; they then answer 90\% of gold-differing pairs identically.
-The LLM compiler's main error is on ALFRED, where it reads the real-time period as giving no usable timing.
-The frozen rules still beat it, but they were written from these documents.
-\pending{full benchmark on verified labels; documentation-disjoint split, where the rules-versus-LLM comparison is meaningful}
+A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score reflects the resolver and the assumptions, not its reading of the documentation.
+What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
+Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
+Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
+\subsection{Documentation perturbations}
+\label{sec:perturb}
+\pending{perturbation-pair results (experiments/perturb); held-out providers (experiments/heldout); full benchmark on verified labels}
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.

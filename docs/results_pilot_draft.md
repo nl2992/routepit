@@ -50,3 +50,15 @@ Reading:
 - The LLM compiler's largest error is FRED: it reads the real-time period as "no usable timing" instead of a day interval. Prompts are frozen (D-011), so this stays as a reported error.
 - The rules (0.97, in-sample) still beat the LLM compiler here. That comparison is only meaningful on unseen documentation (D-009, after GO).
 - Not LLM: anchor choice, per-record instantiation, the local_store route and the route descriptions are hand-coded in the LLM compiler.
+
+## Correction: null-contract control (D-016, 2026-12-18)
+`experiments/analysis/results_null_contract.json`. Read the tables above with these two rows next to them:
+
+| Control | Regime | Acc | False-safe | RouteSwapAcc |
+|---|---|---|---|---|
+| Null contract (anchor clock + route-keyed assumptions, no documentation content) | practical | 0.90 | 0.00 | 0.93 |
+| Null contract | strict | 0.84 | 0.00 | 0.93 |
+| Always UNRESOLVED | practical | 0.34 | 0.00 | 0.00 |
+| Always UNRESOLVED | strict | 0.73 | 0.00 | 0.76 |
+
+The LLM compiler (0.84–0.90) does not beat the null contract, so the "compile-then-resolve" reading above is withdrawn as evidence of documentation reading. On the 19 practical items the null contract gets wrong (14 FRED, 5 BEA), accuracy is: route-agnostic 1.00, rules 1.00 (in-sample), LLM compiler 0.26 (all repeats), direct QA with docs 0.74, closed-book 0.47. Direct QA's 0.73 strict equals the always-UNRESOLVED constant. What survives: route conditioning matters (claim 1), and an LLM applying stated bounds in context makes many false-safe errors that a resolver does not.

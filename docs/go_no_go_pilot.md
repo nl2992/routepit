@@ -14,7 +14,7 @@
 
 ## What the pilot supports
 1. **Route matters.** Changing only the route, recipient or purpose changes the correct answer in 64% of pairs (practical). Route-blind systems answer every such pair the same way.
-2. **Compile-then-resolve beats direct LLM answers.** Same model, same documents: 0.88 vs 0.51 practical accuracy; false-safe 0.00 vs 0.27. Without documents: 0.51, false-safe 0.38.
+2. ~~Compile-then-resolve beats direct LLM answers~~ **(reworded after D-016).** A contract that reads no documentation at all (anchor clock + the route-keyed assumptions) scores 0.90 practical, as high as the LLM compiler. What the pilot does support: a deterministic resolver applying stated bounds beats an LLM applying the same bounds in context (direct QA 0.51, false-safe 0.27; it reads an upper bound as proof the record is out). Whether a system *reads documentation* is tested by the documentation-perturbation set (D-017), not by the pilot. GO still stands: claim 1 and the D-005 criteria are unaffected.
 
 ## What it does not support yet
 - **An LLM compiler beating fixed rules.** The rules score 0.97, but they were written from these same documents (D-009). This is tested only on the held-out documentation (D-010).

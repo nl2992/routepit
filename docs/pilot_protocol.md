@@ -21,9 +21,8 @@ For each base case, single-dimension variants where applicable: route, recipient
 ## Metrics
 RouteSwapAccuracy over pairs; same-answer-when-gold-differs rate; false-safe rate; FCR; per-source breakdown. Cluster bootstrap by base case (95% CI); McNemar for paired system comparisons.
 
-## Pre-registered GO criteria (plan §11)
-- ≥ 20% of route/recipient swaps change the gold answer.
-- RoutePIT beats the route-agnostic baseline with a CI on the paired difference excluding 0.
-- ≥ 30% relative reduction in false-safe decisions vs the scalar heuristic.
-- ≥ 90% of gold labels backed by a defensible evidence span.
-Any miss on the first three → NO-GO report with the evidence; the decision is the user's.
+## GO criteria (revised by decision_log D-005)
+- GO: ≥ 15% of route/recipient swaps change the gold answer, and RoutePIT ≥ route-agnostic baseline overall with fewer false-safe decisions (direction; CIs reported).
+- REVISE (narrow scope, keep going): weaker but non-trivial differences.
+- KILL: swaps change the answer in < 5% of pairs.
+- Labels: agent drafts → one human verifies all → second human on ≥ 20% subset for agreement.

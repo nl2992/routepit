@@ -11,3 +11,12 @@ No standing authorisation for LLM runs on routepit yet (grants for other repos d
 
 ## D-004 (2026-12-17) Novelty verification (item 1b)
 N1–N5, S1–S3 verified against arXiv / sec.gov pages (see NOVELTY_DOSSIER.md). Two corrections to the plan: BuySideFlow tasks are Chinese-language; LAF is a type-and-effect system. N6 (Run EDGAR Run) not yet located; do not cite until found.
+
+## D-005 (2026-12-17) Realistic standards (user: "be realistic and don't set crazy standards")
+Pilot (E0) is a directional feasibility check, not a significance test; 30 cases cannot carry that.
+- **Pilot GO** if: (a) ≥ 15% of route/recipient swaps change the gold answer; (b) RoutePIT is at least as good as the route-agnostic baseline overall and lower on false-safe decisions (direction, with bootstrap CI reported but not required to exclude 0). Anything weaker → "revise" (narrow scope, e.g. SEC + ALFRED only), not kill. Kill only if swaps essentially never change the answer (< 5%).
+- Statistical claims (CIs excluding 0, McNemar, multiple-comparison correction) are required for the **full benchmark** only.
+- **Annotation**: agent drafts labels + evidence spans; the user (or one human) verifies all pilot labels; a second human double-labels a ≥ 20% subset for agreement. Full two-annotator + adjudication only for the paper's test split.
+- Benchmark size: 200–300 tasks is an acceptable paper target (plan said 400–600); fixtures scale with variants, not a fixed 1,500.
+- Downstream (E7) and USGS (E6) are nice-to-have: keep one of each small; drop before compromising the core E1–E3.
+Supersedes the stricter thresholds in plan §11 and pilot_protocol.md.

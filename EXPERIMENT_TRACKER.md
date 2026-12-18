@@ -14,7 +14,7 @@ The `/loop` reads this file each iteration, takes the first unchecked item whose
 - [ ] 9. Deterministic evaluator + three-valued resolver (`src/routepit/resolution/`), tests incl. route-swap and FCR metrics
 - [ ] 7. Baselines: timestamp heuristic, rule-based, route-agnostic contract (non-LLM first); LLM baselines (schema-only, direct, RAG) **need a declaration + user authorisation**
 - [ ] 8. Contract compiler v0 (evidence extraction → typed contract) — LLM stages need a declaration
-- [ ] **STOP-A. Human annotation of the 30 pilot cases** (two annotators + adjudication) — user action
+- [ ] **STOP-A. Human verification of the 30 drafted pilot cases** (one human verifies all, second on ≥20% subset; D-005) — user action
 - [ ] 10. Run the pilot; compute RouteSwapAccuracy, FCR, baseline deltas vs §11 criteria
 - [ ] **STOP-B. GO/NO-GO report to the user** (`docs/go_no_go_pilot.md`) — the loop ends here until GO
 

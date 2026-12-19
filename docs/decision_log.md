@@ -134,3 +134,6 @@ The user reported the held-out (86), perturb (120) and perturb2 (110) labels che
 
 ## D-024 (2026-12-18) Second-annotator agreement deferred
 User: "Skip agreement for now." The paper's agreement placeholder is replaced by a plain statement that all labels were checked by one annotator, repeated in Limitations. The blind sheet (benchmarks/second_annotator/) and scorer stay in the repo; if a second annotator is found before submission, rerun scripts/score_agreement.py and restore the statistic.
+
+## D-025 (2026-12-18) Paper retitled
+User approved the ARIS round-3 suggestion. New title: "When Could This Data Actually Be Used? A Diagnostic Benchmark for Route-Conditioned Point-in-Time Semantics in Data Documentation". The old subtitle ("Compiling ... from Data Documentation") foregrounded the compiler, which the evidence supports only as a controlled proof of concept. docs/research_plan_v1.md keeps the old title as a historical record.

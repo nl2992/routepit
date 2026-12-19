@@ -1,0 +1,12 @@
+# D-026 transfer split: real documentation from providers in no other split, snapshotted after v1 froze (D-019).
+# Never used to write or tune rules or prompts.
+- {doc_id: fr_public_inspection_about, family: FEDREG, url: "https://www.archives.gov/federal-register/public-inspection/about.html"}
+- {doc_id: fr_what_is_public_inspection, family: FEDREG, url: "https://www.federalregister.gov/reader-aids/office-of-the-federal-register-announcements/2015/06/what-is-public-inspection"}
+- {doc_id: fr_public_inspection_index, family: FEDREG, url: "https://www.archives.gov/federal-register/public-inspection"}
+- {doc_id: eia_wpsr_schedule, family: EIA, url: "https://www.eia.gov/petroleum/supply/weekly/schedule.php"}
+- {doc_id: eia_release_calendar, family: EIA, url: "https://www.eia.gov/calendar/reports.html"}
+- {doc_id: usda_report_faq, family: USDA, url: "https://www.usda.gov/node/33540"}
+- {doc_id: usda_lockup_qa, family: USDA, url: "https://data-origin.nass.usda.gov/About_NASS/ASB_and_Lockup/Lockup_QA.pdf"}
+- {doc_id: usda_wasde_page, family: USDA, url: "https://www.usda.gov/oce/commodity/wasde"}
+- {doc_id: ons_release_practice, family: UKSTATS, url: "https://www.ons.gov.uk/aboutus/transparencyandgovernance/releasepracticepolicy"}
+- {doc_id: dbt_release_practice, family: UKSTATS, url: "https://www.gov.uk/government/publications/dbt-standards-for-official-statistics/release-practice-policy"}

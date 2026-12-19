@@ -24,7 +24,10 @@ TRUE, FALSE, UNKNOWN = "T", "F", "U"
 class Assumption:
     """A named practical-regime bound: given the record's anchor time, returns (lower, upper) for a route."""
     name: str
-    bound: Callable[[datetime], tuple[Optional[datetime], Optional[datetime]]]
+    bound: Callable[[datetime], tuple[Optional[datetime], Optional[datetime]]] = lambda a: (None, None)
+    # Route-relative tolerance (transfer split, D-027): the route is available within this long after the lower bound the
+    # contract itself gives the route. A contract with no route lower bound (e.g. the null contract) gains nothing from it.
+    route_tolerance: Optional[timedelta] = None
 
 
 def _tv_bounds(tv: Optional[TimeValue]) -> tuple[Optional[datetime], Optional[datetime]]:
@@ -48,6 +51,9 @@ def anchor(c: TemporalContract) -> Optional[datetime]:
 
 def availability(c: TemporalContract, a: Access, t: datetime, assumption: Optional[Assumption] = None) -> str:
     lo, hi = _tv_bounds(a.route_availability)
+    if assumption is not None and assumption.route_tolerance is not None and lo is not None and lo > NEG_INF:
+        rhi = lo + assumption.route_tolerance
+        hi = min(hi, rhi) if hi is not None else rhi
     if lo is None:
         plo, _ = _tv_bounds(c.clocks.source_publication)
         lo = plo

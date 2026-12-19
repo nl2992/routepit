@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks/second_annotator"
-SPLITS = {"pilot": ("strict", "practical"), "heldout": ("strict", "practical"), "perturb": ("doc",), "perturb2": ("doc",)}
+SPLITS = {"pilot": ("strict", "practical"), "heldout": ("strict", "practical"), "perturb": ("doc",), "perturb2": ("doc",), "transfer": ("strict", "practical")}
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
         "# Second-annotator check (blind)\n\nFill `label_<regime>` in `sheet.csv` for the regimes listed in `regimes` "
         "(AVAILABLE / UNAVAILABLE / UNRESOLVED) and your initials in `annotator`. Do not open `key.csv` or the cases files.\n"
         "Rules: `docs/pilot_protocol.md` (strict / practical, assumptions in each split's `assumptions.json`); for perturb sets "
-        "use only the text in `benchmarks/<split>/docs/<documents>.txt`.\nThen run `python scripts/score_agreement.py`.\n", encoding="utf-8")
+        "use only the text in `benchmarks/<split>/docs/<documents>.txt`; for the transfer split use the snapshots in `data/transfer_documents/`.\nThen run `python scripts/score_agreement.py`.\n", encoding="utf-8")
     print(len(rows), "items sampled")
 
 

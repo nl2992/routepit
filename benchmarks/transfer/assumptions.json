@@ -1,5 +1,5 @@
 {
   "H6": "A pre-announced public release time that is part of the record (its anchor clock) is met within 5 min: available in [anchor, anchor + 5 min]",
-  "H7": "When a contract gives a route a lower bound (a clock time the route posts or releases at, 'normally at', or 'as soon after ... as possible'), the record is available on that route within 60 min of that bound. Contracts without a route lower bound gain nothing",
+  "H7": "When the documentation states a clock time at which a route posts or releases (e.g. 'at 8:45 a.m.', 'normally at 9:30am', 'at 7:00am', 'as soon after 8:45 a.m. as possible'), the record is available on that route within 60 min of that time",
   "H8": "A recipient whose documented access starts before the public release holds the record no later than the public release: available by anchor + 5 min"
 }

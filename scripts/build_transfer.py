@@ -30,7 +30,7 @@ US_FED_HOLIDAYS = {date(2026, 12, 25), date(2027, 1, 1), date(2027, 1, 18)}
 
 ASSUMPTIONS_TEXT = {
     "H6": "A pre-announced public release time that is part of the record (its anchor clock) is met within 5 min: available in [anchor, anchor + 5 min]",
-    "H7": "When a contract gives a route a lower bound (a clock time the route posts or releases at, 'normally at', or 'as soon after ... as possible'), the record is available on that route within 60 min of that bound. Contracts without a route lower bound gain nothing",
+    "H7": "When the documentation states a clock time at which a route posts or releases (e.g. 'at 8:45 a.m.', 'normally at 9:30am', 'at 7:00am', 'as soon after 8:45 a.m. as possible'), the record is available on that route within 60 min of that time",
     "H8": "A recipient whose documented access starts before the public release holds the record no later than the public release: available by anchor + 5 min",
 }
 H6 = Assumption("H6", lambda a: (a, a + timedelta(minutes=5)))
@@ -182,7 +182,7 @@ def build():
 
     def add(base_id, family, rec, c, asm, specs, scalar, prec, origin):
         for dim, route, purpose, t in specs:
-            iid = f"{base_id}__{dim}"
+            iid = f"{base_id}__{dim}" if dim else base_id
             assert iid not in seen, iid
             seen.add(iid)
             items.append({"id": iid, "base_id": base_id, "family": family, "variant_dim": dim, "origin": origin,
@@ -200,8 +200,8 @@ def build():
         at = lambda d, h, m=0: datetime(d.year, d.month, d.day, h, m, tzinfo=ET)  # noqa: E731
         specs = [("pi:pb0830", "fr_public_inspection_desk", "research_backtest", at(pb, 8, 30)),
                  ("pi:pb1000", "fr_public_inspection_desk", "research_backtest", at(pb, 10)),
-                 ("pi:pb1600", "fr_public_inspection_desk", "research_backtest", at(pb, 16)),
-                 ("off:pb1600", "fr_official_edition", "research_backtest", at(pb, 16)),
+                 (None, "fr_public_inspection_desk", "research_backtest", at(pb, 16)),
+                 ("route:fr_official_edition:pb1600", "fr_official_edition", "research_backtest", at(pb, 16)),
                  ("off:d1200", "fr_official_edition", "research_backtest", at(pub, 12)),
                  ("off:d+1_0900", "fr_official_edition", "research_backtest", at(pub + timedelta(days=1), 9))]
         cal = pub - timedelta(days=1)
@@ -218,10 +218,10 @@ def build():
         prev = d - timedelta(days=1)
         specs = [("web:1155", "usda_wasde_website", "research_backtest", at(11, 55)),
                  ("web:1210", "usda_wasde_website", "research_backtest", at(12, 10)),
-                 ("web:1000:trading", "usda_wasde_website", "trading_decision", at(10)),
-                 ("lock:1000:internal", "usda_wasde_lockup", "internal_review", at(10)),
-                 ("lock:1000:trading", "usda_wasde_lockup", "trading_decision", at(10)),
-                 ("lock:1000:publication", "usda_wasde_lockup", "publication", at(10)),
+                 ("route:usda_wasde_website:1000", "usda_wasde_website", "internal_review", at(10)),
+                 (None, "usda_wasde_lockup", "internal_review", at(10)),
+                 ("purpose:trading_decision:1000", "usda_wasde_lockup", "trading_decision", at(10)),
+                 ("purpose:publication:1000", "usda_wasde_lockup", "publication", at(10)),
                  ("lock:prev1600:internal", "usda_wasde_lockup", "internal_review", datetime(prev.year, prev.month, prev.day, 16, tzinfo=ET)),
                  ("lock:1230:trading", "usda_wasde_lockup", "trading_decision", at(12, 30))]
         add(f"usda_{k + 1:02d}", "USDA", rec, c, asm, specs, rel, "second", "observed")
@@ -234,11 +234,11 @@ def build():
         at = lambda dd, h, m=0: datetime(dd.year, dd.month, dd.day, h, m, tzinfo=UK)  # noqa: E731
         specs = [("web:0900", "dbt_website", "research_backtest", at(d, 9)),
                  ("web:0940", "dbt_website", "research_backtest", at(d, 9, 40)),
-                 ("web:prev1500", "dbt_website", "research_backtest", at(prev, 15)),
+                 ("route:dbt_website:prev1500", "dbt_website", "internal_review", at(prev, 15)),
                  ("pre:prev0900:internal", "dbt_prerelease", "internal_review", at(prev, 9)),
-                 ("pre:prev1500:internal", "dbt_prerelease", "internal_review", at(prev, 15)),
-                 ("pre:prev1500:trading", "dbt_prerelease", "trading_decision", at(prev, 15)),
-                 ("pre:prev1500:publication", "dbt_prerelease", "publication", at(prev, 15)),
+                 (None, "dbt_prerelease", "internal_review", at(prev, 15)),
+                 ("purpose:trading_decision:prev1500", "dbt_prerelease", "trading_decision", at(prev, 15)),
+                 ("purpose:publication:prev1500", "dbt_prerelease", "publication", at(prev, 15)),
                  ("pre:0940:trading", "dbt_prerelease", "trading_decision", at(d, 9, 40))]
         add(f"dbt_{k + 1:02d}", "UK_DBT", rec, c, asm, specs, rel, "second", "synthetic")
 
@@ -250,10 +250,10 @@ def build():
         prev = pub - timedelta(days=1)
         at = lambda dd, h, m=0: datetime(dd.year, dd.month, dd.day, h, m, tzinfo=UK)  # noqa: E731
         specs = [("web:0650", "ons_website", "research_backtest", at(pub, 6, 50)),
-                 ("web:0815", "ons_website", "research_backtest", at(pub, 8, 15)),
+                 (None, "ons_website", "research_backtest", at(pub, 8, 15)),
                  ("web:1045", "ons_website", "research_backtest", at(pub, 10, 45)),
                  ("pre:prev1600:internal", "ons_prerelease", "internal_review", at(prev, 16)),
-                 ("pre:0815:internal", "ons_prerelease", "internal_review", at(pub, 8, 15))]
+                 ("route:ons_prerelease:0815", "ons_prerelease", "research_backtest", at(pub, 8, 15))]
         add(f"ons_{k + 1:02d}", "UK_ONS", rec, c, asm, specs, datetime(pub.year, pub.month, pub.day, tzinfo=UK), "day", "synthetic")
     return items
 

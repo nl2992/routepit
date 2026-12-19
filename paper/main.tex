@@ -27,7 +27,7 @@ The SEC, for example, records when EDGAR accepts a filing. It also states that n
 We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
 We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
 Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
-A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on all five templates and on 12--16 of 17 documents) without a single false-safe answer. This is a controlled test on short synthetic documents; on real documents the compiler does not beat the control. Fixed rules get none of the flipped pairs right.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on all five templates and on 12--16 of 17 documents) without a single false-safe answer; v1 is correct on every item of the four templates it can express, and its score on the fifth hides a known compilation error. This is a controlled test on short synthetic documents; on real documents the compiler does not beat the control. Fixed rules get none of the flipped pairs right.
 The open problem is telling a scheduled time from a guaranteed one.
 \end{abstract}
 
@@ -63,7 +63,7 @@ Two findings shape the paper. First, on real documentation a control that reads 
 
 \paragraph{Contributions.}
 (1) A diagnostic benchmark and a controlled proof of concept, built on a contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
-(2) RoutePIT, a benchmark of 497 questions, mostly in minimal pairs, in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Labels are provisionally validated by one annotator. Real items carry a strict label (documented guarantees only) and a practical label (plus a fixed list of named assumptions).
+(2) RoutePIT, a benchmark of 497 questions, mostly in minimal pairs, in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Labels are provisionally validated by one annotator. Real items carry a strict label (documented guarantees, under stated conventions) and a practical label (plus a fixed list of named assumptions).
 (3) An evaluation of route-blind gates, rule and LLM compilers and direct LLM answers, with a null-contract control that separates reading from scaffolding and a perturbation test written after the systems were frozen (\S\ref{sec:experiments}, \S\ref{sec:results}).
 We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
 
@@ -136,7 +136,7 @@ The benchmark has four splits and 497 items in all. Route-swap statistics use th
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
-Each item therefore has two labels, both conditional on the modelling conventions of \S\ref{sec:contracts} (a route with no applicable policy is permitted; each source has a designated anchor clock). The strict label uses documented guarantees only. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+Each item therefore has two labels, both conditional on the modelling conventions of \S\ref{sec:contracts} (a route with no applicable policy is permitted; each source has a designated anchor clock). The strict label uses documented guarantees only, under those conventions. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
 The list was frozen before any system was run.
 
 \paragraph{Annotation.}

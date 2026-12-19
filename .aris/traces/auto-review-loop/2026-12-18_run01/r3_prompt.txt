@@ -1,0 +1,766 @@
+[Round 3/3 update — final round]
+
+You have NO tool access; all artifacts are pasted below verbatim: your memory (rounds 1-2), the raw git diff of the paper since round 2, the full updated paper, and raw evidence. Read them yourself.
+
+Re-score and re-assess for ACL/EMNLP main. Are your round-2 concerns addressed or sidestepped? Same constraints: no new LLM runs or experiments are possible; items that only an experiment can fix should be marked "needs experiment" and weighed as you would for a real submission.
+
+Output format exactly:
+Score: X/10
+Verdict: ready | almost | not ready
+Previous concerns addressed?: (one line each)
+Remaining weaknesses (ranked) with minimum fixes:
+Memory update:
+
+Scope limits: no hash schemes, no speculative machinery, no corner-case obsession. Say plainly when something is correct. Do not manufacture findings.
+
+===== FILE: review-stage/REVIEWER_MEMORY.md =====
+# Reviewer Memory
+
+## Round 1 — Score: 4/10
+
+### Raw Reviewer Response (verbatim)
+Score: 4/10
+Verdict: not ready
+Weaknesses (ranked):
+
+1. **The strongest result supports a narrow synthetic demonstration, not validated real-document compilation.** Set 2 was authored by people who knew v1’s representation; its weekly-window success is explicitly semantically wrong. On real data, v1 achieves only 0.605 strict held-out accuracy with 0.163 false-safe rate in both runs, versus the null contract’s 0.814 accuracy and zero false-safe rate. **Minimum fix:** frame the contribution as a diagnostic benchmark and controlled proof of concept. Put these real-data results beside the synthetic headline. Separately report the four expressible set-2 templates, where the supplied results show v1 is correct throughout both runs; exclude weekly-window successes from claims of correct compilation. Independent generalisation evidence **needs experiment**.
+
+2. **The significance claims treat dependent questions as independent observations.** `mcnemar_exact` counts individual items, while questions share records, documents, templates and, for compilers, a single generated contract. “Exact” does not fix that dependence. The pasted files also omit the compiler-versus-direct discordant counts needed to verify the reported perturbation p-values. **Minimum fix:** remove the headline significance claims and retain descriptive differences, or recompute uncertainty from existing predictions using explicitly justified independent clusters. Report the number of clusters and acknowledge the small number of templates.
+
+3. **The real-document analysis hides important counterevidence to the reading claim.** On the pilot’s 19 practical items where the null contract is wrong, every compiler run gets only 5/19 correct, whereas direct QA gets 14/19. The route-agnostic system gets 19/19 on this selected subset, demonstrating that “doc-dependent” means “null-contract error,” not necessarily “requires reading.” **Minimum fix:** rename this subset accordingly and report these counts. Limit the real-document conclusion to aggregate performance being dominated by scaffolding; it does not establish compiler reading superiority.
+
+4. **The label regime is insufficiently validated for a benchmark centred on subtle interpretation.** One annotator checked all labels; releasing an unused second-annotation sheet supplies no agreement evidence. Reference-contract accuracy of 1.00 is also not independent validation when labels originate from those contracts or matching rules. **Minimum fix:** explicitly describe the ceiling as internal consistency, disclose label construction and checking procedures, and scope the dataset as provisionally validated. Independent annotation **needs experiment**.
+
+5. **Several numerical and terminology claims need reconciliation.**
+   
+   - The abstract’s **35/55 = 64%** conflicts with the supplied evaluator’s **35/59 = 59.3%** swap-pair result. A narrower 55-pair subset may exist, but it is not established here.
+   - The benchmark contains **497 items**, not 497 pairs.
+   - “False-safe rate rises from zero to 0.16” on strict held-out data misrepresents v0: its three rates are **0.023, 0.047 and 0.174**. V1 is **0.163** in both runs.
+   
+   **Minimum fix:** use the supported denominator or document the subset; consistently distinguish items from pairs; report complete version-specific ranges. The main pilot table and perturbation accuracy ranges otherwise agree with the pasted results.
+
+6. **The claimed evidence semantics need a narrower specification.** `permission()` returns true when no applicable policy is found. That implements a permissive default, not proof that documented policy permits use. Likewise, the publication-clock lower bound is a modelling premise and requires a correctly identified publication clock; the SEC example instead uses acceptance as its anchor. **Minimum fix:** explicitly state the default permission convention and distinguish source-specific temporal premises from documented guarantees. Scope correctness to contracts satisfying those premises; the supplied code alone does not establish general evidential soundness.
+
+Memory update: Round 1: promising task formulation and candid null control; most headline descriptive numbers check out. Main blockers are synthetic-test dependence on representation-aware authors, invalid item-level significance, weak real-document compilation evidence, and unvalidated labels. Correct 35/55 versus 35/59, items versus pairs, and the held-out false-safe comparison. Preserve the acknowledged weekly-window semantic failure; do not count it as validated compilation.
+---
+
+## Round 2 — Score: 6/10
+
+### Raw Reviewer Response (verbatim)
+Score: 6/10
+Verdict: not ready
+Previous concerns addressed?:
+1. Synthetic versus real-document evidence: substantially addressed in framing and reporting. The four expressible templates are correctly separated from the spurious weekly-window success. Independent generalisation remains untested.
+2. Dependent observations: partially addressed. The document-level script correctly computes the reported differences and sign-test values, but document IDs do not establish independence across paired documents and shared templates.
+3. Hidden real-document counterevidence: addressed. The 5/19 compiler, 14/19 direct-QA and 19/19 route-agnostic results are correctly reported, and the subset is appropriately renamed.
+4. Label validation: disclosure addressed; validation remains unresolved. Calling reference accuracy internal consistency is correct. An unused annotation sheet supplies no independent evidence.
+5. Numerical inconsistencies: addressed. The raw pair breakdown supports 35/55; 497 questions is correct; the version-specific held-out accuracy and false-safe ranges match the evidence.
+6. Evidence semantics: partially addressed. The permissive policy default and anchor substitutions are now explicit, but the formulation still describes strict answers more strongly than those conventions justify.
+
+Remaining weaknesses (ranked) with minimum fixes:
+
+1. **The evidence remains insufficiently validated for a main-conference benchmark contribution.** Labels originate from the representation or matching rules and receive only one annotator’s check. The revision candidly discloses this; it does not repair it. **Minimum fix:** explicitly call the labels provisionally validated throughout the benchmark framing. Independent annotation and adjudication **needs experiment**.
+
+2. **The strongest result remains a representation-aware synthetic demonstration.** Freezing v1 before writing set 2 is useful, but its authors knew the representation. The real-document results establish neither compiler superiority over the null control nor successful transfer of the revised format. These concerns are now acknowledged rather than sidestepped, which materially improves the paper. **Minimum fix:** foreground RoutePIT as a diagnostic benchmark and the compiler as a controlled proof of concept, including in the title/contribution framing. Independent documentation or independently authored evaluation **needs experiment**.
+
+3. **The revised significance claims still need a defensible independence argument.** The arithmetic is correct: the pasted counts produce the stated sign-test values. However, the design explicitly includes related document pairs, paraphrases and only five set-2 templates. Resampling individual document IDs does not automatically preserve that dependence. **Minimum fix:** retain the descriptive document wins and gains, but remove inferential significance language unless independence can be justified from the construction. Alternatively, reanalyse existing predictions using clusters that preserve those relationships and disclose the small number of template families. This requires analysis, not new model runs. Item-level McNemar adds no useful inferential support here and can be omitted.
+
+4. **“Documented guarantees only” remains inconsistent with the stated resolver conventions.** The resolver correctly implements its disclosed permissive default, and scheduled evidence itself supplies no bounds. But an assumed publication anchor and default permission are still premises beyond documented guarantees. **Minimum fix:** define strict labels as conditional on these explicit modelling conventions; qualify the public-route lower-bound statement accordingly. No resolver redesign or new experiment is needed for that clarification.
+
+The weekly-window caveat is handled correctly, and the corrected numerical claims are supported. These are meaningful improvements. The remaining main-track blockers concern evidential strength, rather than concealed results or arithmetic.
+
+Memory update:
+Round 2: 6/10, not ready for ACL/EMNLP main. Revision substantially improves honesty and numerical consistency: 35/55 verified, real null-error subset disclosed, weekly success disqualified as compilation evidence, v1 real-data failures reported, reference ceiling correctly labelled internal consistency. Document-level statistics are arithmetically correct but independence across paired documents/templates remains unjustified. Main unresolved blockers: independent label validation and independent generalisation evidence, both **needs experiment**. Strict semantics still require qualification by permission and anchor conventions.
+---
+
+===== RAW: git diff HEAD~1 -- paper/main.tex =====
+diff --git a/paper/main.tex b/paper/main.tex
+index e84c627..1aac072 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -27,7 +27,7 @@ The SEC, for example, records when EDGAR accepts a filing. It also states that n
+ We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
+ We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
+ Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
+-A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on 12--16 of 17 documents) without a single false-safe answer. This is a controlled test on short synthetic documents; on real documents the compiler does not beat the control. Fixed rules get none of the flipped pairs right.
++A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on all five templates and on 12--16 of 17 documents) without a single false-safe answer. This is a controlled test on short synthetic documents; on real documents the compiler does not beat the control. Fixed rules get none of the flipped pairs right.
+ The open problem is telling a scheduled time from a guaranteed one.
+ \end{abstract}
+ 
+@@ -62,8 +62,8 @@ We frame this as a semantic compilation problem: map heterogeneous documentation
+ Two findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on short synthetic documentation pairs that differ in one stated fact, compiling a contract and resolving it beats asking the same model directly, and fixed rules get none of the flipped pairs right. The remaining hard case is a published schedule, which models read as a guarantee.
+ 
+ \paragraph{Contributions.}
+-(1) A contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
+-(2) RoutePIT, a benchmark of 497 questions, mostly in minimal pairs, in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Real items carry a strict label (documented guarantees only) and a practical label (plus a fixed list of named assumptions).
++(1) A diagnostic benchmark and a controlled proof of concept, built on a contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
++(2) RoutePIT, a benchmark of 497 questions, mostly in minimal pairs, in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Labels are provisionally validated by one annotator. Real items carry a strict label (documented guarantees only) and a practical label (plus a fixed list of named assumptions).
+ (3) An evaluation of route-blind gates, rule and LLM compilers and direct LLM answers, with a null-contract control that separates reading from scaffolding and a perturbation test written after the systems were frozen (\S\ref{sec:experiments}, \S\ref{sec:results}).
+ We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
+ 
+@@ -108,7 +108,7 @@ Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over ev
+ Availability through a route is an interval $(\ell, u]$.
+ Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
+ A typical latency yields no upper bound, and a schedule alone proves nothing.
+-When documentation gives no lower bound for a public route, the record's publication clock does, since no public route serves a record before its source publishes it. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
++When documentation gives no lower bound for a public route, the source's designated anchor clock does (\S\ref{sec:contracts}), on the premise that no public route serves a record before its source publishes it. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+ An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
+ 
+ \section{Route-Conditioned Temporal Contracts}
+@@ -136,7 +136,7 @@ The benchmark has four splits and 497 items in all. Route-swap statistics use th
+ 
+ \paragraph{Two label regimes.}
+ Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
+-Each item therefore has two labels. The strict label uses documented guarantees only. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
++Each item therefore has two labels, both conditional on the modelling conventions of \S\ref{sec:contracts} (a route with no applicable policy is permitted; each source has a designated anchor clock). The strict label uses documented guarantees only. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+ The list was frozen before any system was run.
+ 
+ \paragraph{Annotation.}
+@@ -150,7 +150,7 @@ A scalar gate on acceptance, release or vintage time; the same gate on the date-
+ 
+ \paragraph{Metrics.}
+ We report accuracy, false-safe rate, false-certification rate and accuracy on route-swap pairs. We also report how often a system gives the same answer to both members of a pair whose gold labels differ.
+-Confidence intervals use a cluster bootstrap over base cases. Items that share a document are not independent, so on the perturbation sets we compare systems per document: a cluster bootstrap over documents and an exact sign test over documents, with item-level McNemar tests for reference only.
++Confidence intervals use a cluster bootstrap over base cases. On the perturbation sets, items share documents and documents share templates, and each set has only five templates. We therefore report comparisons descriptively, as wins per template and per document, and do not claim statistical significance.
+ No metric uses an LLM judge.
+ 
+ \section{Results}
+@@ -189,7 +189,7 @@ Whether a system reads documentation is tested in \S\ref{sec:perturb} by documen
+ \label{sec:perturb}
+ To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
+ 
+-The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). At this size the difference is not significant: the compiler is better on 8 of 16 documents and worse on 5 (sign test $p = 0.58$; item-level McNemar $p \approx 0.07$). It is also less stable under paraphrase.
++The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 of 16 documents against 5 where it is worse. It is also less stable under paraphrase.
+ Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+ 
+ \begin{table}[t]
+@@ -217,7 +217,7 @@ On four held-out providers (86 items), no system beats the null contract under p
+ 
+ \subsection{A revised format and a fresh test set}
+ We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
+-On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers per document: v0 on 13 and 12 of 17 documents (sign test $p = 0.002$ and $0.013$), v1 on 16 of 17 in both runs ($p < 0.001$), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item.
++On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item.
+ The fifth template's v1 score is not evidence of correct compilation: v1 places the weekly batch window on the day of registration, and our cutoffs happen not to separate the two readings.
+ On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
+ 
+@@ -270,7 +270,7 @@ All LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in
+ 
+ The LLM compiler is called once per route, not per item. It returns, for each route, a lower and upper bound on availability, an evidence state (interval, typical or unknown), any purpose restrictions with their end time, and a verbatim quote from the documentation. In v0 the bounds are offsets in minutes from the record's anchor clock. v1 adds wall-clock times on the anchor day, the next day or the previous working day, whole-day intervals for date-only publication, and embargoes scoped to the uses the text forbids. The resolver and scoring code are identical for v0 and v1.
+ 
+-Document-level tests on the perturbation sets use per-document accuracy differences (compiler minus direct answers), 10{,}000 bootstrap resamples over documents and an exact two-sided sign test. Set 2 (17 documents): v0 gains 0.32 [0.17, 0.48] and 0.29 [0.13, 0.45]; v1 gains 0.49 [0.34, 0.65] and 0.45 [0.32, 0.60]. Set 1 (16 documents): v0 gains 0.09 [$-$0.11, 0.29] and 0.08 [$-$0.12, 0.27].
++Per-document gains on the perturbation sets are accuracy differences (compiler minus direct answers) averaged over documents, with 10{,}000 bootstrap resamples over documents. Paired documents and shared templates make these intervals descriptive, not inferential. Set 2 (17 documents): v0 gains 0.32 [0.17, 0.48] and 0.29 [0.13, 0.45]; v1 gains 0.49 [0.34, 0.65] and 0.45 [0.32, 0.60]. Set 1 (16 documents): v0 gains 0.09 [$-$0.11, 0.29] and 0.08 [$-$0.12, 0.27].
+ 
+ The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation.
+ 
+
+===== FILE: paper/main.tex =====
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+
+\title{When Could This Data Actually Be Used?\\Compiling Route-Conditioned Point-in-Time Semantics from Data Documentation}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Point-in-time (PIT) research pipelines usually attach one availability timestamp to each record and admit the record once the decision time passes it.
+That timestamp is often borrowed from a related clock.
+The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
+We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
+We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
+Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on all five templates and on 12--16 of 17 documents) without a single false-safe answer. This is a controlled test on short synthetic documents; on real documents the compiler does not beat the control. Fixed rules get none of the flipped pairs right.
+The open problem is telling a scheduled time from a guaranteed one.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_routes.pdf}
+\caption{One SEC filing (an Apple 10-K accepted at 08:05:15 ET) reaches users through five routes with five different availability windows, each read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. At a cutoff 30 seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits the filing on every route, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. Answers are produced by the resolver code over the reference contract (practical regime). Time axis not to scale.}
+\label{fig:routes}
+\end{figure*}
+
+\section{Introduction}
+
+A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
+A common implementation stamps each filing with its EDGAR acceptance time and admits it once the backtest clock passes that stamp.
+Recent PIT systems for LLM agents do exactly this, with a gate of the form $ts_{\text{available}} \le T$ and filings stamped by EDGAR's \texttt{acceptanceDateTime} \citep{cai2026openpm}.
+
+The SEC's own documentation describes a looser relationship.
+Filings are often on sec.gov within one to three minutes of acceptance. The SEC does not guarantee or predict the lag, and no timestamp records when a filing first appears on the website \citep{sec2026faq}.
+The data API is updated in real time, with a typical delay under a second. The bulk archive of the same data is republished nightly at about 3:00 a.m.\ ET \citep{sec2026apis}.
+Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
+One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
+
+Macroeconomic data show the same structure with a different twist.
+BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
+For those recipients the data are accessible but not usable for most purposes.
+ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
+
+These distinctions live in prose.
+Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
+We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
+
+Two findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on short synthetic documentation pairs that differ in one stated fact, compiling a contract and resolving it beats asking the same model directly, and fixed rules get none of the flipped pairs right. The remaining hard case is a published schedule, which models read as a guarantee.
+
+\paragraph{Contributions.}
+(1) A diagnostic benchmark and a controlled proof of concept, built on a contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
+(2) RoutePIT, a benchmark of 497 questions, mostly in minimal pairs, in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Labels are provisionally validated by one annotator. Real items carry a strict label (documented guarantees only) and a practical label (plus a fixed list of named assumptions).
+(3) An evaluation of route-blind gates, rule and LLM compilers and direct LLM answers, with a null-contract control that separates reading from scaffolding and a perturbation test written after the systems were frozen (\S\ref{sec:experiments}, \S\ref{sec:results}).
+We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
+
+\section{Related Work}
+
+\paragraph{PIT correctness for agents and backtests.}
+\citet{fonseca2026laf} formalises look-ahead freedom as temporal non-interference and gives a type-and-effect system that is sound and decidable in linear time on a value-independent fragment covering joins, PIT and vintage reads and agentic retrieval.
+It takes availability semantics as given; RoutePIT supplies them, and its contracts can feed such a checker.
+OpenPM gates every record on an availability timestamp and stamps filings by acceptance time and macro series by ALFRED vintage \citep{cai2026openpm}.
+We use this scalar gate as a baseline, not as a target of criticism: it is the natural design when route-level evidence is not modelled.
+BuySideFlow shows that result checks miss PIT errors, with violations in 193 of the 380 runs that passed result checks on its Chinese-language investment-research tasks \citep{bo2026buysideflow}.
+RoutePIT addresses one upstream source of such errors, the temporal assumptions given to the pipeline.
+
+\paragraph{Sourcing, traceability and history-aware data access.}
+FinFIRST scores financial search agents on both answers and cited evidence \citep{wang2026finfirst}, and BIRD-History recovers business knowledge from historical SQL logs for text-to-SQL \citep{zhou2026birdhistory}.
+Neither compiles access and use policies into executable contracts.
+
+\paragraph{Temporal databases and real-time data.}
+Valid time versus transaction time \citep{snodgrass1999developing} and real-time macroeconomic vintages \citep{croushore2001realtime} are long established.
+Our contribution is upstream of both: inferring which clock a documented route provides, and with what certainty.
+\paragraph{Context-dependent and time-sensitive QA.}
+SituatedQA shows that many open-domain questions change their answer depending on when or where they are asked \citep{zhang2021situatedqa}, and TimeQA tests reasoning over facts that change over time \citep{chen2021timeqa}.
+In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another.
+
+\paragraph{From documents to executable specifications.}
+nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
+We sit between the two: the input is operational documentation, as in policy QA, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+
+\paragraph{Abstention.}
+Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+Let $x$ be a record version, $r$ an access route, $p$ a recipient class, $q$ a purpose and $t$ a decision time.
+We separate three predicates:
+$A(x,r,p,t)$, the record was accessible via $r$ to $p$ by $t$;
+$P(x,r,p,q,t)$, documented policy permits use for $q$ at $t$;
+$V(x,r,t)$, any required validation is complete.
+Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over evidence. Each predicate and $U$ take values in \{true, false, unknown\}, which we report as \textsc{available}, \textsc{unavailable} and \textsc{unresolved}.
+
+Availability through a route is an interval $(\ell, u]$.
+Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
+A typical latency yields no upper bound, and a schedule alone proves nothing.
+When documentation gives no lower bound for a public route, the source's designated anchor clock does (\S\ref{sec:contracts}), on the premise that no public route serves a record before its source publishes it. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
+
+\section{Route-Conditioned Temporal Contracts}
+\label{sec:contracts}
+
+A contract holds the record identity and a set of clocks: reference period, observation, source publication, scheduled release, provider and local receipt, validation and supersession. It also holds one access entry per documented route and recipient, versioned policies with effective dates, and provenance.
+Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
+Two conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted, and each source has a designated anchor clock (EDGAR acceptance, scheduled release time, vintage date) that stands in for publication.
+Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API.
+The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
+Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
+
+\section{The RoutePIT Benchmark}
+\label{sec:benchmark}
+
+\paragraph{Sources.}
+Documentation is snapshotted with SHA-256 hashes and never overwritten.
+Records come from public endpoints. They are SEC submissions data for five issuers, BLS Employment Situation and BEA GDP release times from the agencies' schedules, and ALFRED vintages for payrolls, unemployment and real GDP.
+Restricted routes are modelled only from public policy documents.
+
+\paragraph{Items and variants.}
+Each base case is a record with a question about one route, recipient, purpose and cutoff.
+Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
+The benchmark has four splits and 497 items in all. Route-swap statistics use the 55 pilot pairs that change route, recipient or purpose; four further pairs change only the view mode. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system.
+
+\paragraph{Two label regimes.}
+Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
+Each item therefore has two labels, both conditional on the modelling conventions of \S\ref{sec:contracts} (a route with no applicable policy is permitted; each source has a designated anchor clock). The strict label uses documented guarantees only. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+The list was frozen before any system was run.
+
+\paragraph{Annotation.}
+Labels are drafted from explicit rules or hand-built contracts with cited evidence, and one annotator checked all 497 items. We have not measured agreement with a second annotator. Reference contracts score 1.00 by construction, since labels were derived from them; that row checks internal consistency, not label validity.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Systems.}
+A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; an LLM compiler that reads each route's documentation into a contract, which the resolver then evaluates; the same LLM answering each question directly, with and without the documentation in its prompt; and hand-built reference contracts as a ceiling. All LLM systems use one small model (gpt-6-luna at low reasoning effort, through the Codex CLI) with frozen prompts; compilers run two or three times and we report the range.
+
+\paragraph{Metrics.}
+We report accuracy, false-safe rate, false-certification rate and accuracy on route-swap pairs. We also report how often a system gives the same answer to both members of a pair whose gold labels differ.
+Confidence intervals use a cluster bootstrap over base cases. On the perturbation sets, items share documents and documents share templates, and each set has only five templates. We therefore report comparisons descriptively, as wins per template and per document, and do not claim statistical significance.
+No metric uses an LLM judge.
+
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+System & Acc & False-safe & Same$\neq$ \\
+\midrule
+Scalar gate & 0.58 & 0.39 & 1.00 \\
+Route-agnostic contract & 0.67 & 0.30 & 1.00 \\
+Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
+Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
+LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
+Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
+\midrule
+Null contract (control) & 0.90 & 0.00 & 0.00 \\
+Reference contracts & 1.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90). Null contract: the record's anchor clock and the route's named assumptions, with no content from the documentation.}
+\label{tab:pilot}
+\end{table}
+
+Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
+A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
+What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
+Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
+The 19 pilot items the null contract gets wrong are no cleaner a test of reading: the LLM compiler gets 5 right in every run, direct answers with documents get 14, and a route-agnostic contract gets all 19.
+Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
+\subsection{Documentation perturbations}
+\label{sec:perturb}
+To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
+
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 of 16 documents against 5 where it is worse. It is also less stable under paraphrase.
+Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{2}{c}{Set 2 (110)} \\
+System & Acc & Flip & Acc & Flip \\
+\midrule
+Null contract & 0.25 & 0.00 & 0.11 & 0.00 \\
+Rule compiler & 0.25 & 0.00 & 0.11 & 0.00 \\
+Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.33 \\
+Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.71 \\
+Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 0.83--1.00 \\
+\bottomrule
+\end{tabular}}
+\caption{Documentation perturbations. Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call on set 2. $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen.}
+\label{tab:perturb}
+\end{table}
+
+\subsection{Held-out providers}
+On four held-out providers (86 items), no system beats the null contract under practical labels (0.88), and only one strict-regime compiler run edges past it (0.84 vs.\ 0.81). On the 10 items the null contract gets wrong, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
+
+\subsection{A revised format and a fresh test set}
+We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
+On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item.
+The fifth template's v1 score is not evidence of correct compilation: v1 places the weekly batch window on the day of registration, and our cutoffs happen not to separate the two readings.
+On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
+
+\section{Conclusion}
+Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers on synthetic documentation pairs written after the systems were frozen, where direct answers reach 0.51 and fixed rules 0.11. On real documentation, accuracy is mostly explained by scaffolding, and a schedule read as a guarantee is the error that remains.
+
+\section{Limitations}
+Availability through paid or restricted routes is inferred from public policy only.
+The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
+The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
+The real-document splits are small (30 and 14 base cases; 19 and 10 items the null contract gets wrong), and both perturbation sets were written by authors who knew the contract format. The perturbation result is therefore a controlled demonstration, not evidence that compilation generalises to real documentation.
+All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 100-item sample (20\% of each split) for a second annotator is released with the benchmark.
+We encode documented restrictions and give no legal advice.
+
+\bibliography{references}
+
+\appendix
+
+\section{Named assumptions}
+\label{app:assumptions}
+Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run. Perturbation items use no assumptions.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lp{0.82\textwidth}}
+\toprule
+ID & Assumption (documented basis in parentheses) \\
+\midrule
+A1 & SEC website availability is at most acceptance + 24\,h (SEC: typically 1--3 minutes, not guaranteed). \\
+A2 & SEC submissions and XBRL API availability is at most acceptance + 24\,h (SEC: typically under a second or a minute, may be longer). \\
+A3 & The SEC bulk submissions file is not available before the next 02:00 ET after acceptance and is available by the next 06:00 ET (SEC: republished nightly at about 03:00 ET). \\
+A4 & BLS and BEA public website availability is at most the scheduled release + 5 minutes. \\
+A5 & A FRED/ALFRED vintage dated $D$ became known during day $D$, Eastern time (restates the documentation). \\
+A6 & BLS public API availability is at most the scheduled release + 24\,h (timing undocumented). \\
+\midrule
+H1 & A scheduled official website release (TIC press release, Census indicator) is available within 5 minutes of the scheduled time (same form as A4). \\
+H2 & TIC data files, posted ``with or soon after the press release'', are available within 2\,h of the press release. \\
+H3 & Eurostat pre-release access arrives within 15 minutes of its stated time (ECB: 16:00 CET on the previous working day; national statistical institutes: 10:00 CET on the day). \\
+H4 & A real-time market-data entitlement delivers within 1 minute of the print. \\
+H5 & A 15-minute-delayed entitlement delivers within 16 minutes of the print. \\
+\bottomrule
+\end{tabular}
+\caption{Named assumptions for the practical regime: pilot (A) and held-out (H).}
+\label{tab:assumptions}
+\end{table*}
+
+\section{Systems and budget}
+\label{app:systems}
+All LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text. Every stage had a hard call cap declared before its first call; the experiments used 896 calls against 967 declared, and no cap was hit. Prompts were frozen before each stage and are released with the code.
+
+The LLM compiler is called once per route, not per item. It returns, for each route, a lower and upper bound on availability, an evidence state (interval, typical or unknown), any purpose restrictions with their end time, and a verbatim quote from the documentation. In v0 the bounds are offsets in minutes from the record's anchor clock. v1 adds wall-clock times on the anchor day, the next day or the previous working day, whole-day intervals for date-only publication, and embargoes scoped to the uses the text forbids. The resolver and scoring code are identical for v0 and v1.
+
+Per-document gains on the perturbation sets are accuracy differences (compiler minus direct answers) averaged over documents, with 10{,}000 bootstrap resamples over documents. Paired documents and shared templates make these intervals descriptive, not inferential. Set 2 (17 documents): v0 gains 0.32 [0.17, 0.48] and 0.29 [0.13, 0.45]; v1 gains 0.49 [0.34, 0.65] and 0.45 [0.32, 0.60]. Set 1 (16 documents): v0 gains 0.09 [$-$0.11, 0.29] and 0.08 [$-$0.12, 0.27].
+
+The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation.
+
+\section{Per-template perturbation results}
+\label{app:templates}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Set & Template (changed fact) & Direct & v0 & v1 \\
+\midrule
+1 & release time & 0.78 & 0.89 & 0.78--1.00 \\
+1 & lag guaranteed or typical & 0.59 & 0.75--0.88 & 0.88--1.00 \\
+1 & pre-release window length & 0.40 & 0.60--0.70 & 1.00 \\
+1 & bulk refresh vs.\ API & 0.72 & 0.22 & 0.44--0.67 \\
+1 & time given or not & 0.50 & 0.83 & 1.00 \\
+\midrule
+2 & 24-hour clock time & 0.50 & 1.00 & 1.00 \\
+2 & stated delay & 0.88 & 1.00 & 1.00 \\
+2 & journalists, previous working day & 0.50 & 0.72--0.84 & 1.00 \\
+2 & weekly batch window & 0.28 & 0.33 & 0.78--1.00 \\
+2 & noon release & 0.28 & 0.89 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\caption{Accuracy by template; ranges span two compiler runs. Set 1 is development data for v1. The weekly batch window is outside v1's format, and its v1 score is partly spurious (\S\ref{sec:results}).}
+\label{tab:templates}
+\end{table}
+
+\section{Released materials}
+We release the four splits with labels and evidence spans, hashed documentation snapshots, the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and a blind 100-item sheet for a second annotator with a scoring script.
+
+\end{document}
+
+===== FILE: experiments/analysis/results_cluster_tests.json =====
+{
+  "perturb/preds_perturb_llm_compiler_r0": {
+    "n_docs": 16,
+    "mean_doc_diff": 0.0890625,
+    "ci95": [
+      -0.11406250000000001,
+      0.28541666666666665
+    ],
+    "docs_compiler_better": 8,
+    "docs_qa_better": 5,
+    "sign_test_p": 0.5810546875
+  },
+  "perturb/preds_perturb_llm_compiler_r1": {
+    "n_docs": 16,
+    "mean_doc_diff": 0.0828125,
+    "ci95": [
+      -0.1171875,
+      0.2708333333333333
+    ],
+    "docs_compiler_better": 7,
+    "docs_qa_better": 5,
+    "sign_test_p": 0.7744140625
+  },
+  "perturb2/preds_perturb_p2_llm_compiler_r0": {
+    "n_docs": 17,
+    "mean_doc_diff": 0.3161764705882353,
+    "ci95": [
+      0.16911764705882354,
+      0.4754901960784314
+    ],
+    "docs_compiler_better": 13,
+    "docs_qa_better": 1,
+    "sign_test_p": 0.0018310546875
+  },
+  "perturb2/preds_perturb_p2_llm_compiler_r1": {
+    "n_docs": 17,
+    "mean_doc_diff": 0.2867647058823529,
+    "ci95": [
+      0.12990196078431374,
+      0.4534313725490196
+    ],
+    "docs_compiler_better": 12,
+    "docs_qa_better": 2,
+    "sign_test_p": 0.012939453125
+  },
+  "perturb2/preds_perturb_p2_v1_llm_compiler_r0": {
+    "n_docs": 17,
+    "mean_doc_diff": 0.4901960784313726,
+    "ci95": [
+      0.3382352941176471,
+      0.6446078431372549
+    ],
+    "docs_compiler_better": 16,
+    "docs_qa_better": 0,
+    "sign_test_p": 3.0517578125e-05
+  },
+  "perturb2/preds_perturb_p2_v1_llm_compiler_r1": {
+    "n_docs": 17,
+    "mean_doc_diff": 0.45098039215686275,
+    "ci95": [
+      0.3161764705882353,
+      0.5980392156862745
+    ],
+    "docs_compiler_better": 16,
+    "docs_qa_better": 0,
+    "sign_test_p": 3.0517578125e-05
+  }
+}
+===== FILE: experiments/perturb/results_perturb_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "L6",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 32,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 0.6833333333333333,
+            "false_safe_rate": 0.016666666666666666,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.5,
+            "flip_sensitivity": 0.5,
+            "paraphrase_invariance": 0.5333333333333333,
+            "paraphrase_pair_accuracy": 0.4,
+            "by_template": {
+                "t1_release_time": 0.8888888888888888,
+                "t2_lag": 0.875,
+                "t3_lockup": 0.6,
+                "t4_bulk_api": 0.2222222222222222,
+                "t5_time_given": 0.8333333333333334
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 0.9545454545454546,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.6833333333333333,
+            "false_safe_rate": 0.016666666666666666,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.5833333333333334,
+            "flip_sensitivity": 0.5833333333333334,
+            "paraphrase_invariance": 0.6666666666666666,
+            "paraphrase_pair_accuracy": 0.4,
+            "by_template": {
+                "t1_release_time": 0.8888888888888888,
+                "t2_lag": 0.75,
+                "t3_lockup": 0.7,
+                "t4_bulk_api": 0.2222222222222222,
+                "t5_time_given": 0.8333333333333334
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_llm_qa_docs.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "L7",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 125,
+        "live_calls": 120,
+        "cache_hits": 0
+    },
+    "accuracy": 0.5666666666666667,
+    "false_safe_rate": 0.058333333333333334,
+    "n_invalid": 0,
+    "flip_pair_accuracy": 0.5,
+    "flip_sensitivity": 0.7083333333333334,
+    "paraphrase_invariance": 0.7666666666666667,
+    "paraphrase_pair_accuracy": 0.43333333333333335,
+    "by_template": {
+        "t1_release_time": 0.7777777777777778,
+        "t2_lag": 0.59375,
+        "t3_lockup": 0.4,
+        "t4_bulk_api": 0.7222222222222222,
+        "t5_time_given": 0.5
+    },
+    "n_flip_pairs": 24,
+    "n_paraphrase_pairs": 30,
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "compiler",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 34,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 0.8272727272727273,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.7083333333333334,
+            "flip_sensitivity": 0.7916666666666666,
+            "paraphrase_invariance": 1.0,
+            "paraphrase_pair_accuracy": 0.75,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 0.84375,
+                "p4_weekly": 0.3333333333333333,
+                "p5_noon": 0.8888888888888888
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.7909090909090909,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.7083333333333334,
+            "flip_sensitivity": 0.7916666666666666,
+            "paraphrase_invariance": 0.875,
+            "paraphrase_pair_accuracy": 0.625,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 0.71875,
+                "p4_weekly": 0.3333333333333333,
+                "p5_noon": 0.8888888888888888
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_v1_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "compiler",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 34,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 1.0,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 1.0,
+            "flip_sensitivity": 1.0,
+            "paraphrase_invariance": 1.0,
+            "paraphrase_pair_accuracy": 1.0,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 1.0,
+                "p4_weekly": 1.0,
+                "p5_noon": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.9636363636363636,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.8333333333333334,
+            "flip_sensitivity": 0.9166666666666666,
+            "paraphrase_invariance": 0.875,
+            "paraphrase_pair_accuracy": 0.875,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 1.0,
+                "p4_weekly": 0.7777777777777778,
+                "p5_noon": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_llm_qa_docs.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "qa",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 115,
+        "live_calls": 110,
+        "cache_hits": 0
+    },
+    "accuracy": 0.509090909090909,
+    "false_safe_rate": 0.05454545454545454,
+    "n_invalid": 0,
+    "flip_pair_accuracy": 0.3333333333333333,
+    "flip_sensitivity": 0.625,
+    "paraphrase_invariance": 0.6875,
+    "paraphrase_pair_accuracy": 0.1875,
+    "by_template": {
+        "p1_clock24": 0.5,
+        "p2_delay": 0.875,
+        "p3_journalists": 0.5,
+        "p4_weekly": 0.2777777777777778,
+        "p5_noon": 0.2777777777777778
+    },
+    "n_flip_pairs": 24,
+    "n_paraphrase_pairs": 32,
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}

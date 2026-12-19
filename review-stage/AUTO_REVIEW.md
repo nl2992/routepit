@@ -39,3 +39,24 @@ Continuing to round 2.
 
 ### Status
 Continuing to round 3 (final call under cap).
+
+## Round 3 (2026-12-18)
+
+### Assessment
+- Score: 6/10
+- Verdict: not ready
+- Reviewer: statistical-dependence and strict-semantics concerns addressed; template and document counts match evidence; four expressible set-2 templates correctly solved by both v1 runs. Remaining blockers: independent label validation and independent generalisation evidence (both needs experiment). Feasible edits: abstract qualification of aggregate synthetic scores, conditional strict-label wording, diagnostic title.
+
+### Actions taken (after the final call; not re-reviewed, cap reached)
+- Abstract: v1 correct on every item of the four expressible templates; the fifth hides a known compilation error.
+- Strict label worded as "documented guarantees, under stated conventions" in §5 and the contributions.
+- Title left to the author.
+
+## Final summary
+Score progression: 4 → 6 → 6 (gpt-6.1-sol, medium). Stopped at the 3-call cap without a positive verdict. Numbers, statistics and semantics are now judged correct and honestly scoped. The two blockers need new work, not wording:
+1. Independent annotation with adjudication on a representative sample (about 100 items; sheet and scorer ready; roughly a day of a second annotator's time). Deferred by the user (D-024).
+2. Evidence of transfer from documentation the authors did not write, e.g. perturbation-style pairs written by someone who has not seen the contract format, or more real providers whose documents need reading (a few days plus a capped LLM stage).
+Recommendation: submit as a diagnostic-benchmark paper if neither is possible in time; with (1) done, the main evidential objection to the benchmark goes away.
+
+## Method Description
+RoutePIT treats data availability as a relation over record version, access route, recipient, purpose and decision time. A compiler (rule-based or LLM) reads each route's documentation into a typed contract: availability bounds with an evidence state, purpose-scoped policies and verbatim evidence quotes. A deterministic resolver evaluates usability U = A ∧ P ∧ V in strong-Kleene logic and answers available, unavailable or unresolved. The benchmark has four splits (pilot, held-out real providers, two synthetic perturbation sets) and is scored on accuracy, false-safe rate, false certification and route-swap behaviour, against a null-contract control that reads no documentation.

@@ -20,4 +20,4 @@
 | 2026-12-18 | L13 QA perturb2 | gpt-6-luna / low | 115 | 110 | 0 invalid; D-020 |
 | **Total to date** | | | **967** | **896** | no cap hit |
 | 2026-12-18 | A1 paper-claim-audit reviewer | gpt-6.1-sol / medium | 2 | 2 | call 1 blocked by sandbox (no file reads); call 2 files inlined |
-| 2026-12-18 | A2 ARIS auto-review-loop reviewer (paper) | gpt-6.1-sol / medium | 3 | pending | max 3 rounds, fresh review then follow-ups; effort never above high |
+| 2026-12-18 | A2 ARIS auto-review-loop reviewer (paper) | gpt-6.1-sol / medium | 3 | 3 | 3 rounds: 4, 6, 6; cap reached, no positive verdict |

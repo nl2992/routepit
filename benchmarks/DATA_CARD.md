@@ -53,4 +53,4 @@ Redistribution follows each provider's terms. Please re-check those terms before
 
 ## Licence
 
-The licence is proposed and must be confirmed before public release: MIT for the code, and CC BY 4.0 for the benchmark items and synthetic documents. Third-party snapshots keep their providers' terms, listed above.
+Code: MIT (`LICENSE`). Benchmark items, labels and synthetic documents: CC BY 4.0 (`benchmarks/LICENSE`). Third-party snapshots keep their providers' terms, listed above.

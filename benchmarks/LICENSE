@@ -1,0 +1,11 @@
+RoutePIT benchmark data
+Copyright (c) 2026 The RoutePIT authors
+
+The benchmark items (cases, labels, pairs, templates, assumptions), the synthetic
+perturbation documents in benchmarks/perturb*/docs/, and the second-annotator sheet
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This licence does not cover third-party documentation snapshots under data/. Those
+keep their providers' terms, listed in benchmarks/DATA_CARD.md.

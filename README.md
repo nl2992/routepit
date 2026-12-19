@@ -42,4 +42,4 @@ python scripts/fetch_missing_docs.py
 `benchmarks/second_annotator/README.md` has the instructions. After the sheet is filled in, run `python scripts/score_agreement.py`.
 
 ## Licence
-To be confirmed before public release. The proposal is MIT for the code and CC BY 4.0 for the benchmark items and synthetic documents. Third-party documentation keeps its providers' terms.
+Code: MIT (`LICENSE`). Benchmark items and synthetic documents: CC BY 4.0 (`benchmarks/LICENSE`). Third-party documentation snapshots keep their providers' terms (`benchmarks/DATA_CARD.md`).

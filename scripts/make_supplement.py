@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "supplement_anon.zip"
-INCLUDE = ["README.md", "Makefile", "pyproject.toml", "uv.lock", "schemas", "src", "tests", "scripts", "benchmarks",
+INCLUDE = ["LICENSE", "README.md", "Makefile", "pyproject.toml", "uv.lock", "schemas", "src", "tests", "scripts", "benchmarks",
            "data", "experiments", "docs/problem_definition.md", "docs/temporal_ontology.md", "docs/pilot_protocol.md",
            "docs/source_registry.md", "paper/RESPONSIBLE_NLP_CHECKLIST.md"]
 SKIP_DIRS = {"__pycache__", "llm_cache", ".venv"}

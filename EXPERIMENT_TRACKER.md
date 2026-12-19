@@ -41,6 +41,6 @@ Concrete Phase 1 items (realistic scope, D-005; start only after the user says G
 
 - [-] 19. (DEFERRED 2026-12-18 by user, D-024; paper states single annotator as a limitation) **STOP-D. Second annotator (not the user, who checked all labels) fills benchmarks/second_annotator/sheet.csv (119 blind items incl. 19 transfer); then scripts/score_agreement.py fills the paper's agreement slot** — user action
 - [x] 20. Real-documentation transfer split (D-026, D-027): 4 new providers, 95 items, DRAFT labels; runner `experiments/transfer/run_transfer.py`; no-model baselines run
-- [ ] 21. **STOP-E. User checks transfer labels (`benchmarks/transfer/LABEL_CHECK.md`)** — user action
-- [ ] 22. Declare T1-T3 (cap 145) and run frozen v0, v1, direct QA on the transfer split; report whatever comes out
-- [ ] 23. Paper: transfer subsection, abstract/limitations update; re-run claim audit on changed numbers
+- [x] 21. (done, D-028) **STOP-E. User checks transfer labels (`benchmarks/transfer/LABEL_CHECK.md`)** — user action
+- [x] 22. (done, D-029) Declare T1-T3 (cap 145) and run frozen v0, v1, direct QA on the transfer split; report whatever comes out
+- [x] 23. (done; numbers checked against raw files, no external audit call) Paper: transfer subsection, abstract/limitations update; re-run claim audit on changed numbers

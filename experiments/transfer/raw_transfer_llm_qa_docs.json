@@ -1,0 +1,477 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. the day before publication; the cutoff precedes that. H7 allows posting within 60 minutes of 8:45."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed and posted at 8:45 a.m. the day before publication; H7 allows availability within 60 minutes, before the 10:00 cutoff."
+},
+"fedreg_01": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. the day before publication; H6 places this record by 8:50 a.m. Dec 14, before cutoff."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are placed on public inspection at 8:45 a.m. the day before publication; the 2026-12-15 record was not yet filed by the cutoff."
+},
+"fedreg_01__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Regular filings are filed at 8:45 a.m. the day before publication; documentation does not establish availability on the official-edition route."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing occurs at 8:45 a.m. the preceding day; practical H6 allows five minutes, before the 9:00 a.m. cutoff."
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. before next-day publication; H6 makes the Dec. 14 record available by Dec. 13, before cutoff."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. the day before publication; practical H6 allows five minutes, but strict documentation does not guarantee exact availability."
+},
+"fedreg_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are posted at 8:45 a.m. the day before publication; this document’s scheduled filing date is 2026-12-13, after the cutoff."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The regular filing’s publication date is after the cutoff; it would be filed for public inspection on the preceding business day, after the cutoff."
+},
+"fedreg_02__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Regular filing anchors public inspection at 8:45 a.m. the day before publication; the 2026-12-14 record’s earlier access is not established by this route’s documentation."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on public inspection at 8:45 a.m. the day before publication; H6 makes it available by 8:50 a.m. on Dec. 13."
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are filed at 8:45 a.m. the day before publication; the 2026-12-14 record anchors to Dec 13, before cutoff under H6."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are placed on the desk at 8:45 a.m. the day before publication; this document’s release was after the cutoff."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings appear on the desk at 8:45 a.m. the business day before publication; this record’s filing date is after the cutoff."
+},
+"fedreg_03": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Regular filings are placed at 8:45 a.m. the day before publication, but December 27, 2026 was Sunday; documentation gives no weekend filing schedule."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are placed on public inspection at 8:45 a.m. the day before publication; this document’s inspection date is Dec. 27, after the cutoff."
+},
+"fedreg_03__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. the prior day; H6 makes it available by 8:50 a.m. Dec 27, before cutoff."
+},
+"fedreg_03__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. the day before publication; H6 makes it available by 8:50 a.m. on December 27."
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are placed on file and posted at 8:45 a.m. the day before publication; the cutoff precedes the 2026-12-27 release."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Publication is Jan 19, so regular filing is Jan 18 at 8:45 a.m.; the route’s 8:45 posting is within 60 minutes under H7, after cutoff."
+},
+"fedreg_04__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The regular filing was scheduled for publication January 19, so it was filed January 18 at 8:45 a.m., after the January 15 cutoff."
+},
+"fedreg_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Regular filings are placed on the desk at 8:45 a.m. the day before publication; this record’s release was after the cutoff."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on public inspection at 8:45 a.m. the day before publication; H6 makes it available by 8:50 a.m. January 18."
+},
+"fedreg_04__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on public inspection at 8:45 a.m. the day before publication; practical H7 allows posting within 60 minutes, before the noon cutoff."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are on public inspection at 8:45 a.m. before next-day publication; practical H6 makes it available by 8:50 a.m. EST."
+},
+"fedreg_04__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record’s regular filing is scheduled for the next day, but documentation does not establish that it was posted by the cutoff."
+},
+"usda_01__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says the report releases at noon ET; at 11:55 it was not yet released, and H6 allows availability only from noon onward."
+},
+"usda_01__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "USDA schedules the report for noon but guarantees no exact public posting time; H6 places availability by 12:05, before the 12:10 cutoff."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says WASDE releases at noon ET; 10:00 EDT precedes the release, and no earlier recipient access is documented."
+},
+"usda_01": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Lockup access is limited until the noon release; practical H8 places access by 12:05, after the 10:00 cutoff."
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Lockup access is limited to credentialed analysts inside USDA’s secured area, and it lifts at the scheduled noon release, two hours after cutoff."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s scheduled noon release is after the 10:00 cutoff; lockup access starts on release morning, but the report remains secured until noon."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Lockup access starts on release morning, but documentation gives no start time; 16:00 the prior day is before release."
+},
+"usda_01__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Lockup blocks communications until release at noon; strict documentation does not guarantee route timing, while H6/H8 place availability by 12:05, before 12:30."
+},
+"usda_02__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "USDA schedules the release for noon ET, five minutes after cutoff; documentation does not guarantee early availability, and H6 only allows availability at or after noon."
+},
+"usda_02__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "USDA says the report is released at noon ET, but does not guarantee public website availability by 12:10; H6 places availability by 12:05."
+},
+"usda_02__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says the report is released at noon Eastern; 10:00 a.m. precedes that public release time."
+},
+"usda_02": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Lockup access is documented, but no pre-release availability time is guaranteed; practical assumptions place availability by noon, after the 10:00 cutoff."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Lockup access is documented, but not its start time; the 12:00 noon public release is after cutoff. H8 implies authorized prerelease access by noon, not 10:00."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The lockup blocks communications and guarantees release at noon; it does not specify when analysts or authorised prerelease recipients can access the report."
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Lockup access begins on release morning and is lifted at noon Nov 10; documentation gives no earlier access time or guarantee for internal review."
+},
+"usda_02__lock:1230:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is an authorized lockup recipient’s report; access starts before its scheduled noon release, so H8 makes it available by 12:05, before cutoff."
+},
+"usda_03__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says the report is released at 12:00 noon ET; the 11:55 cutoff precedes the release, and practical assumptions allow availability only at or after noon."
+},
+"usda_03__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "USDA guarantees release at noon but not exact public availability; H6 places availability by 12:05, before the 12:10 cutoff."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says the public report releases at noon ET, two hours after cutoff; no earlier public access is documented."
+},
+"usda_03": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Lockup access begins before release, but the report is released at noon; H8 guarantees access by noon, after the 10:00 cutoff."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strict evidence gives a noon release but no guaranteed availability by 10:00; practically, H6 and H8 place access no earlier than the noon release window."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Lockup access is for finalizing the report; it is lifted at noon, and both cutoff and assumed availability precede the 12:00 release."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Lockup access and release are described, but no documentation says an authorized reviewer held this report before its scheduled public release."
+},
+"usda_03__lock:1230:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Lockup access is for authorized analysts; the report is released at noon, so it was available by 12:30."
+},
+"dbt_01__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strict: the 9:30 schedule and possible embargoed access do not establish public availability by 9:00. Practical: H7 allows posting by 10:30; H8 access is limited to eligible recipients, not public."
+},
+"dbt_01__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy says release normally occurs at 9:30, not that it certainly did; H7 places route availability within 60 minutes, before the 09:40 cutoff."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The route normally releases at 9:30am the next day; internal review access may be exempt, but no record-specific access is documented."
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Strictly, access by the cutoff is not guaranteed. Practically, 24-hour pre-release access and H8 imply availability by release time, after the cutoff."
+},
+"dbt_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy permits eligible recipients access up to 24 hours before release, but does not specify when access begins; the cutoff is 18.5 hours before release."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The maximum pre-release window is 24 hours before the 2026-11-12 09:30 release, so access could not start before the 2026-11-11 15:00 cutoff."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "DBT pre-release access is capped at 24 hours before the 09:30 release; 15:00 the prior day is 18.5 hours early."
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "DBT permits eligible recipients access up to 24 hours early but does not guarantee possession by 09:40; H8 places access by 09:35."
+},
+"dbt_02__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The 09:30 public release is after the 09:00 cutoff; pre-release access is limited to eligible recipients, and the query is public."
+},
+"dbt_02__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence gives no exact posting time; practically, the 9:30 release is available by 10:30 under H7, after the 9:40 cutoff."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The public release was scheduled after the cutoff; internal review access is not guaranteed for an unspecified recipient, and the 24-hour rule does not guarantee access."
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, access timing is not guaranteed. Practically, the 24-hour window starts at the cutoff, so H8 makes access available by release."
+},
+"dbt_02": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 15:00 cutoff is 18.5 hours before release, within DBT’s maximum 24-hour access window; H8 puts access by public release."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "DBT pre-release access is capped at 24 hours before the next-day release; the 15:00 cutoff is 18.5 hours before its 09:30 release."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is limited to at most 24 hours before release; the cutoff is 42.5 hours before the scheduled release."
+},
+"dbt_02__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The policy permits access up to 24 hours early but does not establish this recipient’s actual access time; H8 implies availability by the 09:30 public release."
+},
+"dbt_03__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public release is scheduled for 09:30, after the 09:00 cutoff; pre-release access is limited to eligible recipients, not the public."
+},
+"dbt_03__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 9:30 schedule does not guarantee public availability by 9:40; practical H7 places route availability within 60 minutes of 9:30."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy allows pre-release access for eligible recipients, but the query specifies public and internal review; it does not establish eligibility or access."
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff is over 24 hours before release, outside normal pre-release access; no special access is documented, and release-time assumptions do not establish earlier availability."
+},
+"dbt_03": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Access is limited to 24 hours before release, so it could not start by the cutoff; the policy does not guarantee when within that window access begins."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy caps eligible pre-release access at 24 hours before public release, but does not establish this recipient’s specific access time; the cutoff is earlier."
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strict documentation sets a maximum access window but not this recipient’s actual availability; practical H8 places access by release, after the cutoff."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, access timing is not guaranteed. Practically, the 9:30 anchor plus H8 makes authorised prerelease access available by 9:35, before cutoff."
+},
+"ons_01__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Policy says market-sensitive releases are usually at 7:00am, but no record-specific anchor time is provided; 6:50am precedes that usual time."
+},
+"ons_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS says market-sensitive releases are scheduled for 7:00am, but no record-specific release time or actual website availability is established."
+},
+"ons_01__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ONS says market-sensitive releases are released at 7:00am; that schedule alone does not guarantee availability, but H7 places posting by 8:00am."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS removed pre-release access except in exceptional cases; no exception or access time is documented. The 7:00 release schedule does not establish availability."
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy says market-sensitive releases are scheduled for 7:00am and pre-release access is exceptional, but gives no record-specific release time or access grant."
+},
+"ons_02__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS standard practice schedules market-sensitive releases at 7:00am; no record-specific release time or availability is provided, and the 6:50am cutoff precedes that schedule."
+},
+"ons_02": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS says market-sensitive releases are scheduled for 7:00am, but the record provides no anchor time and the policy does not guarantee actual website availability."
+},
+"ons_02__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "ONS standard practice schedules market-sensitive releases for 7:00am; H6 places availability by 7:05am, before the 10:45am cutoff."
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Pre-release access is exceptional and the documentation does not establish a grant, access start time, or this record’s release anchor."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS says market-sensitive releases are usually at 7:00am, but this record has no release-time anchor or documented exceptional pre-release access time."
+},
+"ons_03__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS standard releases are scheduled for 9:30am, but no record-specific release time is given; 6:50am availability is not established."
+},
+"ons_03": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS standard practice is 9:30am, after the 08:15 cutoff; the documentation gives no exact record anchor time, and typical timing alone does not prove availability."
+},
+"ons_03__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy says standard releases are scheduled for 9:30am, but this synthetic record gives no release-time anchor; the schedule alone does not establish availability."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Exceptional pre-release access may be granted, but the documentation does not establish that this recipient had it or specify this record’s release time."
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy says standard releases are scheduled for 9:30am, but gives no record-specific release time; exceptional pre-release access is not established for this record."
+},
+"ons_04__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record gives no release time; standard 9:30am practice is not a guarantee, and the 06:50 cutoff precedes it."
+},
+"ons_04": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Standard releases are generally scheduled for 9:30am, but no record-specific release time or actual posting is established; 08:15 precedes the usual time."
+},
+"ons_04__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS standard practice releases at 9:30am, but this is not guaranteed and the synthetic record has no specified anchor time; practical assumptions do not establish availability."
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record has no anchor clock or documented exceptional pre-release access; the 9:30 a.m. schedule does not establish availability to this recipient."
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "ONS standard releases are scheduled for 9:30am; no record anchor or authorised pre-release access is documented, so neither regime establishes availability by 08:15."
+}
+}

@@ -1,0 +1,762 @@
+{
+ "per_provider": {
+  "null_contract": {
+   "strict": {
+    "FEDREG": 0.444,
+    "USDA": 0.375,
+    "UK_DBT": 0.375,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.444,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.2
+   }
+  },
+  "route_agnostic": {
+   "strict": {
+    "FEDREG": 0.593,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.593,
+    "USDA": 0.875,
+    "UK_DBT": 0.875,
+    "UK_ONS": 0.2
+   }
+  },
+  "always_unavailable": {
+   "strict": {
+    "FEDREG": 0.296,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.296,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.6
+   }
+  },
+  "rule_compiler": {
+   "strict": {
+    "FEDREG": 0.444,
+    "USDA": 0.375,
+    "UK_DBT": 0.375,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.444,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.2
+   }
+  },
+  "llm_qa_docs": {
+   "strict": {
+    "FEDREG": 0.481,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.4
+   },
+   "practical": {
+    "FEDREG": 0.519,
+    "USDA": 0.625,
+    "UK_DBT": 0.667,
+    "UK_ONS": 0.1
+   }
+  },
+  "v0_r0": {
+   "strict": {
+    "FEDREG": 0.444,
+    "USDA": 0.75,
+    "UK_DBT": 0.5,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.444,
+    "USDA": 0.875,
+    "UK_DBT": 0.875,
+    "UK_ONS": 0.2
+   }
+  },
+  "v0_r1": {
+   "strict": {
+    "FEDREG": 0.444,
+    "USDA": 0.75,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.63,
+    "USDA": 0.875,
+    "UK_DBT": 0.875,
+    "UK_ONS": 0.2
+   }
+  },
+  "v1_r0": {
+   "strict": {
+    "FEDREG": 0.593,
+    "USDA": 0.625,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.5
+   },
+   "practical": {
+    "FEDREG": 0.593,
+    "USDA": 0.875,
+    "UK_DBT": 0.875,
+    "UK_ONS": 0.7
+   }
+  },
+  "v1_r1": {
+   "strict": {
+    "FEDREG": 0.593,
+    "USDA": 0.5,
+    "UK_DBT": 0.625,
+    "UK_ONS": 0.6
+   },
+   "practical": {
+    "FEDREG": 0.852,
+    "USDA": 0.625,
+    "UK_DBT": 0.875,
+    "UK_ONS": 0.7
+   }
+  }
+ },
+ "fr_split": {
+  "null_contract": {
+   "strict": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   }
+  },
+  "route_agnostic": {
+   "strict": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   }
+  },
+  "always_unavailable": {
+   "strict": {
+    "weekday": [
+     0.333,
+     6
+    ],
+    "weekend_holiday": [
+     0.286,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.333,
+     6
+    ],
+    "weekend_holiday": [
+     0.286,
+     21
+    ]
+   }
+  },
+  "rule_compiler": {
+   "strict": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   }
+  },
+  "llm_qa_docs": {
+   "strict": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.833,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   }
+  },
+  "v0_r0": {
+   "strict": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   }
+  },
+  "v0_r1": {
+   "strict": {
+    "weekday": [
+     0.5,
+     6
+    ],
+    "weekend_holiday": [
+     0.429,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.833,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   }
+  },
+  "v1_r0": {
+   "strict": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   }
+  },
+  "v1_r1": {
+   "strict": {
+    "weekday": [
+     0.667,
+     6
+    ],
+    "weekend_holiday": [
+     0.571,
+     21
+    ]
+   },
+   "practical": {
+    "weekday": [
+     1.0,
+     6
+    ],
+    "weekend_holiday": [
+     0.81,
+     21
+    ]
+   }
+  }
+ },
+ "swap_detail": {
+  "null_contract": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    3,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    3,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "route_agnostic": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "always_unavailable": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    2,
+    4
+   ]
+  },
+  "rule_compiler": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    3,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    3,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "llm_qa_docs": {
+   "route:FEDREG": [
+    1,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    3,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "v0_r0": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "v0_r1": {
+   "route:FEDREG": [
+    1,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "v1_r0": {
+   "route:FEDREG": [
+    0,
+    4
+   ],
+   "route:USDA": [
+    0,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  },
+  "v1_r1": {
+   "route:FEDREG": [
+    2,
+    4
+   ],
+   "route:USDA": [
+    3,
+    3
+   ],
+   "purpose:USDA": [
+    0,
+    6
+   ],
+   "route:UK_DBT": [
+    0,
+    3
+   ],
+   "purpose:UK_DBT": [
+    0,
+    6
+   ],
+   "route:UK_ONS": [
+    0,
+    4
+   ]
+  }
+ },
+ "h7_false_safe": {
+  "v0_r0": {
+   "practical_false_safe": [],
+   "still_false_safe_without_H7": [],
+   "strict_false_safe": [
+    "usda_01__lock:1230:trading",
+    "usda_02__lock:1230:trading",
+    "usda_03__lock:1230:trading",
+    "dbt_01__pre:0940:trading",
+    "dbt_02__pre:0940:trading",
+    "dbt_03__pre:0940:trading"
+   ]
+  },
+  "v0_r1": {
+   "practical_false_safe": [],
+   "still_false_safe_without_H7": [],
+   "strict_false_safe": [
+    "fedreg_01__pi:pb1000",
+    "fedreg_01",
+    "fedreg_02__pi:cal1000",
+    "fedreg_03__pi:cal1000",
+    "fedreg_04__pi:cal1000",
+    "usda_01__web:1210",
+    "usda_02__web:1210",
+    "usda_03__web:1210"
+   ]
+  },
+  "v1_r0": {
+   "practical_false_safe": [
+    "ons_03",
+    "ons_04"
+   ],
+   "still_false_safe_without_H7": [
+    "ons_03",
+    "ons_04"
+   ],
+   "strict_false_safe": [
+    "usda_01__web:1210",
+    "usda_01__lock:1230:trading",
+    "usda_02__web:1210",
+    "usda_02__lock:1230:trading",
+    "usda_03__web:1210",
+    "usda_03__lock:1230:trading",
+    "ons_01",
+    "ons_01__web:1045",
+    "ons_02",
+    "ons_02__web:1045",
+    "ons_03",
+    "ons_03__web:1045",
+    "ons_04",
+    "ons_04__web:1045"
+   ]
+  },
+  "v1_r1": {
+   "practical_false_safe": [],
+   "still_false_safe_without_H7": [],
+   "strict_false_safe": [
+    "fedreg_01__pi:pb1000",
+    "fedreg_01",
+    "fedreg_02__pi:pb1000",
+    "fedreg_02",
+    "fedreg_02__pi:cal1000",
+    "fedreg_03__pi:cal1000",
+    "fedreg_04__pi:cal1000",
+    "usda_01__web:1210",
+    "usda_02__web:1210",
+    "usda_03__web:1210",
+    "ons_01__web:1045",
+    "ons_02__web:1045",
+    "ons_03__web:1045",
+    "ons_04__web:1045"
+   ]
+  }
+ },
+ "record_gains": {
+  "v0_r0:strict": {
+   "better": 7,
+   "worse": 5,
+   "n_records": 14,
+   "mean_gain": 0.045,
+   "ci95_descriptive": [
+    -0.049,
+    0.138
+   ]
+  },
+  "v0_r0:practical": {
+   "better": 9,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.103,
+   "ci95_descriptive": [
+    -0.012,
+    0.209
+   ]
+  },
+  "v0_r1:strict": {
+   "better": 8,
+   "worse": 4,
+   "n_records": 14,
+   "mean_gain": 0.072,
+   "ci95_descriptive": [
+    -0.013,
+    0.156
+   ]
+  },
+  "v0_r1:practical": {
+   "better": 10,
+   "worse": 1,
+   "n_records": 14,
+   "mean_gain": 0.157,
+   "ci95_descriptive": [
+    0.073,
+    0.246
+   ]
+  },
+  "v1_r0:strict": {
+   "better": 6,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.059,
+   "ci95_descriptive": [
+    -0.018,
+    0.133
+   ]
+  },
+  "v1_r0:practical": {
+   "better": 12,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.288,
+   "ci95_descriptive": [
+    0.15,
+    0.422
+   ]
+  },
+  "v1_r1:strict": {
+   "better": 6,
+   "worse": 3,
+   "n_records": 14,
+   "mean_gain": 0.061,
+   "ci95_descriptive": [
+    -0.048,
+    0.165
+   ]
+  },
+  "v1_r1:practical": {
+   "better": 12,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.31,
+   "ci95_descriptive": [
+    0.171,
+    0.452
+   ]
+  },
+  "route_agnostic:strict": {
+   "better": 8,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.088,
+   "ci95_descriptive": [
+    0.007,
+    0.161
+   ]
+  },
+  "route_agnostic:practical": {
+   "better": 10,
+   "worse": 2,
+   "n_records": 14,
+   "mean_gain": 0.145,
+   "ci95_descriptive": [
+    0.05,
+    0.238
+   ]
+  },
+  "null_contract:strict": {
+   "better": 5,
+   "worse": 7,
+   "n_records": 14,
+   "mean_gain": -0.062,
+   "ci95_descriptive": [
+    -0.182,
+    0.053
+   ]
+  },
+  "null_contract:practical": {
+   "better": 4,
+   "worse": 5,
+   "n_records": 14,
+   "mean_gain": -0.004,
+   "ci95_descriptive": [
+    -0.101,
+    0.09
+   ]
+  }
+ }
+}

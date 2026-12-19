@@ -213,7 +213,7 @@ def main():
                    "null_contract": resolve_all(items, lambda i: build_contract(i, null_tv(i), [], "null")),
                    "always_unavailable": {r: {i["id"]: "UNAVAILABLE" for i in items} for r in ("strict", "practical")},
                    "rule_compiler": resolve_all(items, lambda i: build_contract(i, *rule_tv(i), "rule_compiler_v0"))}
-        res = {"status": "DRAFT labels (transfer)", "systems": {}}
+        res = {"status": "VERIFIED labels (transfer, D-028)", "systems": {}}
         for n, p in systems.items():
             (OUT / f"preds_transfer_{n}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
             res["systems"][n] = metrics(items, p, systems["route_agnostic"])
@@ -235,7 +235,7 @@ def main():
             (OUT / f"specs_transfer_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
             (OUT / f"preds_transfer_llm_compiler{sfx}_r{rep}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
             show(f"llm_compiler r{rep}", m)
-        (OUT / f"results_transfer_llm_compiler{sfx}.json").write_text(json.dumps({"status": "DRAFT labels (transfer)", "stage": "T1" if a.version == "v0" else "T2", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
+        (OUT / f"results_transfer_llm_compiler{sfx}.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": "T1" if a.version == "v0" else "T2", "budget": cx.summary(), "runs": runs}, indent=2), encoding="utf-8")
     else:
         asm = json.loads((ROOT / "benchmarks/transfer/assumptions.json").read_text(encoding="utf-8"))
         ablock = prompts.ASSUMPTION_BLOCK.format(assumptions="\n".join(f"  {k}: {v}" for k, v in asm.items()))
@@ -257,7 +257,7 @@ def main():
         m = metrics(items, preds, ra)
         (OUT / "raw_transfer_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
         (OUT / "preds_transfer_llm_qa_docs.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
-        (OUT / "results_transfer_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels (transfer)", "stage": "T3", "budget": cx.summary(),
+        (OUT / "results_transfer_llm_qa_docs.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": "T3", "budget": cx.summary(),
                                                                            "n_invalid": {r: sum(v == "INVALID" for v in p.values()) for r, p in preds.items()},
                                                                            "resolution": m}, indent=2), encoding="utf-8")
         show("llm_qa_docs", m)

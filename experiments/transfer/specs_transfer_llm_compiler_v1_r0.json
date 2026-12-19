@@ -1,0 +1,173 @@
+{
+ "fr_official_edition": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "00:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "00:00",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register ."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "fr_public_inspection_desk": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "usda_wasde_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "The report is released on Jan. 12, Feb. 10, Mar. 10, Apr. 9, May 12, Jun. 11, Jul. 10, Aug. 12, Sep. 11, Oct. 9, Nov. 10, and Dec. 10."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   false
+  ]
+ },
+ "usda_wasde_lockup": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "dbt_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower": null,
+   "upper": null,
+   "typical_latency": "Normally released at 9:30am; this is an unguaranteed usual time.",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "dbt_prerelease": {
+  "route_availability": {
+   "state": "typical",
+   "lower": {
+    "kind": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "research_backtest",
+     "trading_decision",
+     "publication",
+     "internal_review"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "ons_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "ons_prerelease": {
+  "route_availability": {
+   "state": "unknown",
+   "lower": null,
+   "upper": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation says pre-release access was removed except in exceptional circumstances, but gives no timing for this route when no exceptional grant has been published.",
+   "evidence_quote": "pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

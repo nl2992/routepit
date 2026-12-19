@@ -1,0 +1,146 @@
+{
+ "fr_official_edition": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time on the day before publication.",
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "fr_public_inspection_desk": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": 525,
+   "upper_offset_minutes": null,
+   "typical_latency": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time on the preceding day; the Electronic Public Inspection Desk posts a new set at 8:45 a.m. on every Federal business day.",
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "usda_wasde_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "usda_wasde_lockup": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 0,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "dbt_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Normally released at 9:30am; the documentation does not guarantee availability at the scheduled calendar time.",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "dbt_prerelease": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -1440,
+   "upper_offset_minutes": 0,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo"
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [],
+    "effective_until": "anchor",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "ons_website": {
+  "route_availability": {
+   "state": "typical",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": "Standard publications are usually released at 9:30am on the scheduled day; market-sensitive publications at 7:00am, with OSR agreement.",
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "ons_prerelease": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation says pre-release access was removed except in exceptional circumstances, but gives no timing for authorised pre-release access on this route.",
+   "evidence_quote": "pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances"
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ }
+}

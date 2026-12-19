@@ -1,0 +1,67 @@
+{
+  "status": "VERIFIED labels (transfer, D-028)",
+  "stage": "T3",
+  "budget": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "max_calls": 105,
+    "live_calls": 95,
+    "cache_hits": 0
+  },
+  "n_invalid": {
+    "strict": 0,
+    "practical": 0
+  },
+  "resolution": {
+    "strict": {
+      "n": 95,
+      "accuracy": 0.5368421052631579,
+      "false_safe_rate": 0.021052631578947368,
+      "fcr": 0.2682926829268293,
+      "route_swap_accuracy": 0.4230769230769231,
+      "same_answer_when_gold_differs": 0.5,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.43157894736842106,
+          0.6288659793814433
+        ],
+        "false_safe_rate": [
+          0.0,
+          0.05
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 18,
+        "c": 25,
+        "p": 0.3603776529357674
+      }
+    },
+    "practical": {
+      "n": 95,
+      "accuracy": 0.49473684210526314,
+      "false_safe_rate": 0.10526315789473684,
+      "fcr": 0.6,
+      "route_swap_accuracy": 0.15384615384615385,
+      "same_answer_when_gold_differs": 0.5,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.34523809523809523,
+          0.6190476190476191
+        ],
+        "false_safe_rate": [
+          0.043478260869565216,
+          0.17475728155339806
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 8,
+        "c": 23,
+        "p": 0.010673840530216694
+      }
+    }
+  }
+}

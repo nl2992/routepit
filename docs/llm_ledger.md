@@ -21,6 +21,7 @@
 | **Total to date** | | | **967** | **896** | no cap hit |
 | 2026-12-18 | A1 paper-claim-audit reviewer | gpt-6.1-sol / medium | 2 | 2 | call 1 blocked by sandbox (no file reads); call 2 files inlined |
 | 2026-12-18 | A2 ARIS auto-review-loop reviewer (paper) | gpt-6.1-sol / medium | 3 | 3 | 3 rounds: 4, 6, 6; cap reached, no positive verdict |
-| 2026-12-18 | T1 transfer compiler v0 | gpt-6-luna / low | 20 | | 8 x 2; D-028 |
-| 2026-12-18 | T2 transfer compiler v1 | gpt-6-luna / low | 20 | | 8 x 2; D-028 |
-| 2026-12-18 | T3 transfer direct QA + docs | gpt-6-luna / low | 105 | | 95 items; D-028 |
+| 2026-12-18 | T1 transfer compiler v0 | gpt-6-luna / low | 20 | 16 | 8 x 2; D-028 |
+| 2026-12-18 | T2 transfer compiler v1 | gpt-6-luna / low | 20 | 16 | 8 x 2; D-028 |
+| 2026-12-18 | T3 transfer direct QA + docs | gpt-6-luna / low | 105 | 95 | 0 invalid; D-028 |
+| **Model runs total to date** | | | **1112** | **1023** | no cap hit |

@@ -1,4 +1,34 @@
 {
+ "provenance": {
+  "tracker_item": "B0",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v1",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "fb271251583723d31d1cde61cffa1e8e07c4527d",
+  "generated_at": "2026-12-19T23:33:29+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "experiments/transfer/preds_transfer_llm_compiler_r0.json": "973441f936e649b881ecf718ddf2a866fe3840b282abe43aaad141aef2a10754",
+   "experiments/transfer/specs_transfer_llm_compiler_r0.json": "c857c4e3f776e3fdbabcc9ead2f2511c38844e57b12d4bf3645604f8c1298f66",
+   "experiments/transfer/preds_transfer_llm_compiler_r1.json": "77d8f2197399d60e1cad8c9443727ae857537097753258dc9122b752703fcff4",
+   "experiments/transfer/specs_transfer_llm_compiler_r1.json": "6026678aaeaab60e50a3424346dd629f1ff1dd543277359f5c9819ab1289bdb8",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_r0.json": "826f715367077dae1976b05e5985528625cd402fccad8129fe5eab021a2e81b2",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_r0.json": "1cc47a36bdbe583233e10d7f450e8a7a7e1e21a78a2ca4d12359815b0ba1ea01",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_r1.json": "a56681aecd4bc0e517378b5a065d9f26fb21054e4c5ee5618f54e1dc387feae5",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_r1.json": "4c8d849beae93845268b02de534eab61a9187862e06357be0c81d272c271540a",
+   "experiments/transfer/preds_transfer_llm_compiler_qwen3-8b_r0.json": "759a9444a8be1810517955af6b296f47ef322ca1aca51f0f35a588bd6e3e3f05",
+   "experiments/transfer/specs_transfer_llm_compiler_qwen3-8b_r0.json": "4579492c279d37dd9604f7d7b43c795b53b8c5637de735739b13a215cd8635a7",
+   "experiments/transfer/preds_transfer_llm_compiler_qwen3-8b_r1.json": "a2910f99065ad563d123bcc23c48a41693610257a8f494d29e21e9196ea51351",
+   "experiments/transfer/specs_transfer_llm_compiler_qwen3-8b_r1.json": "34c8db7caa262c898b77fe452bcab561b08316e405d8c3d238b9406db6c4756d",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_qwen3-8b_r0.json": "2357b475c0bac7b12ec12957960349679697bfc10d787c1ee30f645b3f9df09c",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_qwen3-8b_r0.json": "a5a1a0947933f46c7459cfc73f0590a4e949c4fbd0a2ab47f34a0d0cd5fd48af",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_qwen3-8b_r1.json": "2357b475c0bac7b12ec12957960349679697bfc10d787c1ee30f645b3f9df09c",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_qwen3-8b_r1.json": "6693178d6051a2253ab623b731cc5358cc421ac34208c5025ccf99d1d7de28eb"
+  }
+ },
  "note": "DEVELOPMENT analysis (D-040); zero model calls",
  "n_pairs": 12,
  "runs": {

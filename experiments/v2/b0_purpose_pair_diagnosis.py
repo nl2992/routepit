@@ -6,6 +6,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from routepit.v2.provenance import stamp, write_result
+
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "experiments/transfer"
 it = [json.loads(l) for l in (ROOT / "benchmarks/transfer/cases.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -30,4 +32,5 @@ for r in RUNS:
             cause["policy_covers_base_purpose" if hit else "no_matching_policy_(access/timing)"] += 1
     out["runs"][r] = {"pairs": dict(who), "base_wrong_cause": dict(cause)}
     print(f"{r:30s} {dict(who)} {dict(cause)}")
-(ROOT / "experiments/v2/results_b0_purpose_pairs.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+ins = ["benchmarks/transfer/cases.jsonl"] + [f"experiments/transfer/{k}_transfer_{r}.json" for r in RUNS for k in ("preds", "specs")]
+write_result(ROOT / "experiments/v2/results_b0_purpose_pairs.json", out, stamp("B0", "transfer", ins))

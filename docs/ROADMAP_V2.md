@@ -27,7 +27,7 @@ Labels: `AGENT` = agent can do it. `BLOCKED-ON-HUMAN` = needs a person. `NEEDS-U
 
 ## Phase A: foundation
 - [x] A1a. (2026-12-19) Tag `legacy-c7ee6c5`, branch `v2`, tracker, D-040; AGENTS.md points here
-- [ ] A1b. AGENT. Provenance manifest: every v2 result file records model, prompt id, schema version, split, tracker item
+- [x] A1b. (2026-12-19; src/routepit/v2/provenance.py, tests/test_v2_provenance.py; B0 result stamped) Provenance manifest: every v2 result file records model, prompt id, schema version, split, tracker item
 - [ ] A2. BLOCKED-ON-HUMAN. Second annotator fills `benchmarks/second_annotator/sheet.csv` (119 items); agent then runs `scripts/score_agreement.py` (kappa overall, strict, practical, by category) and an adjudication log
 - [ ] A3a. AGENT. Factorised label schema (access, permission, validity, temporal modality, evidence span, final) and DRAFT factorised labels derived from the hand (oracle) contracts. Status DRAFT
 - [ ] A3b. BLOCKED-ON-HUMAN. Human check of the factorised DRAFT labels

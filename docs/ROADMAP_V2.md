@@ -29,7 +29,8 @@ Labels: `AGENT` = agent can do it. `BLOCKED-ON-HUMAN` = needs a person. `NEEDS-U
 - [x] A1a. (2026-12-19) Tag `legacy-c7ee6c5`, branch `v2`, tracker, D-040; AGENTS.md points here
 - [x] A1b. (2026-12-19; src/routepit/v2/provenance.py, tests/test_v2_provenance.py; B0 result stamped) Provenance manifest: every v2 result file records model, prompt id, schema version, split, tracker item
 - [ ] A2. BLOCKED-ON-HUMAN. Second annotator fills `benchmarks/second_annotator/sheet.csv` (119 items); agent then runs `scripts/score_agreement.py` (kappa overall, strict, practical, by category) and an adjudication log
-- [ ] A3a. AGENT. Factorised label schema (access, permission, validity, temporal modality, evidence span, final) and DRAFT factorised labels derived from the hand (oracle) contracts. Status DRAFT
+- [x] A3a. (2026-12-19; experiments/v2/a3_factorised_labels.py -> benchmarks/factorised/{pilot,perturb,perturb2}.jsonl, 411 items, recombination matches every existing label; finding: no split requires validation, so V is untested -> RoutePIT-Hard needs validation cases) Factorised label schema (access, permission, validity, temporal modality, evidence span, final) and DRAFT factorised labels derived from the hand (oracle) contracts. Status DRAFT
+- [ ] A3c. AGENT. DRAFT factorised labels for transfer (95 items) from LABEL_CHECK rationales (no hand contracts exist); DRAFT only
 - [ ] A3b. BLOCKED-ON-HUMAN. Human check of the factorised DRAFT labels
 
 ## Phase B: method (RoutePIT v2, "verified route-conditioned semantic compilation")
@@ -50,7 +51,7 @@ Labels: `AGENT` = agent can do it. `BLOCKED-ON-HUMAN` = needs a person. `NEEDS-U
 
 ## Phase D: comparisons
 - [ ] D1. AGENT. Matched baselines: direct, CoT, factorised QA, factorised QA + deterministic combination, structured extraction without verification, v1, v2, gold contract
-- [ ] D2. NEEDS-USER-OK. Stronger open-weight model and one frontier model (breaks the cheap-model rule and the local disk note)
+- [ ] D2. AGENT (approved D-041). gemma3:12b (local, installed) and DeepSeek API (env key) on matched comparisons, after v2 freeze; declare + cap each stage
 - [ ] D3. AGENT. Cost: tokens, calls, latency, verification overhead, measured break-even N > C_c / (C_q - C_r)
 - [ ] D4. AGENT. Provider-clustered robustness (bootstrap by provider, leave-one-provider-out)
 

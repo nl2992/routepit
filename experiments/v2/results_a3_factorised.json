@@ -1,0 +1,98 @@
+{
+ "provenance": {
+  "tracker_item": "A3a",
+  "split": "pilot",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v1",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "adbee5ef0aa31ea363c7d902d0543a063aa62301",
+  "generated_at": "2026-12-19T23:37:58+00:00",
+  "inputs": {
+   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
+   "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c"
+  }
+ },
+ "summary": {
+  "pilot": {
+   "n": 181,
+   "recombines_to_label": true,
+   "strict": {
+    "access": {
+     "NO": 38,
+     "UNKNOWN": 137,
+     "YES": 6
+    },
+    "permission": {
+     "NO": 5,
+     "YES": 176
+    },
+    "modality": {
+     "date_only_interval": 26,
+     "lower_bound_only": 40,
+     "none": 15,
+     "observed_exact": 10,
+     "typical_no_guarantee": 90
+    }
+   },
+   "practical": {
+    "access": {
+     "NO": 48,
+     "UNKNOWN": 67,
+     "YES": 66
+    },
+    "permission": {
+     "NO": 5,
+     "YES": 176
+    },
+    "modality": {
+     "date_only_interval": 26,
+     "lower_bound_only": 40,
+     "none": 15,
+     "observed_exact": 10,
+     "typical_no_guarantee": 90
+    }
+   }
+  },
+  "perturb": {
+   "n": 120,
+   "recombines_to_label": true,
+   "doc": {
+    "access": {
+     "NO": 26,
+     "UNKNOWN": 22,
+     "YES": 72
+    },
+    "permission": {
+     "NO": 12,
+     "YES": 108
+    },
+    "modality": {
+     "guaranteed_window": 112,
+     "lower_bound_only": 8
+    }
+   }
+  },
+  "perturb2": {
+   "n": 110,
+   "recombines_to_label": true,
+   "doc": {
+    "access": {
+     "NO": 36,
+     "UNKNOWN": 12,
+     "YES": 62
+    },
+    "permission": {
+     "NO": 10,
+     "YES": 100
+    },
+    "modality": {
+     "guaranteed_window": 104,
+     "lower_bound_only": 6
+    }
+   }
+  }
+ }
+}

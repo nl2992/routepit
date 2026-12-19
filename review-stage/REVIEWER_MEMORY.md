@@ -157,3 +157,6 @@ Weaknesses (ranked):
 Memory update: The scheduled-anchor mismatch was genuinely addressed: the paper now distinguishes publication-clock lower bounds from scheduled anchors, consistent with the resolver. The weekly-window concern was also genuinely addressed through a concrete intended-versus-compiled example, evaluated cutoffs, separate weekly scores, and Acc₄. The four-template figures are arithmetically consistent with the supplied aggregates: 92 supported-template items and 18 weekly items. Appendix B now supplies identifiable item patterns and correctness counts matching the reported sensitivity aggregates; v1 remains the most accurate practical system after the five exclusions. Transfer pair accuracy, 14/95 strict false-safes, and the main accuracy figures are correctly reported. The remaining implementation-linked concern is that the eleven-item usual-time sensitivity condition omits at least three DBT website negatives. The larger main-track limitation remains the strength and independent validation of the empirical contribution.
 
 ---
+
+## Run 3 (2026-12-19)
+Full verbatim memory for this run: review-stage/REVIEWER_MEMORY_run03.md. Scores 5, 6, 7; final verdict almost.

@@ -26,3 +26,4 @@ reproduce:
 	$(PY) experiments/analysis/second_family_analysis.py
 	$(PY) experiments/analysis/robustness_analysis.py
 	$(PY) experiments/analysis/weekly_window_diagnostic.py
+	$(PY) experiments/analysis/pair_accuracy.py

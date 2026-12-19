@@ -61,3 +61,32 @@ Weaknesses (ranked):
 
 Memory update: Round 1’s eight-item sensitivity, DBT purpose breakdown, cached weekly diagnostic, transfer decomposed baseline and provider robustness were substantively completed. Preserve those analyses and the candid negative findings. Remaining priorities are equivalent semantics for the decomposed baseline, consistent annotation artifacts, and appropriately scoped synthetic comparisons. Do not request another model family, repeat completed sensitivity analyses or treat provisional single-annotator labels as independently validated.
 ---
+
+## Round 3 — Score: 7/10
+
+### Raw Reviewer Response (verbatim)
+Score: 7/10
+Verdict: almost
+Weaknesses (ranked):
+
+1. **The corrected direct baseline changes the strict diagnostic story more than the paper acknowledges.** T5 gets **14/26 strict route/purpose pairs correct**, versus T4’s 7/26, original direct QA’s 11/26, and at most 3/26 for any compiler run under strict labels. Its same-answer rate on gold-differing strict pairs is also much lower: 7/22, versus 14–19/22 for gpt-6-luna v1. These results matter for a benchmark whose central contribution is diagnosing conditioning. Reporting only practical pair accuracy in the main table obscures the corrected baseline’s strongest result. The conclusion that compilers condition poorly is supported; the broader narrative about direct reasoning needs this counterpoint.
+
+   **Minimum fix — re-analysis, no new calls:** Add strict pair accuracy beside practical pair accuracy for all transfer systems. Break T5’s strict pairs down into route, trading and publication using its existing predictions. State that corrected decomposed QA substantially improves strict pair correctness despite poor overall accuracy and practical performance. Do not infer its purpose-specific counts from the aggregate.
+
+2. **QA_DECOMPOSED_V2 still contains an internally inconsistent validity instruction.** It asks whether a required validation step “remain[ed] incomplete,” for which YES ordinarily indicates invalidity, but then combines YES as successful validity and instructs YES when no step exists. The intended semantics are clear elsewhere, but this sentence reverses the predicate’s polarity. This is a real prompt defect, although the supplied artifacts do not establish that it caused any reported error.
+
+   **Minimum fix — inspect existing responses first; no immediate experiment required:** Change the question to “Was every explicitly required validation or approval step complete by the cutoff?” Audit the cached T5/T6 validity fields and quoted reasons for this polarity confusion. If these items require no validation and the responses consistently use YES, document that finding and retain the runs with their actual frozen prompt. **Needs experiment only if the audit finds consequential confusion:** rerun the affected items with the corrected sentence, capped at the number affected; retain the original results separately.
+
+3. **Several headline comparisons still identify the wrong system or comparison scope.**
+
+   - The abstract attributes **0.79–1.00** to the “revised compiler (v1).” That range combines v0 and v1; v1 itself scores **106–110/110 = 0.964–1.00**.
+   - The introduction says the practical transfer advantage survives against “two direct-answer prompts”; three are now evaluated.
+   - Saying that the synthetic margin persists “even with a prompt that decomposes the question” needs the explicit **92-item, four-template** scope. T6 does not evaluate the weekly template or set 1.
+   - The best strict gpt-6-luna result remains T4, whose validity semantics were previously identified as mismatched. Its numerical ranking is correct, but it should be described as the first, semantically imperfect decomposed prompt.
+
+   **Minimum fix — editing only:** Correct these descriptions and give the corrected synthetic comparison prominently: **65/92 direct v2, 81–85/92 v0, 92/92 v1**. These numbers are internally consistent with Acc₄ and the full-set results.
+
+The previous substantive requests were genuinely addressed. T5 reports **50/95 strict, 45/95 practical, two and twenty false-safes**, respectively, matching the paper. T6’s template counts sum to **65/92**, and its **15/20 flip pairs** match the reported 0.75. The annotation artifacts now explicitly classify the eight interpreted items and fourteen convention-based negatives; the data card is corrected. The weekly diagnostic correctly separates **6–8 before-window** false-safes from **four within-window** false-safes. The eight-item sensitivity and provider robustness remain supported. Per-document T6 win counts cannot be independently reconstructed from the pasted aggregate files, but nothing supplied contradicts them.
+
+Memory update: Equivalent-semantics transfer and synthetic controls were run within their caps; do not request another wholesale baseline run, model family, provider experiment or repeated sensitivity analysis. Remaining work is to report T5’s strong strict pair result, audit the validity-predicate polarity using cached responses, and correct headline comparison scopes. Preserve the provisional-label qualification and the candid compiler failures. No additional critical experimental blocker is established by the supplied artifacts.
+---

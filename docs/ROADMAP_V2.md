@@ -1,0 +1,59 @@
+# RoutePIT v2 roadmap tracker (loop state, branch `v2`)
+
+Source: user's "Roadmap to an 8.5/10 ACL paper" (2026-12-19), recorded as D-040. Legacy checkpoint: tag `legacy-c7ee6c5`
+(= `main` at c7ee6c5). `main` stays frozen; all v2 work happens on branch `v2`.
+
+Each 10-minute tick takes the first open `AGENT` item whose prerequisites are met, does one bounded unit, runs the tests,
+ticks or annotates the item, commits and pushes `v2`. Items marked `BLOCKED-ON-HUMAN` or `NEEDS-USER-OK` are skipped.
+When only those remain, the loop deletes its cron job and reports.
+
+Rules kept from AGENTS.md: every LLM stage gets a DECLARATION in `docs/decision_log.md` and a ledger row with a hard cap
+before the first call; no model output becomes gold; no LLM-as-judge for a primary metric. All v2 numbers on the
+existing splits (pilot, held-out, transfer, perturbation sets) are DEVELOPMENT numbers (D-040) and are labelled so.
+Targets below are development aims, not claims, and v2 is not tuned item by item to reach them.
+
+Labels: `AGENT` = agent can do it. `BLOCKED-ON-HUMAN` = needs a person. `NEEDS-USER-OK` = needs the user's decision.
+
+## Development targets (development splits only; final claims need the locked test set)
+| Metric | Legacy | Aim |
+|---|---|---|
+| Transfer practical accuracy | 0.76-0.77 | 0.85 |
+| Transfer strict accuracy | 0.58-0.75 | 0.80 |
+| Strict route/purpose pairs | <= 3/26 (compilers) | >= 19/26 |
+| Purpose pairs | 0/12 (compilers) | >= 9/12 |
+| Strict false-safe, gpt-6-luna v1 | 0.15 | < 0.05 |
+| Weekly-window diagnostic | 4/20 | >= 18/20 |
+| Expressible synthetic templates | 1.00 | >= 0.95 |
+
+## Phase A: foundation
+- [x] A1a. (2026-12-19) Tag `legacy-c7ee6c5`, branch `v2`, tracker, D-040; AGENTS.md points here
+- [ ] A1b. AGENT. Provenance manifest: every v2 result file records model, prompt id, schema version, split, tracker item
+- [ ] A2. BLOCKED-ON-HUMAN. Second annotator fills `benchmarks/second_annotator/sheet.csv` (119 items); agent then runs `scripts/score_agreement.py` (kappa overall, strict, practical, by category) and an adjudication log
+- [ ] A3a. AGENT. Factorised label schema (access, permission, validity, temporal modality, evidence span, final) and DRAFT factorised labels derived from the hand (oracle) contracts. Status DRAFT
+- [ ] A3b. BLOCKED-ON-HUMAN. Human check of the factorised DRAFT labels
+
+## Phase B: method (RoutePIT v2, "verified route-conditioned semantic compilation")
+- [ ] B0. AGENT. Diagnose the 0/12 purpose pairs on cached v1 specs (zero calls): how often `applies_to.purposes` / `recipient_classes` is empty (= applies to all in `permission()`), and how often purpose strings fall outside the `Purpose` literal
+- [ ] B4. AGENT. Real provenance: replace `_ev`'s `"0"*64` with snapshot SHA-256; char offsets by locating the verbatim quote; existence / entailment-by-rule / scope checks (no LLM judge)
+- [ ] B3. AGENT. Temporal operators in a new module (`src/routepit/v2/temporal.py`): daily/weekly windows, previous/next business day, holiday calendars, time zones and DST, record-relative schedules, unsupported/ambiguous. Unit tests first. End-to-end check: weekly diagnostic with hand contracts (zero calls)
+- [ ] B1. AGENT. Modality field separate from the time value (guarantee upper bound / scheduled / typical / lower bound / date-only / none) and modality minimal pairs (synthetic, DRAFT)
+- [ ] B2. AGENT. `contract_v2.py` + schema: recipient eligibility, possession, permitted / prohibited purposes, activation and expiry, exceptions, explicit `scope_unspecified` vs `applies_to_all_with_evidence`; scope validator
+- [ ] B5. AGENT. Verifier error classes + targeted repair (deterministic first; model repair only for what rules cannot fix). Ablation arms: none / verify / verify+reject / verify+repair / full
+- [ ] B6. AGENT. Oracle ablations, zero calls first: gold contract + resolver; cached predicted timing + gold policy; cached policy + gold timing (human-verified contracts only)
+- [ ] B7. AGENT. v2 LLM stages on development splits (declare + cap each); follow the conditional tree in the roadmap; then FREEZE v2 (commit + tag `v2-frozen`)
+
+## Phase C: RoutePIT-Hard (only after `v2-frozen`)
+- [ ] C1a. AGENT. Collection tooling and case template (no documents opened before the freeze)
+- [ ] C1b. BLOCKED-ON-HUMAN. Independent construction / selection of a meaningful share of cases by another person; 8-12 new providers, 60-80 base scenarios, 300-400 questions, 100+ pairs, >= 3 domains
+- [ ] C2. BLOCKED-ON-HUMAN. Double annotation + adjudication of RoutePIT-Hard
+- [ ] C3. AGENT (after C1b/C2). Single locked evaluation of frozen v2 and baselines; results by provider and phenomenon; no prompt changes afterwards
+
+## Phase D: comparisons
+- [ ] D1. AGENT. Matched baselines: direct, CoT, factorised QA, factorised QA + deterministic combination, structured extraction without verification, v1, v2, gold contract
+- [ ] D2. NEEDS-USER-OK. Stronger open-weight model and one frontier model (breaks the cheap-model rule and the local disk note)
+- [ ] D3. AGENT. Cost: tokens, calls, latency, verification overhead, measured break-even N > C_c / (C_q - C_r)
+- [ ] D4. AGENT. Provider-clustered robustness (bootstrap by provider, leave-one-provider-out)
+
+## Phase E: paper
+- [ ] E1. AGENT. Reposition the manuscript (method paper; legacy negatives kept as motivation), related work
+- [ ] E2. AGENT. Independent claim audit (paper-claim-audit, reviewer cap declared)

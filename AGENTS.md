@@ -1,6 +1,6 @@
 # Agent rules for RoutePIT
 
-- Source of truth: `docs/research_plan_v1.md`. Loop state: `EXPERIMENT_TRACKER.md`.
+- Source of truth (branch v2): `docs/ROADMAP_V2.md` (D-040). Legacy v1 plan `docs/research_plan_v1.md` and `EXPERIMENT_TRACKER.md` describe the frozen tag `legacy-c7ee6c5`. v2 numbers on existing splits are development numbers.
 - Never claim novelty beyond `NOVELTY_DOSSIER.md`. Facts not checked against a primary source are marked UNVERIFIED (this includes every 2026 competitor paper and number in the plan until verified).
 - **Gold labels need humans.** Agents may draft cases, retrieve documentation and extract evidence spans, but every such label is `DRAFT – needs human verification`. Only human verification produces `gold`: one human checks all pilot items, a second checks ≥ 20% (D-005); the paper's test split gets two annotators plus adjudication. Never let a model output become gold.
 - Synthetic counterfactual variants are labelled `synthetic`; observed events are labelled `observed`. Synthetic smoke results are plumbing checks only and are labelled SYNTHETIC wherever quoted.

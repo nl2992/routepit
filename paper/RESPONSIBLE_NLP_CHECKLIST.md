@@ -31,7 +31,7 @@ Yes, the authors only. No crowdworkers or paid annotators.
 - **D5. Did you report demographic and geographic characteristics of the annotator population?** Not applicable (a single author annotator).
 
 ## E. AI assistants in research or writing
-- **E1. Did you use AI assistants in your research, coding, or writing?** **Yes. The authors must confirm the wording.**
+- **E1. Did you use AI assistants in your research, coding, or writing?** **Yes** (wording approved by the authors, 2026-12-19).
   - An AI coding assistant (Claude) wrote and ran much of the code, drafted the benchmark items for human checking, and drafted and revised the paper text.
   - A separate model (gpt-6.1-sol) was used as an external reviewer of drafts.
   - Every gold label was checked by a person, and no model output was used as gold.

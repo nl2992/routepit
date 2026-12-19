@@ -17,7 +17,8 @@ INCLUDE = ["LICENSE", "README.md", "Makefile", "pyproject.toml", "uv.lock", "sch
            "docs/source_registry.md", "paper/RESPONSIBLE_NLP_CHECKLIST.md"]
 SKIP_DIRS = {"__pycache__", "llm_cache", ".venv"}
 SKIP_FILES = {"scripts/make_supplement.py"}
-NOT_REDISTRIBUTED = (re.compile(r"^data/raw_documents/(alfred_|fred_)"), re.compile(r"^data/heldout_documents/alphavantage_"))
+NOT_REDISTRIBUTED = (re.compile(r"^data/raw_documents/(alfred_|fred_)"), re.compile(r"^data/heldout_documents/alphavantage_"),
+                     re.compile(r"^data/observed_events/alfred/"))
 TEXT = {".py", ".md", ".json", ".jsonl", ".yaml", ".yml", ".toml", ".txt", ".csv", ".tex", ".lock", ""}
 # Identifying strings: the GitHub owner, the local user folder, mail domains. Override via ROUTEPIT_ANON_PATTERNS.
 PATTERNS = [p for p in __import__("os").environ.get("ROUTEPIT_ANON_PATTERNS", r"nl2992|Users[\\/]+nigel|nigel|@gmail\.com").split("|") if p]

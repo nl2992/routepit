@@ -40,7 +40,7 @@ Redistribution follows each provider's terms. Please re-check those terms before
 
 - **Shipped as files.** US federal pages (SEC, BLS, BEA, USGS, Census, Treasury and Fiscal Data, Federal Register, USDA, EIA) are works of the US government. UK DBT and ONS pages are published under the Open Government Licence v3.0, which requires attribution. Eurostat pages allow reuse with acknowledgement of the source.
 - **Shipped as URL and hash only.** FRED/ALFRED pages (Federal Reserve Bank of St. Louis) and Alpha Vantage pages carry their own terms. The anonymous supplement leaves out their files. `scripts/fetch_missing_docs.py` fetches them again and checks the hash; a page that has changed since the snapshot will fail the check.
-- **Series data.** The ALFRED vintage CSVs in `data/observed_events/alfred/` hold payroll, unemployment and GDP values first published by BLS and BEA. They are included, but FRED's terms of use should be checked before public release.
+- **Series data.** FRED's terms require the St. Louis Fed's written permission to redistribute data downloaded from FRED or ALFRED, including series that BLS and BEA first published. The 16 ALFRED vintage CSVs in `data/observed_events/alfred/` are therefore left out of the anonymous supplement, and `scripts/fetch_missing_docs.py` fetches them again. The pilot items keep two published figures per FRED record (the first and the revised value), which are official BLS and BEA numbers that the labels do not depend on. FRED's terms also bar using its data to train machine-learning systems; RoutePIT uses none of it for training. Cite as: Source: BLS and BEA via ALFRED, Federal Reserve Bank of St. Louis.
 
 ## Intended use and limits
 

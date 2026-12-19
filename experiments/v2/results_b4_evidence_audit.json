@@ -1,0 +1,316 @@
+{
+ "provenance": {
+  "tracker_item": "B4",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v1",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "bd1280d01dd470c8678ed44f9927075de425f2c1",
+  "generated_at": "2026-12-19T23:44:00+00:00",
+  "inputs": {
+   "experiments/llm/specs_llm_compiler_r0.json": "7e084a6dd995dd2f6d35d3c35106d163a9ef9b129b597eff5975ef9c774afbc9",
+   "experiments/llm/specs_llm_compiler_r1.json": "7ede0e3297cab573251a49683c32ebc9dcb3407975cd8ac07977dbf0adb66102",
+   "experiments/llm/specs_llm_compiler_r2.json": "d63aeaa656d22683cba004401990558a8f1e2cdca15731afc429d94721e3bbec",
+   "experiments/llm/specs_llm_compiler_v1_r0.json": "1ef2a734e3b2d4081f87d96bb34cabfbdaec739bb1e5829017681f214f731a1f",
+   "experiments/llm/specs_llm_compiler_v1_r1.json": "efcb577890f36c77b9c56b672803b0be821fb958487139d4517c5cecfee88433",
+   "experiments/transfer/specs_transfer_llm_compiler_r0.json": "c857c4e3f776e3fdbabcc9ead2f2511c38844e57b12d4bf3645604f8c1298f66",
+   "experiments/transfer/specs_transfer_llm_compiler_r1.json": "6026678aaeaab60e50a3424346dd629f1ff1dd543277359f5c9819ab1289bdb8",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_r0.json": "1cc47a36bdbe583233e10d7f450e8a7a7e1e21a78a2ca4d12359815b0ba1ea01",
+   "experiments/transfer/specs_transfer_llm_compiler_v1_r1.json": "4c8d849beae93845268b02de534eab61a9187862e06357be0c81d272c271540a",
+   "data/raw_documents/manifest.jsonl": "09028e3fc5380c0e1746f3b42a8d92a6c4187958a6025d6ccf3bc07d0405f8ea",
+   "data/transfer_documents/manifest.jsonl": "d9702204bef64050bcfbc2b5d548769b05a534dadbaa8d8807fc83b74a26d1e3"
+  }
+ },
+ "note": "DEVELOPMENT analysis (D-040); zero model calls; rule-based checks, no LLM judge",
+ "runs": {
+  "experiments/llm/specs_llm_compiler_r0.json": {
+   "counts": {
+    "timing_quotes": 9,
+    "timing_exists": 9,
+    "timing_supports_time": 4,
+    "policies": 1,
+    "policy_exists": 1,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 1
+   },
+   "flags": [
+    {
+     "route": "BEA|prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "No external communication of information from the secure environment is allowed until after the public release."
+    }
+   ]
+  },
+  "experiments/llm/specs_llm_compiler_r1.json": {
+   "counts": {
+    "timing_quotes": 9,
+    "timing_exists": 9,
+    "timing_supports_time": 3,
+    "policies": 2,
+    "policy_exists": 2,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 2
+   },
+   "flags": [
+    {
+     "route": "SEC|sec_pds",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "ensure that EDGAR filings are available to the public on the SEC website before such filings are made available to PDS"
+    },
+    {
+     "route": "BEA|prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "No external communication of information from the secure environment is allowed until after the public release."
+    }
+   ]
+  },
+  "experiments/llm/specs_llm_compiler_r2.json": {
+   "counts": {
+    "timing_quotes": 9,
+    "timing_exists": 9,
+    "timing_supports_time": 3,
+    "policies": 2,
+    "policy_exists": 2,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 2
+   },
+   "flags": [
+    {
+     "route": "BEA|website",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "data are not disseminated before the official release time"
+    },
+    {
+     "route": "BEA|prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "No external communication of information from the secure environment is allowed until after the public release."
+    }
+   ]
+  },
+  "experiments/llm/specs_llm_compiler_v1_r0.json": {
+   "counts": {
+    "timing_quotes": 9,
+    "timing_exists": 9,
+    "timing_supports_time": 4,
+    "interval_claims": 1,
+    "interval_with_guarantee_wording": 0,
+    "policies": 2,
+    "policy_exists": 2,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 1
+   },
+   "flags": [
+    {
+     "route": "BEA|website",
+     "kind": "interval_without_guarantee",
+     "span": "December 18 8:30 AM"
+    },
+    {
+     "route": "BEA|website",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "data are not disseminated before the official release time"
+    }
+   ]
+  },
+  "experiments/llm/specs_llm_compiler_v1_r1.json": {
+   "counts": {
+    "timing_quotes": 8,
+    "timing_exists": 8,
+    "timing_supports_time": 4,
+    "parse_error": 1,
+    "interval_claims": 1,
+    "interval_with_guarantee_wording": 0,
+    "policies": 1,
+    "policy_exists": 1,
+    "policy_supports_restriction": 1
+   },
+   "flags": [
+    {
+     "route": "BEA|website",
+     "kind": "interval_without_guarantee",
+     "span": "December 18 8:30 AM"
+    }
+   ]
+  },
+  "experiments/transfer/specs_transfer_llm_compiler_r0.json": {
+   "counts": {
+    "timing_quotes": 8,
+    "timing_exists": 8,
+    "timing_supports_time": 7,
+    "interval_claims": 2,
+    "interval_with_guarantee_wording": 0,
+    "policies": 3,
+    "policy_exists": 3,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 3
+   },
+   "flags": [
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "interval_without_guarantee",
+     "span": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+    },
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "interval_without_guarantee",
+     "span": "pre-release access to the organisation\u2019s statistics is restricted to a maximum of 24 hours before their public release on the following day \u2013 usually at 9:30am"
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "Those who are given access to DBT \u2019s statistics ahead of their release must keep the statistics secure and under embargo"
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+    }
+   ]
+  },
+  "experiments/transfer/specs_transfer_llm_compiler_r1.json": {
+   "counts": {
+    "timing_quotes": 8,
+    "timing_exists": 8,
+    "timing_supports_time": 6,
+    "interval_claims": 3,
+    "interval_with_guarantee_wording": 0,
+    "policies": 3,
+    "policy_exists": 3,
+    "policy_supports_restriction": 1,
+    "policy_empty_purpose_list": 3
+   },
+   "flags": [
+    {
+     "route": "fr_public_inspection_desk",
+     "kind": "interval_without_guarantee",
+     "span": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+    },
+    {
+     "route": "usda_wasde_website",
+     "kind": "interval_without_guarantee",
+     "span": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+    },
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "interval_without_guarantee",
+     "span": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+    },
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+    },
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "telephone and Internet communications are blocked."
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "empty_purposes_without_blanket_wording",
+     "span": "Those who are given access to DBT \u2019s statistics ahead of their release must keep the statistics secure and under embargo"
+    }
+   ]
+  },
+  "experiments/transfer/specs_transfer_llm_compiler_v1_r0.json": {
+   "counts": {
+    "timing_quotes": 8,
+    "timing_exists": 7,
+    "timing_supports_time": 6,
+    "interval_claims": 4,
+    "interval_with_guarantee_wording": 0,
+    "policies": 1,
+    "policy_exists": 1,
+    "policy_supports_restriction": 1,
+    "policy_overextended_purposes": 1
+   },
+   "flags": [
+    {
+     "route": "fr_official_edition",
+     "kind": "interval_without_guarantee",
+     "span": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+    },
+    {
+     "route": "fr_public_inspection_desk",
+     "kind": "interval_without_guarantee",
+     "span": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time"
+    },
+    {
+     "route": "usda_wasde_lockup",
+     "kind": "interval_without_guarantee",
+     "span": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "unsupported_purposes",
+     "purposes": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ],
+     "span": "Those who are given access to DBT \u2019s statistics ahead of their release must keep the statistics secure and under embargo"
+    },
+    {
+     "route": "ons_website",
+     "kind": "interval_without_guarantee",
+     "span": "releasing market sensitive publications at 7:00am"
+    }
+   ]
+  },
+  "experiments/transfer/specs_transfer_llm_compiler_v1_r1.json": {
+   "counts": {
+    "timing_quotes": 7,
+    "timing_exists": 7,
+    "timing_supports_time": 6,
+    "interval_claims": 4,
+    "interval_with_guarantee_wording": 0,
+    "parse_error": 1,
+    "policies": 1,
+    "policy_exists": 1,
+    "policy_supports_restriction": 1,
+    "policy_overextended_purposes": 1
+   },
+   "flags": [
+    {
+     "route": "fr_official_edition",
+     "kind": "interval_without_guarantee",
+     "span": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+    },
+    {
+     "route": "fr_public_inspection_desk",
+     "kind": "interval_without_guarantee",
+     "span": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time"
+    },
+    {
+     "route": "usda_wasde_website",
+     "kind": "interval_without_guarantee",
+     "span": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+    },
+    {
+     "route": "dbt_prerelease",
+     "kind": "unsupported_purposes",
+     "purposes": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ],
+     "span": "must keep the statistics secure and under embargo"
+    },
+    {
+     "route": "ons_website",
+     "kind": "interval_without_guarantee",
+     "span": "releasing publications at 9:30am on the scheduled day"
+    }
+   ]
+  }
+ }
+}

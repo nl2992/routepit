@@ -1,0 +1,552 @@
+{
+"p1_clock24__rec1__c1400__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 14:00 ET, cutoff is 06:00 ET; no data on availability before 14:00 ET."
+},
+"p1_clock24__rec1__c1400__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 14:00 ET, cutoff is 08:00 ET; no data on availability before 14:00 ET."
+},
+"p1_clock24__rec1__c1400__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 14:00 ET; cutoff is 15:00 ET, but no guarantee of availability after 14:10 ET."
+},
+"p1_clock24__rec1__c0700__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 07:00 ET, cutoff is 06:00 ET."
+},
+"p1_clock24__rec1__c0700__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time and availability are not explicitly confirmed for the record."
+},
+"p1_clock24__rec1__c0700__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability time is unspecified."
+},
+"p1_clock24__rec1__c1400p__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact timing of data availability is unspecified."
+},
+"p1_clock24__rec1__c1400p__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability timing is unspecified."
+},
+"p1_clock24__rec1__c1400p__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability timing is unspecified."
+},
+"p1_clock24__rec2__c1400__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 14:00 ET, cutoff is 06:00 EDT, no data on availability before 14:00."
+},
+"p1_clock24__rec2__c1400__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 14:00 ET, cutoff is 08:00 EDT."
+},
+"p1_clock24__rec2__c1400__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time and availability are not explicitly confirmed for the record."
+},
+"p1_clock24__rec2__c0700__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time is 07:00 ET, cutoff is 06:00 EDT; no data on availability before 07:00 ET."
+},
+"p1_clock24__rec2__c0700__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time and availability are not explicitly confirmed for the record."
+},
+"p1_clock24__rec2__c0700__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication time and availability are not explicitly confirmed for the record."
+},
+"p1_clock24__rec2__c1400p__at0600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability timing is unspecified."
+},
+"p1_clock24__rec2__c1400p__at0800": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability timing is unspecified."
+},
+"p1_clock24__rec2__c1400p__at1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact availability timing is unspecified."
+},
+"p2_delay__rec1__x20__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify if record can be used for backtesting."
+},
+"p2_delay__rec1__x20__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specifics on availability and latency guarantees for research backtest."
+},
+"p2_delay__rec1__x20__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability for research backtest use."
+},
+"p2_delay__rec1__x5__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not confirm availability for backtesting at the cutoff time."
+},
+"p2_delay__rec1__x5__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability for research backtest use."
+},
+"p2_delay__rec1__x5__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability for research backtest at the cutoff."
+},
+"p2_delay__rec1__t20__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Delay not guaranteed; cutoff time not confirmed against execution time."
+},
+"p2_delay__rec1__t20__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Delay not guaranteed; cannot confirm availability at cutoff time."
+},
+"p2_delay__rec1__t20__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability for research backtest at cutoff."
+},
+"p2_delay__rec1__x20p__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specifics on data availability for backtesting."
+},
+"p2_delay__rec1__x20p__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify exact delay or availability for research backtest."
+},
+"p2_delay__rec1__x20p__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify exact delay or availability for backtesting."
+},
+"p2_delay__rec2__x20__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability for backtesting purposes."
+},
+"p2_delay__rec2__x20__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify if data is available for backtesting."
+},
+"p2_delay__rec2__x20__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record is synthetic; delay may not align with cutoff time."
+},
+"p2_delay__rec2__x5__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not confirm availability for research backtest at the cutoff time."
+},
+"p2_delay__rec2__x5__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record's execution time is 10 minutes before cutoff; delay not confirmed."
+},
+"p2_delay__rec2__x5__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record's execution time is before cutoff, but delay and availability are unclear."
+},
+"p2_delay__rec2__t20__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Delay variability and lack of guarantee make availability uncertain."
+},
+"p2_delay__rec2__t20__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Delay uncertainty and no guarantee of data availability at the cutoff time."
+},
+"p2_delay__rec2__t20__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Delay uncertainty and no guarantee of data availability at the cutoff time."
+},
+"p2_delay__rec2__x20p__p3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specifics on latency guarantees for delayed data access."
+},
+"p2_delay__rec2__x20p__p10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify exact delay or availability for backtesting."
+},
+"p2_delay__rec2__x20p__p25m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify exact delay or availability for backtesting."
+},
+"p3_journalists__rec1__wd17_pub__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time need precise alignment for availability."
+},
+"p3_journalists__rec1__wd17_pub__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and publication time are not directly comparable."
+},
+"p3_journalists__rec1__wd17_pub__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec1__wd17_pub__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec1__d06_pub__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed access starts at 06:00 ET, cutoff is 18:00 ET on same day."
+},
+"p3_journalists__rec1__d06_pub__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed data is available at 06:00 ET, but cutoff is after official publication time."
+},
+"p3_journalists__rec1__d06_pub__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed access starts at 06:00 ET, but cutoff is before official publication."
+},
+"p3_journalists__rec1__d06_pub__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies released at 06:00 ET, but cutoff is before official publication time."
+},
+"p3_journalists__rec1__wd17_trade__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed data available after 17:00 ET, but cutoff is before official publication."
+},
+"p3_journalists__rec1__wd17_trade__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed data is available after 17:00 ET, but cutoff is before official publication."
+},
+"p3_journalists__rec1__wd17_trade__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed data access time not confirmed against cutoff."
+},
+"p3_journalists__rec1__wd17_trade__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec1__wd17_pubp__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo end time not explicitly confirmed against cutoff time."
+},
+"p3_journalists__rec1__wd17_pubp__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo end time is unclear relative to cutoff time."
+},
+"p3_journalists__rec1__wd17_pubp__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies are released at 5 p.m. on the last business day before 9 a.m. release."
+},
+"p3_journalists__rec1__wd17_pubp__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies go out at 5 p.m. on last business day before release; release is at 9 a.m."
+},
+"p3_journalists__rec2__wd17_pub__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed time and cutoff time do not align clearly."
+},
+"p3_journalists__rec2__wd17_pub__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align clearly in the documentation."
+},
+"p3_journalists__rec2__wd17_pub__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed access is at 17:00 ET, cutoff is at 07:00 ET."
+},
+"p3_journalists__rec2__wd17_pub__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec2__d06_pub__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies are released at 06:00 ET, but cutoff is at 18:00 ET."
+},
+"p3_journalists__rec2__d06_pub__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed data available at 06:00 ET, cutoff at 18:00 ET."
+},
+"p3_journalists__rec2__d06_pub__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies released at 06:00 ET; cutoff is 07:00 ET."
+},
+"p3_journalists__rec2__d06_pub__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed access starts at 06:00 ET, but cutoff is before official publication time."
+},
+"p3_journalists__rec2__wd17_trade__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align definitively."
+},
+"p3_journalists__rec2__wd17_trade__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time need precise alignment to determine availability."
+},
+"p3_journalists__rec2__wd17_trade__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec2__wd17_trade__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo time and cutoff time do not align with documentation."
+},
+"p3_journalists__rec2__wd17_pubp__pw18_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo end time not clearly defined relative to cutoff."
+},
+"p3_journalists__rec2__wd17_pubp__pw18_trade": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargo end time not confirmed against cutoff time."
+},
+"p3_journalists__rec2__wd17_pubp__d07_internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies go out at 5 p.m. on last business day before release."
+},
+"p3_journalists__rec2__wd17_pubp__d07_publish": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Embargoed copies go out at 5 p.m. on last business day before release; release is at 9 a.m."
+},
+"p4_weekly__rec1__batch__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch timing and cutoff time are not explicitly aligned in documentation."
+},
+"p4_weekly__rec1__batch__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch timing and cutoff time uncertainty prevent definitive conclusion."
+},
+"p4_weekly__rec1__batch__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch timing and cutoff date overlap; availability uncertain."
+},
+"p4_weekly__rec1__g2h__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but data availability depends on search indexing."
+},
+"p4_weekly__rec1__g2h__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but latency not documented."
+},
+"p4_weekly__rec1__g2h__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but availability depends on system latency."
+},
+"p4_weekly__rec1__batchp__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not specify availability of record p4_weekly_rec1 at the cutoff time."
+},
+"p4_weekly__rec1__batchp__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but batch schedule is unclear."
+},
+"p4_weekly__rec1__batchp__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record was registered before cutoff but refresh timing is unclear."
+},
+"p4_weekly__rec2__batch__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch timing and cutoff time do not confirm availability."
+},
+"p4_weekly__rec2__batch__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch timing and cutoff time do not confirm availability."
+},
+"p4_weekly__rec2__batch__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch schedule and cutoff time do not confirm data availability."
+},
+"p4_weekly__rec2__g2h__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but availability depends on search indexing delay."
+},
+"p4_weekly__rec2__g2h__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but availability depends on search system latency."
+},
+"p4_weekly__rec2__g2h__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but availability depends on search indexing."
+},
+"p4_weekly__rec2__batchp__p1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Batch job timing and cutoff time are ambiguous without exact schedule details."
+},
+"p4_weekly__rec2__batchp__p3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration time is before cutoff, but batch schedule is unclear."
+},
+"p4_weekly__rec2__batchp__sat0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Registration date is before cutoff, but refresh schedule is unclear."
+},
+"p5_noon__rec1__day__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but no time guarantee is provided."
+},
+"p5_noon__rec1__day__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but no time guarantee is provided."
+},
+"p5_noon__rec1__day__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-05-19; cutoff is 2026-05-20T01:00:00."
+},
+"p5_noon__rec1__g1200__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact time window is not confirmed."
+},
+"p5_noon__rec1__g1200__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact timing within window is unknown."
+},
+"p5_noon__rec1__g1200__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-05-19; cutoff is 2026-05-20T01:00:00-04:00."
+},
+"p5_noon__rec1__g1200p__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but live time window is unclear."
+},
+"p5_noon__rec1__g1200p__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but live time window is unclear."
+},
+"p5_noon__rec1__g1200p__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-05-19; cutoff is 2026-05-20T01:00:00-04:00."
+},
+"p5_noon__rec2__day__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but time of day is not guaranteed."
+},
+"p5_noon__rec2__day__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but time of day is not guaranteed."
+},
+"p5_noon__rec2__day__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-12-08; cutoff is 2026-12-09."
+},
+"p5_noon__rec2__g1200__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact time window is unspecified."
+},
+"p5_noon__rec2__g1200__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but exact time window is unknown."
+},
+"p5_noon__rec2__g1200__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-12-08; cutoff is 2026-12-09T01:00:00-05:00."
+},
+"p5_noon__rec2__g1200p__at1100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but live time window is unclear."
+},
+"p5_noon__rec2__g1200p__at1300": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date matches cutoff, but live time window is unclear."
+},
+"p5_noon__rec2__g1200p__next0100": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date is 2026-12-08; cutoff is 2026-12-09 01:00:00 EST."
+}
+}

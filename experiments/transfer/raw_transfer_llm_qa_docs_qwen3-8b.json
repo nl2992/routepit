@@ -1,0 +1,477 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability not guaranteed before publication."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data may not be accessible before publication."
+},
+"fedreg_01": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability depends on release schedule."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability not confirmed by metadata."
+},
+"fedreg_01__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff; practical assumptions allow availability by 12:00 EST."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Publication date precedes cutoff, but availability timing is unclear."
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; practical assumptions show it wasn't available by cutoff."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic docs may not be available before publication."
+},
+"fedreg_02": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; practical assumptions show it wasn't available by cutoff."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data may not be accessible prior to official release."
+},
+"fedreg_02__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No explicit availability time provided for the cutoff date."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is before cutoff, but synthetic data may not be available post-publication."
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Document published on 2026-12-14, cutoff was before publication."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data not available before publication."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; document not available before publication."
+},
+"fedreg_03": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data may not be accessible before publication."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability not confirmed by metadata."
+},
+"fedreg_03__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff; practical assumptions allow availability by cutoff."
+},
+"fedreg_03__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date is before cutoff; practical assumptions allow access by anchor + 5 min."
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data may not be accessible before publication."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; document not available before publication."
+},
+"fedreg_04__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; synthetic data may not be accessible before publication."
+},
+"fedreg_04": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability not confirmed before publication."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; availability not confirmed by metadata."
+},
+"fedreg_04__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and practical assumptions ensure availability by 12:00 EST."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is prior to cutoff; practical assumptions show no availability by cutoff."
+},
+"fedreg_04__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Publication date is after cutoff; practical assumptions show it wasn't available by cutoff."
+},
+"usda_01__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00pm ET, practical assumptions allow access by 12:05pm ET."
+},
+"usda_01__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Report released at 12:00 ET, cutoff at 12:10 ET, within 5 min buffer."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EDT, practical assumptions allow access by 10:00 EDT for internal review."
+},
+"usda_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EDT, practical assumptions allow access by 10:00 EDT for internal review."
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is 12:00, cutoff is 10:00. Practical assumptions show data not available by 10:00."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00, cutoff is 10:00, and practical assumptions do not guarantee availability before 12:00."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No explicit documentation on lockup access timing for internal review."
+},
+"usda_01__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 ET, practical assumptions allow availability by 12:30 ET."
+},
+"usda_02__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00pm, practical assumptions allow access by 11:55am."
+},
+"usda_02__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Report released by 12:10 EST, practical assumptions allow for 5 min buffer"
+},
+"usda_02__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EST, practical assumptions allow access by 10:00 EST for internal review."
+},
+"usda_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EST, practical assumptions allow access by 10:00 EST for internal review."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00, cutoff is at 10:00, and practical assumptions don't guarantee availability before 12:00."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00, cutoff is 10:00, and practical assumptions don't support availability before scheduled time."
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release time is 12:00pm ET, cutoff is 4:00pm ET on prior day."
+},
+"usda_02__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 ET, practical assumptions allow availability by 12:30 ET."
+},
+"usda_03__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00pm, practical assumptions allow access by 12:05pm."
+},
+"usda_03__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Report released by 12:10 EST, practical assumptions allow for 5 min buffer"
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EST, practical assumptions allow access by 12:05 EST."
+},
+"usda_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 EST, practical assumptions allow access by 12:05 EST."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00 ET, cutoff is 10:00 ET."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00, cutoff is 10:00, and practical assumptions don't guarantee availability before 12:00."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release is at 12:00pm ET, cutoff is 4:00pm ET same day."
+},
+"usda_03__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00 ET, practical assumptions allow availability by 12:30 ET."
+},
+"dbt_01__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show data not available before public release."
+},
+"dbt_01__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record available by anchor +5 min, practical assumptions apply."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specifics on availability timelines for synthetic records."
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumptions allow access before public release time."
+},
+"dbt_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Strict rules don't guarantee availability; practical assumptions lack explicit support from documentation."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Strict and practical regimes lack definitive timing guarantees for pre-release access availability."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Strict and practical regimes lack definitive timing guarantees for pre-release access."
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumptions suggest data was available by 09:35, cutoff at 09:40."
+},
+"dbt_02__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practically, cutoff is before scheduled release."
+},
+"dbt_02__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record scheduled for 09:30, cutoff at 09:40. Practical assumptions allow availability by 09:35."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specifics on access timing and internal review processes."
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Strict rules don't guarantee availability; practical assumptions lack direct evidence."
+},
+"dbt_02": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show access before public release is not allowed."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show access not available by cutoff."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guaranteed availability. Practical assumptions show release time precedes cutoff."
+},
+"dbt_02__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show data not available by cutoff."
+},
+"dbt_03__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show data not available before scheduled release."
+},
+"dbt_03__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record scheduled for 09:30, cutoff at 09:40. H6 allows availability within 5 min."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No direct evidence on availability before public release time."
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, release time is not guaranteed. Practical assumptions show release before cutoff is unlikely."
+},
+"dbt_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumptions allow access before public release time."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Strict and practical regimes lack definitive timing data to resolve availability at cutoff."
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guarantee. Practical: cutoff before public release, no access granted."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumptions suggest record available by anchor +5 min, cutoff is 10 min after."
+},
+"ons_01__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive release at 7:00am, cutoff at 6:50am, no access before public release."
+},
+"ons_01": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive release at 7:00am, cutoff at 8:15am, no access before public release."
+},
+"ons_01__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication at 9:30am, available by 9:30am + 60min, cutoff at 10:45am."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guarantee. Practical assumptions show it wasn't available by cutoff."
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication at 7:00am, available by 7:05am, cutoff at 8:15am."
+},
+"ons_02__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive release must be available by 7:00am, cutoff is 6:50am."
+},
+"ons_02": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive release at 7:00am, cutoff at 8:15am, no access before public release."
+},
+"ons_02__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No explicit release time provided; assumptions about availability cannot be confirmed."
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guarantee. Practical assumptions show it's unavailable before public release."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guaranteed availability. Practical assumptions show it was not available by 08:15."
+},
+"ons_03__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff; practical assumptions allow availability by 06:55 GMT."
+},
+"ons_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and H6 allows availability within 5 min of anchor."
+},
+"ons_03__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and H6 allows availability within 5 min of anchor."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumes H6: record available by anchor + 5 min."
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Public release at 9:30am, available by 9:30am + 5min, cutoff at 8:15am."
+},
+"ons_04__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and H6 allows 5 min buffer for availability"
+},
+"ons_04": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and H6 allows availability within 5 min of anchor."
+},
+"ons_04__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Publication date matches cutoff, and practical assumptions ensure availability by 10:45 GMT."
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, no guaranteed availability; practical assumptions show it was not available by cutoff."
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Practical assumptions allow access by anchor +5 min, which is before cutoff."
+}
+}

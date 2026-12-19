@@ -1,0 +1,3 @@
+llm_compiler r0 {'strict': {'accuracy': 0.579, 'false_safe_rate': 0.221, 'fcr': 0.78, 'route_swap_accuracy': 0.0, 'same_answer_when_gold_differs': 1.0}, 'practical': {'accuracy': 0.716, 'false_safe_rate': 0.063, 'fcr': 0.6, 'route_swap_accuracy': 0.0, 'same_answer_when_gold_differs': 1.0}}
+llm_compiler r1 {'strict': {'accuracy': 0.558, 'false_safe_rate': 0.263, 'fcr': 0.829, 'route_swap_accuracy': 0.0, 'same_answer_when_gold_differs': 1.0}, 'practical': {'accuracy': 0.737, 'false_safe_rate': 0.084, 'fcr': 0.6, 'route_swap_accuracy': 0.077, 'same_answer_when_gold_differs': 1.0}}
+{"model": "qwen3:8b", "effort": "ollama num_ctx=16384 think=False", "max_calls": 20, "live_calls": 16, "cache_hits": 0, "max_prompt_tokens": 6603}

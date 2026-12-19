@@ -26,9 +26,10 @@
 | 2026-12-18 | T3 transfer direct QA + docs | gpt-6-luna / low | 105 | 95 | 0 invalid; D-028 |
 | **Model runs total to date** | | | **1112** | **1023** | no cap hit |
 | 2026-12-18 | A3 ARIS auto-review-loop reviewer (paper, after transfer split) | gpt-6.1-sol / medium | 3 | 3 | fresh run; files inlined; scores 4, 5, 5 |
-| 2026-12-18 | Q0 smoke test (second family) | qwen3:8b via Ollama, think off | 2 | | D-032 |
-| 2026-12-18 | Q1 transfer compiler v0 x2 | qwen3:8b via Ollama | 20 | | D-032 |
-| 2026-12-18 | Q2 transfer compiler v1 x2 | qwen3:8b via Ollama | 20 | | D-032 |
-| 2026-12-18 | Q3 transfer direct QA + docs | qwen3:8b via Ollama | 105 | | D-032 |
-| 2026-12-18 | Q4 perturb set 2 compiler v1 x2 | qwen3:8b via Ollama | 40 | | D-032 |
-| 2026-12-18 | Q5 perturb set 2 direct QA + docs | qwen3:8b via Ollama | 120 | | D-032 |
+| 2026-12-18 | Q0 smoke test (second family) | qwen3:8b via Ollama, think off | 2 | 1 | D-032; 6,825 prompt tokens fit |
+| 2026-12-18 | Q1 transfer compiler v0 x2 | qwen3:8b via Ollama | 20 | 16 | D-032; 0 parse errors |
+| 2026-12-18 | Q2 transfer compiler v1 x2 | qwen3:8b via Ollama | 20 | 15 | D-032; 1 cache hit from Q0 |
+| 2026-12-18 | Q3 transfer direct QA + docs | qwen3:8b via Ollama | 105 | 95 | D-032; 0 invalid; strict all UNRESOLVED |
+| 2026-12-18 | Q4 perturb set 2 compiler v1 x2 | qwen3:8b via Ollama | 40 | 34 | D-032; 0 parse errors |
+| 2026-12-18 | Q5 perturb set 2 direct QA + docs | qwen3:8b via Ollama | 120 | 110 | D-032; 0 invalid; all UNRESOLVED |
+| **Second family total (D-032)** | | | **307** | **271** | no cap hit |

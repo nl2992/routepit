@@ -1,0 +1,56 @@
+{
+  "status": "DRAFT labels",
+  "stage": "compiler",
+  "budget": {
+    "model": "qwen3:8b",
+    "effort": "ollama num_ctx=16384 think=False",
+    "max_calls": 40,
+    "live_calls": 34,
+    "cache_hits": 0,
+    "max_prompt_tokens": 849
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "accuracy": 0.8909090909090909,
+      "false_safe_rate": 0.0,
+      "n_invalid": 0,
+      "flip_pair_accuracy": 0.9166666666666666,
+      "flip_sensitivity": 0.9166666666666666,
+      "paraphrase_invariance": 0.6875,
+      "paraphrase_pair_accuracy": 0.6875,
+      "by_template": {
+        "p1_clock24": 0.8888888888888888,
+        "p2_delay": 0.9166666666666666,
+        "p3_journalists": 0.75,
+        "p4_weekly": 1.0,
+        "p5_noon": 1.0
+      },
+      "n_flip_pairs": 24,
+      "n_paraphrase_pairs": 32,
+      "evidence_quotes_verbatim": 1.0,
+      "parse_errors": 0
+    },
+    {
+      "repeat": 1,
+      "accuracy": 0.8363636363636363,
+      "false_safe_rate": 0.0,
+      "n_invalid": 0,
+      "flip_pair_accuracy": 0.75,
+      "flip_sensitivity": 0.75,
+      "paraphrase_invariance": 0.75,
+      "paraphrase_pair_accuracy": 0.75,
+      "by_template": {
+        "p1_clock24": 0.8888888888888888,
+        "p2_delay": 0.8333333333333334,
+        "p3_journalists": 0.75,
+        "p4_weekly": 1.0,
+        "p5_noon": 0.7777777777777778
+      },
+      "n_flip_pairs": 24,
+      "n_paraphrase_pairs": 32,
+      "evidence_quotes_verbatim": 1.0,
+      "parse_errors": 0
+    }
+  ]
+}

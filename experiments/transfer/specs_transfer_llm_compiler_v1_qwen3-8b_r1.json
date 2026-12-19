@@ -1,0 +1,266 @@
+{
+ "fr_official_edition": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "fr_public_inspection_desk": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "08:45",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "A new set of documents appears on our Electronic Public Inspection Desk at 8:45 a.m. on every Federal business day."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   false
+  ]
+ },
+ "usda_wasde_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "research_backtest",
+     "trading_decision",
+     "publication",
+     "internal_review"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building. On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "usda_wasde_lockup": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "trading_decision",
+     "research_backtest",
+     "internal_review"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "dbt_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am. We aim to pre-announce the time and date of statistical releases at least 4 weeks in advance."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "dbt_prerelease": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am. Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   }
+  ],
+  "quotes_verbatim": [
+   false,
+   true
+  ]
+ },
+ "ons_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "next_day"
+   },
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "ons_prerelease": {
+  "route_availability": {
+   "state": "interval",
+   "lower": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "kind": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision",
+     "internal_review"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances"
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ }
+}

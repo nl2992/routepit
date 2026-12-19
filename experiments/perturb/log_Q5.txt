@@ -1,0 +1,2 @@
+llm_qa_docs {'accuracy': 0.109, 'false_safe_rate': 0.0, 'n_invalid': 0, 'flip_pair_accuracy': 0.0, 'flip_sensitivity': 0.0, 'paraphrase_invariance': 1.0, 'paraphrase_pair_accuracy': 0.0, 'n_flip_pairs': 24, 'n_paraphrase_pairs': 32} {'p1_clock24': 0.0, 'p2_delay': 0.25, 'p3_journalists': 0.0, 'p4_weekly': 0.11, 'p5_noon': 0.22}
+{"model": "qwen3:8b", "effort": "ollama num_ctx=16384 think=False", "max_calls": 120, "live_calls": 110, "cache_hits": 0, "max_prompt_tokens": 457}

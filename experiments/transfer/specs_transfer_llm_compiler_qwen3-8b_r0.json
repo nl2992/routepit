@@ -1,0 +1,213 @@
+{
+ "fr_official_edition": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 1440,
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible. We may post updated lists during the day as we add or remove documents from public inspection. We file a document for public inspection by placing a certified copy, stamped with date and time of filing, on the public inspection table at our office in Washington DC."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "fr_public_inspection_desk": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 1440,
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible. We may post updated lists during the day as we add or remove documents from public inspection."
+  },
+  "policies": [],
+  "quotes_verbatim": [
+   true
+  ]
+ },
+ "usda_wasde_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 15,
+   "typical_latency": null,
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "trading_decision",
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "On the morning of release, doors in the \"lockup\" area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "usda_wasde_lockup": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 15,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "trading_decision",
+     "research_backtest"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building. On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "dbt_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -24,
+   "upper_offset_minutes": 0,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "publication"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "dbt_prerelease": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": -24,
+   "upper_offset_minutes": 0,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "rule": "embargo_until_public_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true,
+   true
+  ]
+ },
+ "ons_website": {
+  "route_availability": {
+   "state": "interval",
+   "lower_offset_minutes": 0,
+   "upper_offset_minutes": 30,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am"
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "public"
+    ],
+    "purposes": [
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ },
+ "ons_prerelease": {
+  "route_availability": {
+   "state": "unknown",
+   "lower_offset_minutes": null,
+   "upper_offset_minutes": null,
+   "typical_latency": null,
+   "unknown_reason": "The documentation provides no specific timing information for pre-release access to ONS statistical publications for authorised_prerelease recipients.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [
+   {
+    "rule": "no_external_use_before_release",
+    "recipient_classes": [
+     "authorised_prerelease"
+    ],
+    "purposes": [
+     "publication",
+     "research_backtest",
+     "trading_decision"
+    ],
+    "effective_until": "anchor",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   }
+  ],
+  "quotes_verbatim": [
+   true,
+   true
+  ]
+ }
+}

@@ -27,7 +27,8 @@ from routepit.compilation.llm_compiler import _quote_check, spec_to_tv, spec_to_
 from routepit.contract import TemporalContract  # noqa: E402
 from routepit.evaluation.metrics import cluster_bootstrap, mcnemar_exact, point_metrics  # noqa: E402
 from routepit.llm import prompts  # noqa: E402
-from routepit.llm.codex_chat import BudgetExceeded, Codex, UsageLimit, parse_json  # noqa: E402
+from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json  # noqa: E402
+from routepit.llm.ollama_chat import make_client, tag  # noqa: E402
 from routepit.resolution.resolver import resolve  # noqa: E402
 
 OUT = ROOT / "experiments/transfer"
@@ -204,7 +205,9 @@ def main():
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--version", choices=["v0", "v1"], default="v0")
+    ap.add_argument("--model", default=None, help="e.g. ollama:qwen3:8b; default is the frozen Codex model")
     a = ap.parse_args()
+    MT = tag(a.model)
     items = [json.loads(l) for l in (ROOT / "benchmarks/transfer/cases.jsonl").read_text(encoding="utf-8").splitlines()]
     ra_path = OUT / "preds_transfer_route_agnostic.json"
     if a.systems == "base":
@@ -221,9 +224,9 @@ def main():
         (OUT / "results_transfer_base.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
         return
     ra = json.loads(ra_path.read_text())
-    cx = Codex(max_calls=a.max_calls)
+    cx = make_client(a.max_calls, a.model)
     if a.systems == "compiler":
-        sfx = "" if a.version == "v0" else "_v1"
+        sfx = ("" if a.version == "v0" else "_v1") + MT
         runs = []
         for rep in range(a.repeats):
             specs = compile_specs(cx, rep, a.version)
@@ -255,9 +258,9 @@ def main():
             raw = dict(ex.map(one, items))
         preds = {reg: {k: (v.get(reg) if v.get(reg) in VALID else "INVALID") for k, v in raw.items()} for reg in ("strict", "practical")}
         m = metrics(items, preds, ra)
-        (OUT / "raw_transfer_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
-        (OUT / "preds_transfer_llm_qa_docs.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
-        (OUT / "results_transfer_llm_qa_docs.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": "T3", "budget": cx.summary(),
+        (OUT / f"raw_transfer_llm_qa_docs{MT}.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
+        (OUT / f"preds_transfer_llm_qa_docs{MT}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
+        (OUT / f"results_transfer_llm_qa_docs{MT}.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": "T3", "budget": cx.summary(),
                                                                            "n_invalid": {r: sum(v == "INVALID" for v in p.values()) for r, p in preds.items()},
                                                                            "resolution": m}, indent=2), encoding="utf-8")
         show("llm_qa_docs", m)

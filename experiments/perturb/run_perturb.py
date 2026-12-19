@@ -16,7 +16,8 @@ from routepit.compilation import rule_compiler as R
 from routepit.compilation.llm_compiler import _quote_check, spec_to_tv, spec_to_tv_v1
 from routepit.contract import TemporalContract
 from routepit.llm import prompts
-from routepit.llm.codex_chat import BudgetExceeded, Codex, UsageLimit, parse_json
+from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json
+from routepit.llm.ollama_chat import make_client, tag
 from routepit.resolution.resolver import resolve
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -136,11 +137,12 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--version", choices=["v0", "v1"], default="v0")
     ap.add_argument("--set", choices=["perturb", "perturb2"], default="perturb")
+    ap.add_argument("--model", default=None, help="e.g. ollama:qwen3:8b; default is the frozen Codex model")
     a = ap.parse_args()
     global B, META, SFX
     B = ROOT / "benchmarks" / a.set
     META = json.loads((B / "templates.json").read_text(encoding="utf-8"))
-    SFX = ("" if a.set == "perturb" else "_p2") + ("" if a.version == "v0" else "_v1")
+    SFX = ("" if a.set == "perturb" else "_p2") + ("" if a.version == "v0" else "_v1") + tag(a.model)
     items = [json.loads(l) for l in (B / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
     pairs = [json.loads(l) for l in (B / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
     if a.systems == "base":
@@ -152,7 +154,7 @@ def main():
             show(name, res[name])
         (OUT / f"results_perturb{SFX}_base.json").write_text(json.dumps({"status": "DRAFT labels", **res}, indent=2), encoding="utf-8")
         return
-    cx = Codex(max_calls=a.max_calls)
+    cx = make_client(a.max_calls, a.model)
     if a.systems == "compiler":
         docs = sorted({(i["doc_id"], i["template"]) for i in items})
         runs = []

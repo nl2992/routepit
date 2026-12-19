@@ -23,3 +23,19 @@ See review-stage/REVIEWER_MEMORY.md (round 1, verbatim) and .aris/traces/auto-re
 
 ### Status
 Continuing to round 2.
+
+## Round 2 (2026-12-18)
+
+### Assessment
+- Score: 6/10
+- Verdict: not ready
+- Key criticisms: labels provisionally validated only (needs experiment); synthetic demonstration by representation-aware authors (needs experiment for independent evidence; framing fixable); document-level p-values assume independence that paired documents and five shared templates violate; strict labels not stated as conditional on the permissive-default and anchor-clock conventions.
+- Reviewer confirmed: 35/55, 497 questions, held-out ranges, 5/19 vs 14/19 vs 19/19, weekly-window caveat, reference ceiling as internal consistency.
+
+### Actions taken
+- All inferential claims (sign tests, McNemar, p-values) removed from abstract and text; comparisons now descriptive: template wins (set 2: v0 and v1 better on 5/5; set 1: v0 on 4/5) and document wins; appendix intervals labelled descriptive.
+- Both label regimes defined as conditional on the stated conventions; public-route lower bound tied to the designated anchor clock as a premise.
+- Contribution (1) now reads "a diagnostic benchmark and a controlled proof of concept"; labels described as provisionally validated in the contributions. Title left unchanged (author's decision).
+
+### Status
+Continuing to round 3 (final call under cap).

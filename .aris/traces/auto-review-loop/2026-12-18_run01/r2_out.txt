@@ -1,0 +1,24 @@
+Score: 6/10
+Verdict: not ready
+Previous concerns addressed?:
+1. Synthetic versus real-document evidence: substantially addressed in framing and reporting. The four expressible templates are correctly separated from the spurious weekly-window success. Independent generalisation remains untested.
+2. Dependent observations: partially addressed. The document-level script correctly computes the reported differences and sign-test values, but document IDs do not establish independence across paired documents and shared templates.
+3. Hidden real-document counterevidence: addressed. The 5/19 compiler, 14/19 direct-QA and 19/19 route-agnostic results are correctly reported, and the subset is appropriately renamed.
+4. Label validation: disclosure addressed; validation remains unresolved. Calling reference accuracy internal consistency is correct. An unused annotation sheet supplies no independent evidence.
+5. Numerical inconsistencies: addressed. The raw pair breakdown supports 35/55; 497 questions is correct; the version-specific held-out accuracy and false-safe ranges match the evidence.
+6. Evidence semantics: partially addressed. The permissive policy default and anchor substitutions are now explicit, but the formulation still describes strict answers more strongly than those conventions justify.
+
+Remaining weaknesses (ranked) with minimum fixes:
+
+1. **The evidence remains insufficiently validated for a main-conference benchmark contribution.** Labels originate from the representation or matching rules and receive only one annotator’s check. The revision candidly discloses this; it does not repair it. **Minimum fix:** explicitly call the labels provisionally validated throughout the benchmark framing. Independent annotation and adjudication **needs experiment**.
+
+2. **The strongest result remains a representation-aware synthetic demonstration.** Freezing v1 before writing set 2 is useful, but its authors knew the representation. The real-document results establish neither compiler superiority over the null control nor successful transfer of the revised format. These concerns are now acknowledged rather than sidestepped, which materially improves the paper. **Minimum fix:** foreground RoutePIT as a diagnostic benchmark and the compiler as a controlled proof of concept, including in the title/contribution framing. Independent documentation or independently authored evaluation **needs experiment**.
+
+3. **The revised significance claims still need a defensible independence argument.** The arithmetic is correct: the pasted counts produce the stated sign-test values. However, the design explicitly includes related document pairs, paraphrases and only five set-2 templates. Resampling individual document IDs does not automatically preserve that dependence. **Minimum fix:** retain the descriptive document wins and gains, but remove inferential significance language unless independence can be justified from the construction. Alternatively, reanalyse existing predictions using clusters that preserve those relationships and disclose the small number of template families. This requires analysis, not new model runs. Item-level McNemar adds no useful inferential support here and can be omitted.
+
+4. **“Documented guarantees only” remains inconsistent with the stated resolver conventions.** The resolver correctly implements its disclosed permissive default, and scheduled evidence itself supplies no bounds. But an assumed publication anchor and default permission are still premises beyond documented guarantees. **Minimum fix:** define strict labels as conditional on these explicit modelling conventions; qualify the public-route lower-bound statement accordingly. No resolver redesign or new experiment is needed for that clarification.
+
+The weekly-window caveat is handled correctly, and the corrected numerical claims are supported. These are meaningful improvements. The remaining main-track blockers concern evidential strength, rather than concealed results or arithmetic.
+
+Memory update:
+Round 2: 6/10, not ready for ACL/EMNLP main. Revision substantially improves honesty and numerical consistency: 35/55 verified, real null-error subset disclosed, weekly success disqualified as compilation evidence, v1 real-data failures reported, reference ceiling correctly labelled internal consistency. Document-level statistics are arithmetically correct but independence across paired documents/templates remains unjustified. Main unresolved blockers: independent label validation and independent generalisation evidence, both **needs experiment**. Strict semantics still require qualification by permission and anchor conventions.

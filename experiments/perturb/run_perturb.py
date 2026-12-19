@@ -131,12 +131,13 @@ def show(name, r):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", choices=["base", "compiler", "qa"], required=True)
+    ap.add_argument("--systems", choices=["base", "compiler", "qa", "qa_decomposed_v2"], required=True)
     ap.add_argument("--max-calls", type=int, default=0)
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--version", choices=["v0", "v1"], default="v0")
     ap.add_argument("--set", choices=["perturb", "perturb2"], default="perturb")
+    ap.add_argument("--exclude-template", default=None, help="drop one template (T6: p4_weekly)")
     ap.add_argument("--model", default=None, help="e.g. ollama:qwen3:8b; default is the frozen Codex model")
     a = ap.parse_args()
     global B, META, SFX
@@ -145,6 +146,10 @@ def main():
     SFX = ("" if a.set == "perturb" else "_p2") + ("" if a.version == "v0" else "_v1") + tag(a.model)
     items = [json.loads(l) for l in (B / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
     pairs = [json.loads(l) for l in (B / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
+    if a.exclude_template:
+        items = [i for i in items if i["template"] != a.exclude_template]
+        keep = {i["id"] for i in items}
+        pairs = [p for p in pairs if p["a"] in keep and p["b"] in keep]
     if a.systems == "base":
         res = {}
         for name, fn in (("null_contract", lambda i: contract(i, null_tv(i), [], "null")), ("rule_compiler", rule_contract)):
@@ -185,7 +190,7 @@ def main():
         ablock = prompts.ASSUMPTION_BLOCK.format(assumptions="  (none for this question set)")
 
         def one(i):
-            p = prompts.QA_DOCS.format(question=i["question"], record=json.dumps(i["record"]), query=json.dumps(i["query"]),
+            p = (prompts.QA_DECOMPOSED_V2 if a.systems == "qa_decomposed_v2" else prompts.QA_DOCS).format(question=i["question"], record=json.dumps(i["record"]), query=json.dumps(i["query"]),
                                        assumption_block=ablock, docs=f"=== {i['doc_id']} ===\n{doc(i['doc_id'])}")
             try:
                 return i["id"], parse_json(cx.ask(p))
@@ -198,10 +203,11 @@ def main():
             raw = dict(ex.map(one, items))
         p = {k: (v.get("strict") if v.get("strict") in VALID else "INVALID") for k, v in raw.items()}
         r = score(items, pairs, p)
-        (OUT / f"raw_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
-        (OUT / f"preds_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
-        (OUT / f"results_perturb{SFX}_llm_qa_docs.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "qa", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
-        show("llm_qa_docs", r)
+        QN = "llm_qa_docs" if a.systems == "qa" else "llm_qa_decomposed_v2" + (f"_no_{a.exclude_template}" if a.exclude_template else "")
+        (OUT / f"raw_perturb{SFX}_{QN}.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
+        (OUT / f"preds_perturb{SFX}_{QN}.json").write_text(json.dumps(p, indent=0), encoding="utf-8")
+        (OUT / f"results_perturb{SFX}_{QN}.json").write_text(json.dumps({"status": "DRAFT labels", "stage": "qa", "budget": cx.summary(), **r}, indent=2), encoding="utf-8")
+        show(QN, r)
     print(json.dumps(cx.summary()))
 
 

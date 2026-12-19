@@ -68,6 +68,31 @@ Documentation:
 {docs}
 """
 
+# D-037: corrected decomposed prompt (ARIS run 3 round 2). Frozen before T5/T6.
+QA_DECOMPOSED_V2 = """Question: {question}
+
+Record metadata (JSON): {record}
+Query (JSON): {query}
+
+{assumption_block}
+
+Modelling conventions (apply them in both regimes):
+- Permission: if no stated restriction applies to this recipient and purpose, use is permitted.
+- Anchor clock: the record's own time (filing acceptance, scheduled release time, publication or vintage date) is the reference point. If that time is a publication time (not just a schedule), nothing reaches a public route before it.
+- A stated usual release time ("normally at 9:30am", "releasing at 7:00am") is a lower bound: nothing is available on that route before it. It is not an upper bound: it does not prove availability after it.
+
+Use the documentation below for this route. Work in three separate parts before answering, for exactly this route, recipient, purpose and cutoff:
+1. access: could this recipient have held the record through this route at the cutoff? Give the earliest and latest time the documentation allows (or null if it states none) and quote the sentence you rely on. Authorised pre-release access counts as access even though the record is not yet public.
+2. permission: was this recipient allowed to use the record for this purpose at the cutoff, whatever it held? Quote the restriction, or answer YES if none applies.
+3. validity: did a validation or approval step that the documentation explicitly requires before use remain incomplete at the cutoff? If the documentation requires no such step, answer YES. Not yet being public does not make the record invalid.
+Each part is YES, NO or UNKNOWN. The record is AVAILABLE only if all three are YES, UNAVAILABLE if any is NO, otherwise UNRESOLVED. Do this once under strict and once under practical.
+
+Reply with only this JSON: {{"access": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "earliest": "<time or null>", "latest": "<time or null>", "quote": "..."}}, "permission": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "quote": "..."}}, "validity": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "quote": "..."}}, "strict": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "practical": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "reason": "<= 25 words"}}
+
+Documentation:
+{docs}
+"""
+
 QA_CLOSED = """Question: {question}
 
 Record metadata (JSON): {record}

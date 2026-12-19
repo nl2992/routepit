@@ -10,3 +10,6 @@ Not changed: the claim-evidence discipline items wait for real results (every em
 
 ## Pass 2 (2026-12-18)
 Scope: text added since pass 1 (abstract results, benchmark splits, results, perturbation section, related work). Checks: no em-dashes, no listed hype words. Four sentences over 30 words split; no numbers or citations changed.
+
+## Pass 3 (2026-12-18)
+New prose from the pre-submission fixes and the appendix: no em-dashes, removed "clearly", replaced "fail"/"dominated" with numbers or plainer wording.

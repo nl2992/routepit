@@ -59,7 +59,7 @@ These distinctions live in prose.
 Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
 We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
 
-Two findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on documentation pairs that differ in one stated fact, compiling a contract and resolving it clearly beats asking the same model directly, and fixed rules get none of the flipped pairs right. The remaining hard case is a published schedule, which models read as a guarantee.
+Two findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on documentation pairs that differ in one stated fact, compiling a contract and resolving it beats asking the same model directly, and fixed rules get none of the flipped pairs right. The remaining hard case is a published schedule, which models read as a guarantee.
 
 \paragraph{Contributions.}
 (1) A contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
@@ -154,7 +154,7 @@ No metric uses an LLM judge.
 
 \section{Results}
 \label{sec:results}
-Table~\ref{tab:pilot} reports the pilot under the practical regime. With 30 base cases, we read these numbers for direction only.
+Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
 
 \begin{table}[t]
 \centering\small
@@ -215,12 +215,12 @@ On four held-out providers (86 items), no system beats the null contract under p
 
 \subsection{A revised format and a fresh test set}
 We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
-On this fresh set (Table~\ref{tab:perturb}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
+On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
 One v1 success is spurious: it places the weekly batch window on the day of registration, and our cutoffs happen not to separate the two readings.
 On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, and its false-safe rate rises from zero to 0.03 on the pilot (practical) and 0.16 on held-out items (strict). Telling a schedule from a guarantee is the open problem our results point to.
 
 \section{Conclusion}
-Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers on documentation pairs written after the systems were frozen, where direct answers and fixed rules fail. On real documentation, the benchmark's accuracy is dominated by scaffolding, and a schedule read as a guarantee is the error that remains.
+Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers on documentation pairs written after the systems were frozen, where direct answers reach 0.51 and fixed rules 0.11. On real documentation, accuracy is mostly explained by scaffolding, and a schedule read as a guarantee is the error that remains.
 
 \section{Limitations}
 Availability through paid or restricted routes is inferred from public policy only.
@@ -231,5 +231,73 @@ All labels were checked by a single annotator, so we cannot report inter-annotat
 We encode documented restrictions and give no legal advice.
 
 \bibliography{references}
+
+\appendix
+
+\section{Named assumptions}
+\label{app:assumptions}
+Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run. Perturbation items use no assumptions.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lp{0.82\textwidth}}
+\toprule
+ID & Assumption (documented basis in parentheses) \\
+\midrule
+A1 & SEC website availability is at most acceptance + 24\,h (SEC: typically 1--3 minutes, not guaranteed). \\
+A2 & SEC submissions and XBRL API availability is at most acceptance + 24\,h (SEC: typically under a second or a minute, may be longer). \\
+A3 & The SEC bulk submissions file is not available before the next 02:00 ET after acceptance and is available by the next 06:00 ET (SEC: republished nightly at about 03:00 ET). \\
+A4 & BLS and BEA public website availability is at most the scheduled release + 5 minutes. \\
+A5 & A FRED/ALFRED vintage dated $D$ became known during day $D$, Eastern time (restates the documentation). \\
+A6 & BLS public API availability is at most the scheduled release + 24\,h (timing undocumented). \\
+\midrule
+H1 & A scheduled official website release (TIC press release, Census indicator) is available within 5 minutes of the scheduled time (same form as A4). \\
+H2 & TIC data files, posted ``with or soon after the press release'', are available within 2\,h of the press release. \\
+H3 & Eurostat pre-release access arrives within 15 minutes of its stated time (ECB: 16:00 CET on the previous working day; national statistical institutes: 10:00 CET on the day). \\
+H4 & A real-time market-data entitlement delivers within 1 minute of the print. \\
+H5 & A 15-minute-delayed entitlement delivers within 16 minutes of the print. \\
+\bottomrule
+\end{tabular}
+\caption{Named assumptions for the practical regime: pilot (A) and held-out (H).}
+\label{tab:assumptions}
+\end{table*}
+
+\section{Systems and budget}
+\label{app:systems}
+All LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text. Every stage had a hard call cap declared before its first call; the experiments used 896 calls against 967 declared, and no cap was hit. Prompts were frozen before each stage and are released with the code.
+
+The LLM compiler is called once per route, not per item. It returns, for each route, a lower and upper bound on availability, an evidence state (interval, typical or unknown), any purpose restrictions with their end time, and a verbatim quote from the documentation. In v0 the bounds are offsets in minutes from the record's anchor clock. v1 adds wall-clock times on the anchor day, the next day or the previous working day, whole-day intervals for date-only publication, and embargoes scoped to the uses the text forbids. The resolver and scoring code are identical for v0 and v1.
+
+The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation.
+
+\section{Per-template perturbation results}
+\label{app:templates}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Set & Template (changed fact) & Direct & v0 & v1 \\
+\midrule
+1 & release time & 0.78 & 0.89 & 0.78--1.00 \\
+1 & lag guaranteed or typical & 0.59 & 0.75--0.88 & 0.88--1.00 \\
+1 & pre-release window length & 0.40 & 0.60--0.70 & 1.00 \\
+1 & bulk refresh vs.\ API & 0.72 & 0.22 & 0.44--0.67 \\
+1 & time given or not & 0.50 & 0.83 & 1.00 \\
+\midrule
+2 & 24-hour clock time & 0.50 & 1.00 & 1.00 \\
+2 & stated delay & 0.88 & 1.00 & 1.00 \\
+2 & journalists, previous working day & 0.50 & 0.72--0.84 & 1.00 \\
+2 & weekly batch window & 0.28 & 0.33 & 0.78--1.00 \\
+2 & noon release & 0.28 & 0.89 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\caption{Accuracy by template; ranges span two compiler runs. Set 1 is development data for v1. The weekly batch window is outside v1's format, and its v1 score is partly spurious (\S\ref{sec:results}).}
+\label{tab:templates}
+\end{table}
+
+\section{Released materials}
+We release the four splits with labels and evidence spans, hashed documentation snapshots, the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and a blind 100-item sheet for a second annotator with a scoring script.
 
 \end{document}

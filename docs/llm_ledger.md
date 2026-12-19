@@ -33,3 +33,5 @@
 | 2026-12-18 | Q4 perturb set 2 compiler v1 x2 | qwen3:8b via Ollama | 40 | 34 | D-032; 0 parse errors |
 | 2026-12-18 | Q5 perturb set 2 direct QA + docs | qwen3:8b via Ollama | 120 | 110 | D-032; 0 invalid; all UNRESOLVED |
 | **Second family total (D-032)** | | | **307** | **271** | no cap hit |
+| 2026-12-19 | A4 ARIS auto-review-loop reviewer (paper, run 3) | gpt-6.1-sol / medium | 3 | 1 | D-034; files inlined |
+| 2026-12-19 | T4 transfer decomposed direct QA + docs | gpt-6-luna / low | 95 | 0 | D-035; one pass, no reruns |

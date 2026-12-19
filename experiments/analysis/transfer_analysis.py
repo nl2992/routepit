@@ -79,3 +79,29 @@ for n in ("v0_r0", "v0_r1", "v1_r0", "v1_r1", "route_agnostic", "null_contract")
 print(json.dumps(out["per_provider"], indent=0)); print(json.dumps(out["fr_split"])); print(json.dumps(out["swap_detail"]))
 print(json.dumps({k: {kk: len(vv) for kk, vv in v.items()} for k, v in out["h7_false_safe"].items()}))
 print(json.dumps(out["record_gains"]))
+
+
+# ---- label sensitivity (ARIS run02 round 1): contested readings and practice-based strict negatives -------------------
+def contested(i):  # 5 items: USDA lockup trading ban read from 'communications blocked'; ONS pre-release delivery after release
+    return (i["family"] == "USDA" and i["variant_dim"] == "purpose:trading_decision:1000") or \
+           (i["family"] == "UK_ONS" and i["variant_dim"] == "route:ons_prerelease:0815" and i["record"]["market_sensitive"])
+
+
+def practice_negative(i):  # strict UNAVAILABLE resting only on a usual release time ('normally 9:30', 'releasing at 7:00/9:30')
+    if i["labels"]["strict"] != "UNAVAILABLE":
+        return False
+    v = i["variant_dim"]
+    return (i["family"] == "UK_DBT" and v in ("web:0900", "route:dbt_website:prev1500")) or \
+           (i["family"] == "UK_ONS" and (v in ("web:0650", None, "route:ons_prerelease:0815")))
+
+
+sens = {"n_contested": sum(map(contested, items)), "n_practice_negatives": sum(map(practice_negative, items)), "systems": {}}
+for n, p in P.items():
+    keep = [i for i in items if not contested(i)]
+    pr = sum(p["practical"][i["id"]] == i["labels"]["practical"] for i in keep) / len(keep)
+    alt = sum(p["strict"][i["id"]] == ("UNRESOLVED" if practice_negative(i) else i["labels"]["strict"]) for i in items) / len(items)
+    alt_fs = sum(p["strict"][i["id"]] == "AVAILABLE" and i["labels"]["strict"] != "AVAILABLE" for i in items) / len(items)
+    sens["systems"][n] = {"practical_acc_excl_contested": round(pr, 3), "strict_acc_practice_negatives_unresolved": round(alt, 3), "strict_false_safe": round(alt_fs, 3)}
+out["label_sensitivity"] = sens
+(ROOT / "experiments/analysis/results_transfer_analysis.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+print(json.dumps(sens, indent=0))

@@ -25,3 +25,4 @@
 | 2026-12-18 | T2 transfer compiler v1 | gpt-6-luna / low | 20 | 16 | 8 x 2; D-028 |
 | 2026-12-18 | T3 transfer direct QA + docs | gpt-6-luna / low | 105 | 95 | 0 invalid; D-028 |
 | **Model runs total to date** | | | **1112** | **1023** | no cap hit |
+| 2026-12-18 | A3 ARIS auto-review-loop reviewer (paper, after transfer split) | gpt-6.1-sol / medium | 3 | 3 | fresh run; files inlined; scores 4, 5, 5 |

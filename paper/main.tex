@@ -26,8 +26,8 @@ That timestamp is often borrowed from a related clock.
 The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
 We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
 We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
-Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
-A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy; better on all five templates and on 12--16 of 17 documents) without a single false-safe answer; v1 is correct on every item of the four templates it can express, and its score on the fifth hides a known compilation error. This is a controlled test on short synthetic documents. On a further split of 95 questions over real documentation from four providers we never used before (Federal Register, USDA, two UK statistics producers), collected after the systems were frozen, v1 again has the highest practical accuracy (0.76--0.77, against 0.50 for direct answers and 0.65 for a route-agnostic contract), but no compiler separates routes or purposes reliably: on pairs whose answers differ, v1 gives the same answer to 77--100\% of them, and under strict labels it calls 15\% of items available when nothing guarantees it. Fixed rules get none of the flipped pairs right.
+Changing the access route, alone or together with its recipient and purpose, changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, a revised compiler (v1) is correct on every item of the four templates its format can express, and compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy over all five templates) without a single false-safe answer; the fifth template's score hides a known compilation error. This is a controlled test on short synthetic documents written by the authors. On a further split of 95 questions over real documentation from four providers we never used before (Federal Register, USDA, two UK statistics producers), collected after the systems were frozen, v1 again has the highest practical accuracy (0.76--0.77, against 0.49 for direct answers and 0.65 for a route-agnostic contract), but no compiler separates routes or purposes reliably: no LLM compiler run gets both members right on more than 5 of 26 route or purpose pairs, and under strict labels it calls 15\% of items available when nothing guarantees it. We therefore offer RoutePIT as a diagnostic benchmark with provisionally validated labels, not as evidence that compilation solves the task. Fixed rules get none of the flipped pairs right.
 The open problems are telling a scheduled time from a guaranteed one, and keeping access and permission apart.
 \end{abstract}
 
@@ -108,7 +108,7 @@ Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over ev
 Availability through a route is an interval $(\ell, u]$.
 Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
 A typical latency yields no upper bound, and a schedule alone proves nothing.
-When documentation gives no lower bound for a public route, the source's designated anchor clock does (\S\ref{sec:contracts}), on the premise that no public route serves a record before its source publishes it. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), on the premise that no public route serves a record before its source publishes it. A scheduled release time alone gives no strict bound; it enters only through practical assumptions. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
 An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
 
 \section{Route-Conditioned Temporal Contracts}
@@ -116,8 +116,8 @@ An error that admits data that were not provably usable is \emph{false-safe}; a 
 
 A contract holds the record identity and a set of clocks: reference period, observation, source publication, scheduled release, provider and local receipt, validation and supersession. It also holds one access entry per documented route and recipient, versioned policies with effective dates, and provenance.
 Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
-Two conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted, and each source has a designated anchor clock (EDGAR acceptance, scheduled release time, vintage date) that stands in for publication.
-Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API.
+Three conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; and a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound.
+Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API. The resolver itself takes no view mode; the contract for a question is built for its view mode and record version (a vintage view reads the value known at that vintage), so a contract never holds two view modes for one route.
 The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
 Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
 
@@ -132,11 +132,11 @@ Restricted routes are modelled only from public policy documents.
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
-The benchmark has five splits and 592 items in all. Route-swap statistics use the 55 pilot pairs that change route, recipient or purpose; four further pairs change only the view mode. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
+The benchmark has five splits and 592 items in all. Route-swap statistics use the 55 pilot pairs that change the route: 25 change only the route, 20 the route and recipient, and 10 the route, recipient and purpose. Four further pairs change only the view mode, and none of them changes the gold answer. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
-Each item therefore has two labels, both conditional on the modelling conventions of \S\ref{sec:contracts} (a route with no applicable policy is permitted; each source has a designated anchor clock). The strict label uses documented guarantees only, under those conventions. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+Each item therefore has two labels, both conditional on the three modelling conventions of \S\ref{sec:contracts} (permissive default, anchor clock, usual release time as a lower bound). The strict label uses documented guarantees only, under those conventions. The practical label adds a fixed list of named, conservative assumptions for each split (six for the pilot), such as ``SEC website availability is at most 24 hours after acceptance''.
 The list was frozen before any system was run.
 
 \paragraph{Annotation.}
@@ -189,26 +189,26 @@ Whether a system reads documentation is tested in \S\ref{sec:perturb} by documen
 \label{sec:perturb}
 To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
 
-The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 of 16 documents against 5 where it is worse. It is also less stable under paraphrase.
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 and 7 of 16 documents in its two runs against 5 where it is worse. It is also less stable under paraphrase.
 Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
- & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{2}{c}{Set 2 (110)} \\
-System & Acc & Flip & Acc & Flip \\
+ & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{3}{c}{Set 2 (110)} \\
+System & Acc & Flip & Acc & Acc$_4$ & Flip \\
 \midrule
-Null contract & 0.25 & 0.00 & 0.11 & 0.00 \\
-Rule compiler & 0.25 & 0.00 & 0.11 & 0.00 \\
-Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.33 \\
-Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.71 \\
-Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 0.83--1.00 \\
+Null contract & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
+Rule compiler & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
+Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.55 & 0.33 \\
+Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.88--0.92 & 0.71 \\
+Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 1.00 & 0.83--1.00 \\
 \bottomrule
 \end{tabular}}
-\caption{Documentation perturbations. Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call on set 2. $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen.}
+\caption{Documentation perturbations. Acc$_4$: set 2 without the weekly-window template, whose scores do not show correct compilation (\S\ref{sec:results}). Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call on set 2. $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen.}
 \label{tab:perturb}
 \end{table}
 
@@ -218,7 +218,7 @@ On four held-out providers (86 items), no system beats the null contract under p
 \subsection{A revised format and a fresh test set}
 We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
 On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item.
-The fifth template's v1 score is not evidence of correct compilation: v1 places the weekly batch window on the day of registration, and our cutoffs happen not to separate the two readings.
+The fifth template's v1 score is not evidence of correct compilation. Its document says a registration appears in the first Friday batch (18:00--20:00 ET) that starts after it was registered. For a record registered on Wednesday 15 April 2026 at 10:20, the intended window is Friday 17 April, 18:00--20:00; one v1 run compiles 18:00--20:00 on the registration day itself, and the other a window from the previous working day to the next day. Our cutoffs (one and three hours after registration, and the following Saturday at 09:00) give the same answers under the intended and the first compiled window; a cutoff on Thursday would have separated them. Weekly-window accuracy is 1.00 and 0.78 for the two v1 runs, and 0.33 for v0.
 On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
 
 \subsection{Real documentation collected after freezing}
@@ -232,27 +232,29 @@ The held-out results above were seen before v1 was designed, so they do not test
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{2}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
-System & Acc & FS & Acc & FS & Same$\neq$ \\
+System & Acc & FS & Acc & FS & Pair \\
 \midrule
-Null contract & 0.44 & 0.00 & 0.48 & 0.00 & 0.73 \\
-Rule compiler & 0.44 & 0.00 & 0.48 & 0.00 & 0.73 \\
-Always \textsc{unavailable} & 0.53 & 0.00 & 0.53 & 0.00 & 1.00 \\
-Scalar gate & 0.48 & 0.34 & 0.69 & 0.13 & 1.00 \\
-Route-agnostic contract & 0.61 & 0.13 & 0.65 & 0.00 & 1.00 \\
-Direct LLM + docs & 0.54 & 0.02 & 0.50 & 0.11 & 0.50 \\
-Compiler v0 & 0.57--0.60 & 0.06--0.08 & 0.61--0.66 & 0.00 & 0.95--1.00 \\
-Compiler v1 & 0.58--0.59 & 0.15 & 0.76--0.77 & 0.00--0.02 & 0.77--1.00 \\
+Null contract & 0.44 & 0.00 & 0.48 & 0.00 & 0.23 \\
+Rule compiler & 0.44 & 0.00 & 0.48 & 0.00 & 0.23 \\
+Always \textsc{unavailable} & 0.53 & 0.00 & 0.53 & 0.00 & 0.08 \\
+Scalar gate & 0.48 & 0.34 & 0.69 & 0.13 & 0.08 \\
+Route-agnostic contract & 0.61 & 0.13 & 0.65 & 0.00 & 0.00 \\
+Direct LLM + docs & 0.54 & 0.02 & 0.49 & 0.11 & 0.15 \\
+Compiler v0 & 0.57--0.60 & 0.06--0.08 & 0.61--0.66 & 0.00 & 0.00--0.04 \\
+Compiler v1 & 0.58--0.59 & 0.15 & 0.76--0.77 & 0.00--0.02 & 0.00--0.19 \\
 \bottomrule
 \end{tabular}}
-\caption{Transfer split: real documentation from four new providers, 95 items, collected after both compilers were frozen. FS: false-safe rate. Same$\neq$: share of the 22 route or purpose pairs with different practical gold answers that receive the same predicted answer. Ranges span two compiler runs.}
+\caption{Transfer split: real documentation from four new providers, 95 items, collected after both compilers were frozen. FS: false-safe rate. Pair: share of the 26 route or purpose pairs (22 with different gold answers) on which both members are right, practical labels. Ranges span two compiler runs.}
 \label{tab:transfer}
 \end{table}
 
-Table~\ref{tab:transfer} gives the results. Without the documentation the null contract scores 0.44 (strict) and 0.48 (practical), below always answering \textsc{unavailable}, so this split, unlike the held-out one, cannot be solved by scaffolding. Under practical labels v1 is the most accurate system, 0.76--0.77 with at most two false-safe calls, and it is better than direct answers on 12 of 14 records in both runs (worse on 2; mean per-record gain 0.29--0.31, Appendix~\ref{app:systems}). v0 reaches 0.61--0.66. None of the compiler false-safes comes from H7's tolerance: removing it leaves them unchanged.
+Table~\ref{tab:transfer} gives the results. Without the documentation the null contract scores 0.44 (strict) and 0.48 (practical), below always answering \textsc{unavailable}, so on this split, unlike the held-out one, our scaffolding alone does not do well. Under practical labels v1 is the most accurate system, 0.76--0.77 with at most two false-safe calls, and it is better than direct answers on 12 of 14 records in both runs (worse on 2; mean per-record gain 0.29--0.31, Appendix~\ref{app:systems}). v0 reaches 0.61--0.66. None of the compiler false-safes comes from H7's tolerance: removing it leaves them unchanged.
 
 Under strict labels no system clearly beats the route-agnostic contract (0.61). v1 calls 14 of 95 items available when nothing guarantees it, in both runs; it reads ``released at 12:00 noon'' as an exact time, as it did on the earlier real calendars.
 
 The route and purpose pairs are where transfer fails. The compilers give the same answer to most pairs whose gold answers differ, and no compiler run gets both members of any of the 12 purpose pairs right (direct answers get 3). The errors are of two kinds. Every compiler run puts internal use under the DBT embargo, although only trading and disclosure are forbidden, and three of the four read the end of the USDA lockup as the moment analysts first hold the report, merging permission with access. Direct answers separate more pairs (same answer on half of them) but are less accurate overall. On the Federal Register, the v1 run that reads the desk time correctly gets every item right for the document published on a Monday but misses two for each document published after a federal holiday, since its previous working day skips weekends only.
+
+Two of our labelling choices go beyond what the text states outright: reading USDA's blocked communications as a ban on trading decisions (3 items), and reading the ONS's withdrawal of pre-release access as delivery at the public release time (2 items). Dropping these 5 items, v1 remains the most accurate system under practical labels (0.77--0.81, against 0.66 for the route-agnostic contract and 0.50 for direct answers; the null contract gets 46 of the 90 items right, one more than direct answers), and the compilers still get none of the six DBT purpose pairs. Fourteen strict negatives rest only on a usual release time (the third convention of \S\ref{sec:contracts}); the remaining negatives rest on a stated time (``at 12:00 noon'', ``as soon after 8:45 a.m. as possible'') or a stated pre-release window. Scoring the fourteen as \textsc{unresolved} instead raises v0 to 0.72--0.75, direct answers to 0.64 and the route-agnostic contract to 0.63, and v1 only to 0.60--0.63, so v1's weakness under strict labels does not come from that convention. Item lists and counts for both conditions are in Appendix~\ref{app:systems}. These transfer labels, like the rest, are checked by one annotator and remain provisional.
 
 \section{Conclusion}
 Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers on synthetic documentation pairs written after the systems were frozen, where direct answers reach 0.51 and fixed rules 0.11. On real documentation collected after the systems were frozen, the revised compiler is the most accurate system under practical labels, but it rarely tells routes or purposes apart, and under strict labels it reads published schedules as guarantees. Separating access from permission, and a schedule from a guarantee, is where reading documentation still fails.
@@ -261,7 +263,7 @@ Availability of a record depends on the route, recipient and purpose, and the ev
 Availability through paid or restricted routes is inferred from public policy only.
 The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
 The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
-The real-document splits are small (30, 14 and 14 base cases), and both perturbation sets were written by authors who knew the contract format. In the transfer split the documentation is independent of us but the records, questions and labels are ours, and its practical assumptions differ in kind from those of the held-out split, so practical scores do not compare across the two. The perturbation result is a controlled demonstration; the transfer result shows partial transfer of release-time reading and none of route or purpose conditioning.
+The real-document splits are small (30, 14 and 14 base cases), and both perturbation sets were written by authors who knew the contract format. In the transfer split the documentation is independent of us but the records, questions and labels are ours, and its practical assumptions differ in kind from those of the held-out split, so practical scores do not compare across the two. The perturbation result is a controlled demonstration; the transfer result shows partial transfer of release-time reading and no reliable route or purpose conditioning.
 All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 119-item sample (20\% of each split) for a second annotator is released with the benchmark.
 We encode documented restrictions and give no legal advice.
 
@@ -309,6 +311,8 @@ The LLM compiler is called once per route, not per item. It returns, for each ro
 
 Per-document gains on the perturbation sets are accuracy differences (compiler minus direct answers) averaged over documents, with 10{,}000 bootstrap resamples over documents. Paired documents and shared templates make these intervals descriptive, not inferential. Set 2 (17 documents): v0 gains 0.32 [0.17, 0.48] and 0.29 [0.13, 0.45]; v1 gains 0.49 [0.34, 0.65] and 0.45 [0.32, 0.60]. Set 1 (16 documents): v0 gains 0.09 [$-$0.11, 0.29] and 0.08 [$-$0.12, 0.27]. On the transfer split the same computation over its 14 records gives, under practical labels, v1 gains 0.29 [0.15, 0.42] and 0.31 [0.17, 0.45] and v0 gains 0.10 [$-$0.01, 0.21] and 0.16 [0.07, 0.25]; under strict labels all four intervals include zero (v0 0.05 and 0.07, v1 0.06 and 0.06).
 
+Transfer label sensitivity (\S\ref{sec:transfer}). The 5 contested items are the USDA lockup trading-decision variants of the three WASDE records (\path|usda_0[1-3]__purpose:trading_decision:1000|) and the ONS pre-release items at 08:15 for the two market-sensitive records (\path|ons_0[12]__route:ons_prerelease:0815|). The 14 strict negatives that rest only on a usual release time are the DBT website items at 09:00 and at 15:00 the day before (\path|dbt_0[1-3]__web:0900|, \path|dbt_0[1-3]__route:dbt_website:prev1500|), the ONS website items at 06:50 (\path|ons_0[1-4]__web:0650|), and the ONS website and pre-release items at 08:15 for the two standard records (\path|ons_0[34]| and \path|ons_0[34]__route:ons_prerelease:0815|). Correct answers, practical labels without the 5 items (of 90) and strict labels with the 14 rescored as \textsc{unresolved} (of 95): v1 69 and 73, 60 and 57; v0 55 and 60, 68 and 71; route-agnostic 59, 60; direct answers 45, 61; null contract 46, 56; always \textsc{unavailable} 47, 36.
+
 The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation.
 
 \section{Per-template perturbation results}
@@ -339,6 +343,6 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 \end{table}
 
 \section{Released materials}
-We release the four splits with labels and evidence spans, hashed documentation snapshots, the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and a blind 119-item sheet for a second annotator with a scoring script.
+We release the five splits with labels and evidence spans, hashed documentation snapshots, the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and a blind 119-item sheet for a second annotator with a scoring script.
 
 \end{document}

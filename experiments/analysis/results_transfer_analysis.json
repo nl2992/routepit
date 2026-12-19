@@ -758,5 +758,56 @@
     0.09
    ]
   }
+ },
+ "label_sensitivity": {
+  "n_contested": 5,
+  "n_practice_negatives": 14,
+  "systems": {
+   "null_contract": {
+    "practical_acc_excl_contested": 0.511,
+    "strict_acc_practice_negatives_unresolved": 0.589,
+    "strict_false_safe": 0.0
+   },
+   "route_agnostic": {
+    "practical_acc_excl_contested": 0.656,
+    "strict_acc_practice_negatives_unresolved": 0.632,
+    "strict_false_safe": 0.126
+   },
+   "always_unavailable": {
+    "practical_acc_excl_contested": 0.522,
+    "strict_acc_practice_negatives_unresolved": 0.379,
+    "strict_false_safe": 0.0
+   },
+   "rule_compiler": {
+    "practical_acc_excl_contested": 0.511,
+    "strict_acc_practice_negatives_unresolved": 0.589,
+    "strict_false_safe": 0.0
+   },
+   "llm_qa_docs": {
+    "practical_acc_excl_contested": 0.5,
+    "strict_acc_practice_negatives_unresolved": 0.642,
+    "strict_false_safe": 0.021
+   },
+   "v0_r0": {
+    "practical_acc_excl_contested": 0.611,
+    "strict_acc_practice_negatives_unresolved": 0.716,
+    "strict_false_safe": 0.063
+   },
+   "v0_r1": {
+    "practical_acc_excl_contested": 0.667,
+    "strict_acc_practice_negatives_unresolved": 0.747,
+    "strict_false_safe": 0.084
+   },
+   "v1_r0": {
+    "practical_acc_excl_contested": 0.767,
+    "strict_acc_practice_negatives_unresolved": 0.632,
+    "strict_false_safe": 0.147
+   },
+   "v1_r1": {
+    "practical_acc_excl_contested": 0.811,
+    "strict_acc_practice_negatives_unresolved": 0.6,
+    "strict_false_safe": 0.147
+   }
+  }
  }
 }

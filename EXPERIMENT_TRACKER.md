@@ -44,3 +44,6 @@ Concrete Phase 1 items (realistic scope, D-005; start only after the user says G
 - [x] 21. (done, D-028) **STOP-E. User checks transfer labels (`benchmarks/transfer/LABEL_CHECK.md`)** — user action
 - [x] 22. (done, D-029) Declare T1-T3 (cap 145) and run frozen v0, v1, direct QA on the transfer split; report whatever comes out
 - [x] 23. (done; numbers checked against raw files, no external audit call) Paper: transfer subsection, abstract/limitations update; re-run claim audit on changed numbers
+- [x] 24. (done, D-032/D-033) Second model family: qwen3:8b via local Ollama on transfer + perturb set 2, 271/307 calls; paper updated
+- [x] 25. (done 2026-12-18) Submission package: `benchmarks/DATA_CARD.md`, `paper/RESPONSIBLE_NLP_CHECKLIST.md` (draft answers for the authors to confirm), Ethical Considerations section, README rewrite, `make reproduce` (no model calls; reproduces committed results value for value), `scripts/fetch_missing_docs.py`, `scripts/make_supplement.py` -> `paper/supplement_anon.zip` (identity scan; tested standalone: 32 tests pass, rescoring identical), humanizer pass 3
+- [ ] 26. **User decisions before release:** confirm code/data licence (proposed MIT + CC BY 4.0), confirm checklist section E (AI assistance) wording, check FRED terms for the ALFRED series CSVs

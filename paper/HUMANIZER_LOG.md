@@ -13,3 +13,6 @@ Scope: text added since pass 1 (abstract results, benchmark splits, results, per
 
 ## Pass 3 (2026-12-18)
 New prose from the pre-submission fixes and the appendix: no em-dashes, removed "clearly", replaced "fail"/"dominated" with numbers or plainer wording.
+
+## Pass 3 (2026-12-18, detect-only, incremental)
+Scope: abstract additions, transfer label-sensitivity paragraph, weekly-window example, "A second model family" paragraph, Ethical Considerations. Doc type: academic paper; no voice fingerprint applies (journal corpus does not fit paper prose); generic defaults. Tier 1: 0 hits. Tier 2: 1 tailing negation ("not only on compilation") rewritten. No em dashes. Numbers and claims unchanged.

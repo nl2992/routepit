@@ -14,7 +14,7 @@ RoutePIT asks whether a record could be used at a decision time, given the acces
 
 Total: 592 items.
 
-Each `cases.jsonl` line holds the record, the query (route, recipient, purpose, view mode, cutoff, version), a natural-language question, the gold labels, `base_id` and `variant_dim`. Items that share a `base_id` form counterfactual pairs that change one field. `assumptions.json` lists the named assumptions that the practical regime adds. Perturbation splits also include `pairs.jsonl`, `templates.json` and the documents themselves in `docs/`.
+Each `cases.jsonl` line holds the record, the query (route, recipient, purpose, view mode, cutoff, version), a natural-language question, the gold labels, `base_id` and `variant_dim`. Items that share a `base_id` form counterfactual pairs. Most change one field; of the 55 pilot route pairs, 20 also change the recipient and 10 the recipient and purpose, because the route determines who receives the data and on what terms. `assumptions.json` lists the named assumptions that the practical regime adds. Perturbation splits also include `pairs.jsonl`, `templates.json` and the documents themselves in `docs/`.
 
 ## Label regimes
 

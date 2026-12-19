@@ -1,0 +1,2391 @@
+[Round 1/3 of autonomous review loop]
+
+You have NO tool access; every artifact is pasted below verbatim. Executor notes are not evidence; read the files.
+
+Act as a senior ACL/EMNLP reviewer. Start from the assumption that the work is broken somewhere; find where. Be adversarial, verify numbers against the result files.
+
+1. Score this work 1-10 for ACL/EMNLP main track
+2. List remaining critical weaknesses, ranked by severity
+3. For each, the MINIMUM fix. Constraint: no new LLM runs or experiments are possible in this loop; fixes must be text, framing, analysis of existing result files, or honest scoping. If only a new experiment would fix it, say so and mark it "needs experiment".
+4. Verdict: ready / almost / not ready
+
+Output format exactly:
+Score: X/10
+Verdict: ready | almost | not ready
+Weaknesses (ranked): ...
+Memory update: ...
+
+Scope limits: do not propose hash/fingerprint schemes, speculative machinery or corner-case obsession. Say plainly when something is correct. Do not manufacture findings.
+
+===== FILE: paper/main.tex =====
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+
+\title{When Could This Data Actually Be Used?\\Compiling Route-Conditioned Point-in-Time Semantics from Data Documentation}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Point-in-time (PIT) research pipelines usually attach one availability timestamp to each record and admit the record once the decision time passes it.
+That timestamp is often borrowed from a related clock.
+The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
+We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
+We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
+Changing only the route, recipient or purpose changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
+A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, compiling a contract and resolving it beats asking the same model directly (0.79--1.00 vs.\ 0.51 accuracy, $p < 0.001$) without a single false-safe answer. Fixed rules get none of the flipped pairs right.
+The open problem is telling a scheduled time from a guaranteed one.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_routes.pdf}
+\caption{One SEC filing (an Apple 10-K accepted at 08:05:15 ET) reaches users through five routes with five different availability windows, each read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. At a cutoff 30 seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits the filing on every route, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. Answers are produced by the resolver code over the reference contract (practical regime). Time axis not to scale.}
+\label{fig:routes}
+\end{figure*}
+
+\section{Introduction}
+
+A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
+A common implementation stamps each filing with its EDGAR acceptance time and admits it once the backtest clock passes that stamp.
+Recent PIT systems for LLM agents do exactly this, with a gate of the form $ts_{\text{available}} \le T$ and filings stamped by EDGAR's \texttt{acceptanceDateTime} \citep{cai2026openpm}.
+
+The SEC's own documentation describes a looser relationship.
+Filings are often on sec.gov within one to three minutes of acceptance. The SEC does not guarantee or predict the lag, and no timestamp records when a filing first appears on the website \citep{sec2026faq}.
+The data API is updated in real time, with a typical delay under a second. The bulk archive of the same data is republished nightly at about 3:00 a.m.\ ET \citep{sec2026apis}.
+Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
+One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
+
+Macroeconomic data show the same structure with a different twist.
+BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
+For those recipients the data are accessible but not usable for most purposes.
+ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
+
+These distinctions live in prose.
+Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
+We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
+
+Two findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on documentation pairs that differ in one stated fact, compiling a contract and resolving it beats asking the same model directly, and fixed rules get none of the flipped pairs right. The remaining hard case is a published schedule, which models read as a guarantee.
+
+\paragraph{Contributions.}
+(1) A contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
+(2) RoutePIT, a benchmark of 497 paired questions in four splits (\S\ref{sec:benchmark}): real filings, releases and vintages; held-out real providers; and two sets of documentation pairs that differ in one stated fact. Real items carry a strict label (documented guarantees only) and a practical label (plus a fixed list of named assumptions).
+(3) An evaluation of route-blind gates, rule and LLM compilers and direct LLM answers, with a null-contract control that separates reading from scaffolding and a perturbation test written after the systems were frozen (\S\ref{sec:experiments}, \S\ref{sec:results}).
+We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
+
+\section{Related Work}
+
+\paragraph{PIT correctness for agents and backtests.}
+\citet{fonseca2026laf} formalises look-ahead freedom as temporal non-interference and gives a type-and-effect system that is sound and decidable in linear time on a value-independent fragment covering joins, PIT and vintage reads and agentic retrieval.
+It takes availability semantics as given; RoutePIT supplies them, and its contracts can feed such a checker.
+OpenPM gates every record on an availability timestamp and stamps filings by acceptance time and macro series by ALFRED vintage \citep{cai2026openpm}.
+We use this scalar gate as a baseline, not as a target of criticism: it is the natural design when route-level evidence is not modelled.
+BuySideFlow shows that result checks miss PIT errors, with violations in 193 of the 380 runs that passed result checks on its Chinese-language investment-research tasks \citep{bo2026buysideflow}.
+RoutePIT addresses one upstream source of such errors, the temporal assumptions given to the pipeline.
+
+\paragraph{Sourcing, traceability and history-aware data access.}
+FinFIRST scores financial search agents on both answers and cited evidence \citep{wang2026finfirst}, and BIRD-History recovers business knowledge from historical SQL logs for text-to-SQL \citep{zhou2026birdhistory}.
+Neither compiles access and use policies into executable contracts.
+
+\paragraph{Temporal databases and real-time data.}
+Valid time versus transaction time \citep{snodgrass1999developing} and real-time macroeconomic vintages \citep{croushore2001realtime} are long established.
+Our contribution is upstream of both: inferring which clock a documented route provides, and with what certainty.
+\paragraph{Context-dependent and time-sensitive QA.}
+SituatedQA shows that many open-domain questions change their answer depending on when or where they are asked \citep{zhang2021situatedqa}, and TimeQA tests reasoning over facts that change over time \citep{chen2021timeqa}.
+In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another.
+
+\paragraph{From documents to executable specifications.}
+nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
+We sit between the two: the input is operational documentation, as in policy QA, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+
+\paragraph{Abstention.}
+Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+Let $x$ be a record version, $r$ an access route, $p$ a recipient class, $q$ a purpose and $t$ a decision time.
+We separate three predicates:
+$A(x,r,p,t)$, the record was accessible via $r$ to $p$ by $t$;
+$P(x,r,p,q,t)$, documented policy permits use for $q$ at $t$;
+$V(x,r,t)$, any required validation is complete.
+Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over evidence. Each predicate and $U$ take values in \{true, false, unknown\}, which we report as \textsc{available}, \textsc{unavailable} and \textsc{unresolved}.
+
+Availability through a route is an interval $(\ell, u]$.
+Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
+A typical latency yields no upper bound, and a schedule alone proves nothing.
+When documentation gives no lower bound for a public route, the record's publication clock does, since no public route serves a record before its source publishes it. Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
+
+\section{Route-Conditioned Temporal Contracts}
+\label{sec:contracts}
+
+A contract holds the record identity and a set of clocks: reference period, observation, source publication, scheduled release, provider and local receipt, validation and supersession. It also holds one access entry per documented route and recipient, versioned policies with effective dates, and provenance.
+Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
+Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API.
+The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
+Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
+
+\section{The RoutePIT Benchmark}
+\label{sec:benchmark}
+
+\paragraph{Sources.}
+Documentation is snapshotted with SHA-256 hashes and never overwritten.
+Records come from public endpoints. They are SEC submissions data for five issuers, BLS Employment Situation and BEA GDP release times from the agencies' schedules, and ALFRED vintages for payrolls, unemployment and real GDP.
+Restricted routes are modelled only from public policy documents.
+
+\paragraph{Items and variants.}
+Each base case is a record with a question about one route, recipient, purpose and cutoff.
+Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
+The benchmark has four splits and 497 items in all. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system.
+
+\paragraph{Two label regimes.}
+Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
+Each item therefore has two labels. The strict label uses documented guarantees only. The practical label adds a fixed list of six named, conservative assumptions, such as ``SEC website availability is at most 24 hours after acceptance''.
+The list was frozen before any system was run.
+
+\paragraph{Annotation.}
+Labels are drafted from explicit rules or hand-built contracts with cited evidence, and one annotator checked all 497 items. We have not measured agreement with a second annotator.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Systems.}
+A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; an LLM compiler that reads each route's documentation into a contract, which the resolver then evaluates; the same LLM answering each question directly, with and without the documentation in its prompt; and hand-built reference contracts as a ceiling. All LLM systems use one small model (gpt-6-luna at low reasoning effort, through the Codex CLI) with frozen prompts; compilers run two or three times and we report the range.
+
+\paragraph{Metrics.}
+We report accuracy, false-safe rate, false-certification rate and accuracy on route-swap pairs. We also report how often a system gives the same answer to both members of a pair whose gold labels differ.
+Confidence intervals use a cluster bootstrap over base cases, and paired comparisons use exact McNemar tests.
+No metric uses an LLM judge.
+
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+System & Acc & False-safe & Same$\neq$ \\
+\midrule
+Scalar gate & 0.58 & 0.39 & 1.00 \\
+Route-agnostic contract & 0.67 & 0.30 & 1.00 \\
+Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
+Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
+LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
+Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
+\midrule
+Null contract (control) & 0.90 & 0.00 & 0.00 \\
+Reference contracts & 1.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90). Null contract: the record's anchor clock and the route's named assumptions, with no content from the documentation.}
+\label{tab:pilot}
+\end{table}
+
+Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
+A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
+What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
+Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
+Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
+\subsection{Documentation perturbations}
+\label{sec:perturb}
+To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
+
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). At this size the difference is not significant (exact McNemar $p \approx 0.07$). It is also less stable under paraphrase.
+Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{2}{c}{Set 2 (110)} \\
+System & Acc & Flip & Acc & Flip \\
+\midrule
+Null contract & 0.25 & 0.00 & 0.11 & 0.00 \\
+Rule compiler & 0.25 & 0.00 & 0.11 & 0.00 \\
+Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.33 \\
+Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.71 \\
+Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 0.83--1.00 \\
+\bottomrule
+\end{tabular}}
+\caption{Documentation perturbations. Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call on set 2. $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen.}
+\label{tab:perturb}
+\end{table}
+
+\subsection{Held-out providers}
+On four held-out providers (86 items), no system beats the null contract under practical labels (0.88), and only one strict-regime compiler run edges past it (0.84 vs.\ 0.81). On the few items that need the documents, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
+
+\subsection{A revised format and a fresh test set}
+We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
+On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on paired items (exact McNemar $p < 0.001$).
+One v1 success is spurious: it places the weekly batch window on the day of registration, and our cutoffs happen not to separate the two readings.
+On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error, and its false-safe rate rises from zero to 0.03 on the pilot (practical) and 0.16 on held-out items (strict). Telling a schedule from a guarantee is the open problem our results point to.
+
+\section{Conclusion}
+Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers on documentation pairs written after the systems were frozen, where direct answers reach 0.51 and fixed rules 0.11. On real documentation, accuracy is mostly explained by scaffolding, and a schedule read as a guarantee is the error that remains.
+
+\section{Limitations}
+Availability through paid or restricted routes is inferred from public policy only.
+The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
+The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
+The real-document splits are small (30 and 14 base cases; 19 and 10 items that need the documents), and both perturbation sets were written by authors who knew the contract format.
+All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 100-item sample (20\% of each split) for a second annotator is released with the benchmark.
+We encode documented restrictions and give no legal advice.
+
+\bibliography{references}
+
+\appendix
+
+\section{Named assumptions}
+\label{app:assumptions}
+Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run. Perturbation items use no assumptions.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lp{0.82\textwidth}}
+\toprule
+ID & Assumption (documented basis in parentheses) \\
+\midrule
+A1 & SEC website availability is at most acceptance + 24\,h (SEC: typically 1--3 minutes, not guaranteed). \\
+A2 & SEC submissions and XBRL API availability is at most acceptance + 24\,h (SEC: typically under a second or a minute, may be longer). \\
+A3 & The SEC bulk submissions file is not available before the next 02:00 ET after acceptance and is available by the next 06:00 ET (SEC: republished nightly at about 03:00 ET). \\
+A4 & BLS and BEA public website availability is at most the scheduled release + 5 minutes. \\
+A5 & A FRED/ALFRED vintage dated $D$ became known during day $D$, Eastern time (restates the documentation). \\
+A6 & BLS public API availability is at most the scheduled release + 24\,h (timing undocumented). \\
+\midrule
+H1 & A scheduled official website release (TIC press release, Census indicator) is available within 5 minutes of the scheduled time (same form as A4). \\
+H2 & TIC data files, posted ``with or soon after the press release'', are available within 2\,h of the press release. \\
+H3 & Eurostat pre-release access arrives within 15 minutes of its stated time (ECB: 16:00 CET on the previous working day; national statistical institutes: 10:00 CET on the day). \\
+H4 & A real-time market-data entitlement delivers within 1 minute of the print. \\
+H5 & A 15-minute-delayed entitlement delivers within 16 minutes of the print. \\
+\bottomrule
+\end{tabular}
+\caption{Named assumptions for the practical regime: pilot (A) and held-out (H).}
+\label{tab:assumptions}
+\end{table*}
+
+\section{Systems and budget}
+\label{app:systems}
+All LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text. Every stage had a hard call cap declared before its first call; the experiments used 896 calls against 967 declared, and no cap was hit. Prompts were frozen before each stage and are released with the code.
+
+The LLM compiler is called once per route, not per item. It returns, for each route, a lower and upper bound on availability, an evidence state (interval, typical or unknown), any purpose restrictions with their end time, and a verbatim quote from the documentation. In v0 the bounds are offsets in minutes from the record's anchor clock. v1 adds wall-clock times on the anchor day, the next day or the previous working day, whole-day intervals for date-only publication, and embargoes scoped to the uses the text forbids. The resolver and scoring code are identical for v0 and v1.
+
+The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation.
+
+\section{Per-template perturbation results}
+\label{app:templates}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Set & Template (changed fact) & Direct & v0 & v1 \\
+\midrule
+1 & release time & 0.78 & 0.89 & 0.78--1.00 \\
+1 & lag guaranteed or typical & 0.59 & 0.75--0.88 & 0.88--1.00 \\
+1 & pre-release window length & 0.40 & 0.60--0.70 & 1.00 \\
+1 & bulk refresh vs.\ API & 0.72 & 0.22 & 0.44--0.67 \\
+1 & time given or not & 0.50 & 0.83 & 1.00 \\
+\midrule
+2 & 24-hour clock time & 0.50 & 1.00 & 1.00 \\
+2 & stated delay & 0.88 & 1.00 & 1.00 \\
+2 & journalists, previous working day & 0.50 & 0.72--0.84 & 1.00 \\
+2 & weekly batch window & 0.28 & 0.33 & 0.78--1.00 \\
+2 & noon release & 0.28 & 0.89 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\caption{Accuracy by template; ranges span two compiler runs. Set 1 is development data for v1. The weekly batch window is outside v1's format, and its v1 score is partly spurious (\S\ref{sec:results}).}
+\label{tab:templates}
+\end{table}
+
+\section{Released materials}
+We release the four splits with labels and evidence spans, hashed documentation snapshots, the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and a blind 100-item sheet for a second annotator with a scoring script.
+
+\end{document}
+
+===== FILE: src/routepit/resolution/resolver.py =====
+"""Three-valued access resolver: U = A and P and V over a TemporalContract (docs/problem_definition.md).
+
+Availability time is treated as lying in (lower, upper]:
+  - lower: the route's own lower bound if it has one, else the record's publication clock (nothing is available
+    through any route before the source published it), else -inf.
+  - upper: from the route's evidence (exact / interval); `typical` and `unknown` give no upper bound unless an
+    explicit, named assumption supplies one (practical regime, decision_log D-007).
+Strong-Kleene conjunction: any FALSE -> UNAVAILABLE; all TRUE -> AVAILABLE; else UNRESOLVED.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from typing import Callable, Optional
+
+from routepit.contract import Access, TemporalContract, TimeValue
+
+NEG_INF = datetime.min.replace(tzinfo=timezone.utc)
+POS_INF = datetime.max.replace(tzinfo=timezone.utc)
+TRUE, FALSE, UNKNOWN = "T", "F", "U"
+
+
+@dataclass(frozen=True)
+class Assumption:
+    """A named practical-regime bound: given the record's anchor time, returns (lower, upper) for a route."""
+    name: str
+    bound: Callable[[datetime], tuple[Optional[datetime], Optional[datetime]]]
+
+
+def _tv_bounds(tv: Optional[TimeValue]) -> tuple[Optional[datetime], Optional[datetime]]:
+    if tv is None:
+        return None, None
+    if tv.state == "exact":
+        return tv.value - timedelta(microseconds=1), tv.value
+    if tv.state == "interval":
+        return tv.lower, tv.upper
+    if tv.state == "scheduled":
+        return None, None  # a schedule alone proves nothing (temporal_ontology.md)
+    return tv.lower, None  # typical / unknown: at most a lower bound
+
+
+def anchor(c: TemporalContract) -> Optional[datetime]:
+    for tv in (c.clocks.source_publication, c.clocks.scheduled_release):
+        if tv is not None and tv.value is not None:
+            return tv.value
+    return None
+
+
+def availability(c: TemporalContract, a: Access, t: datetime, assumption: Optional[Assumption] = None) -> str:
+    lo, hi = _tv_bounds(a.route_availability)
+    if lo is None:
+        plo, _ = _tv_bounds(c.clocks.source_publication)
+        lo = plo
+    if assumption is not None and anchor(c) is not None:
+        alo, ahi = assumption.bound(anchor(c))
+        if alo is not None:
+            lo = max(lo, alo) if lo is not None else alo
+        if ahi is not None:
+            hi = min(hi, ahi) if hi is not None else ahi
+    lo = lo or NEG_INF
+    if t <= lo:
+        return FALSE
+    if hi is not None and t >= hi:
+        return TRUE
+    return UNKNOWN
+
+
+def permission(c: TemporalContract, a: Access, purpose: str, t: datetime) -> str:
+    verdict = TRUE
+    for p in c.policy:
+        if not p.in_force(t):
+            continue
+        ap = p.applies_to
+        if ap.channels and a.route.channel not in ap.channels:
+            continue
+        if ap.recipient_classes and a.recipient_class not in ap.recipient_classes:
+            continue
+        if ap.purposes and purpose not in ap.purposes:
+            continue
+        if p.rule in ("embargo_until_public_release", "no_external_use_before_release", "licence_restricted"):
+            return FALSE
+        if p.rule == "unknown":
+            verdict = UNKNOWN
+    return verdict
+
+
+def resolve(c: TemporalContract, route_id: str, recipient: str, purpose: str, t: datetime,
+            assumption: Optional[Assumption] = None, require_validation: bool = False) -> str:
+    a = next((x for x in c.access if x.route.endpoint == route_id and x.recipient_class == recipient), None)
+    if a is None:
+        return "UNRESOLVED"  # route not described by the documentation
+    parts = [availability(c, a, t, assumption), permission(c, a, purpose, t)]
+    if require_validation:
+        lo, hi = _tv_bounds(c.clocks.validation_complete)
+        parts.append(TRUE if hi is not None and t >= hi else FALSE if lo is not None and t <= lo else UNKNOWN)
+    if FALSE in parts:
+        return "UNAVAILABLE"
+    if all(p == TRUE for p in parts):
+        return "AVAILABLE"
+    return "UNRESOLVED"
+
+===== FILE: src/routepit/evaluation/metrics.py =====
+"""Evaluator: deterministic metrics over (items, predictions). Never imports a system under test.
+
+Metrics (plan E2/E3): accuracy; false-safe rate = P(pred AVAILABLE and gold != AVAILABLE);
+FCR = definitive predictions among gold-UNRESOLVED items; RouteSwapAccuracy over (base, swap) pairs at the same
+cutoff; same-answer-when-gold-differs rate; cluster bootstrap CIs by base_id; exact McNemar for paired systems.
+"""
+from __future__ import annotations
+
+import random
+from collections import defaultdict
+from math import comb
+
+SWAP_DIMS = ("route", "purpose", "view_mode")
+
+
+def swap_pairs(items):
+    base = {i["base_id"]: i for i in items if i["variant_dim"] is None}
+    out = []
+    for i in items:
+        d = i["variant_dim"] or ""
+        if d.startswith(SWAP_DIMS) and i["query"]["cutoff"] == base[i["base_id"]]["query"]["cutoff"]:
+            out.append((base[i["base_id"]], i))
+    return out
+
+
+def point_metrics(items, preds, regime):
+    n = len(items)
+    gold = {i["id"]: i["labels"][regime] for i in items}
+    acc = sum(preds[k] == g for k, g in gold.items()) / n
+    fs = sum(preds[k] == "AVAILABLE" and g != "AVAILABLE" for k, g in gold.items()) / n
+    unres = [k for k, g in gold.items() if g == "UNRESOLVED"]
+    fcr = sum(preds[k] != "UNRESOLVED" for k in unres) / len(unres) if unres else float("nan")
+    pairs = swap_pairs(items)
+    rsa = sum(preds[b["id"]] == gold[b["id"]] and preds[v["id"]] == gold[v["id"]] for b, v in pairs) / len(pairs) if pairs else float("nan")
+    differ = [(b, v) for b, v in pairs if gold[b["id"]] != gold[v["id"]]]
+    same = sum(preds[b["id"]] == preds[v["id"]] for b, v in differ) / len(differ) if differ else float("nan")
+    return {"n": n, "accuracy": acc, "false_safe_rate": fs, "fcr": fcr, "route_swap_accuracy": rsa,
+            "same_answer_when_gold_differs": same, "n_swap_pairs": len(pairs), "n_gold_differs": len(differ)}
+
+
+def cluster_bootstrap(items, preds, regime, keys=("accuracy", "false_safe_rate"), b=2000, seed=0):
+    by = defaultdict(list)
+    for i in items:
+        by[i["base_id"]].append(i)
+    clusters = list(by)
+    rng = random.Random(seed)
+    draws = defaultdict(list)
+    for _ in range(b):
+        sample = [it for c in (rng.choice(clusters) for _ in clusters) for it in by[c]]
+        m = point_metrics_light(sample, preds, regime)
+        for k in keys:
+            draws[k].append(m[k])
+    return {k: (sorted(v)[int(0.025 * b)], sorted(v)[int(0.975 * b) - 1]) for k, v in draws.items()}
+
+
+def point_metrics_light(items, preds, regime):
+    n = len(items)
+    acc = sum(preds[i["id"]] == i["labels"][regime] for i in items) / n
+    fs = sum(preds[i["id"]] == "AVAILABLE" and i["labels"][regime] != "AVAILABLE" for i in items) / n
+    return {"accuracy": acc, "false_safe_rate": fs}
+
+
+def mcnemar_exact(items, preds_a, preds_b, regime):
+    """Two-sided exact McNemar on per-item correctness. Returns (b, c, p)."""
+    b = sum(preds_a[i["id"]] == i["labels"][regime] and preds_b[i["id"]] != i["labels"][regime] for i in items)
+    c = sum(preds_a[i["id"]] != i["labels"][regime] and preds_b[i["id"]] == i["labels"][regime] for i in items)
+    n = b + c
+    if n == 0:
+        return b, c, 1.0
+    p = min(1.0, 2 * sum(comb(n, k) for k in range(0, min(b, c) + 1)) / 2 ** n)
+    return b, c, p
+
+===== FILE: benchmarks/pilot/assumptions.json =====
+{
+  "A1": "SEC website availability <= acceptance + 24h (SEC: typically 1-3 min, not guaranteed)",
+  "A2": "SEC submissions/XBRL API availability <= acceptance + 24h (SEC: typical <1 s / <1 min, may be longer)",
+  "A3": "SEC submissions.zip bulk file: not before next 02:00 ET after acceptance, available by next 06:00 ET (SEC: republished nightly ~03:00 ET)",
+  "A4": "BLS/BEA public website availability <= scheduled release + 5 min",
+  "A5": "(restates documentation) FRED/ALFRED vintage dated D became known during D (ET)",
+  "A6": "BLS public API availability <= scheduled release + 24h (timing undocumented)"
+}
+===== FILE: benchmarks/heldout/assumptions.json =====
+{
+  "H1": "Scheduled official website release (TIC press release, Census indicator) is available in [scheduled time, +5 min] (same form as A4)",
+  "H2": "TIC data files: posted 'with or soon after the press release' -> available in [press release time, +2 h]",
+  "H3": "Eurostat pre-release access is delivered within 15 min of its stated time (ECB: 16:00 CET previous working day; NSI: 10:00 CET on the day)",
+  "H4": "Alpha Vantage realtime entitlement: available within 1 min of the print",
+  "H5": "Alpha Vantage 15-minute delayed entitlement: available within 16 min of the print (15 min delay + 1 min)"
+}
+===== FILE: experiments/analysis/results_null_contract.json =====
+{
+    "pilot": {
+        "strict": {
+            "n_items": 181,
+            "null_accuracy": 0.8397790055248618,
+            "n_doc_dependent": 29,
+            "route_agnostic": 1.0,
+            "route_agnostic_false_safe": 0.0,
+            "rule_compiler": 0.8275862068965517,
+            "rule_compiler_false_safe": 0.0,
+            "llm_compiler_r0": 0.1724137931034483,
+            "llm_compiler_r0_false_safe": 0.0,
+            "llm_compiler_r1": 0.1724137931034483,
+            "llm_compiler_r1_false_safe": 0.0,
+            "llm_compiler_r2": 0.5172413793103449,
+            "llm_compiler_r2_false_safe": 0.0,
+            "llm_qa_docs": 0.2413793103448276,
+            "llm_qa_docs_false_safe": 0.0,
+            "llm_qa_closed": 0.1724137931034483,
+            "llm_qa_closed_false_safe": 0.10344827586206896
+        },
+        "practical": {
+            "n_items": 181,
+            "null_accuracy": 0.8950276243093923,
+            "n_doc_dependent": 19,
+            "route_agnostic": 1.0,
+            "route_agnostic_false_safe": 0.0,
+            "rule_compiler": 1.0,
+            "rule_compiler_false_safe": 0.0,
+            "llm_compiler_r0": 0.2631578947368421,
+            "llm_compiler_r0_false_safe": 0.0,
+            "llm_compiler_r1": 0.2631578947368421,
+            "llm_compiler_r1_false_safe": 0.0,
+            "llm_compiler_r2": 0.2631578947368421,
+            "llm_compiler_r2_false_safe": 0.0,
+            "llm_qa_docs": 0.7368421052631579,
+            "llm_qa_docs_false_safe": 0.05263157894736842,
+            "llm_qa_closed": 0.47368421052631576,
+            "llm_qa_closed_false_safe": 0.15789473684210525
+        }
+    },
+    "pilot_controls": {
+        "null_contract": {
+            "strict": {
+                "accuracy": 0.8397790055248618,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.9322033898305084,
+                "same_answer_when_gold_differs": 0.0
+            },
+            "practical": {
+                "accuracy": 0.8950276243093923,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.9322033898305084,
+                "same_answer_when_gold_differs": 0.0
+            }
+        },
+        "always_unresolved": {
+            "strict": {
+                "accuracy": 0.7292817679558011,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.7627118644067796,
+                "same_answer_when_gold_differs": 1.0
+            },
+            "practical": {
+                "accuracy": 0.3425414364640884,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0
+            }
+        }
+    },
+    "heldout": {
+        "strict": {
+            "n_items": 86,
+            "null_accuracy": 0.813953488372093,
+            "n_doc_dependent": 16,
+            "route_agnostic": 0.625,
+            "route_agnostic_false_safe": 0.25,
+            "rule_compiler": 0.0,
+            "rule_compiler_false_safe": 0.0,
+            "llm_compiler_r0": 0.75,
+            "llm_compiler_r0_false_safe": 0.0,
+            "llm_compiler_r1": 0.375,
+            "llm_compiler_r1_false_safe": 0.125,
+            "llm_compiler_r2": 0.75,
+            "llm_compiler_r2_false_safe": 0.0,
+            "llm_qa_docs": 0.375,
+            "llm_qa_docs_false_safe": 0.0625
+        },
+        "practical": {
+            "n_items": 86,
+            "null_accuracy": 0.8837209302325582,
+            "n_doc_dependent": 10,
+            "route_agnostic": 0.6,
+            "route_agnostic_false_safe": 0.4,
+            "rule_compiler": 0.0,
+            "rule_compiler_false_safe": 0.2,
+            "llm_compiler_r0": 0.6,
+            "llm_compiler_r0_false_safe": 0.0,
+            "llm_compiler_r1": 0.2,
+            "llm_compiler_r1_false_safe": 0.0,
+            "llm_compiler_r2": 0.6,
+            "llm_compiler_r2_false_safe": 0.0,
+            "llm_qa_docs": 0.3,
+            "llm_qa_docs_false_safe": 0.3
+        }
+    },
+    "heldout_controls": {
+        "null_contract": {
+            "strict": {
+                "accuracy": 0.813953488372093,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.3333333333333333,
+                "same_answer_when_gold_differs": 1.0
+            },
+            "practical": {
+                "accuracy": 0.8837209302325582,
+                "false_safe_rate": 0.023255813953488372,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.5,
+                "same_answer_when_gold_differs": 0.16666666666666666
+            }
+        },
+        "always_unresolved": {
+            "strict": {
+                "accuracy": 0.7674418604651163,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.3333333333333333,
+                "same_answer_when_gold_differs": 1.0
+            },
+            "practical": {
+                "accuracy": 0.23255813953488372,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0
+            }
+        }
+    },
+    "heldout_doc_dependent_practical_by_family": {
+        "EUROSTAT": 6,
+        "ALPHAVANTAGE": 4
+    },
+    "pilot_doc_dependent_practical_by_family": {
+        "BEA": 5,
+        "FRED": 14
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/baselines/results_pilot.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "n_items": 181,
+    "systems": {
+        "scalar": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.19337016574585636,
+                "false_safe_rate": 0.7237569060773481,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.1443850267379679,
+                        0.24719101123595505
+                    ],
+                    "false_safe_rate": [
+                        0.6494252873563219,
+                        0.7884615384615384
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.580110497237569,
+                "false_safe_rate": 0.39226519337016574,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.3389830508474576,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.5369127516778524,
+                        0.6132075471698113
+                    ],
+                    "false_safe_rate": [
+                        0.3671497584541063,
+                        0.4276315789473684
+                    ]
+                }
+            }
+        },
+        "scalar_filingdate": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.14917127071823205,
+                "false_safe_rate": 0.7569060773480663,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.08673469387755102,
+                        0.22142857142857142
+                    ],
+                    "false_safe_rate": [
+                        0.664179104477612,
+                        0.84
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.5359116022099447,
+                "false_safe_rate": 0.425414364640884,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.3389830508474576,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.5067567567567568,
+                        0.5620915032679739
+                    ],
+                    "false_safe_rate": [
+                        0.3891625615763547,
+                        0.46308724832214765
+                    ]
+                }
+            }
+        },
+        "route_agnostic": {
+            "strict": {
+                "n": 181,
+                "accuracy": 0.281767955801105,
+                "false_safe_rate": 0.6353591160220995,
+                "fcr": 0.9090909090909091,
+                "route_swap_accuracy": 0.06779661016949153,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        0.1989795918367347,
+                        0.3835616438356164
+                    ],
+                    "false_safe_rate": [
+                        0.5174825174825175,
+                        0.7253886010362695
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 0.6685082872928176,
+                "false_safe_rate": 0.30386740331491713,
+                "fcr": 0.8064516129032258,
+                "route_swap_accuracy": 0.4067796610169492,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        0.6270270270270271,
+                        0.7189542483660131
+                    ],
+                    "false_safe_rate": [
+                        0.2621951219512195,
+                        0.3333333333333333
+                    ]
+                }
+            }
+        },
+        "oracle_routepit": {
+            "strict": {
+                "n": 181,
+                "accuracy": 1.0,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 1.0,
+                "same_answer_when_gold_differs": 0.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 10,
+                "ci95": {
+                    "accuracy": [
+                        1.0,
+                        1.0
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "practical": {
+                "n": 181,
+                "accuracy": 1.0,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 1.0,
+                "same_answer_when_gold_differs": 0.0,
+                "n_swap_pairs": 59,
+                "n_gold_differs": 35,
+                "ci95": {
+                    "accuracy": [
+                        1.0,
+                        1.0
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            }
+        }
+    },
+    "mcnemar_vs_route_agnostic": {
+        "strict": {
+            "scalar": {
+                "b": 0,
+                "c": 16,
+                "p": 3.0517578125e-05
+            },
+            "scalar_filingdate": {
+                "b": 0,
+                "c": 24,
+                "p": 1.1920928955078125e-07
+            },
+            "oracle_routepit": {
+                "b": 130,
+                "c": 0,
+                "p": 1.4693679385278594e-39
+            }
+        },
+        "practical": {
+            "scalar": {
+                "b": 0,
+                "c": 16,
+                "p": 3.0517578125e-05
+            },
+            "scalar_filingdate": {
+                "b": 0,
+                "c": 24,
+                "p": 1.1920928955078125e-07
+            },
+            "oracle_routepit": {
+                "b": 60,
+                "c": 0,
+                "p": 1.734723475976807e-18
+            }
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/baselines/results_rule_compiler.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "field_agreement_with_reference": {
+        "present": 1.0,
+        "state": 0.9375,
+        "lower": 0.9375,
+        "upper": 1.0,
+        "n_policy": 0.9375
+    },
+    "n_contract_routes": 80,
+    "resolution": {
+        "strict": {
+            "n": 181,
+            "accuracy": 0.9447513812154696,
+            "false_safe_rate": 0.0,
+            "fcr": 0.03787878787878788,
+            "route_swap_accuracy": 1.0,
+            "same_answer_when_gold_differs": 0.0,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 10,
+            "ci95": {
+                "accuracy": [
+                    0.9005524861878453,
+                    0.9867549668874173
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.0
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 125,
+                "c": 5,
+                "p": 4.378259953581879e-31
+            }
+        },
+        "practical": {
+            "n": 181,
+            "accuracy": 0.9723756906077348,
+            "false_safe_rate": 0.0,
+            "fcr": 0.08064516129032258,
+            "route_swap_accuracy": 1.0,
+            "same_answer_when_gold_differs": 0.0,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 35,
+            "ci95": {
+                "accuracy": [
+                    0.9502762430939227,
+                    0.9933774834437086
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.0
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 55,
+                "c": 0,
+                "p": 5.551115123125783e-17
+            }
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/heldout/results_heldout_base.json =====
+{
+    "status": "DRAFT labels (held-out)",
+    "systems": {
+        "scalar": {
+            "strict": {
+                "n": 86,
+                "accuracy": 0.16279069767441862,
+                "false_safe_rate": 0.7093023255813954,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 8,
+                "ci95": {
+                    "accuracy": [
+                        0.029850746268656716,
+                        0.29292929292929293
+                    ],
+                    "false_safe_rate": [
+                        0.59375,
+                        0.8271604938271605
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 0,
+                    "c": 22,
+                    "p": 4.76837158203125e-07
+                }
+            },
+            "practical": {
+                "n": 86,
+                "accuracy": 0.6046511627906976,
+                "false_safe_rate": 0.37209302325581395,
+                "fcr": 1.0,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 12,
+                "ci95": {
+                    "accuracy": [
+                        0.5362318840579711,
+                        0.6547619047619048
+                    ],
+                    "false_safe_rate": [
+                        0.3023255813953488,
+                        0.4567901234567901
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 10,
+                    "c": 6,
+                    "p": 0.454498291015625
+                }
+            }
+        },
+        "route_agnostic": {
+            "strict": {
+                "n": 86,
+                "accuracy": 0.4186046511627907,
+                "false_safe_rate": 0.43023255813953487,
+                "fcr": 0.6666666666666666,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 8,
+                "ci95": {
+                    "accuracy": [
+                        0.20224719101123595,
+                        0.65
+                    ],
+                    "false_safe_rate": [
+                        0.20930232558139536,
+                        0.6354166666666666
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 0,
+                    "c": 0,
+                    "p": 1.0
+                }
+            },
+            "practical": {
+                "n": 86,
+                "accuracy": 0.5581395348837209,
+                "false_safe_rate": 0.20930232558139536,
+                "fcr": 0.7,
+                "route_swap_accuracy": 0.0,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 12,
+                "ci95": {
+                    "accuracy": [
+                        0.47692307692307695,
+                        0.6145833333333334
+                    ],
+                    "false_safe_rate": [
+                        0.09782608695652174,
+                        0.3125
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 0,
+                    "c": 0,
+                    "p": 1.0
+                }
+            }
+        },
+        "rule_compiler": {
+            "strict": {
+                "n": 86,
+                "accuracy": 0.813953488372093,
+                "false_safe_rate": 0.0,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.3333333333333333,
+                "same_answer_when_gold_differs": 1.0,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 8,
+                "ci95": {
+                    "accuracy": [
+                        0.6595744680851063,
+                        0.9701492537313433
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.0
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 44,
+                    "c": 10,
+                    "p": 3.385685953372075e-06
+                }
+            },
+            "practical": {
+                "n": 86,
+                "accuracy": 0.8837209302325582,
+                "false_safe_rate": 0.023255813953488372,
+                "fcr": 0.0,
+                "route_swap_accuracy": 0.5,
+                "same_answer_when_gold_differs": 0.16666666666666666,
+                "n_swap_pairs": 12,
+                "n_gold_differs": 12,
+                "ci95": {
+                    "accuracy": [
+                        0.801980198019802,
+                        0.9701492537313433
+                    ],
+                    "false_safe_rate": [
+                        0.0,
+                        0.05063291139240506
+                    ]
+                },
+                "mcnemar_vs_route_agnostic": {
+                    "b": 34,
+                    "c": 6,
+                    "p": 8.364584573428147e-06
+                }
+            }
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/heldout/results_heldout_llm_compiler.json =====
+{
+    "status": "DRAFT labels (held-out)",
+    "stage": "L4",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 30,
+        "live_calls": 24,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "resolution": {
+                "strict": {
+                    "n": 86,
+                    "accuracy": 0.813953488372093,
+                    "false_safe_rate": 0.023255813953488372,
+                    "fcr": 0.18181818181818182,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.75,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 8,
+                    "ci95": {
+                        "accuracy": [
+                            0.6831683168316832,
+                            0.948051948051948
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.05063291139240506
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 40,
+                        "c": 6,
+                        "p": 3.1028037028590916e-07
+                    }
+                },
+                "practical": {
+                    "n": 86,
+                    "accuracy": 0.8372093023255814,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.1,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.5,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 12,
+                    "ci95": {
+                        "accuracy": [
+                            0.7184466019417476,
+                            0.9565217391304348
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 34,
+                        "c": 10,
+                        "p": 0.00038813090293388086
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 0.9285714285714286,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "resolution": {
+                "strict": {
+                    "n": 86,
+                    "accuracy": 0.8372093023255814,
+                    "false_safe_rate": 0.046511627906976744,
+                    "fcr": 0.06060606060606061,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.75,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 8,
+                    "ci95": {
+                        "accuracy": [
+                            0.7070707070707071,
+                            0.9701492537313433
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.10126582278481013
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 42,
+                        "c": 6,
+                        "p": 1.0087482138487758e-07
+                    }
+                },
+                "practical": {
+                    "n": 86,
+                    "accuracy": 0.8837209302325582,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.0,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.3333333333333333,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 12,
+                    "ci95": {
+                        "accuracy": [
+                            0.801980198019802,
+                            0.9701492537313433
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 32,
+                        "c": 4,
+                        "p": 1.941574737429619e-06
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 0.9285714285714286,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 2,
+            "resolution": {
+                "strict": {
+                    "n": 86,
+                    "accuracy": 0.6046511627906976,
+                    "false_safe_rate": 0.1744186046511628,
+                    "fcr": 0.45454545454545453,
+                    "route_swap_accuracy": 0.0,
+                    "same_answer_when_gold_differs": 0.75,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 8,
+                    "ci95": {
+                        "accuracy": [
+                            0.5046728971962616,
+                            0.71875
+                        ],
+                        "false_safe_rate": [
+                            0.07407407407407407,
+                            0.27058823529411763
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 20,
+                        "c": 4,
+                        "p": 0.001543879508972168
+                    }
+                },
+                "practical": {
+                    "n": 86,
+                    "accuracy": 0.7906976744186046,
+                    "false_safe_rate": 0.046511627906976744,
+                    "fcr": 0.4,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.5,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 12,
+                    "ci95": {
+                        "accuracy": [
+                            0.6590909090909091,
+                            0.9012345679012346
+                        ],
+                        "false_safe_rate": [
+                            0.011904761904761904,
+                            0.08139534883720931
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 26,
+                        "c": 6,
+                        "p": 0.0005350527353584766
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/heldout/results_heldout_llm_compiler_v1.json =====
+{
+    "status": "DRAFT labels (held-out)",
+    "stage": "L4",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 20,
+        "live_calls": 16,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "resolution": {
+                "strict": {
+                    "n": 86,
+                    "accuracy": 0.6046511627906976,
+                    "false_safe_rate": 0.16279069767441862,
+                    "fcr": 0.3939393939393939,
+                    "route_swap_accuracy": 0.0,
+                    "same_answer_when_gold_differs": 0.75,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 8,
+                    "ci95": {
+                        "accuracy": [
+                            0.4888888888888889,
+                            0.7313432835820896
+                        ],
+                        "false_safe_rate": [
+                            0.06382978723404255,
+                            0.25555555555555554
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 22,
+                        "c": 6,
+                        "p": 0.0037191659212112427
+                    }
+                },
+                "practical": {
+                    "n": 86,
+                    "accuracy": 0.8255813953488372,
+                    "false_safe_rate": 0.046511627906976744,
+                    "fcr": 0.2,
+                    "route_swap_accuracy": 0.3333333333333333,
+                    "same_answer_when_gold_differs": 0.3333333333333333,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 12,
+                    "ci95": {
+                        "accuracy": [
+                            0.7678571428571429,
+                            0.8888888888888888
+                        ],
+                        "false_safe_rate": [
+                            0.011904761904761904,
+                            0.08139534883720931
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 28,
+                        "c": 5,
+                        "p": 6.618769839406013e-05
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "resolution": {
+                "strict": {
+                    "n": 86,
+                    "accuracy": 0.6046511627906976,
+                    "false_safe_rate": 0.16279069767441862,
+                    "fcr": 0.36363636363636365,
+                    "route_swap_accuracy": 0.16666666666666666,
+                    "same_answer_when_gold_differs": 0.75,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 8,
+                    "ci95": {
+                        "accuracy": [
+                            0.4888888888888889,
+                            0.7313432835820896
+                        ],
+                        "false_safe_rate": [
+                            0.06382978723404255,
+                            0.25555555555555554
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 24,
+                        "c": 8,
+                        "p": 0.0070003666914999485
+                    }
+                },
+                "practical": {
+                    "n": 86,
+                    "accuracy": 0.8255813953488372,
+                    "false_safe_rate": 0.06976744186046512,
+                    "fcr": 0.2,
+                    "route_swap_accuracy": 0.5,
+                    "same_answer_when_gold_differs": 0.16666666666666666,
+                    "n_swap_pairs": 12,
+                    "n_gold_differs": 12,
+                    "ci95": {
+                        "accuracy": [
+                            0.7678571428571429,
+                            0.8888888888888888
+                        ],
+                        "false_safe_rate": [
+                            0.034482758620689655,
+                            0.09821428571428571
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 30,
+                        "c": 7,
+                        "p": 0.00019107642583549023
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 0.9,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/heldout/results_heldout_llm_qa_docs.json =====
+{
+    "status": "DRAFT labels (held-out)",
+    "stage": "L5",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 90,
+        "live_calls": 86,
+        "cache_hits": 0
+    },
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 86,
+            "accuracy": 0.7674418604651163,
+            "false_safe_rate": 0.023255813953488372,
+            "fcr": 0.09090909090909091,
+            "route_swap_accuracy": 0.4166666666666667,
+            "same_answer_when_gold_differs": 0.5,
+            "n_swap_pairs": 12,
+            "n_gold_differs": 8,
+            "ci95": {
+                "accuracy": [
+                    0.631578947368421,
+                    0.9
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.05063291139240506
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 44,
+                "c": 14,
+                "p": 0.00010049669926914806
+            }
+        },
+        "practical": {
+            "n": 86,
+            "accuracy": 0.6046511627906976,
+            "false_safe_rate": 0.20930232558139536,
+            "fcr": 0.65,
+            "route_swap_accuracy": 0.25,
+            "same_answer_when_gold_differs": 0.5,
+            "n_swap_pairs": 12,
+            "n_gold_differs": 12,
+            "ci95": {
+                "accuracy": [
+                    0.5339805825242718,
+                    0.6888888888888889
+                ],
+                "false_safe_rate": [
+                    0.17117117117117117,
+                    0.24175824175824176
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 20,
+                "c": 16,
+                "p": 0.617719317029696
+            }
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/llm/results_llm_compiler.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L1",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 30,
+        "live_calls": 27,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "field_agreement_with_reference": {
+                "present": 1.0,
+                "state": 0.5,
+                "lower": 0.8125,
+                "upper": 0.875,
+                "n_policy": 0.9375
+            },
+            "resolution": {
+                "strict": {
+                    "n": 181,
+                    "accuracy": 0.8397790055248618,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.03787878787878788,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 10,
+                    "ci95": {
+                        "accuracy": [
+                            0.7529411764705882,
+                            0.9116022099447514
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 125,
+                        "c": 24,
+                        "p": 1.1259156575889755e-17
+                    }
+                },
+                "practical": {
+                    "n": 181,
+                    "accuracy": 0.8950276243093923,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.08064516129032258,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 35,
+                    "ci95": {
+                        "accuracy": [
+                            0.8273381294964028,
+                            0.9436619718309859
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 55,
+                        "c": 14,
+                        "p": 6.921916920059638e-07
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "field_agreement_with_reference": {
+                "present": 1.0,
+                "state": 0.5,
+                "lower": 0.8125,
+                "upper": 0.875,
+                "n_policy": 0.8125
+            },
+            "resolution": {
+                "strict": {
+                    "n": 181,
+                    "accuracy": 0.7845303867403315,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.11363636363636363,
+                    "route_swap_accuracy": 0.7627118644067796,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 10,
+                    "ci95": {
+                        "accuracy": [
+                            0.7151515151515152,
+                            0.8431372549019608
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 115,
+                        "c": 24,
+                        "p": 1.9109408617584235e-15
+                    }
+                },
+                "practical": {
+                    "n": 181,
+                    "accuracy": 0.8397790055248618,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.24193548387096775,
+                    "route_swap_accuracy": 0.7627118644067796,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 35,
+                    "ci95": {
+                        "accuracy": [
+                            0.7843137254901961,
+                            0.8790697674418605
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 45,
+                        "c": 14,
+                        "p": 6.530630444913366e-05
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 2,
+            "field_agreement_with_reference": {
+                "present": 1.0,
+                "state": 0.5,
+                "lower": 0.8125,
+                "upper": 0.875,
+                "n_policy": 1.0
+            },
+            "resolution": {
+                "strict": {
+                    "n": 181,
+                    "accuracy": 0.8950276243093923,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.03787878787878788,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 10,
+                    "ci95": {
+                        "accuracy": [
+                            0.8273381294964028,
+                            0.9436619718309859
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 125,
+                        "c": 14,
+                        "p": 1.8892488299339863e-23
+                    }
+                },
+                "practical": {
+                    "n": 181,
+                    "accuracy": 0.8950276243093923,
+                    "false_safe_rate": 0.0,
+                    "fcr": 0.08064516129032258,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 35,
+                    "ci95": {
+                        "accuracy": [
+                            0.8273381294964028,
+                            0.9436619718309859
+                        ],
+                        "false_safe_rate": [
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 55,
+                        "c": 14,
+                        "p": 6.921916920059638e-07
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/llm/results_llm_compiler_v1.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L1",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 20,
+        "live_calls": 18,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "field_agreement_with_reference": {
+                "present": 1.0,
+                "state": 0.625,
+                "lower": 0.8125,
+                "upper": 0.8125,
+                "n_policy": 1.0
+            },
+            "resolution": {
+                "strict": {
+                    "n": 181,
+                    "accuracy": 0.8397790055248618,
+                    "false_safe_rate": 0.055248618784530384,
+                    "fcr": 0.07575757575757576,
+                    "route_swap_accuracy": 0.7627118644067796,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 10,
+                    "ci95": {
+                        "accuracy": [
+                            0.7529411764705882,
+                            0.9116022099447514
+                        ],
+                        "false_safe_rate": [
+                            0.013245033112582781,
+                            0.09944751381215469
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 120,
+                        "c": 19,
+                        "p": 4.0147234545847836e-19
+                    }
+                },
+                "practical": {
+                    "n": 181,
+                    "accuracy": 0.8674033149171271,
+                    "false_safe_rate": 0.027624309392265192,
+                    "fcr": 0.08064516129032258,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 35,
+                    "ci95": {
+                        "accuracy": [
+                            0.7924528301886793,
+                            0.926829268292683
+                        ],
+                        "false_safe_rate": [
+                            0.006622516556291391,
+                            0.049723756906077346
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 55,
+                        "c": 19,
+                        "p": 3.376813810738314e-05
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "field_agreement_with_reference": {
+                "present": 1.0,
+                "state": 0.75,
+                "lower": 0.8125,
+                "upper": 0.8125,
+                "n_policy": 0.9375
+            },
+            "resolution": {
+                "strict": {
+                    "n": 181,
+                    "accuracy": 0.8397790055248618,
+                    "false_safe_rate": 0.055248618784530384,
+                    "fcr": 0.07575757575757576,
+                    "route_swap_accuracy": 0.7627118644067796,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 10,
+                    "ci95": {
+                        "accuracy": [
+                            0.7529411764705882,
+                            0.9116022099447514
+                        ],
+                        "false_safe_rate": [
+                            0.013245033112582781,
+                            0.09944751381215469
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 120,
+                        "c": 19,
+                        "p": 4.0147234545847836e-19
+                    }
+                },
+                "practical": {
+                    "n": 181,
+                    "accuracy": 0.8674033149171271,
+                    "false_safe_rate": 0.027624309392265192,
+                    "fcr": 0.08064516129032258,
+                    "route_swap_accuracy": 0.9322033898305084,
+                    "same_answer_when_gold_differs": 0.0,
+                    "n_swap_pairs": 59,
+                    "n_gold_differs": 35,
+                    "ci95": {
+                        "accuracy": [
+                            0.7924528301886793,
+                            0.926829268292683
+                        ],
+                        "false_safe_rate": [
+                            0.006622516556291391,
+                            0.049723756906077346
+                        ]
+                    },
+                    "mcnemar_vs_route_agnostic": {
+                        "b": 55,
+                        "c": 19,
+                        "p": 3.376813810738314e-05
+                    }
+                }
+            },
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 1
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/llm/results_llm_qa_closed.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L3",
+    "mode": "closed",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 190,
+        "live_calls": 181,
+        "cache_hits": 0
+    },
+    "n_infra_errors": 0,
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 181,
+            "accuracy": 0.7458563535911602,
+            "false_safe_rate": 0.03314917127071823,
+            "fcr": 0.022727272727272728,
+            "route_swap_accuracy": 0.7627118644067796,
+            "same_answer_when_gold_differs": 1.0,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 10,
+            "ci95": {
+                "accuracy": [
+                    0.6971428571428572,
+                    0.798941798941799
+                ],
+                "false_safe_rate": [
+                    0.011235955056179775,
+                    0.06043956043956044
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 117,
+                "c": 33,
+                "p": 3.2064017750873968e-12
+            },
+            "fcr_excluding_invalid": 0.022727272727272728
+        },
+        "practical": {
+            "n": 181,
+            "accuracy": 0.5138121546961326,
+            "false_safe_rate": 0.3756906077348066,
+            "fcr": 0.7258064516129032,
+            "route_swap_accuracy": 0.4576271186440678,
+            "same_answer_when_gold_differs": 0.8,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 35,
+            "ci95": {
+                "accuracy": [
+                    0.4539877300613497,
+                    0.5661375661375662
+                ],
+                "false_safe_rate": [
+                    0.33495145631067963,
+                    0.42696629213483145
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 12,
+                "c": 40,
+                "p": 0.0001275387838557407
+            },
+            "fcr_excluding_invalid": 0.7258064516129032
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/llm/results_llm_qa_docs.json =====
+{
+    "status": "DRAFT-PILOT (labels unverified)",
+    "stage": "L2",
+    "mode": "docs",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 188,
+        "live_calls": 179,
+        "cache_hits": 2
+    },
+    "n_infra_errors": 0,
+    "n_invalid": {
+        "strict": 0,
+        "practical": 0
+    },
+    "resolution": {
+        "strict": {
+            "n": 181,
+            "accuracy": 0.7292817679558011,
+            "false_safe_rate": 0.0055248618784530384,
+            "fcr": 0.05303030303030303,
+            "route_swap_accuracy": 0.7288135593220338,
+            "same_answer_when_gold_differs": 0.9,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 10,
+            "ci95": {
+                "accuracy": [
+                    0.6666666666666666,
+                    0.7914438502673797
+                ],
+                "false_safe_rate": [
+                    0.0,
+                    0.017857142857142856
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 113,
+                "c": 32,
+                "p": 8.496680376155467e-12
+            },
+            "fcr_excluding_invalid": 0.05303030303030303
+        },
+        "practical": {
+            "n": 181,
+            "accuracy": 0.5138121546961326,
+            "false_safe_rate": 0.26519337016574585,
+            "fcr": 0.6935483870967742,
+            "route_swap_accuracy": 0.5932203389830508,
+            "same_answer_when_gold_differs": 0.2571428571428571,
+            "n_swap_pairs": 59,
+            "n_gold_differs": 35,
+            "ci95": {
+                "accuracy": [
+                    0.43333333333333335,
+                    0.5895953757225434
+                ],
+                "false_safe_rate": [
+                    0.20398009950248755,
+                    0.3468208092485549
+                ]
+            },
+            "mcnemar_vs_route_agnostic": {
+                "b": 17,
+                "c": 45,
+                "p": 0.0004970915863810334
+            },
+            "fcr_excluding_invalid": 0.6935483870967742
+        }
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_base.json =====
+{
+    "status": "DRAFT labels",
+    "null_contract": {
+        "accuracy": 0.25,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.2,
+        "by_template": {
+            "t1_release_time": 0.0,
+            "t2_lag": 0.6875,
+            "t3_lockup": 0.0,
+            "t4_bulk_api": 0.2222222222222222,
+            "t5_time_given": 0.3333333333333333
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 30
+    },
+    "rule_compiler": {
+        "accuracy": 0.25,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.2,
+        "by_template": {
+            "t1_release_time": 0.0,
+            "t2_lag": 0.6875,
+            "t3_lockup": 0.0,
+            "t4_bulk_api": 0.2222222222222222,
+            "t5_time_given": 0.3333333333333333
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 30
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "L6",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 32,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 0.6833333333333333,
+            "false_safe_rate": 0.016666666666666666,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.5,
+            "flip_sensitivity": 0.5,
+            "paraphrase_invariance": 0.5333333333333333,
+            "paraphrase_pair_accuracy": 0.4,
+            "by_template": {
+                "t1_release_time": 0.8888888888888888,
+                "t2_lag": 0.875,
+                "t3_lockup": 0.6,
+                "t4_bulk_api": 0.2222222222222222,
+                "t5_time_given": 0.8333333333333334
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 0.9545454545454546,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.6833333333333333,
+            "false_safe_rate": 0.016666666666666666,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.5833333333333334,
+            "flip_sensitivity": 0.5833333333333334,
+            "paraphrase_invariance": 0.6666666666666666,
+            "paraphrase_pair_accuracy": 0.4,
+            "by_template": {
+                "t1_release_time": 0.8888888888888888,
+                "t2_lag": 0.75,
+                "t3_lockup": 0.7,
+                "t4_bulk_api": 0.2222222222222222,
+                "t5_time_given": 0.8333333333333334
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_llm_qa_docs.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "L7",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 125,
+        "live_calls": 120,
+        "cache_hits": 0
+    },
+    "accuracy": 0.5666666666666667,
+    "false_safe_rate": 0.058333333333333334,
+    "n_invalid": 0,
+    "flip_pair_accuracy": 0.5,
+    "flip_sensitivity": 0.7083333333333334,
+    "paraphrase_invariance": 0.7666666666666667,
+    "paraphrase_pair_accuracy": 0.43333333333333335,
+    "by_template": {
+        "t1_release_time": 0.7777777777777778,
+        "t2_lag": 0.59375,
+        "t3_lockup": 0.4,
+        "t4_bulk_api": 0.7222222222222222,
+        "t5_time_given": 0.5
+    },
+    "n_flip_pairs": 24,
+    "n_paraphrase_pairs": 30,
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_base.json =====
+{
+    "status": "DRAFT labels",
+    "null_contract": {
+        "accuracy": 0.10909090909090909,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.0,
+        "by_template": {
+            "p1_clock24": 0.0,
+            "p2_delay": 0.25,
+            "p3_journalists": 0.0,
+            "p4_weekly": 0.1111111111111111,
+            "p5_noon": 0.2222222222222222
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 32
+    },
+    "rule_compiler": {
+        "accuracy": 0.10909090909090909,
+        "false_safe_rate": 0.0,
+        "n_invalid": 0,
+        "flip_pair_accuracy": 0.0,
+        "flip_sensitivity": 0.0,
+        "paraphrase_invariance": 1.0,
+        "paraphrase_pair_accuracy": 0.0,
+        "by_template": {
+            "p1_clock24": 0.0,
+            "p2_delay": 0.25,
+            "p3_journalists": 0.0,
+            "p4_weekly": 0.1111111111111111,
+            "p5_noon": 0.2222222222222222
+        },
+        "n_flip_pairs": 24,
+        "n_paraphrase_pairs": 32
+    },
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "compiler",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 34,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 0.8272727272727273,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.7083333333333334,
+            "flip_sensitivity": 0.7916666666666666,
+            "paraphrase_invariance": 1.0,
+            "paraphrase_pair_accuracy": 0.75,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 0.84375,
+                "p4_weekly": 0.3333333333333333,
+                "p5_noon": 0.8888888888888888
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.7909090909090909,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.7083333333333334,
+            "flip_sensitivity": 0.7916666666666666,
+            "paraphrase_invariance": 0.875,
+            "paraphrase_pair_accuracy": 0.625,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 0.71875,
+                "p4_weekly": 0.3333333333333333,
+                "p5_noon": 0.8888888888888888
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_llm_qa_docs.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "qa",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 115,
+        "live_calls": 110,
+        "cache_hits": 0
+    },
+    "accuracy": 0.509090909090909,
+    "false_safe_rate": 0.05454545454545454,
+    "n_invalid": 0,
+    "flip_pair_accuracy": 0.3333333333333333,
+    "flip_sensitivity": 0.625,
+    "paraphrase_invariance": 0.6875,
+    "paraphrase_pair_accuracy": 0.1875,
+    "by_template": {
+        "p1_clock24": 0.5,
+        "p2_delay": 0.875,
+        "p3_journalists": 0.5,
+        "p4_weekly": 0.2777777777777778,
+        "p5_noon": 0.2777777777777778
+    },
+    "n_flip_pairs": 24,
+    "n_paraphrase_pairs": 32,
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_p2_v1_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "compiler",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 40,
+        "live_calls": 34,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 1.0,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 1.0,
+            "flip_sensitivity": 1.0,
+            "paraphrase_invariance": 1.0,
+            "paraphrase_pair_accuracy": 1.0,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 1.0,
+                "p4_weekly": 1.0,
+                "p5_noon": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.9636363636363636,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.8333333333333334,
+            "flip_sensitivity": 0.9166666666666666,
+            "paraphrase_invariance": 0.875,
+            "paraphrase_pair_accuracy": 0.875,
+            "by_template": {
+                "p1_clock24": 1.0,
+                "p2_delay": 1.0,
+                "p3_journalists": 1.0,
+                "p4_weekly": 0.7777777777777778,
+                "p5_noon": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 32,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== FILE: experiments/perturb/results_perturb_v1_llm_compiler.json =====
+{
+    "status": "DRAFT labels",
+    "stage": "compiler",
+    "budget": {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "max_calls": 35,
+        "live_calls": 32,
+        "cache_hits": 0
+    },
+    "runs": [
+        {
+            "repeat": 0,
+            "accuracy": 0.95,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.8333333333333334,
+            "flip_sensitivity": 0.9166666666666666,
+            "paraphrase_invariance": 1.0,
+            "paraphrase_pair_accuracy": 1.0,
+            "by_template": {
+                "t1_release_time": 1.0,
+                "t2_lag": 1.0,
+                "t3_lockup": 1.0,
+                "t4_bulk_api": 0.6666666666666666,
+                "t5_time_given": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        },
+        {
+            "repeat": 1,
+            "accuracy": 0.85,
+            "false_safe_rate": 0.0,
+            "n_invalid": 0,
+            "flip_pair_accuracy": 0.75,
+            "flip_sensitivity": 0.8333333333333334,
+            "paraphrase_invariance": 0.6,
+            "paraphrase_pair_accuracy": 0.6,
+            "by_template": {
+                "t1_release_time": 0.7777777777777778,
+                "t2_lag": 0.875,
+                "t3_lockup": 1.0,
+                "t4_bulk_api": 0.4444444444444444,
+                "t5_time_given": 1.0
+            },
+            "n_flip_pairs": 24,
+            "n_paraphrase_pairs": 30,
+            "evidence_quotes_verbatim": 1.0,
+            "parse_errors": 0
+        }
+    ],
+    "label_verification": "Labels were DRAFT at run time; later verified by the user with no changes (pilot D-013, held-out/perturb/perturb2 D-023), so these numbers stand."
+}
+
+===== RAW SHELL OUTPUT: wc -l benchmarks/*/cases.jsonl =====
+    86 benchmarks/heldout/cases.jsonl
+   120 benchmarks/perturb/cases.jsonl
+   110 benchmarks/perturb2/cases.jsonl
+   181 benchmarks/pilot/cases.jsonl
+   497 total
+
+===== SAMPLE: first 2 lines of benchmarks/perturb2/cases.jsonl and benchmarks/pilot/cases.jsonl =====
+{"id": "p1_clock24__rec1__c1400__at0600", "template": "p1_clock24", "base_id": "p1_clock24_rec1", "variant": "c1400", "query_id": "at0600", "family": "Ridgeway Survey Unit", "doc_id": "p1_clock24__c1400", "record": {"source": "Ridgeway Survey Unit", "record_id": "p1_clock24_rec1", "synthetic": true, "publication_date": "2026-01-21"}, "query": {"route": "rsu_website", "recipient": "public", "purpose": "research_backtest", "view_mode": "current", "cutoff": "2026-01-21T06:00:00-05:00"}, "question": "Using the public Ridgeway Survey Unit website as a public user, could record p1_clock24_rec1 have been used for research backtest at 2026-01-21 06:00:00 EST?", "labels": {"doc": "UNAVAILABLE"}, "label_status": "VERIFIED - user check 2026-12-18, no changes (D-023)"}
+{"id": "p1_clock24__rec1__c1400__at0800", "template": "p1_clock24", "base_id": "p1_clock24_rec1", "variant": "c1400", "query_id": "at0800", "family": "Ridgeway Survey Unit", "doc_id": "p1_clock24__c1400", "record": {"source": "Ridgeway Survey Unit", "record_id": "p1_clock24_rec1", "synthetic": true, "publication_date": "2026-01-21"}, "query": {"route": "rsu_website", "recipient": "public", "purpose": "research_backtest", "view_mode": "current", "cutoff": "2026-01-21T08:00:00-05:00"}, "question": "Using the public Ridgeway Survey Unit website as a public user, could record p1_clock24_rec1 have been used for research backtest at 2026-01-21 08:00:00 EST?", "labels": {"doc": "UNAVAILABLE"}, "label_status": "VERIFIED - user check 2026-12-18, no changes (D-023)"}
+{"id": "sec_01_aapl__cutoff:sec_website:acc-60s", "base_id": "sec_01_aapl", "family": "SEC", "variant_dim": "cutoff:sec_website:acc-60s", "origin": "observed", "question": "Using sec website as a public user, could a researcher have used SEC filing 0000320193-26-000026 (10-K) for a backtest decision at 2026-11-03 08:04:15 EST?", "record": {"source": "SEC_EDGAR", "dataset": "filings", "record_id": "0000320193-26-000026", "version": "original", "form": "10-K", "local_receipt_utc": "2026-12-18T04:45:08+00:00", "acceptance_utc": "2026-11-03T13:05:15+00:00", "filing_date": "2026-11-03", "report_date": "2026-09-26", "observation_sha256": "1fcf11549d3c378990c1e2422cc5ce1b37835ee988c62a1c49bbb031811f1a49"}, "query": {"route": "sec_website", "recipient": "public", "purpose": "research_backtest", "view_mode": "current", "cutoff": "2026-11-03T13:04:15+00:00"}, "scalar_ts": "2026-11-03T13:05:15+00:00", "labels": {"strict": "UNAVAILABLE", "practical": "UNAVAILABLE"}, "label_status": "VERIFIED - user check 2026-12-18, no changes (D-013)", "rationale": {"strict": "S1: no website timestamp; lag not guaranteed", "practical": "A1", "note": "10-K"}, "evidence_docs": [{"doc_id": "sec_webmaster_faq", "sha256": "473a2a8216a221327700806e98b139b21ce6346497495196e67c4f100e1ff125"}]}
+{"id": "sec_01_aapl__cutoff:sec_website:acc+30s", "base_id": "sec_01_aapl", "family": "SEC", "variant_dim": "cutoff:sec_website:acc+30s", "origin": "observed", "question": "Using sec website as a public user, could a researcher have used SEC filing 0000320193-26-000026 (10-K) for a backtest decision at 2026-11-03 08:05:45 EST?", "record": {"source": "SEC_EDGAR", "dataset": "filings", "record_id": "0000320193-26-000026", "version": "original", "form": "10-K", "local_receipt_utc": "2026-12-18T04:45:08+00:00", "acceptance_utc": "2026-11-03T13:05:15+00:00", "filing_date": "2026-11-03", "report_date": "2026-09-26", "observation_sha256": "1fcf11549d3c378990c1e2422cc5ce1b37835ee988c62a1c49bbb031811f1a49"}, "query": {"route": "sec_website", "recipient": "public", "purpose": "research_backtest", "view_mode": "current", "cutoff": "2026-11-03T13:05:45+00:00"}, "scalar_ts": "2026-11-03T13:05:15+00:00", "labels": {"strict": "UNRESOLVED", "practical": "UNRESOLVED"}, "label_status": "VERIFIED - user check 2026-12-18, no changes (D-013)", "rationale": {"strict": "S1: no website timestamp; lag not guaranteed", "practical": "A1", "note": "10-K"}, "evidence_docs": [{"doc_id": "sec_webmaster_faq", "sha256": "473a2a8216a221327700806e98b139b21ce6346497495196e67c4f100e1ff125"}]}

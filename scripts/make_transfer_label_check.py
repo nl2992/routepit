@@ -60,7 +60,7 @@ asm = json.loads((OUT / "assumptions.json").read_text(encoding="utf-8"))
 out = ["# Transfer split: label check (STOP-E, D-027)", "",
        f"{len(items)} items, {len({i['base_id'] for i in items})} records, 4 providers. Labels come from hand-built contracts run through the resolver. "
        "Every item with the same template gets its label from the same rule, so checking the rules below checks all items. Item-level labels are in `cases.jsonl`.", "",
-       "**Strict** = documented guarantees only (conditional on the anchor clock and permissive-default conventions). "
+       "**Strict** = documented guarantees only, conditional on three modelling conventions: permissive default (no applicable restriction means permitted), the anchor clock (a publication anchor bounds public routes from below), and a stated usual release time as a lower bound but not an upper bound. "
        "**Practical** = strict plus these assumptions, fixed before any system runs:", ""]
 out += [f"- **{k}**: {v}" for k, v in asm.items()]
 out += ["", "Documents: `data/transfer_documents/` (snapshotted 2026-12-18). Federal Register: archives.gov public-inspection pages. "
@@ -78,5 +78,15 @@ out += ["", "## Readings worth a second look", "",
         "5. **ONS pre-release.** Read as 'no earlier than public release' because no exceptional grant is published for these records.",
         "6. **'The day before publication' = the previous Federal business day.** The pages say documents go on file at 8:45 a.m. 'the day before publication' and 'for publication in the next day's Federal Register', and that a new set appears 'on every Federal business day'. We read 'day before' as the previous Federal business day, so a Monday document goes on the desk on Friday, and the 28 Dec 2026 and 19 Jan 2027 documents on 24 Dec and 15 Jan. Three of the four FR records and every `pi:cal1000` item depend on this reading.",
         "", "Reply with 'labels checked' (no changes) or the templates to change."]
+out += ["", "## Evidence type of the debatable rules (added 2026-12-19, D-036; labels unchanged)", "",
+        "The user checked the labels above on 2026-12-18. This section only classifies what each debatable rule rests on: an explicit statement, a modelling convention, or our interpretation.", "",
+        "| Rule | Items | Rests on |", "|---|---|---|",
+        "| USDA lockup: no trading decision before noon (`purpose:trading_decision:1000`) | 3 | Interpretation: the FAQ says communications are blocked until release; we read that as also barring trading decisions. |",
+        "| DBT: no trading decision inside the pre-release window (`purpose:trading_decision:prev1500`) | 3 | Interpretation: the policy forbids using access 'for personal gain'; we read any trading decision as covered. |",
+        "| ONS pre-release, market-sensitive records, 08:15 (`route:ons_prerelease:0815`, MS) | 2 | Interpretation: pre-release access is withdrawn; we read the route as delivering at the public release time. |",
+        "| USDA and DBT: no publication before release (`purpose:publication:*`) | 6 | Explicit: communications blocked / no disclosure before release. |",
+        "| DBT website at 09:00 and 15:00 the day before; ONS website at 06:50; ONS standard records at 08:15 | 14 | Convention: a stated usual release time is a lower bound ('normally at 9:30am', 'releasing at 7:00am'). |",
+        "| USDA website before noon (`web:1155`, `route:usda_wasde_website:1000`), Federal Register desk before 8:45 (`pi:pb0830`) | 10 | Explicit: a stated release or filing time ('released at 12:00 noon', 'at 8:45 a.m.'). |", "",
+        "The paper reports results with the 8 interpreted items removed and with the 14 convention-based strict negatives rescored as UNRESOLVED (`experiments/analysis/robustness_analysis.py`, `experiments/analysis/transfer_analysis.py`)."]
 (OUT / "LABEL_CHECK.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(len(rows), "templates")

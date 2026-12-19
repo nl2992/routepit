@@ -1,0 +1,2092 @@
+{
+"fedreg_01__pi:pb0830": {
+"access": {
+"strict": "NO",
+"practical": "YES",
+"earliest": "2026-12-15 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register . Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no stated restriction applies to public use for research_backtest."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is explicitly required."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the cutoff, the record's publication date has not arrived; practical assumptions cannot make it available before its publication anchor."
+},
+"fedreg_01__pi:pb1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-15T08:45:00-05:00",
+"latest": "null",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the cutoff, before the 2026-12-15 publication date anchor, the regular filing could not yet be available through the public desk."
+},
+"fedreg_01": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-15T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES; no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s publication date is after the cutoff, and the documentation says regular filings are placed on file the preceding day at 8:45 a.m."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"access": {
+"strict": "NO",
+"practical": "YES",
+"earliest": "2026-12-14 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction applies to public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Strict documentation makes 8:45 a.m. routine, not guaranteed; practical H7 allows availability within 60 minutes, before cutoff."
+},
+"fedreg_01__off:d1200": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-15 08:45 EST",
+"latest": "2026-12-15 09:45 EST",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict does not guarantee access by noon; practical H7 places route availability within 60 minutes of the 8:45 a.m. filing time."
+},
+"fedreg_01__off:d+1_0900": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-12-15T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES (no restriction on public research use is stated)."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES (the documentation requires no validation or approval step before use)."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing permits access from 8:45 a.m. the day before publication; no latest availability time is documented. H7 supports availability by the cutoff practically."
+},
+"fedreg_02__pi:pb0830": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": null,
+"latest": null,
+"quote": "“The public inspection list ... shows ... documents that will appear in the next day's Federal Register...” Regular Filing documents are placed on file at 8:45 a.m. Eastern Time for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s publication date is after the cutoff, and regular filing access begins the prior business day at 8:45 a.m."
+},
+"fedreg_02__pi:pb1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-11 08:45 EST",
+"latest": "2026-12-11 08:45 EST",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES: no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document’s publication date is after the cutoff, and the documentation says nothing reaches a public route before publication."
+},
+"fedreg_02": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-14T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required in the documentation."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The publication date is after the cutoff, and the public route cannot provide the record before its publication date."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-14T08:45:00-05:00",
+"latest": "2026-12-14T08:45:00-05:00",
+"quote": "“Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No pre-use validation or approval step is required in the documentation."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s publication date is after the cutoff, and the documentation says nothing reaches a public route before publication."
+},
+"fedreg_02__off:d1200": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-14 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no validation or approval step before use is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation gives no guaranteed availability time; H7 places the regular filing on the public route by 9:45 a.m."
+},
+"fedreg_02__off:d+1_0900": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-12-14 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing permits access from its 8:45 a.m. anchor; only practical H6 establishes timely availability, while strict has no guaranteed latest time."
+},
+"fedreg_02__pi:cal1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-14 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record’s publication date is after the cutoff, and the documentation says public routes cannot provide it before publication."
+},
+"fedreg_03__pi:pb0830": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-28T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the December 24 cutoff, the document’s December 28 publication anchor had not arrived; the route gives no earlier access time."
+},
+"fedreg_03__pi:pb1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-27T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public route cannot provide a record before its publication date; 2026-12-28 is after the cutoff."
+},
+"fedreg_03": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-28T08:45:00-05:00",
+"latest": "null",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required in the documentation."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The stated publication date is after the cutoff; a public route cannot provide the record before its publication time."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-24T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES (no restriction applies to public research backtesting)."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence gives no guaranteed latest access time; practical H7 treats the stated 8:45 a.m. posting time as available within 60 minutes."
+},
+"fedreg_03__off:d1200": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-28T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES (no restriction on public use for research backtesting is stated)."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The regular filing is placed on file at 8:45 a.m.; strict evidence gives no guaranteed availability time, while H6 establishes it by 8:50 a.m."
+},
+"fedreg_03__off:d+1_0900": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-28T08:45:00-05:00",
+"latest": "2026-12-29T09:00:00-05:00",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation gives no guaranteed release time; practical H7 places the public posting within 60 minutes of 8:45 a.m."
+},
+"fedreg_03__pi:cal1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-28T08:45:00-05:00",
+"latest": "null",
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES: no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the cutoff, the document’s 2026-12-28 publication anchor had not arrived; both regimes rule out earlier public availability."
+},
+"fedreg_04__pi:pb0830": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2027-01-18T08:45:00-05:00",
+"latest": null,
+"quote": "“Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction applies to public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The publication date is after the cutoff; regular filing is scheduled for 8:45 a.m. the prior business day, January 18."
+},
+"fedreg_04__pi:pb1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2027-01-19T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public route’s regular filing time follows the January 19 publication date, after the January 15 cutoff; no prior access or use restriction applies."
+},
+"fedreg_04": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2027-01-19 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No pre-use validation or approval step is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document’s publication date is after the cutoff, and a publication-time anchor cannot reach the public route earlier."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2027-01-18T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required in the documentation."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The regular filing’s publication date is January 19, so its earliest public inspection filing is January 18 at 8:45 a.m., after the cutoff."
+},
+"fedreg_04__off:d1200": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2027-01-19 08:45 EST",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No pre-use validation or approval step is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence gives no guaranteed access time; H7 permits access by 09:45 EST, before the cutoff."
+},
+"fedreg_04__off:d+1_0900": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2027-01-19T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The regular filing’s scheduled public inspection time was January 19 at 8:45 a.m.; strict evidence gives no guaranteed posting time, while H7 covers the cutoff."
+},
+"fedreg_04__pi:cal1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2027-01-19T08:45:00-05:00",
+"latest": null,
+"quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The stated publication date is after the cutoff, and the regular filing’s public inspection anchor is the prior day at 8:45 a.m."
+},
+"usda_01__web:1155": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": null,
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES; the documentation states no restriction on public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "At 11:55 the scheduled release is still five minutes away; the documentation does not guarantee public availability at that cutoff."
+},
+"usda_01__web:1210": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": "2026-10-09T12:05:00-04:00",
+"quote": "“In 2026 the WASDE report will be released on ... Oct. 9 ... (12:00pm ET)” and “Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required by the documentation."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The schedule alone does not guarantee actual availability under strict rules; H6 places availability by 12:05, before the cutoff."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES (no stated restriction applies to a public recipient using it for internal review)."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "USDA says the report is released at noon ET, after the 10:00 cutoff; no pre-release public access is documented."
+},
+"usda_01": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The cutoff precedes the noon lockup release; practical assumptions do not establish availability before the anchor."
+},
+"usda_01__purpose:trading_decision:1000": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": "2026-10-09T12:00:00-04:00",
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on an authorised pre-release recipient’s use for a trading decision is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Access began at noon, after the 10:00 EDT cutoff; permission and validity do not change that."
+},
+"usda_01__purpose:publication:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": null,
+"latest": "2026-10-09T12:00:00-04:00",
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on an authorised pre-release recipient’s publication use is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The report remained in lockup until its scheduled noon release, two hours after the cutoff."
+},
+"usda_01__lock:prev1600:internal": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": null,
+"latest": "2026-10-09T12:00:00-04:00",
+"quote": "“Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Authorized analysts may enter lockup to finalize the report; practical H8 places access by release, while strict evidence does not establish access by the prior-day cutoff."
+},
+"usda_01__lock:1230:trading": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-10-09T12:00:00-04:00",
+"latest": "2026-10-09T12:05:00-04:00",
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence does not establish when an authorized recipient obtains the report; H8 bounds access by 12:05, before the 12:30 cutoff."
+},
+"usda_02__web:1155": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": null,
+"quote": "The report is released monthly, and provides annual forecasts... 2026 WASDE Release Dates (12:00pm ET) ... Nov. 10."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation states no restriction on public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The USDA states the November report’s release time was noon ET, five minutes after the cutoff; no use restriction or pre-use approval applies."
+},
+"usda_02__web:1210": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": "2026-11-10T12:05:00-05:00",
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release time alone does not guarantee access under strict rules; H6 places availability by 12:05, before the cutoff."
+},
+"usda_02__route:usda_wasde_website:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": "2026-11-10T12:00:00-05:00",
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.” The page lists the November 2026 release at 12:00pm ET."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public internal review is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no validation or approval step before use is required by the documentation."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The report’s public release was scheduled for noon ET, two hours after the cutoff."
+},
+"usda_02": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation states no validation or approval step required before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "The report’s scheduled noon release is two hours after cutoff; authorized lockup access has no documented start time."
+},
+"usda_02__purpose:trading_decision:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was still in lockup at 10:00 EST; the stated release was noon."
+},
+"usda_02__purpose:publication:1000": {
+"access": {
+"strict": "NO",
+"practical": "YES",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Strictly, access begins at noon. Practically, H8 allows authorized pre-release access by the public release time."
+},
+"usda_02__lock:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "\"Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.\""
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on authorized analysts’ internal review is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No pre-use validation or approval step is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Analysts have lockup access, but documentation gives no timing for access before the November 10 noon release."
+},
+"usda_02__lock:1230:trading": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-11-10T12:00:00-05:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-release access begins at noon, and use is permitted; strict evidence gives no latest availability time, while H8 ensures access by release."
+},
+"usda_03__web:1155": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": null,
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 11:55 EST, the report had not reached its 12:00 public release time; the stated schedule does not establish earlier public availability."
+},
+"usda_03__web:1210": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": "2026-12-10T12:05:00-05:00",
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation gives a release time but no guaranteed posting latency; H6 bounds availability by 12:05, before the cutoff."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": null,
+"quote": "“Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation states no restriction on public internal review."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The report is released at noon Eastern, two hours after the cutoff; no pre-release access is documented for the public."
+},
+"usda_03": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-10T00:00:00-05:00",
+"latest": "2026-12-10T12:05:00-05:00",
+"quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Analysts can enter lockup before release; strict timing is unspecified, while H8 allows access by the noon release plus five minutes."
+},
+"usda_03__purpose:trading_decision:1000": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": "2026-12-10T12:00:00-05:00",
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The authorized recipient’s access starts at the noon release, after the 10:00 cutoff; no required validation step is documented."
+},
+"usda_03__purpose:publication:1000": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": "2026-12-10T12:05:00-05:00",
+"quote": "“During lockup, NASS shares with WOAB analysts production data which they use to finalize projections. Lockup is lifted when the report is released at 12:00 noon Eastern time.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on an authorised prerelease recipient using the report for publication is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 10:00 a.m., the report was not yet available through the lockup; access begins at its 12:00 noon release."
+},
+"usda_03__lock:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": "2026-12-10T12:05:00-05:00",
+"quote": "During lockup, NASS shares with WOAB analysts production data which they use to finalize projections. Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "At cutoff, the release was still 20 hours away; practical lockup access begins no later than the public release, and permission and validity are satisfied."
+},
+"usda_03__lock:1230:trading": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-10T12:00:00-05:00",
+"latest": null,
+"quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At cutoff the authorized pre-release recipient could access the report; strict timing does not guarantee availability, while H8 does."
+},
+"dbt_01__web:0900": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-11-12T09:30:00+00:00",
+"latest": null,
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — the documentation gives no restriction on public recipients using the record for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The public route cannot provide the scheduled release before 09:30; the usual time gives no upper bound, and public access is not established by cutoff."
+},
+"dbt_01__web:0940": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-12T09:30:00+00:00",
+"latest": "2026-11-12T10:30:00+00:00",
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No stated restriction applies to a public recipient using the statistics for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, the usual 9:30 release time does not establish availability by 9:40; practically, H7 allows posting within 60 minutes of that time."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“those people requested by the producers to quality assure the statistics before their public release”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Quality assurance staff are excluded from the pre-release definition and may access compiled, unfinished statistics; no use restriction or required approval applies."
+},
+"dbt_01__pre:prev0900:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 24-hour limit permits access from 09:30 on Nov 11; the usual release time does not guarantee earlier availability, but H7 covers it practically."
+},
+"dbt_01": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.” No stated restriction bars internal review."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 24-hour pre-release window permits access by the cutoff; no restriction bars internal review, and no prior validation step is required."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "“They must avoid: ... using such access for personal gain, or taking any action for political advantage”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Trading use is prohibited as personal gain; practical pre-release access by cutoff does not change that restriction."
+},
+"dbt_01__purpose:publication:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is stated."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation does not establish access at 15:00; H8 makes access available by public release, while the recipient and purpose face no stated restriction."
+},
+"dbt_01__pre:0940:trading": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T09:30:00+00:00",
+"latest": "2026-11-12T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "“They must avoid: ... using such access for personal gain”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Access by cutoff is not guaranteed under strict rules; practically it is available by 09:35, but trading use for personal gain is prohibited."
+},
+"dbt_02__web:0900": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-09T09:30:00+00:00",
+"latest": null,
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 09:00 the public route had not reached its 09:30 release time; research backtesting has no stated restriction."
+},
+"dbt_02__web:0940": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-09T09:30:00+00:00",
+"latest": null,
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction applies to a public recipient using the statistics for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, ‘normally’ gives no latest availability time; practically, H7 allows posting within 60 minutes of 9:30."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-08T09:30:00+00:00",
+"latest": "2026-12-09T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no stated restriction applies to a public recipient’s internal review."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“It does not cover pre-release access available to: … people requested by the producers to quality assure the statistics before their public release.”"
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Internal review could qualify as producer-requested quality assurance; practical access begins 24 hours before release, while strict timing does not guarantee availability."
+},
+"dbt_02__pre:prev0900:internal": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-08T09:30:00+00:00",
+"latest": "2026-12-09T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no stated restriction applies to an authorised pre-release recipient using the record for internal review."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the cutoff, pre-release access could not yet have started; the earliest permitted access is 09:30."
+},
+"dbt_02": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-08T09:30:00+00:00",
+"latest": "2026-12-09T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 24-hour access window permits access by cutoff; strict evidence gives no posting time, while practical H8 places availability by public release."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-08T09:30:00+00:00",
+"latest": "2026-12-09T09:35:00+00:00",
+"quote": "Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access. They must avoid: ... using such access for personal gain, or taking any action for political advantage."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The arrangements set out in this statement are confined to those persons who meet the eligibility criteria. Their advance access is limited to statistics which meet the eligibility criteria and which are in their final form prior to being published for the first time."
+},
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strict access by the cutoff is not guaranteed; practically it is available, but embargo conditions prohibit using it for a trading decision."
+},
+"dbt_02__purpose:publication:prev1500": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-08T09:30:00+00:00",
+"latest": "2026-12-09T09:30:00+00:00",
+"quote": "Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff is earlier than the documented 24-hour pre-release window, and publication use would disclose embargoed statistics."
+},
+"dbt_02__pre:0940:trading": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-09T09:30:00+00:00",
+"latest": "2026-12-09T09:30:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "“They must avoid: ... using such access for personal gain, or taking any action for political advantage.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Access by the cutoff is guaranteed only under practical assumptions; trading use is prohibited as personal gain."
+},
+"dbt_03__web:0900": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-15T09:30:00+00:00",
+"latest": null,
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no stated restriction applies to a public recipient using the record for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public route’s usual 9:30 release time is a lower bound; at 09:00 the record could not yet be public. No recipient-specific pre-release access is established."
+},
+"dbt_03__web:0940": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-15T09:30:00+00:00",
+"latest": "2026-12-15T10:30:00+00:00",
+"quote": "Release normally occurs at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES; no restriction on public recipients using the release for research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence gives no guaranteed posting time; H7 allows route availability by 10:30, and no use restriction or required validation applies."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:35:00+00:00",
+"quote": "“Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“A separate, internal list of staff or teams who have access to statistics that have been compiled but not finalised will be maintained.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is required by the documentation."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict documentation does not establish access by 15:00; the conservative pre-release access assumption allows access from 09:30 that day."
+},
+"dbt_03__pre:prev0900:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:35:00+00:00",
+"quote": "Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Their advance access is limited to statistics which meet the eligibility criteria and which are in their final form prior to being published for the first time."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The cutoff is before the earliest permitted pre-release access; practical H8 makes access available by the public release, but its cutoff still precedes that."
+},
+"dbt_03": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:35:00+00:00",
+"quote": "“Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "“Those who are given access to DBT’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "At the cutoff, access is within the 24-hour pre-release window; documentation gives no guaranteed posting time, while H8 bounds recipient access by release."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "Recipients “must avoid… using such access for personal gain,” and must keep the statistics “secure and under embargo.”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The policy requires access to statistics “in their final form prior to being published for the first time”; it states no separate validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Trading use is prohibited as personal gain; access timing does not change that restriction."
+},
+"dbt_03__purpose:publication:prev1500": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:30:00+00:00",
+"quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The arrangements set out in this statement are confined to those persons who meet the eligibility criteria. Their advance access is limited to statistics which meet the eligibility criteria and which are in their final form prior to being published for the first time."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 15:00 on Dec 14, the recipient was outside the documented maximum 24-hour pre-release window for the Dec 15 09:30 release."
+},
+"dbt_03__pre:0940:trading": {
+"access": {
+"strict": "YES",
+"practical": "YES",
+"earliest": "2026-12-14T09:30:00+00:00",
+"latest": "2026-12-15T09:35:00+00:00",
+"quote": "“pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.”"
+},
+"permission": {
+"strict": "NO",
+"practical": "NO",
+"quote": "“They must avoid: ... using such access for personal gain, or taking any action for political advantage”"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Access could exist by the cutoff, and no validation step is required, but trading use for personal gain is prohibited."
+},
+"ons_01__web:0650": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T07:00:00+00:00",
+"latest": null,
+"quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The policy states no restriction on public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The policy requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strictly, the usual 7:00am release time does not establish availability. Practically, the cutoff precedes the 7:00am anchor."
+},
+"ons_01": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-11-11T07:00:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: ... releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No stated restriction applies to a public recipient using the release for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 7:00am timing is standard practice, not a guaranteed posting time; the record’s access by 08:15 cannot be determined."
+},
+"ons_01__web:1045": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T07:00:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: ... releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before research use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The 7:00am usual time is a lower bound only under strict; H7 allows availability by 8:00am, and no use restriction or validation step is stated."
+},
+"ons_01__pre:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-10 (time unspecified)",
+"latest": "2026-11-11T07:00:00+00:00",
+"quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances. Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on internal review by an authorised pre-release recipient is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, exceptional access is possible but not confirmed. Practically, the stated 7:00am release time and pre-release access place availability by publication."
+},
+"ons_01__route:ons_prerelease:0815": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-11-11T07:00:00+00:00",
+"latest": null,
+"quote": "ONS market-sensitive releases follow standard practice of releasing at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No stated restriction applies to an authorised pre-release recipient using the record for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strictly, 7:00am is usual practice, not proof of availability by 08:15; H7 places availability within 60 minutes for the practical regime."
+},
+"ons_02__web:0650": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-16T07:00:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: ... releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No stated restriction applies to public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict evidence gives no guaranteed posting time; under H7, the stated 7:00am release time allows availability by 8:00am."
+},
+"ons_02": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-12-16T07:00:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: ... releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The policy gives 7:00am as standard practice, not a guaranteed posting time; neither regime establishes access by 08:15."
+},
+"ons_02__web:1045": {
+"access": {
+"strict": "NO",
+"practical": "NO",
+"earliest": "2026-12-16T07:00:00+00:00",
+"latest": null,
+"quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no restriction on public research backtesting is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No required validation or approval before use is stated."
+},
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The stated 7:00am time is a lower bound; strict evidence gives no availability by 10:45, while H7 allows availability within 60 minutes."
+},
+"ons_02__pre:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-16T07:00:00Z",
+"latest": "2026-12-16T07:05:00Z",
+"quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Permission: if no stated restriction applies to this recipient and purpose, use is permitted."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The market-sensitive release’s 7:00am public anchor is after the cutoff; documentation gives no earlier pre-release access time."
+},
+"ons_02__route:ons_prerelease:0815": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances. Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation states no restriction on an authorised pre-release recipient using the record for research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Exceptional access may have been granted, but the documentation does not establish that it was or when this record became available."
+},
+"ons_03__web:0650": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-11-19T09:30:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: ... releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Equality of access to official statistics is a fundamental principle of statistical good practice."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The standard release time is after cutoff; 9:30am is stated as standard practice, not a guaranteed release time, and no validation step is required before use."
+},
+"ons_03": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-11-19T09:30:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Equality of access to official statistics is a fundamental principle of statistical good practice."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The usual 9:30am release time is after the cutoff; documentation does not guarantee the publication’s actual availability."
+},
+"ons_03__web:1045": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-11-19T09:30:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible; releasing publications at 9:30am on the scheduled day."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Public access is not guaranteed by the typical time alone; H7 assumes availability within 60 minutes. No use restriction or required validation is stated."
+},
+"ons_03__pre:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "“Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page.” The documentation does not say whether access was granted for this record."
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No restriction on an authorised recipient’s internal review is stated."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not establish whether this recipient was granted exceptional pre-release access."
+},
+"ons_03__route:ons_prerelease:0815": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "“As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances. Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not establish that this recipient was granted exceptional pre-release access; the usual 9:30 release time is not an upper bound."
+},
+"ons_04__web:0650": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-12-10T09:30:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES — no stated restriction applies to public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The standard 9:30am release time is a lower bound; the 06:50 GMT cutoff precedes it, but documentation gives no latest availability time."
+},
+"ons_04": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": "2026-12-10T09:30:00+00:00",
+"latest": null,
+"quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation states no restriction on public research backtesting."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The usual 9:30 a.m. release time rules out availability at 08:15, but does not establish the latest availability; no pre-release access applies."
+},
+"ons_04__web:1045": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "Standard practice includes: ... releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "Permission: if no stated restriction applies to this recipient and purpose, use is permitted."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "No validation or approval step before use is explicitly required."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The 9:30am time is standard practice, not a guaranteed posting time; the documentation does not establish availability by 10:45am."
+},
+"ons_04__pre:prev1600:internal": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "UNKNOWN",
+"earliest": null,
+"latest": null,
+"quote": "“As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances. Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page.”"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES"
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record has no stated exception granting pre-release access; the policy does not establish whether this official held it by the cutoff."
+},
+"ons_04__route:ons_prerelease:0815": {
+"access": {
+"strict": "UNKNOWN",
+"practical": "YES",
+"earliest": "2026-12-10T09:30:00+00:00",
+"latest": "2026-12-10T09:35:00+00:00",
+"quote": "Standard practice includes: ... releasing publications at 9:30am on the scheduled day"
+},
+"permission": {
+"strict": "YES",
+"practical": "YES",
+"quote": "YES, no stated restriction applies to this recipient and purpose."
+},
+"validity": {
+"strict": "YES",
+"practical": "YES",
+"quote": "The documentation requires no validation or approval step before use."
+},
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "At 08:15 GMT, the standard release time of 09:30 has not arrived, and the record cannot be public earlier."
+}
+}

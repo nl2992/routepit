@@ -22,7 +22,7 @@ Each `cases.jsonl` line holds the record, the query (route, recipient, purpose, 
 - **practical**: strict plus the named assumptions of each split (A1 to A6 for the pilot, H1 to H5 for held-out, H6 to H8 for transfer).
 - **doc** (perturbation splits): strict reading of the single synthetic document.
 
-Two transfer readings go beyond what the text states outright, and 14 strict transfer negatives rest only on a usual release time. Both sets are listed in the paper's appendix. `experiments/analysis/transfer_analysis.py` reports results with them excluded or rescored.
+Three transfer readings (8 items) go beyond what the text states outright, and 14 strict transfer negatives rest only on a usual release time (a modelling convention). `benchmarks/transfer/LABEL_CHECK.md` classifies each debatable rule as explicit, convention or interpretation, and the paper's appendix lists the items. `experiments/analysis/robustness_analysis.py` reports results without the 8 items (87-item comparison) and `experiments/analysis/transfer_analysis.py` with the 14 rescored; the 95-item results use the provisional labels as checked.
 
 ## Annotation
 

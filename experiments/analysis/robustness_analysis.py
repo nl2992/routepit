@@ -20,7 +20,7 @@ files = {"null_contract": "null_contract", "route_agnostic": "route_agnostic", "
          "luna_v1_r0": "llm_compiler_v1_r0", "luna_v1_r1": "llm_compiler_v1_r1",
          "qwen_qa": "llm_qa_docs_qwen3-8b", "qwen_v0_r0": "llm_compiler_qwen3-8b_r0", "qwen_v0_r1": "llm_compiler_qwen3-8b_r1",
          "qwen_v1_r0": "llm_compiler_v1_qwen3-8b_r0", "qwen_v1_r1": "llm_compiler_v1_qwen3-8b_r1",
-         "luna_qa_decomposed": "llm_qa_decomposed"}
+         "luna_qa_decomposed": "llm_qa_decomposed", "luna_qa_decomposed_v2": "llm_qa_decomposed_v2"}
 P = {n: json.loads((D / f"preds_transfer_{f}.json").read_text(encoding="utf-8"))
      for n, f in files.items() if (D / f"preds_transfer_{f}.json").exists()}
 

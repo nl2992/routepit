@@ -35,5 +35,5 @@
 | **Second family total (D-032)** | | | **307** | **271** | no cap hit |
 | 2026-12-19 | A4 ARIS auto-review-loop reviewer (paper, run 3) | gpt-6.1-sol / medium | 3 | 2 | D-034; files inlined |
 | 2026-12-19 | T4 transfer decomposed direct QA + docs | gpt-6-luna / low | 95 | 95 | D-035; one call per item, 0 invalid, cap reached exactly, not exceeded |
-| 2026-12-19 | T5 transfer decomposed direct QA v2 + docs | gpt-6-luna / low | 95 | 0 | D-037; one pass |
-| 2026-12-19 | T6 perturb set 2 (no weekly) decomposed direct QA v2 | gpt-6-luna / low | 92 | 0 | D-037; one pass |
+| 2026-12-19 | T5 transfer decomposed direct QA v2 + docs | gpt-6-luna / low | 95 | 95 | D-037; one call per item, 0 invalid, cap reached exactly |
+| 2026-12-19 | T6 perturb set 2 (no weekly) decomposed direct QA v2 | gpt-6-luna / low | 92 | 92 | D-037; one call per item, 0 invalid, cap reached exactly |

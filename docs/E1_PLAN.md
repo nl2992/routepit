@@ -29,13 +29,13 @@ Title candidate: "When Could This Data Actually Be Used? Route-Conditioned Contr
 
 ## Update after D2 DeepSeek (D-049)
 
-The frozen v2.1 prompt with deepseek-flash and no verifier gives transfer strict 0.85-0.90 / practical 0.77-0.87 at zero false-safe, pairs 16-18/26, purpose pairs 6/12, weekly 20/20. This strengthens the method framing: the representation transfers to a model it was not revised for. It also changes claim 1: the verifier removes gpt-6-luna false-safes but costs accuracy with deepseek-flash (its restriction lexicon misses prohibited-act phrasing). Report both; present the verifier as a compiler-dependent safety layer, not a uniform gain. Direct QA with deepseek-flash is close behind on transfer (0.76 / 0.83, practical FS 0.04).
+The frozen v2.1 prompt with deepseek-flash and no verifier gives transfer strict 0.85-0.89 / practical 0.77-0.87 at zero false-safe, pairs 16-18/26, purpose pairs 6/12, weekly 20/20. This strengthens the method framing: the representation transfers to a model it was not revised for. It also changes claim 1: the verifier removes gpt-6-luna false-safes but costs accuracy with deepseek-flash (its restriction lexicon misses prohibited-act phrasing). Report both; present the verifier as a compiler-dependent safety layer, not a uniform gain. Direct QA with deepseek-flash is close behind on transfer (0.76 / 0.83, practical FS 0.04).
 
 ## Decision 2026-12-19: method framing kept (user), salvage evidence (D-052)
 
 The user rejected the safety-only framing and asked to salvage the method from existing runs. Headline evidence, all from runs declared before results were seen:
 - Route conditioning works with a capable compiler: deepseek-flash + frozen v2.1 gets 10/10 gold-differing transfer route pairs in every run and both regimes (direct QA with the same model 6-7/10, v1 0-5/10).
-- Accuracy: deepseek-flash + v2.1 transfer strict 0.85-0.90 (gold-timing ceiling 0.91, B6b), practical 0.77-0.87, zero false-safe; pilot 0.86/0.92; weekly 20/20; beats every baseline including v1 and direct QA with the same model.
+- Accuracy: deepseek-flash + v2.1 transfer strict 0.85-0.89 (gold-timing ceiling 0.91, B6b), practical 0.77-0.87, zero false-safe; pilot 0.86/0.92; weekly 20/20; beats every baseline including v1 and direct QA with the same model.
 - Safety across three families: zero false-safe on transfer for every compiler, direct QA 0.04-0.62 practical false-safe.
 - Cost: 0.13 of direct QA in real tokens, break-even 1.5 questions per route.
 - Diagnosis: oracle ablations (timing is the ceiling), verifier attribution (guarantee rule removes false-safes; policy cue rules help no model).

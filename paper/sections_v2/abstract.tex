@@ -1,8 +1,0 @@
-Point-in-time (PIT) research pipelines usually admit a record once the decision time passes one availability timestamp, often borrowed from a related clock.
-We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time, and that its meaning has to be read from natural-language documentation.
-We compile that documentation into typed contracts. Each route's possession claim has a timing modality (guaranteed, scheduled, typical, date-only and others), each use policy has a purpose and recipient scope that may be left unspecified, and every claim quotes a span of a hashed snapshot. A deterministic verifier checks each claim against its quote before a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved}.
-We evaluate on RoutePIT, 718 questions over SEC, BLS, BEA and ALFRED records, real documentation from four providers collected after our earlier systems were frozen, and synthetic documentation pairs.
-With one frozen prompt and three model families, compiled contracts make no false-safe call on the real transfer split (for the weakest model, only after verification), while direct answers from the same models call up to 62\% of questions available when they are not.
-With deepseek-flash, a model the prompt was never revised for, compiled contracts reach 0.85--0.90 strict accuracy against 0.76 for its direct answers, at about an eighth of the tokens; under practical labels the two are level.
-The verifier removes a weak compiler's false-safe calls and costs a strong one accuracy, and no system handles purpose-scoped embargoes reliably.
-All numbers are development results; we specify a locked test split and register two frozen system arms for it.

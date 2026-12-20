@@ -471,3 +471,6 @@ The results paragraph "What the verifier does" already reports it (guarantee che
 
 ## D-094 (2026-12-20) S5: route-pair subset caveat
 Results 'Pairs' paragraph: the 10 gold-differing route pairs (all right in every deepseek-flash run and arm) are now "a subset chosen after seeing the results, to be replicated on the locked test" (D-052). Two phrases in the same paragraph shortened to keep 8 pages (rebuilt).
+
+## D-095 (2026-12-20) S4: retitle
+paper/main.tex title is now "From Documentation to Executable Temporal Contracts: Route-Conditioned Point-in-Time Reasoning" (review's wording). Body still 8 pages (rebuilt).

@@ -64,7 +64,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] S1 Promote reusable contracts / amortisation to a headline contribution alongside strict correctness (2.2, 5)
 - [ ] S2 Lead with the NLP problem, not financial backtesting; position against nl2spec, ContractNLI, ConditionalQA, Look-Ahead-Freedom (4)
 - [ ] S3 Restructure the body around the four experiments of section 9; move v0/v1 history, pilot and secondary development results to the appendix
-- [ ] S4 Retitle: "From Documentation to Executable Temporal Contracts: Route-Conditioned Point-in-Time Reasoning"
+- [x] S4 (D-095) Retitle: "From Documentation to Executable Temporal Contracts: Route-Conditioned Point-in-Time Reasoning"
 - [x] S5 (D-094; results 'Pairs' paragraph) State that the route-pair 10/10 subset was chosen after the development results (D-052) and needs prospective replication (2.3)
 
 ## Decision trees (section 8): applied when their inputs exist

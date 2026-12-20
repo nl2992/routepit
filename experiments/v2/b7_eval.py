@@ -166,7 +166,7 @@ def modality_agreement(s, C):
         f = ROOT / f"benchmarks/factorised/{s.name}.jsonl"
         if not f.exists():
             return None
-        reg = "strict" if s.name == "pilot" else "doc"
+        reg = "strict" if s.name in ("pilot", "transfer") else "doc"
         rows = {json.loads(l)["id"]: json.loads(l)[reg]["modality"] for l in f.read_text(encoding="utf-8").splitlines()}
         gold, pred = {}, {}
         for i in s.items:

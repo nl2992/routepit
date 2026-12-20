@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "COMPILER_V2",
   "model_calls": 0,
-  "git_commit": "1d9049e8a3dcacebe93f7e748253bafdb328ae36",
-  "generated_at": "2026-12-20T01:15:15+00:00",
+  "git_commit": "a28d0f4d65158b3af7cbba251b4a1fd941980da3",
+  "generated_at": "2026-12-20T01:30:04+00:00",
   "inputs": {
    "experiments/v2/specs_v2_pilot_r0.json": "39b77c2fa31175d6bdd24fd6c2715d8ee6a8867df52b256873e7639762a8f44c",
    "experiments/v2/specs_v2_transfer_r0.json": "d0856398fd9b1642a095ca8a7d161d351ec459a6cb4aed66923887f0ddd449b4",
@@ -113,7 +113,14 @@
     "no_restriction_wording": 15
    },
    "model_repair_fields": 0,
-   "modality": null,
+   "modality": {
+    "agreement_with_DRAFT_labels": "75/95",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "75/95",
+    "confusion": {
+     "date_only->lower_only": 12,
+     "lower_only->no_bound": 8
+    }
+   },
    "pairs": {
     "strict:none": {
      "pairs": "3/26",
@@ -429,7 +436,14 @@
     "no_restriction_wording": 12
    },
    "model_repair_fields": 0,
-   "modality": null,
+   "modality": {
+    "agreement_with_DRAFT_labels": "75/95",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "75/95",
+    "confusion": {
+     "date_only->lower_only": 12,
+     "lower_only->no_bound": 8
+    }
+   },
    "pairs": {
     "strict:none": {
      "pairs": "3/26",

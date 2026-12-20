@@ -64,3 +64,9 @@ Stated limits: the prompt was revised on these splits (in-sample for gpt-6-luna,
 
 - Whether to submit before RoutePIT-Hard exists (C1b/C2 are human work). Without it, every v2 number is development data and the paper should say so in the abstract.
 - Whether the framing above (safety and diagnosis, not accuracy) is acceptable, or the method claim should be dropped back to a pure benchmark paper.
+
+## Corrections before writing (2026-12-20, advisor check against result files)
+- deepseek-flash compiler vs its own direct QA: better under strict labels (paired gains 0.10 [0.00, 0.19] and 0.14 [0.05, 0.23]), level under practical labels (-0.06 [-0.21, 0.07], 0.04 [-0.04, 0.12]). The earlier "beats every baseline" bullet was overstated. results_e1_paired_bootstrap.json.
+- Zero false-safe holds on transfer (gemma only after repair) and on pilot/modality after repair; not on every split (luna and gemma set 1, gemma weekly). The paper states it that way.
+- The 0.91 gold-timing ceiling is for gpt-6-luna's earlier contracts, not deepseek-flash; not compared in the paper.
+- Pre-declared pair metrics: deepseek compiler 16-18/26 and 6/12 purpose pairs; its direct QA 15-17/26 and 7/12. results_e1_pairs.json. The 10/10 route-pair subset is labelled post hoc.

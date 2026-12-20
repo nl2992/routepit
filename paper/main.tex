@@ -13,7 +13,7 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 
-\title{When Could This Data Actually Be Used?\\A Diagnostic Benchmark for Route-Conditioned Point-in-Time Semantics in Data Documentation}
+\title{When Could This Data Actually Be Used?\\Verified Route-Conditioned Contracts for Point-in-Time Data Documentation}
 
 \author{Anonymous ACL submission}
 
@@ -21,14 +21,14 @@
 \maketitle
 
 \begin{abstract}
-Point-in-time (PIT) research pipelines usually attach one availability timestamp to each record and admit the record once the decision time passes it.
-That timestamp is often borrowed from a related clock.
-The SEC, for example, records when EDGAR accepts a filing. It also states that no timestamp records when the filing first appears on sec.gov, and that the usual one-to-three-minute lag is not guaranteed.
-We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time. Its meaning has to be read out of natural-language documentation.
-We define route-conditioned temporal contracts with explicit uncertainty and three-valued resolution (available, unavailable, unresolved). We also build RoutePIT, a benchmark of paired questions over SEC filings, BLS and BEA releases and ALFRED vintages.
-Changing the access route, alone or together with its recipient and purpose, changes the correct answer in 64\% of pilot pairs (35 of 55, practical labels), and every route-blind system answers all such pairs identically.
-A control that reads no documentation scores as well as an LLM compiler on the pilot, so we also test reading directly, with documentation pairs that differ in one stated fact. On a set of such pairs written after the systems were frozen, a revised compiler (v1) is correct on every item of the four templates its format can express, and compiling a contract and resolving it beats asking the same model directly (v0 0.79--0.83 and v1 0.96--1.00 vs.\ 0.51 accuracy over all five templates; on the four expressible templates v1 1.00 vs.\ 0.71 for a direct prompt that judges access, permission and validity separately) with no false-safe answer at the frozen cutoffs. On the fifth template, whose weekly batch v1's format cannot express, cutoffs added afterwards show v1 certifying records too early (10--12 of 20 questions, 6--8 of them before the batch window opens), where v0 abstains. This is a controlled test on short synthetic documents written by the authors. On a further split of 95 questions over real documentation from four providers we never used before (Federal Register, USDA, two UK statistics producers), collected after the systems were frozen, v1 again has the highest practical accuracy (0.76--0.77, against 0.47--0.49 for three direct-answer prompts and 0.65 for a route-agnostic contract), though under strict labels the first of two decomposed direct prompts is the best gpt-6-luna system (0.66), but no compiler separates routes or purposes reliably: no LLM compiler run gets both members right on more than 5 of 26 route or purpose pairs, and under strict labels v1 calls 15\% of items available when nothing guarantees it. A second model family (Qwen3-8B) shows the same advantage over direct answers and the same failure on route and purpose pairs, with fewer false-safe answers under strict labels. We therefore offer RoutePIT as a diagnostic benchmark with provisionally validated labels, not as evidence that compilation solves the task. Fixed rules get none of the flipped pairs right.
-The open problems are telling a scheduled time from a guaranteed one, and keeping access and permission apart.
+Point-in-time (PIT) research pipelines usually admit a record once the decision time passes one availability timestamp, often borrowed from a related clock.
+We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time, and that its meaning has to be read from natural-language documentation.
+We compile that documentation into typed contracts. Each route's possession claim has a timing modality (guaranteed, scheduled, typical, date-only and others), each use policy has a purpose and recipient scope that may be left unspecified, and every claim quotes a span of a hashed snapshot. A deterministic verifier checks each claim against its quote before a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved}.
+We evaluate on RoutePIT, 718 questions over SEC, BLS, BEA and ALFRED records, real documentation from four providers collected after our earlier systems were frozen, and synthetic documentation pairs.
+With one frozen prompt and three model families, compiled contracts make no false-safe call on the real transfer split (for the weakest model, only after verification), while direct answers from the same models call up to 62\% of questions available when they are not.
+With deepseek-flash, a model the prompt was never revised for, compiled contracts reach 0.85--0.90 strict accuracy against 0.76 for its direct answers, at about an eighth of the tokens; under practical labels the two are level.
+The verifier removes a weak compiler's false-safe calls and costs a strong one accuracy, and no system handles purpose-scoped embargoes reliably.
+All numbers are development results; we specify a locked test split and register two frozen system arms for it.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -59,12 +59,15 @@ These distinctions live in prose.
 Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
 We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
 
-Three findings shape the paper. First, on real documentation a control that reads nothing (only the record's own clock plus named assumptions) does as well as an LLM compiler, so accuracy on real items says little about reading. Second, on short synthetic documentation pairs that differ in one stated fact, compiling a contract and resolving it beats asking the same model directly, even with a prompt that decomposes the question (tested on the four templates the format can express), and fixed rules get none of the flipped pairs right; but where the format cannot express the stated time (a weekly batch), the revised compiler silently calls records available too early. Third, on real documentation that we collected only after freezing the systems, the compiler's advantage over three direct-answer prompts survives under the practical labels (under strict labels one of two decomposed direct prompts does as well) but comes from reading release times, not from conditioning on route or purpose. The remaining hard cases are a published schedule, which models read as a guarantee, and a restriction on use, which they read as a restriction on access or apply to every purpose.
+We built the format around the errors of our own earlier compilers (\S\ref{sec:earlier}). They read a published schedule as a guarantee, took the end of a lock-up for the moment analysts first hold the data, and widened an embargo on publication into a ban on every use.
+The contract format therefore makes the model choose a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified. A verifier then checks each claim against the quote it cites.
+
+Three findings follow. First, compiling is safe across model families: on real documentation from four providers, no compiled contract set calls a question available when its gold label is not (the weakest model needs the verifier for this), while direct answers from the same three models do so on 4--62\% of questions under practical labels. Second, with a capable model compiling is at least as accurate as answering directly and much cheaper: deepseek-flash contracts score 0.85--0.90 under strict labels against 0.76 for its direct answers, about the same under practical labels, at 0.13 of the tokens, and every answer traces to a quoted span. Third, the verifier is a safety layer whose value depends on the compiler, and purpose-scoped embargoes remain unsolved, partly because our labels read embargoes more broadly than their text.
 
 \paragraph{Contributions.}
-(1) A diagnostic benchmark and a controlled proof of concept, built on a contract representation in which availability is conditioned on route, recipient and purpose, every clock carries an evidence state (exact, interval, scheduled, typical, unknown), and resolution is three-valued (\S\ref{sec:contracts}).
-(2) RoutePIT, a benchmark of 592 questions, mostly in minimal pairs, in five splits (\S\ref{sec:benchmark}): real filings, releases and vintages; two splits of real providers held out from all rules and prompts, one of them collected after the systems were frozen; and two sets of documentation pairs that differ in one stated fact. Labels are provisionally validated by one annotator. Real items carry a strict label (documented guarantees, under stated conventions) and a practical label (plus a fixed list of named assumptions).
-(3) An evaluation of route-blind gates, rule and LLM compilers and direct LLM answers, with a null-contract control that separates reading from scaffolding, and a perturbation test and a real-documentation test both assembled after the systems were frozen (\S\ref{sec:experiments}, \S\ref{sec:results}).
+(1) Verified route-conditioned contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and a deterministic verifier with ablation modes (\S\ref{sec:method}).
+(2) RoutePIT, 718 questions in six splits, mostly in minimal pairs, over real and synthetic documentation, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
+(3) An evaluation across three model families against route-blind gates, direct answers and our earlier formats, with oracle and verifier ablations and a cost analysis (\S\ref{sec:experiments}, \S\ref{sec:results}).
 We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
 
 \section{Related Work}
@@ -108,18 +111,10 @@ Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over ev
 Availability through a route is an interval $(\ell, u]$.
 Exact evidence gives a degenerate interval; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
 A typical latency yields no upper bound, and a schedule never yields one.
-When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), on the premise that no public route serves a record before its source publishes it. A release time that appears only in a calendar gives no strict bound and enters only through practical assumptions; a release time that the route's own documentation states is a lower bound and nothing more (\S\ref{sec:contracts}). Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), on the premise that no public route serves a record before its source publishes it. A release time that appears only in a calendar gives no strict bound and enters only through practical assumptions; a release time that the route's own documentation states is a lower bound and nothing more (\S\ref{sec:method}). Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
 An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
 
-\section{Route-Conditioned Temporal Contracts}
-\label{sec:contracts}
-
-A contract holds the record identity and a set of clocks: reference period, observation, source publication, scheduled release, provider and local receipt, validation and supersession. It also holds one access entry per documented route and recipient, versioned policies with effective dates, and provenance.
-Every time value carries its evidence state, precision and source time zone, and every definitive field cites a span in a hashed snapshot of the documentation.
-Three conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; and a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound.
-Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API. The resolver itself takes no view mode; the contract for a question is built for its view mode and record version (a vintage view reads the value known at that vintage), so a contract never holds two view modes for one route.
-The resolver is under a hundred lines of deterministic code and is shared by all contract-producing systems.
-Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
+\input{sections_v2/method_v2}
 
 \section{The RoutePIT Benchmark}
 \label{sec:benchmark}
@@ -132,158 +127,46 @@ Restricted routes are modelled only from public policy documents.
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
-The benchmark has five splits and 592 items in all. Route-swap statistics use the 55 pilot pairs that change the route: 25 change only the route, 20 the route and recipient, and 10 the route, recipient and purpose. Four further pairs change only the view mode, and none of them changes the gold answer. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
+The benchmark has six splits and 718 items in all. Route-swap statistics use the 55 pilot pairs that change the route: 25 change only the route, 20 the route and recipient, and 10 the route, recipient and purpose. Four further pairs change only the view mode, and none of them changes the gold answer. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the last change to any system. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
-Each item therefore has two labels, both conditional on the three modelling conventions of \S\ref{sec:contracts} (permissive default, anchor clock, usual release time as a lower bound). The strict label uses documented guarantees only, under those conventions. The practical label adds a fixed list of named, conservative assumptions for each split (six for the pilot), such as ``SEC website availability is at most 24 hours after acceptance''.
+Each item therefore has two labels, both conditional on the three modelling conventions of \S\ref{sec:method} (permissive default, anchor clock, usual release time as a lower bound). The strict label uses documented guarantees only, under those conventions. The practical label adds a fixed list of named, conservative assumptions for each split (six for the pilot), such as ``SEC website availability is at most 24 hours after acceptance''.
 The list was frozen before any system was run.
 
 \paragraph{Annotation.}
 Labels are drafted from explicit rules or hand-built contracts with cited evidence, and one annotator checked all 592 items. We have not measured agreement with a second annotator. Reference contracts score 1.00 by construction, since labels were derived from them; that row checks internal consistency, not label validity.
 
+\paragraph{Modality set.}
+A sixth split of 126 items over synthetic route documents changes only how one stated time is worded: guaranteed by, no earlier than, scheduled, typical, date only, or a paraphrase that keeps the meaning. Its 60 pairs test whether a system keeps the modality apart from the time itself. Gold answers come from hand-written contracts through the shared resolver.
+
+\paragraph{Development status and a locked test.}
+We designed the v2 format after seeing errors on all six splits, so every number in this paper is a development result. The v2 prompt was revised once, from gpt-6-luna's errors, and then frozen whatever it scored; deepseek-flash and gemma3:12b saw only the frozen prompt. As a locked test we specify RoutePIT-Hard: providers and documents chosen by a person other than the system's author, cases double-annotated, and one evaluation of two system arms fixed before any case exists. Arm A is the frozen v2 with gpt-6-luna and repair; Arm B is deepseek-flash with the frozen prompt and the verifier's scope-wording rules switched off, chosen from the analysis in \S\ref{sec:diagnosis}. The pass criteria and call caps are registered with the code. RoutePIT-Hard has not been built yet.
+
 \section{Experiments}
 \label{sec:experiments}
 
 \paragraph{Systems.}
-A scalar gate on acceptance, release or vintage time; the same gate on the date-only filing date; a route-agnostic contract with precision-aware three-valued output; a rule-based compiler with a frozen lexicon; an LLM compiler that reads each route's documentation into a contract, which the resolver then evaluates; the same LLM answering each question directly, with and without the documentation in its prompt; and hand-built reference contracts as a ceiling. The main LLM runs use one small model (gpt-6-luna at low reasoning effort, through the Codex CLI) with frozen prompts; compilers run two or three times and we report the range. To check model dependence, the transfer split and the second perturbation set are rerun with Qwen3-8B (\S\ref{sec:transfer}).
+Route-blind baselines are a scalar gate on acceptance, release or vintage time and a route-agnostic contract with precision-aware three-valued output. A null contract keeps only the record's anchor clock and named assumptions and reads no documentation. Direct answers give a model the question, the record, the same assumptions and the documentation, and ask for one of the three answers; two decomposed variants for gpt-6-luna are in Appendix~\ref{app:legacy}. We also report our earlier compilers (v0, v1; \S\ref{sec:earlier}) and the v2 compiler in three verifier arms (none, reject, repair; reject and repair give the same answers on the real splits, so tables show none and repair). Hand-built reference contracts reproduce every label by construction. Models are gpt-6-luna at low reasoning effort through the Codex CLI, deepseek-flash through its API, and gemma3:12b served locally (4-bit, Ollama); every compiler runs twice and we report the range. Every stage had a call cap declared before its first call (Appendix~\ref{app:systems}).
 
 \paragraph{Metrics.}
-We report accuracy, false-safe rate, false-certification rate and accuracy on route-swap pairs. We also report how often a system gives the same answer to both members of a pair whose gold labels differ.
-Confidence intervals use a cluster bootstrap over base cases. On the perturbation sets, items share documents and documents share templates, and each set has only five templates. We therefore report comparisons descriptively, as wins per template and per document, and do not claim statistical significance.
-No metric uses an LLM judge.
+We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpose pairs in the transfer split, the number on which both members are right, with the 12 purpose pairs also reported alone. On the perturbation sets we count flip pairs, whose changed fact flips the gold answer. Intervals come from a bootstrap over records (base cases), paired when two systems are compared; with four providers per real split they describe these providers only. On the perturbation sets items share documents and templates, so we report comparisons descriptively. No metric uses an LLM judge.
 
-\section{Results}
-\label{sec:results}
-Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
-\toprule
-System & Acc & False-safe & Same$\neq$ \\
-\midrule
-Scalar gate & 0.58 & 0.39 & 1.00 \\
-Route-agnostic contract & 0.67 & 0.30 & 1.00 \\
-Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
-Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
-LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
-Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
-\midrule
-Null contract (control) & 0.90 & 0.00 & 0.00 \\
-Reference contracts & 1.00 & 0.00 & 0.00 \\
-\bottomrule
-\end{tabular}
-\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90). Null contract: the record's anchor clock and the route's named assumptions, with no content from the documentation.}
-\label{tab:pilot}
-\end{table}
-
-Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
-A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
-What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
-Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
-The 19 pilot items the null contract gets wrong are no cleaner a test of reading: the LLM compiler gets 5 right in every run, direct answers with documents get 14, and a route-agnostic contract gets all 19.
-Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
-\subsection{Documentation perturbations}
-\label{sec:perturb}
-To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
-
-The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 and 7 of 16 documents in its two runs against 5 where it is worse. It is also less stable under paraphrase.
-Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
- & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{3}{c}{Set 2 (110)} \\
-System & Acc & Flip & Acc & Acc$_4$ & Flip \\
-\midrule
-Null contract & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
-Rule compiler & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
-Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.55 & 0.33 \\
-Direct, decomposed v2$^\S$ & -- & -- & -- & 0.71 & -- \\
-Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.88--0.92 & 0.71 \\
-Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 1.00 & 0.83--1.00 \\
-\midrule
-\multicolumn{6}{l}{\textit{Second model family: Qwen3-8B}} \\
-Direct LLM + docs & -- & -- & 0.11$^\ddagger$ & 0.11 & 0.00 \\
-Compiler v1 & -- & -- & 0.84--0.89 & 0.80--0.87 & 0.75--0.92 \\
-\bottomrule
-\end{tabular}}
-\caption{Documentation perturbations. Acc$_4$: set 2 without the weekly-window template, whose scores do not show correct compilation (\S\ref{sec:results}). Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call at the frozen set-2 cutoffs. $^\S$Added after review and run on the 92 Acc$_4$ items only; on their 20 flip pairs it gets 15 right (direct 8, v0 17, v1 20). $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen. Rows above the line use gpt-6-luna; Qwen3-8B was run on set 2 only. $^\ddagger$Qwen3-8B answers \textsc{unresolved} to every item.}
-\label{tab:perturb}
-\end{table}
-
-\subsection{Held-out providers}
-On four held-out providers (86 items), no system beats the null contract under practical labels (0.88), and only one strict-regime compiler run edges past it (0.84 vs.\ 0.81). On the 10 items the null contract gets wrong, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
-
-\subsection{A revised format and a fresh test set}
-We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
-On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item. A stronger direct prompt, added after review, that judges access, permission and validity separately under the stated conventions reaches 0.71 on those 92 items with no false-safe call, against 1.00 for v1 and 0.88--0.92 for v0; v1 is better on 9 of their 14 documents and worse on none.
-The fifth template's v1 score is not evidence of correct compilation. Its document says a registration appears in the first Friday batch (18:00--20:00 ET) that starts after it was registered. For a record registered on Wednesday 15 April 2026 at 10:20, the intended window is Friday 17 April, 18:00--20:00; one v1 run compiles 18:00--20:00 on the registration day itself, and the other a window from the previous working day to the next day. Our cutoffs (one and three hours after registration, and the following Saturday at 09:00) give the same answers under the intended and the first compiled window, so the frozen weekly-window accuracy (1.00 and 0.78 for the two v1 runs, 0.33 for v0) says nothing about correct compilation. After the fact we added five diagnostic cutoffs per record and batch document (19:00 on the registration day, noon the next day, and 17:00, 19:00 and 20:30 on the intended Friday; 20 questions, gold from the same hand contract) and resolved the cached contracts, with no new model calls. Every compiler run gets 4 of the 20 right. v0's week-long window abstains on all of them; v1 calls the record available on 12 and 10 questions, 8 and 6 of them before the batch window opens and 4 inside it, where the gold is \textsc{unresolved}. The zero false-safe count of Table~\ref{tab:perturb} therefore holds only at the frozen cutoffs (Appendix~\ref{app:systems}).
-On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error. On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
-
-\subsection{Real documentation collected after freezing}
-\label{sec:transfer}
-The held-out results above were seen before v1 was designed, so they do not test it. We therefore built one more split after v1 froze, from providers in no other split whose documentation gives different times to different routes, recipients or purposes: the Federal Register's public inspection desk (8:45 a.m.\ on the business day before publication) and its official edition; USDA's WASDE lockup, where analysts hold the report from the morning but may not communicate until the noon public release; the UK Department for Business and Trade, whose listed officials may see statistics up to 24 hours before a 9:30 release but may not trade on or disclose them; and the ONS, which releases at 7:00 or 9:30 and has withdrawn pre-release access. Its practical assumptions (H6--H8, Appendix~\ref{app:assumptions}) state no route time, so a system gains a documented time only by reading it. The documentation was written by the providers; the records, questions and labels are ours.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
- & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
-System & Acc & FS & Pair & Acc & FS & Pair \\
-\midrule
-Null contract & 0.44 & 0.00 & 0.08 & 0.48 & 0.00 & 0.23 \\
-Rule compiler & 0.44 & 0.00 & 0.08 & 0.48 & 0.00 & 0.23 \\
-Always \textsc{unavailable} & 0.53 & 0.00 & 0.08 & 0.53 & 0.00 & 0.08 \\
-Scalar gate & 0.48 & 0.34 & 0.00 & 0.69 & 0.13 & 0.08 \\
-Route-agnostic contract & 0.61 & 0.13 & 0.08 & 0.65 & 0.00 & 0.00 \\
-Direct LLM + docs & 0.54 & 0.02 & 0.42 & 0.49 & 0.11 & 0.15 \\
-Direct, decomposed$^\dagger$ & 0.66 & 0.02 & 0.27 & 0.48 & 0.02 & 0.12 \\
-Direct, decomposed v2$^\dagger$ & 0.53 & 0.02 & 0.54 & 0.47 & 0.21 & 0.12 \\
-Compiler v0 & 0.57--0.60 & 0.06--0.08 & 0.08 & 0.61--0.66 & 0.00 & 0.00--0.04 \\
-Compiler v1 & 0.58--0.59 & 0.15 & 0.00--0.12 & 0.76--0.77 & 0.00--0.02 & 0.00--0.19 \\
-\midrule
-\multicolumn{7}{l}{\textit{Second model family: Qwen3-8B}} \\
-Direct LLM + docs & 0.43$^\ddagger$ & 0.00 & 0.08 & 0.48 & 0.22 & 0.00 \\
-Compiler v0 & 0.56--0.58 & 0.22--0.26 & 0.00 & 0.72--0.74 & 0.06--0.08 & 0.00--0.08 \\
-Compiler v1 & 0.75 & 0.03 & 0.08 & 0.78 & 0.00 & 0.08 \\
-\bottomrule
-\end{tabular}}
-\caption{Transfer split: real documentation from four new providers, 95 items, collected after both compilers were frozen. FS: false-safe rate. Pair: share of the 26 route or purpose pairs (22 with different gold answers under practical labels) on which both members are right. Ranges span two compiler runs. Rows above the line use gpt-6-luna. $^\dagger$Asks for access, permission and validity separately before answering; v2 also states the modelling conventions. Added after review, one run each. $^\ddagger$Qwen3-8B answers \textsc{unresolved} to every strict question.}
-\label{tab:transfer}
-\end{table}
-
-Table~\ref{tab:transfer} gives the results. Without the documentation the null contract scores 0.44 (strict) and 0.48 (practical), below always answering \textsc{unavailable}, so on this split, unlike the held-out one, our scaffolding alone does not do well. Under practical labels v1 is the most accurate system, 0.76--0.77 with at most two false-safe calls, and it is better than direct answers on 12 of 14 records in both runs (worse on 2; mean per-record gain 0.29--0.31, Appendix~\ref{app:systems}). v0 reaches 0.61--0.66. None of the compiler false-safes comes from H7's tolerance: removing it leaves them unchanged.
-
-We also tried two stronger direct baselines, written after a reviewer asked for them and each frozen before its single run. Both give the model the same inputs but make it judge access, permission and validity separately, each with a quoted span and time bounds, before combining them in three-valued logic; the second also states the three modelling conventions and tests validity only against an explicitly required step. Under practical labels neither helps (0.48 and 0.47, the second with 20 false-safe calls), and v1 is better on 12 and 11 of 14 records against the first (worse on none and 2) and on 13 and 10 against the second (worse on none and 2). Under strict labels the first, whose validity test wrongly treats unpublished records as invalid, is the best gpt-6-luna system, 0.66 with two false-safe calls, though not clearly ahead of the route-agnostic contract (0.61; exact McNemar $p=0.46$); the second, despite the stated conventions, scores 0.53. The Qwen3-8B v1 contracts score 0.75 (below). So the advantage of compiling on this split holds under practical labels; under strict labels it depends on which prompt we compare against. The decomposed prompts do much better than the compilers on the strict pairs: v2 gets both members right on 14 of 26 (4 of 6 trading pairs and 5 of 6 publication pairs) and the plain direct prompt on 11, against at most 3 for any compiler run, which gets no strict purpose pair right. gpt-6-luna's v1 calls 14 of 95 items available when nothing guarantees it, in both runs; it reads ``released at 12:00 noon'' as an exact time, as it did on the earlier real calendars.
-
-The route and purpose pairs are where transfer fails. The compilers give the same answer to most pairs whose gold answers differ, and no compiler run gets both members of any of the 12 purpose pairs right (direct answers get 3). The errors are of two kinds. Every compiler run puts internal use under the DBT embargo, although only trading and disclosure are forbidden, and three of the four read the end of the USDA lockup as the moment analysts first hold the report, merging permission with access. Direct answers separate more pairs (same answer on half of them) but are less accurate overall. On the Federal Register, the v1 run that reads the desk time correctly gets every item right for the document published on a Monday but misses two for each document published after a federal holiday, since its previous working day skips weekends only.
-
-Three of our labelling choices go beyond what the text states outright: reading USDA's blocked communications as a ban on trading decisions (3 items), reading DBT's ban on use ``for personal gain'' as covering any trading decision (3 items), and reading the ONS's withdrawal of pre-release access as delivery at the public release time (2 items). Dropping these 8 items, v1 remains the most accurate system under practical labels (0.76--0.81, against 0.64 for the route-agnostic contract and 0.49 for direct answers; the null contract gets 46 of the 87 items right, three more than direct answers). The compilers get none of the DBT pairs, whether the purpose is trading or publication; direct answers get one and two of three. Averaging over the four providers instead of items gives the same order (v1 0.76, route-agnostic 0.64, direct 0.48, practical), and with any one provider left out v1 is never below the route-agnostic contract and always above direct answers, for both model families (Appendix~\ref{app:systems}). With four providers, all transfer intervals are conditional on these providers. Fourteen strict negatives rest only on a usual release time (the third convention of \S\ref{sec:contracts}); the remaining negatives rest on a stated time (``at 12:00 noon'', ``as soon after 8:45 a.m. as possible'') or a stated pre-release window. Scoring the fourteen as \textsc{unresolved} instead raises v0 to 0.72--0.75, direct answers to 0.64 and the route-agnostic contract to 0.63, and v1 only to 0.60--0.63, so v1's weakness under strict labels does not come from that convention. Item lists and counts for both conditions are in Appendix~\ref{app:systems}. These transfer labels, like the rest, are checked by one annotator and remain provisional.
-
-\paragraph{A second model family.} To check that these patterns are not specific to one model, we reran the LLM systems on the transfer split and on perturbation set 2 with Qwen3-8B, an open model from a different developer, served locally with its thinking mode off and with the same frozen prompts, converters and resolver (Tables~\ref{tab:perturb} and~\ref{tab:transfer}). Three results carry over. Under practical labels on the transfer split, compiling and resolving again beats answering directly (v1 0.78 against 0.48, better on 13 of 14 records); on set 2, v1 reaches 0.84--0.89 with no false-safe answer. Route and purpose pairs fail again: no Qwen run gets both members right on more than 2 of 26 pairs, or on any purpose pair. Two results differ. Asked directly, Qwen answers \textsc{unresolved} to every strict question on both splits, so its strict direct-answer scores are those of always abstaining, and strict comparisons against it say little. Its v1 contracts are also more cautious than gpt-6-luna's: under strict labels it reaches 0.75 with 3 false-safe calls of 95, against 0.58--0.59 and 14, so reading schedules as guarantees is partly a habit of the model rather than of compilation itself. On the weekly-window diagnostic its v1 contracts fail as gpt-6-luna's do (12 false-safe of 20 in both runs, 8 before the window).
+\input{sections_v2/results}
 
 \section{Conclusion}
-Availability of a record depends on the route, recipient and purpose, and the evidence for it is in prose. Compiling that prose into typed contracts and resolving them in three-valued logic gives no false-safe answers at the frozen cutoffs of synthetic documentation pairs written after the systems were frozen, though cutoffs added afterwards show v1 misreading a weekly batch its format cannot express; on those pairs direct answers reach 0.51 and fixed rules 0.11. On real documentation collected after the systems were frozen, the revised compiler is the most accurate system under practical labels for both model families we tried, but neither tells routes or purposes apart reliably, under strict labels one of them reads published schedules as guarantees, and there one of two decomposed direct prompts does better. Separating access from permission, and a schedule from a guarantee, is where reading documentation still fails.
+When a record could have been used depends on the route, the recipient and the purpose, and the evidence is in prose. Compiling that prose into contracts with typed timing modalities and scoped policies, each claim tied to a quote and checked by a deterministic verifier, made no false-safe call on real documentation from four new providers with any of three model families, while direct answers from the same models made up to 62\%. With a capable model it was also more accurate than answering directly under strict labels and level under practical ones, at about an eighth of the tokens. The verifier is a safety layer for weak compilers and a cost for strong ones. Purpose-scoped embargoes remain open, both for the systems and for how a benchmark should label them. These are development results; the locked test and its two registered arms come next.
 
 \section{Limitations}
-Availability through paid or restricted routes is inferred from public policy only.
-The practical regime depends on named assumptions that a reader may reject; we report the strict regime alongside it.
-The pilot's rule compiler was written from the same documents it is scored on, so pilot numbers do not test generalisation.
-The real-document splits are small (30, 14 and 14 base cases), and both perturbation sets were written by authors who knew the contract format. In the transfer split the documentation is independent of us but the records, questions and labels are ours, and its practical assumptions differ in kind from those of the held-out split, so practical scores do not compare across the two. The perturbation result is a controlled demonstration; the transfer result shows partial transfer of release-time reading and no reliable route or purpose conditioning.
-We test two small model families, and the second only on two splits; larger models may behave differently. Each decomposed direct baseline was run once (the first on the transfer split only, the second also on 92 set-2 items), and the weekly-window diagnostic cutoffs were chosen after we saw the compiled contracts.
-All labels were checked by a single annotator, so we cannot report inter-annotator agreement; a blind 119-item sample (20\% of each split) for a second annotator is released with the benchmark.
-We encode documented restrictions and give no legal advice.
+\label{sec:limitations}
+Every number in this paper is a development result. We designed v2 after seeing errors on all six splits and revised its prompt once from gpt-6-luna's errors, so gpt-6-luna's v2 numbers are in-sample; deepseek-flash and gemma3:12b saw only the frozen prompt but the same splits. The verifier's cue lists were tuned on development data, and its rule-by-rule analysis was done after the fact. RoutePIT-Hard, the locked test, needs people other than the authors and has not been built.
+The real-document splits are small (30, 14 and 14 base cases, four providers each), and intervals resample records within those providers. The perturbation and modality sets were written by authors who knew the contract format.
+All labels were checked by a single annotator, so we cannot report agreement; a blind 119-item sample for a second annotator is released with the benchmark. The purpose labels on the transfer split read purpose-silent embargo wording as denying permission, which the contract format would leave unspecified (\S\ref{sec:diagnosis}).
+We test three model families of small to medium size, two runs each; one gemma3:12b compile call returned unparseable output and fell back to safe defaults. Token counts are exact only for deepseek-flash. The verifier's model-repair step (asking the model to recompile a flagged field) was not run.
+Availability through paid or restricted routes is inferred from public policy only, the practical regime depends on named assumptions a reader may reject, and we encode documented restrictions without giving legal advice.
 
 \section*{Ethical Considerations}
-The benchmark is built from public data documentation and public records: corporate filings, statistical release times, series vintages, and fictional providers in the perturbation sets. It contains no personal data. US federal pages are works of the US government, the UK pages are published under the Open Government Licence v3.0, and Eurostat allows reuse with acknowledgement; pages and vintage files from FRED/ALFRED, whose terms require permission to redistribute, and pages from Alpha Vantage are released only as URL and hash, with a fetch script. One author checked every label, and no one else was recruited or paid. The main risk we see is that a reader treats a compiled contract or a benchmark answer as a compliance decision. The answers describe what the documentation states, under named conventions, on the date it was fetched, and false-safe rates are reported separately because those errors matter most in practice. AI assistants were used to write code, to draft benchmark items for human checking, and to draft and review the text; every gold label was checked by a person.
+The benchmark is built from public data documentation and public records: corporate filings, statistical release times, series vintages, and fictional providers in the perturbation sets. It contains no personal data. US federal pages are works of the US government, the UK pages are published under the Open Government Licence v3.0, and Eurostat allows reuse with acknowledgement; pages and vintage files from FRED/ALFRED, whose terms require permission to redistribute, and pages from Alpha Vantage are released only as URL and hash, with a fetch script. One author checked every label, and no one else was recruited or paid. The main risk we see is that a reader treats a compiled contract or a benchmark answer as a compliance decision. The answers describe what the documentation states, under named conventions, on the date it was fetched, and false-safe rates are reported separately because those errors matter most in practice. AI assistants were used to write code, to draft benchmark items for human checking, and to draft and review the text; every gold label was checked by a person. The deepseek-flash runs sent only public documentation and questions to its API.
 
 \bibliography{references}
 
@@ -325,6 +208,11 @@ H8 & A recipient whose documented access starts before the public release holds 
 \label{app:systems}
 The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text. Every stage had a hard call cap declared before its first call; the experiments used 1{,}305 calls against 1{,}394 declared, and no cap was exceeded (the three decomposed direct runs, one call per item, used exactly their caps). The second-family runs use Qwen3-8B (4-bit, through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling; they used 271 calls against 307 declared, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.
 
+\paragraph{v2 runs.} The v2 stages used 757 calls against 760 declared: 142 for the first prompt and 142 for the frozen revision with gpt-6-luna, and 473 for deepseek-flash and gemma3:12b (two smoke tests, two compile runs over five splits each, and one direct-answer run on the transfer split each). Two compile calls were served from the smoke-test cache. The first, unrevised v2 prompt scored 0.66/0.64 (strict/practical) on the transfer split and 0.70--0.76/0.79--0.84 on the pilot with gpt-6-luna, with no false-safe call; the revision added the guaranteed-window reading of stated ranges and recurring windows, and day offsets relative to the record anchor. Outputs: \path|experiments/v2/results_b7_specs_v2*.json|, \path|experiments/v2/results_d1_d4.json|.
+
+\paragraph{Verifier analysis.} To attribute the verifier's effect we resolved the cached contracts with rule groups switched off, starting from a baseline that keeps only the quote, expression and window checks; no model was called and the frozen code was not changed (output: \path|experiments/v2/results_s1_salvage.json|). Two further combinations that we also tried keep zero false-safe calls but lose much accuracy: answering only where both compile runs agree (deepseek-flash practical 0.70--0.77), and only where the compiler agrees with direct answers (0.61--0.76).
+
+
 The LLM compiler is called once per route, not per item. It returns, for each route, a lower and upper bound on availability, an evidence state (interval, typical or unknown), any purpose restrictions with their end time, and a verbatim quote from the documentation. In v0 the bounds are offsets in minutes from the record's anchor clock. v1 adds wall-clock times on the anchor day, the next day or the previous working day, whole-day intervals for date-only publication, and embargoes scoped to the uses the text forbids. The resolver and scoring code are identical for v0 and v1.
 
 Per-document gains on the perturbation sets are accuracy differences (compiler minus direct answers) averaged over documents, with 10{,}000 bootstrap resamples over documents. Paired documents and shared templates make these intervals descriptive, not inferential. Set 2 (17 documents): v0 gains 0.32 [0.17, 0.48] and 0.29 [0.13, 0.45]; v1 gains 0.49 [0.34, 0.65] and 0.45 [0.32, 0.60]. Set 1 (16 documents): v0 gains 0.09 [$-$0.11, 0.29] and 0.08 [$-$0.12, 0.27]. On the transfer split the same computation over its 14 records gives, under practical labels, v1 gains 0.29 [0.15, 0.42] and 0.31 [0.17, 0.45] and v0 gains 0.10 [$-$0.01, 0.21] and 0.16 [0.07, 0.25]; under strict labels all four intervals include zero (v0 0.05 and 0.07, v1 0.06 and 0.06).
@@ -336,6 +224,125 @@ The three further contested items are the DBT trading-decision variants (\path|d
 Weekly-window diagnostic (\S\ref{sec:results}). For each of the two records and the two batch documents (the original and its paraphrase) we added cutoffs at 19:00 on the registration day, 12:00 the next day, and 17:00, 19:00 and 20:30 on the Friday of the intended batch. Gold labels come from the hand contract used to build set 2 (\textsc{unavailable} at the first three, \textsc{unresolved} at 19:00 Friday, \textsc{available} at 20:30). These cutoffs were chosen after we saw the compiled contracts, so the diagnostic shows a failure the frozen test missed and is not a fresh test. Correct answers of 20: 4 for every run (v0, v1, Qwen3-8B v1); false-safe answers: v0 0 and 0, v1 12 and 10, Qwen3-8B v1 12 and 12; of these, 4 per run fall inside the Friday window (gold \textsc{unresolved}) and the rest before it. Output: \path|experiments/analysis/results_weekly_diagnostic.json|.
 
 The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation. The decomposed variants receive the same inputs and must return, for strict and practical labels separately, YES, NO or UNKNOWN for access through the route, permission for the purpose and validity of the record, with a quote and, for access, earliest and latest times, followed by the final answer; available requires three YES answers. Its first version's two strict false-safe calls are \path|usda_02__lock:1230:trading| and \path|dbt_03|. The second version (v2) adds the three modelling conventions, says that authorised pre-release access counts as access, and defines validity as completion of an explicitly required validation step (YES if none is required); it was run on the transfer split and on the 92 set-2 items outside the weekly-window template. Its validity question is worded with reversed polarity (``did a required step remain incomplete'', answered YES when none is required); every one of its answers gives validity YES, so the wording blocked no item. Combining its three parts mechanically by the stated rule would be worse than its final answers (transfer 50 and 36 correct of 95, with 6 and 29 false-safe; set 2 54 of 92, 10 false-safe), so its final answers override parts that it often marks UNKNOWN even when it quotes an exact time. Output: \path|experiments/analysis/results_pair_accuracy.json|.
+
+\section{Results for the earlier formats}
+\label{app:legacy}
+This appendix keeps the full evaluation of the v0 and v1 formats, the decomposed direct prompts and Qwen3-8B, as run before v2. Its numbers are those of the earlier systems.
+Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+System & Acc & False-safe & Same$\neq$ \\
+\midrule
+Scalar gate & 0.58 & 0.39 & 1.00 \\
+Route-agnostic contract & 0.67 & 0.30 & 1.00 \\
+Direct LLM, closed-book & 0.51 & 0.38 & 0.80 \\
+Direct LLM, with docs & 0.51 & 0.27 & 0.26 \\
+LLM compiler + resolver & 0.88 & 0.00 & 0.00 \\
+Rule compiler (in-sample) & 0.97 & 0.00 & 0.00 \\
+\midrule
+Null contract (control) & 0.90 & 0.00 & 0.00 \\
+Reference contracts & 1.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Pilot, practical regime, 181 items. Same$\neq$: share of swap pairs with different gold answers that receive the same predicted answer. LLM compiler: mean of three runs (accuracy 0.84--0.90). Null contract: the record's anchor clock and the route's named assumptions, with no content from the documentation.}
+\label{tab:pilot}
+\end{table}
+
+Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
+A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
+What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
+Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
+The 19 pilot items the null contract gets wrong are no cleaner a test of reading: the LLM compiler gets 5 right in every run, direct answers with documents get 14, and a route-agnostic contract gets all 19.
+Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
+\subsection{Documentation perturbations}
+\label{sec:perturb}
+To test reading directly, we pair short documents for four fictional providers that differ in exactly one stated fact: a release time, whether a lag is guaranteed, the length of a pre-release window, the scope of an embargo, how often a route refreshes, or whether a time is given at all. Paraphrase pairs restate the same facts. Only the document decides the answer, and no assumptions apply. The set has 120 items, with 24 pairs where the changed fact flips the answer and 30 paraphrase pairs.
+
+The null contract and the frozen rules score 0.25 and get none of the flip pairs right. Both LLM systems read the documents: each gets half or more of the flip pairs right. The LLM compiler is more accurate than answering directly (0.68 vs.\ 0.57) and makes fewer false-safe calls (2 vs.\ 7 of 120). The margin is small: the compiler is better on four of five templates, and on 8 and 7 of 16 documents in its two runs against 5 where it is worse. It is also less stable under paraphrase.
+Its errors are instructive. It anchors a clock time to the release time instead of midnight. It widens an embargo on publication into a ban on all use. It reads a date with no time as giving no usable timing. A nightly refresh window cannot be written as a fixed offset at all, which is a limit of our contract format.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{3}{c}{Set 2 (110)} \\
+System & Acc & Flip & Acc & Acc$_4$ & Flip \\
+\midrule
+Null contract & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
+Rule compiler & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
+Direct LLM + docs & 0.57 & 0.50 & 0.51 & 0.55 & 0.33 \\
+Direct, decomposed v2$^\S$ & -- & -- & -- & 0.71 & -- \\
+Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.88--0.92 & 0.71 \\
+Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 1.00 & 0.83--1.00 \\
+\midrule
+\multicolumn{6}{l}{\textit{Second model family: Qwen3-8B}} \\
+Direct LLM + docs & -- & -- & 0.11$^\ddagger$ & 0.11 & 0.00 \\
+Compiler v1 & -- & -- & 0.84--0.89 & 0.80--0.87 & 0.75--0.92 \\
+\bottomrule
+\end{tabular}}
+\caption{Documentation perturbations. Acc$_4$: set 2 without the weekly-window template, whose scores do not show correct compilation (\S\ref{app:legacy}). Flip: share of pairs whose changed fact flips the gold answer that the system gets right on both members. Ranges span two compiler runs. No compiler makes a false-safe call at the frozen set-2 cutoffs. $^\S$Added after review and run on the 92 Acc$_4$ items only; on their 20 flip pairs it gets 15 right (direct 8, v0 17, v1 20). $^\dagger$v1 was designed after reading set-1 errors, so set 1 is development data for v1; set 2 was written after v1 was frozen. Rows above the line use gpt-6-luna; Qwen3-8B was run on set 2 only. $^\ddagger$Qwen3-8B answers \textsc{unresolved} to every item.}
+\label{tab:perturb}
+\end{table}
+
+\subsection{Held-out providers}
+On four held-out providers (86 items), no system beats the null contract under practical labels (0.88), and only one strict-regime compiler run edges past it (0.84 vs.\ 0.81). On the 10 items the null contract gets wrong, the frozen rules get none right and the LLM compiler gets some, with high variance across runs.
+
+\subsection{A revised format and a fresh test set}
+We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; to limit this, one of the five templates (a weekly batch window) is deliberately outside v1's format.
+On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item. A stronger direct prompt, added after review, that judges access, permission and validity separately under the stated conventions reaches 0.71 on those 92 items with no false-safe call, against 1.00 for v1 and 0.88--0.92 for v0; v1 is better on 9 of their 14 documents and worse on none.
+The fifth template's v1 score is not evidence of correct compilation. Its document says a registration appears in the first Friday batch (18:00--20:00 ET) that starts after it was registered. For a record registered on Wednesday 15 April 2026 at 10:20, the intended window is Friday 17 April, 18:00--20:00; one v1 run compiles 18:00--20:00 on the registration day itself, and the other a window from the previous working day to the next day. Our cutoffs (one and three hours after registration, and the following Saturday at 09:00) give the same answers under the intended and the first compiled window, so the frozen weekly-window accuracy (1.00 and 0.78 for the two v1 runs, 0.33 for v0) says nothing about correct compilation. After the fact we added five diagnostic cutoffs per record and batch document (19:00 on the registration day, noon the next day, and 17:00, 19:00 and 20:30 on the intended Friday; 20 questions, gold from the same hand contract) and resolved the cached contracts, with no new model calls. Every compiler run gets 4 of the 20 right. v0's week-long window abstains on all of them; v1 calls the record available on 12 and 10 questions, 8 and 6 of them before the batch window opens and 4 inside it, where the gold is \textsc{unresolved}. The zero false-safe count of Table~\ref{tab:perturb} therefore holds only at the frozen cutoffs (Appendix~\ref{app:systems}).
+On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error. On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
+
+\subsection{Real documentation collected after freezing}
+\label{sec:transfer}
+The held-out results above were seen before v1 was designed, so they do not test it. We therefore built one more split after v1 froze, from providers in no other split whose documentation gives different times to different routes, recipients or purposes: the Federal Register's public inspection desk (8:45 a.m.\ on the business day before publication) and its official edition; USDA's WASDE lockup, where analysts hold the report from the morning but may not communicate until the noon public release; the UK Department for Business and Trade, whose listed officials may see statistics up to 24 hours before a 9:30 release but may not trade on or disclose them; and the ONS, which releases at 7:00 or 9:30 and has withdrawn pre-release access. Its practical assumptions (H6--H8, Appendix~\ref{app:assumptions}) state no route time, so a system gains a documented time only by reading it. The documentation was written by the providers; the records, questions and labels are ours.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
+System & Acc & FS & Pair & Acc & FS & Pair \\
+\midrule
+Null contract & 0.44 & 0.00 & 0.08 & 0.48 & 0.00 & 0.23 \\
+Rule compiler & 0.44 & 0.00 & 0.08 & 0.48 & 0.00 & 0.23 \\
+Always \textsc{unavailable} & 0.53 & 0.00 & 0.08 & 0.53 & 0.00 & 0.08 \\
+Scalar gate & 0.48 & 0.34 & 0.00 & 0.69 & 0.13 & 0.08 \\
+Route-agnostic contract & 0.61 & 0.13 & 0.08 & 0.65 & 0.00 & 0.00 \\
+Direct LLM + docs & 0.54 & 0.02 & 0.42 & 0.49 & 0.11 & 0.15 \\
+Direct, decomposed$^\dagger$ & 0.66 & 0.02 & 0.27 & 0.48 & 0.02 & 0.12 \\
+Direct, decomposed v2$^\dagger$ & 0.53 & 0.02 & 0.54 & 0.47 & 0.21 & 0.12 \\
+Compiler v0 & 0.57--0.60 & 0.06--0.08 & 0.08 & 0.61--0.66 & 0.00 & 0.00--0.04 \\
+Compiler v1 & 0.58--0.59 & 0.15 & 0.00--0.12 & 0.76--0.77 & 0.00--0.02 & 0.00--0.19 \\
+\midrule
+\multicolumn{7}{l}{\textit{Second model family: Qwen3-8B}} \\
+Direct LLM + docs & 0.43$^\ddagger$ & 0.00 & 0.08 & 0.48 & 0.22 & 0.00 \\
+Compiler v0 & 0.56--0.58 & 0.22--0.26 & 0.00 & 0.72--0.74 & 0.06--0.08 & 0.00--0.08 \\
+Compiler v1 & 0.75 & 0.03 & 0.08 & 0.78 & 0.00 & 0.08 \\
+\bottomrule
+\end{tabular}}
+\caption{Transfer split: real documentation from four new providers, 95 items, collected after both compilers were frozen. FS: false-safe rate. Pair: share of the 26 route or purpose pairs (22 with different gold answers under practical labels) on which both members are right. Ranges span two compiler runs. Rows above the line use gpt-6-luna. $^\dagger$Asks for access, permission and validity separately before answering; v2 also states the modelling conventions. Added after review, one run each. $^\ddagger$Qwen3-8B answers \textsc{unresolved} to every strict question.}
+\label{tab:transfer}
+\end{table}
+
+Table~\ref{tab:transfer} gives the results. Without the documentation the null contract scores 0.44 (strict) and 0.48 (practical), below always answering \textsc{unavailable}, so on this split, unlike the held-out one, our scaffolding alone does not do well. Under practical labels v1 is the most accurate system, 0.76--0.77 with at most two false-safe calls, and it is better than direct answers on 12 of 14 records in both runs (worse on 2; mean per-record gain 0.29--0.31, Appendix~\ref{app:systems}). v0 reaches 0.61--0.66. None of the compiler false-safes comes from H7's tolerance: removing it leaves them unchanged.
+
+We also tried two stronger direct baselines, written after a reviewer asked for them and each frozen before its single run. Both give the model the same inputs but make it judge access, permission and validity separately, each with a quoted span and time bounds, before combining them in three-valued logic; the second also states the three modelling conventions and tests validity only against an explicitly required step. Under practical labels neither helps (0.48 and 0.47, the second with 20 false-safe calls), and v1 is better on 12 and 11 of 14 records against the first (worse on none and 2) and on 13 and 10 against the second (worse on none and 2). Under strict labels the first, whose validity test wrongly treats unpublished records as invalid, is the best gpt-6-luna system, 0.66 with two false-safe calls, though not clearly ahead of the route-agnostic contract (0.61; exact McNemar $p=0.46$); the second, despite the stated conventions, scores 0.53. The Qwen3-8B v1 contracts score 0.75 (below). So the advantage of compiling on this split holds under practical labels; under strict labels it depends on which prompt we compare against. The decomposed prompts do much better than the compilers on the strict pairs: v2 gets both members right on 14 of 26 (4 of 6 trading pairs and 5 of 6 publication pairs) and the plain direct prompt on 11, against at most 3 for any compiler run, which gets no strict purpose pair right. gpt-6-luna's v1 calls 14 of 95 items available when nothing guarantees it, in both runs; it reads ``released at 12:00 noon'' as an exact time, as it did on the earlier real calendars.
+
+The route and purpose pairs are where transfer fails. The compilers give the same answer to most pairs whose gold answers differ, and no compiler run gets both members of any of the 12 purpose pairs right (direct answers get 3). The errors are of two kinds. Every compiler run puts internal use under the DBT embargo, although only trading and disclosure are forbidden, and three of the four read the end of the USDA lockup as the moment analysts first hold the report, merging permission with access. Direct answers separate more pairs (same answer on half of them) but are less accurate overall. On the Federal Register, the v1 run that reads the desk time correctly gets every item right for the document published on a Monday but misses two for each document published after a federal holiday, since its previous working day skips weekends only.
+
+Three of our labelling choices go beyond what the text states outright: reading USDA's blocked communications as a ban on trading decisions (3 items), reading DBT's ban on use ``for personal gain'' as covering any trading decision (3 items), and reading the ONS's withdrawal of pre-release access as delivery at the public release time (2 items). Dropping these 8 items, v1 remains the most accurate system under practical labels (0.76--0.81, against 0.64 for the route-agnostic contract and 0.49 for direct answers; the null contract gets 46 of the 87 items right, three more than direct answers). The compilers get none of the DBT pairs, whether the purpose is trading or publication; direct answers get one and two of three. Averaging over the four providers instead of items gives the same order (v1 0.76, route-agnostic 0.64, direct 0.48, practical), and with any one provider left out v1 is never below the route-agnostic contract and always above direct answers, for both model families (Appendix~\ref{app:systems}). With four providers, all transfer intervals are conditional on these providers. Fourteen strict negatives rest only on a usual release time (the third convention of \S\ref{sec:method}); the remaining negatives rest on a stated time (``at 12:00 noon'', ``as soon after 8:45 a.m. as possible'') or a stated pre-release window. Scoring the fourteen as \textsc{unresolved} instead raises v0 to 0.72--0.75, direct answers to 0.64 and the route-agnostic contract to 0.63, and v1 only to 0.60--0.63, so v1's weakness under strict labels does not come from that convention. Item lists and counts for both conditions are in Appendix~\ref{app:systems}. These transfer labels, like the rest, are checked by one annotator and remain provisional.
+
+\paragraph{A second model family.} To check that these patterns are not specific to one model, we reran the LLM systems on the transfer split and on perturbation set 2 with Qwen3-8B, an open model from a different developer, served locally with its thinking mode off and with the same frozen prompts, converters and resolver (Tables~\ref{tab:perturb} and~\ref{tab:transfer}). Three results carry over. Under practical labels on the transfer split, compiling and resolving again beats answering directly (v1 0.78 against 0.48, better on 13 of 14 records); on set 2, v1 reaches 0.84--0.89 with no false-safe answer. Route and purpose pairs fail again: no Qwen run gets both members right on more than 2 of 26 pairs, or on any purpose pair. Two results differ. Asked directly, Qwen answers \textsc{unresolved} to every strict question on both splits, so its strict direct-answer scores are those of always abstaining, and strict comparisons against it say little. Its v1 contracts are also more cautious than gpt-6-luna's: under strict labels it reaches 0.75 with 3 false-safe calls of 95, against 0.58--0.59 and 14, so reading schedules as guarantees is partly a habit of the model rather than of compilation itself. On the weekly-window diagnostic its v1 contracts fail as gpt-6-luna's do (12 false-safe of 20 in both runs, 8 before the window).
+
 
 \section{Per-template perturbation results}
 \label{app:templates}

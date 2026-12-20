@@ -1,7 +1,4 @@
-% DRAFT (E1), not yet \input in main.tex. Framing-independent description of the frozen v2 (tag v2-frozen).
-% Numbers are not stated here; results sections cite result files. No em-dashes.
-
-\section{Typed Contracts, Verification and Compilation}
+\section{Verified Route-Conditioned Contracts}
 \label{sec:method}
 
 \paragraph{Contracts.}
@@ -29,6 +26,11 @@ Times are resolved in the source time zone; a local time that does not exist bec
 \paragraph{Resolution.}
 The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
 It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label through it.
+
+\paragraph{Conventions.}
+Three conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; and a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound.
+Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API, and the contract for a question is built for its view mode and record version.
+Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
 
 \paragraph{Evidence and verification.}
 Every claim cites a verbatim quote.

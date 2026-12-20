@@ -1,0 +1,71 @@
+{
+  "status": "VERIFIED labels (transfer, D-028)",
+  "stage": "T3",
+  "budget": {
+    "model": "deepseek-flash",
+    "effort": "deepseek max_tokens=16000",
+    "max_calls": 95,
+    "live_calls": 95,
+    "cache_hits": 0,
+    "tokens": {
+      "prompt": 316220,
+      "completion": 187629
+    }
+  },
+  "n_invalid": {
+    "strict": 1,
+    "practical": 1
+  },
+  "resolution": {
+    "strict": {
+      "n": 95,
+      "accuracy": 0.7578947368421053,
+      "false_safe_rate": 0.0,
+      "fcr": 0.0,
+      "route_swap_accuracy": 0.5769230769230769,
+      "same_answer_when_gold_differs": 0.4090909090909091,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.6702127659574468,
+          0.845360824742268
+        ],
+        "false_safe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 34,
+        "c": 20,
+        "p": 0.07590472948910143
+      }
+    },
+    "practical": {
+      "n": 95,
+      "accuracy": 0.8315789473684211,
+      "false_safe_rate": 0.042105263157894736,
+      "fcr": 0.1,
+      "route_swap_accuracy": 0.6538461538461539,
+      "same_answer_when_gold_differs": 0.36363636363636365,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.7731958762886598,
+          0.8913043478260869
+        ],
+        "false_safe_rate": [
+          0.0,
+          0.09
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 32,
+        "c": 15,
+        "p": 0.01862383661500644
+      }
+    }
+  }
+}

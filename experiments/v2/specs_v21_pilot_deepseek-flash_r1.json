@@ -1,0 +1,212 @@
+{
+ "SEC|sec_website": {
+  "possession": {
+   "modality": "typical",
+   "lower": {
+    "op": "offset",
+    "minutes": 1
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load. We don’t guarantee and cannot predict this lag."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "reuse EDGAR public filing content",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": null,
+    "evidence_quote": "All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_submissions_api": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The submissions API is updated with a typical processing delay of less than a second; the xbrl APIs are updated with a typical processing delay of under a minute."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_bulk_zip": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "daily",
+    "start": "03:00",
+    "end": "03:00"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "This ZIP file is updated and republished nightly at approximately 3:00 a.m. ET."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_pds": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Timing is only described as as soon as reasonably feasible after receipt by PDS.",
+   "evidence_quote": "Transmission by Internet connection of all public filings acquired and accepted by EDGAR as soon as reasonably feasible following receipt of filing data by PDS."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "unknown_reason": null,
+   "evidence_quote": "The BLS calendar contains publication dates for most news releases scheduled to be issued by the BLS national office in upcoming months."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|api": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation says the API provides access to published BLS survey data but gives no usable timing for when a public recipient retrieves the record relative to the scheduled release time.",
+   "evidence_quote": "The BLS Public Data API allows such users to access and manipulate published BLS survey data."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Releases the data according to an announced schedule that minimizes the risk of pre-release access and instills confidence in the integrity of the data."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|prerelease": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -30
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no release prior to public release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person who receives such pre-release access must ensure there is no release prior to the public release."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no external communication from secure environment before release",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "This information is provided only after the data have been approved and finalized within BEA and final versions of materials for public release have been prepared."
+  }
+ },
+ "FRED|fred_api": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Variables realtime_start and realtime_end are optional YYYY-MM-DD formatted dates that default to today's date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

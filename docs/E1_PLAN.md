@@ -27,6 +27,10 @@ Claims it cannot carry: "v2 beats v1" (false on practical transfer and on strict
 
 Title candidate: "When Could This Data Actually Be Used? Route-Conditioned Contracts, Safe Compilation, and a Diagnostic Benchmark". Keep the legacy diagnostic findings as motivation (route-blind systems fail every flipped pair; null-contract control).
 
+## Update after D2 DeepSeek (D-049)
+
+The frozen v2.1 prompt with deepseek-flash and no verifier gives transfer strict 0.85-0.90 / practical 0.77-0.87 at zero false-safe, pairs 16-18/26, purpose pairs 6/12, weekly 20/20. This strengthens the method framing: the representation transfers to a model it was not revised for. It also changes claim 1: the verifier removes gpt-6-luna false-safes but costs accuracy with deepseek-flash (its restriction lexicon misses prohibited-act phrasing). Report both; present the verifier as a compiler-dependent safety layer, not a uniform gain. Direct QA with deepseek-flash is close behind on transfer (0.76 / 0.83, practical FS 0.04).
+
 ## Section plan
 
 - Abstract: problem; contracts with typed modality and scope; verifier; benchmark; headline = zero false-safe at a strict gain, practical not improved, oracle ceiling, purpose-pair label finding, cost. One sentence on what is not shown (locked test pending).

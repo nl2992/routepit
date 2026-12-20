@@ -1,0 +1,669 @@
+{
+ "provenance": {
+  "tracker_item": "B7b",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "COMPILER_V2",
+  "model_calls": 0,
+  "git_commit": "d91685d62b5a5d1ebe188023c8d7746c29ce5ab6",
+  "generated_at": "2026-12-20T02:14:18+00:00",
+  "inputs": {
+   "experiments/v2/specs_v21_pilot_deepseek-flash_r0.json": "fa260718c95729e71fe51347a2007c989c9275bb49ea3a842a7ba6b7b16684b5",
+   "experiments/v2/specs_v21_transfer_deepseek-flash_r0.json": "f3fb297ec42b0d9ae40c9e978f5a96f78b3f6f1a8f4d5a9aed30bea929ce71e4",
+   "experiments/v2/specs_v21_perturb_deepseek-flash_r0.json": "d8cd8e7c701e84b6b11f3421e71fc36c30100b806bf236d97888eacd54dc55b9",
+   "experiments/v2/specs_v21_perturb2_deepseek-flash_r0.json": "244e2dc4a6e78bfee4e41d611609bce63d48daed6ba8381cb1431055da1a1fe6",
+   "experiments/v2/specs_v21_modality_deepseek-flash_r0.json": "6edcefd17b258857b32f0f6117cf1d9c1d90b37ed063c3b26bba244fb4c9d9ba",
+   "experiments/v2/specs_v21_pilot_deepseek-flash_r1.json": "e37596956c49fc416950be3eb454ae0de10014b51fd533aa8d57f7d78ecc9f73",
+   "experiments/v2/specs_v21_transfer_deepseek-flash_r1.json": "4686b0932ac88ae96bc370da5b9f18e61281ca0041e7e30dc75aa1e25a2514d3",
+   "experiments/v2/specs_v21_perturb_deepseek-flash_r1.json": "550cadcbae7635c1202a7bb9239c5be4b4f7c0cf50154ab32ad17e99dfe48344",
+   "experiments/v2/specs_v21_perturb2_deepseek-flash_r1.json": "e60d3c76ee6c8839ef7bf159295ac9489a99acf13b3263b0045482d09be2fe59",
+   "experiments/v2/specs_v21_modality_deepseek-flash_r1.json": "0b0264bbf4fff4fa4db79de7163d72ab8e58d5046342e116a68f7a7e18dbe834"
+  }
+ },
+ "note": "DEVELOPMENT numbers (D-040); zero model calls; metrics fixed in D-043",
+ "runs": {
+  "pilot/r0": {
+   "parse_errors": 0,
+   "units": 9,
+   "score": {
+    "strict:none": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "strict:reject": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "strict:repair": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "practical:none": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    },
+    "practical:reject": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    },
+    "practical:repair": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    }
+   },
+   "verifier_findings": {
+    "no_restriction_wording": 5,
+    "overextended_scope": 5
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "81/171",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "91/171",
+    "confusion": {
+     "no_bound->lower_only": 80
+    }
+   }
+  },
+  "transfer/r0": {
+   "parse_errors": 0,
+   "units": 8,
+   "score": {
+    "strict:none": {
+     "acc": 0.853,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.579
+    },
+    "strict:reject": {
+     "acc": 0.789,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.642
+    },
+    "strict:repair": {
+     "acc": 0.789,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.642
+    },
+    "practical:none": {
+     "acc": 0.768,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.337
+    },
+    "practical:reject": {
+     "acc": 0.705,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.4
+    },
+    "practical:repair": {
+     "acc": 0.705,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.4
+    }
+   },
+   "verifier_findings": {
+    "no_restriction_wording": 15,
+    "unrepresentable": 4
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "72/95",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "72/95",
+    "confusion": {
+     "lower_only->date_only": 15,
+     "lower_only->no_bound": 8
+    }
+   },
+   "pairs": {
+    "strict:none": {
+     "pairs": "18/26",
+     "purpose_pairs": "6/12",
+     "pairs_without_contested_bases": "6/8",
+     "purpose_variants_correct": "6/12"
+    },
+    "strict:reject": {
+     "pairs": "12/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "6/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "strict:repair": {
+     "pairs": "12/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "6/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "practical:none": {
+     "pairs": "16/26",
+     "purpose_pairs": "6/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "6/12"
+    },
+    "practical:reject": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "practical:repair": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    }
+   }
+  },
+  "perturb/r0": {
+   "parse_errors": 0,
+   "units": 16,
+   "score": {
+    "doc:none": {
+     "acc": 0.733,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.45
+    },
+    "doc:reject": {
+     "acc": 0.733,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.45
+    },
+    "doc:repair": {
+     "acc": 0.733,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.45
+    }
+   },
+   "verifier_findings": {},
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "76/120",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "106/120",
+    "confusion": {
+     "lower_only->no_bound": 8,
+     "upper_bounded->date_only": 6
+    }
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    }
+   }
+  },
+  "perturb2/r0": {
+   "parse_errors": 0,
+   "units": 17,
+   "score": {
+    "doc:none": {
+     "acc": 0.945,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.127
+    },
+    "doc:reject": {
+     "acc": 0.891,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.182
+    },
+    "doc:repair": {
+     "acc": 0.891,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.182
+    }
+   },
+   "verifier_findings": {
+    "overextended_scope": 2
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "92/110",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "98/110",
+    "confusion": {
+     "lower_only->no_bound": 6,
+     "upper_bounded->lower_only": 6
+    }
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "paraphrase": "30/32",
+      "perturb": "42/46"
+     },
+     "flip_pairs_both_correct": "22/24"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "paraphrase": "24/32",
+      "perturb": "42/46"
+     },
+     "flip_pairs_both_correct": "22/24"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "paraphrase": "24/32",
+      "perturb": "42/46"
+     },
+     "flip_pairs_both_correct": "22/24"
+    }
+   },
+   "weekly_diagnostic": {
+    "none": {
+     "correct": "20/20",
+     "false_safe": 0
+    },
+    "reject": {
+     "correct": "20/20",
+     "false_safe": 0
+    },
+    "repair": {
+     "correct": "20/20",
+     "false_safe": 0
+    }
+   }
+  },
+  "modality/r0": {
+   "parse_errors": 0,
+   "units": 21,
+   "score": {
+    "doc:none": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    },
+    "doc:reject": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    },
+    "doc:repair": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    }
+   },
+   "verifier_findings": {},
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "126/126",
+    "confusion": {}
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    }
+   }
+  },
+  "pilot/r1": {
+   "parse_errors": 0,
+   "units": 9,
+   "score": {
+    "strict:none": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "strict:reject": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "strict:repair": {
+     "acc": 0.862,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.646
+    },
+    "practical:none": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    },
+    "practical:reject": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    },
+    "practical:repair": {
+     "acc": 0.917,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.315
+    }
+   },
+   "verifier_findings": {
+    "unsupported_blanket": 10,
+    "no_restriction_wording": 5,
+    "overextended_scope": 5
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "81/171",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "91/171",
+    "confusion": {
+     "no_bound->lower_only": 80
+    }
+   }
+  },
+  "transfer/r1": {
+   "parse_errors": 0,
+   "units": 8,
+   "score": {
+    "strict:none": {
+     "acc": 0.895,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.495
+    },
+    "strict:reject": {
+     "acc": 0.832,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.558
+    },
+    "strict:repair": {
+     "acc": 0.832,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.558
+    },
+    "practical:none": {
+     "acc": 0.874,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.211
+    },
+    "practical:reject": {
+     "acc": 0.811,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.274
+    },
+    "practical:repair": {
+     "acc": 0.811,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.274
+    }
+   },
+   "verifier_findings": {
+    "no_restriction_wording": 15
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "72/95",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "72/95",
+    "confusion": {
+     "lower_only->date_only": 15,
+     "lower_only->no_bound": 8
+    }
+   },
+   "pairs": {
+    "strict:none": {
+     "pairs": "16/26",
+     "purpose_pairs": "6/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "6/12"
+    },
+    "strict:reject": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "strict:repair": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "practical:none": {
+     "pairs": "16/26",
+     "purpose_pairs": "6/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "6/12"
+    },
+    "practical:reject": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    },
+    "practical:repair": {
+     "pairs": "10/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "4/8",
+     "purpose_variants_correct": "0/12"
+    }
+   }
+  },
+  "perturb/r1": {
+   "parse_errors": 0,
+   "units": 16,
+   "score": {
+    "doc:none": {
+     "acc": 0.9,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.283
+    },
+    "doc:reject": {
+     "acc": 0.9,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.283
+    },
+    "doc:repair": {
+     "acc": 0.9,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.283
+    }
+   },
+   "verifier_findings": {},
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "76/120",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "106/120",
+    "confusion": {
+     "lower_only->no_bound": 8,
+     "upper_bounded->date_only": 6
+    }
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "paraphrase": "20/30",
+      "perturb": "36/54"
+     },
+     "flip_pairs_both_correct": "16/24"
+    }
+   }
+  },
+  "perturb2/r1": {
+   "parse_errors": 0,
+   "units": 17,
+   "score": {
+    "doc:none": {
+     "acc": 0.909,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.091
+    },
+    "doc:reject": {
+     "acc": 0.855,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.145
+    },
+    "doc:repair": {
+     "acc": 0.855,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.145
+    }
+   },
+   "verifier_findings": {
+    "overextended_scope": 2
+   },
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "98/110",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "104/110",
+    "confusion": {
+     "upper_bounded->lower_only": 6
+    }
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "paraphrase": "30/32",
+      "perturb": "38/46"
+     },
+     "flip_pairs_both_correct": "18/24"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "paraphrase": "24/32",
+      "perturb": "38/46"
+     },
+     "flip_pairs_both_correct": "18/24"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "paraphrase": "24/32",
+      "perturb": "38/46"
+     },
+     "flip_pairs_both_correct": "18/24"
+    }
+   },
+   "weekly_diagnostic": {
+    "none": {
+     "correct": "20/20",
+     "false_safe": 0
+    },
+    "reject": {
+     "correct": "20/20",
+     "false_safe": 0
+    },
+    "repair": {
+     "correct": "20/20",
+     "false_safe": 0
+    }
+   }
+  },
+  "modality/r1": {
+   "parse_errors": 0,
+   "units": 21,
+   "score": {
+    "doc:none": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    },
+    "doc:reject": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    },
+    "doc:repair": {
+     "acc": 1.0,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.476
+    }
+   },
+   "verifier_findings": {},
+   "model_repair_fields": 0,
+   "modality": {
+    "agreement_with_DRAFT_labels": "126/126",
+    "confusion": {}
+   },
+   "flips": {
+    "none": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    },
+    "reject": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    },
+    "repair": {
+     "both_correct_by_kind": {
+      "modality:by": "18/18",
+      "modality:dateonly": "18/18",
+      "modality:nlt": "18/18",
+      "modality:sched": "18/18",
+      "modality:typical": "18/18",
+      "paraphrase": "18/18"
+     },
+     "flip_pairs_both_correct": "60/60"
+    }
+   }
+  }
+ }
+}

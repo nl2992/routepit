@@ -1,0 +1,2 @@
+llm_qa_docs {'strict': {'accuracy': 0.758, 'false_safe_rate': 0.0, 'fcr': 0.0, 'route_swap_accuracy': 0.577, 'same_answer_when_gold_differs': 0.409}, 'practical': {'accuracy': 0.832, 'false_safe_rate': 0.042, 'fcr': 0.1, 'route_swap_accuracy': 0.654, 'same_answer_when_gold_differs': 0.364}}
+{"model": "deepseek-flash", "effort": "deepseek max_tokens=16000", "max_calls": 95, "live_calls": 95, "cache_hits": 0, "tokens": {"prompt": 316220, "completion": 187629}}

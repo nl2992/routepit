@@ -1,0 +1,1407 @@
+{
+ "provenance": {
+  "tracker_item": "R13b-policy-route-scope",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "b57296bb09895646324265aa86b9a935d31f287f",
+  "generated_at": "2026-12-20T08:12:30+00:00",
+  "inputs": {
+   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
+   "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
+  }
+ },
+ "note": "zero calls, DEVELOPMENT; five splits (stamp split field nominal); answers changed vs frozen default",
+ "changed_total": {
+  "own": 0,
+  "unspecified": 172
+ },
+ "cells": {
+  "pilot | luna v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | luna v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | luna v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | luna v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 142,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 162,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | deepseek v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | deepseek v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | deepseek v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | deepseek v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 156,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 166,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | gemma v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 137,
+    "fs": 20,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 137,
+    "fs": 20,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 137,
+    "fs": 20,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 117,
+    "fs": 5,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 117,
+    "fs": 5,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 117,
+    "fs": 5,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | gemma v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 147,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | gemma v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 157,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 122,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 122,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 122,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "pilot | gemma v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 137,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 137,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 137,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 127,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "perturb | luna v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   }
+  },
+  "perturb | luna v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   }
+  },
+  "perturb | luna v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 94,
+    "fs": 4,
+    "changed_vs_default": 0
+   }
+  },
+  "perturb | luna v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 94,
+    "fs": 2,
+    "changed_vs_default": 0
+   }
+  },
+  "perturb | deepseek v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 88,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 88,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 84,
+    "fs": 0,
+    "changed_vs_default": 4
+   }
+  },
+  "perturb | deepseek v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 108,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 108,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb | deepseek v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 88,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 88,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 84,
+    "fs": 0,
+    "changed_vs_default": 4
+   }
+  },
+  "perturb | deepseek v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 108,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 108,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb | gemma v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 92,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 92,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 86,
+    "fs": 6,
+    "changed_vs_default": 6
+   }
+  },
+  "perturb | gemma v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 82,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 82,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 76,
+    "fs": 6,
+    "changed_vs_default": 6
+   }
+  },
+  "perturb | gemma v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 74,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 74,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 68,
+    "fs": 4,
+    "changed_vs_default": 6
+   }
+  },
+  "perturb | gemma v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 64,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 64,
+    "fs": 6,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 58,
+    "fs": 6,
+    "changed_vs_default": 6
+   }
+  },
+  "perturb2 | luna v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 90,
+    "fs": 0,
+    "changed_vs_default": 10
+   }
+  },
+  "perturb2 | luna v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 104,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 104,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 94,
+    "fs": 0,
+    "changed_vs_default": 10
+   }
+  },
+  "perturb2 | luna v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 92,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 92,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 84,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | luna v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 90,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 90,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 82,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | deepseek v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 104,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 104,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 96,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | deepseek v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 100,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 92,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | deepseek v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 98,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 98,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 90,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | deepseek v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 94,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 94,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 86,
+    "fs": 0,
+    "changed_vs_default": 8
+   }
+  },
+  "perturb2 | gemma v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 91,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 91,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 82,
+    "fs": 0,
+    "changed_vs_default": 9
+   }
+  },
+  "perturb2 | gemma v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 97,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 97,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 88,
+    "fs": 0,
+    "changed_vs_default": 9
+   }
+  },
+  "perturb2 | gemma v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 89,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 89,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 82,
+    "fs": 0,
+    "changed_vs_default": 7
+   }
+  },
+  "perturb2 | gemma v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 81,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 81,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 74,
+    "fs": 0,
+    "changed_vs_default": 7
+   }
+  },
+  "transfer | luna v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 57,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 57,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 57,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 55,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 55,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 55,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | luna v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | luna v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | luna v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 68,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 66,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | deepseek v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 81,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 81,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 75,
+    "fs": 0,
+    "changed_vs_default": 6
+   },
+   "practical:None": {
+    "correct": 73,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 73,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 67,
+    "fs": 0,
+    "changed_vs_default": 6
+   }
+  },
+  "transfer | deepseek v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 85,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 85,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 79,
+    "fs": 0,
+    "changed_vs_default": 6
+   },
+   "practical:None": {
+    "correct": 83,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 83,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 77,
+    "fs": 0,
+    "changed_vs_default": 6
+   }
+  },
+  "transfer | deepseek v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 75,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 75,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 75,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 67,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 67,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 67,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | deepseek v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 79,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 79,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 79,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 77,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 77,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 77,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | gemma v2.1 | none | r0": {
+   "strict:None": {
+    "correct": 60,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 60,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 60,
+    "fs": 4,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 59,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 59,
+    "fs": 2,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 59,
+    "fs": 2,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | gemma v2.1 | none | r1": {
+   "strict:None": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | gemma v2.1 | full | r0": {
+   "strict:None": {
+    "correct": 54,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 54,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 54,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 49,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 49,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 49,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "transfer | gemma v2.1 | full | r1": {
+   "strict:None": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:own": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "strict:unspecified": {
+    "correct": 58,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:None": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:own": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "practical:unspecified": {
+    "correct": 56,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | luna v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | luna v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | luna v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | luna v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | deepseek v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | deepseek v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | deepseek v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | deepseek v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 126,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | gemma v2.1 | none | r0": {
+   "doc:None": {
+    "correct": 108,
+    "fs": 12,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 108,
+    "fs": 12,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 108,
+    "fs": 12,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | gemma v2.1 | none | r1": {
+   "doc:None": {
+    "correct": 104,
+    "fs": 12,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 104,
+    "fs": 12,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 104,
+    "fs": 12,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | gemma v2.1 | full | r0": {
+   "doc:None": {
+    "correct": 120,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 120,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 120,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  },
+  "modality | gemma v2.1 | full | r1": {
+   "doc:None": {
+    "correct": 116,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:own": {
+    "correct": 116,
+    "fs": 0,
+    "changed_vs_default": 0
+   },
+   "doc:unspecified": {
+    "correct": 116,
+    "fs": 0,
+    "changed_vs_default": 0
+   }
+  }
+ }
+}

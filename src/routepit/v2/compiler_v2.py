@@ -93,9 +93,13 @@ def validation(spec: dict, store: DocStore, docs: list[str], tz: str, calendar: 
 
 
 def compile_contract(spec: dict, base: ContractV2, route_id: str, store: DocStore, docs: list[str], tz: str,
-                     calendar: Optional[str] = None, publication_from_possession: bool = False) -> ContractV2:
+                     calendar: Optional[str] = None, publication_from_possession: bool = False,
+                     policy_route_scope: Optional[str] = None) -> ContractV2:
     """base: metadata contract (anchor, publication clock, the queried route with any possession); only the queried
-    route's possession, the policies and validation are replaced by the model's reading."""
+    route's possession, the policies and validation are replaced by the model's reading.
+    policy_route_scope (ROADMAP_V3 13b; None = frozen-arm behaviour, schema default all_with_evidence):
+    "own" -> listed [route_id] (a policy read from this route's documents applies to this route only);
+    "unspecified" -> route applicability unknown (permission UNKNOWN wherever the policy could apply)."""
     d = base.model_dump(mode="python")
     tc = possession(spec, store, docs, tz, calendar)
     for r in d["routes"]:
@@ -104,6 +108,14 @@ def compile_contract(spec: dict, base: ContractV2, route_id: str, store: DocStor
     if publication_from_possession:
         d["publication"] = tc
     d["policies"] = policies(spec, store, docs, tz, calendar)
+    if policy_route_scope == "own":
+        for p in d["policies"]:
+            p["routes"] = {"kind": "listed", "values": [route_id]}
+    elif policy_route_scope == "unspecified":
+        for p in d["policies"]:
+            p["routes"] = {"kind": "unspecified", "values": []}
+    elif policy_route_scope is not None:
+        raise ValueError(policy_route_scope)
     d["validation"] = validation(spec, store, docs, tz, calendar)
     d["compiled_by"], d["label_status"] = "compiler_v2", "model_output"
     return ContractV2.model_validate(d)

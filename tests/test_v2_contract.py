@@ -114,3 +114,13 @@ def test_certification_gate_needs_located_quotes():
     assert a.final == "AVAILABLE" and miss == []
     a, _ = certify(_c(LOCK, [pol]), "pre", "authorised_prerelease", "publication", T10)  # non-AVAILABLE answers pass through
     assert a.final == "UNAVAILABLE"
+
+
+def test_policy_route_scope_three_states():
+    """ROADMAP_V3 13b: route applicability is universal, listed or unspecified, like purpose and recipient."""
+    def c_(routes):
+        return _c(LOCK, [{**_pol({"kind": "all_with_evidence"}), "routes": routes}])
+    assert resolve(c_({"kind": "all_with_evidence"}), "pre", "authorised_prerelease", "publication", T10).final == "UNAVAILABLE"
+    assert resolve(c_({"kind": "listed", "values": ["other_route"]}), "pre", "authorised_prerelease", "publication", T10).final == "AVAILABLE"
+    a = resolve(c_({"kind": "unspecified"}), "pre", "authorised_prerelease", "publication", T10)
+    assert (a.permission, a.final) == ("UNKNOWN", "UNRESOLVED")

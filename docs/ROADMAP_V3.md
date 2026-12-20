@@ -23,7 +23,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## P0 stronger compiler (v2)
 - [x] 11 timing modality (8 values) · [x] 12 scope kinds for purpose and recipient · [x] 13 unspecified scope -> permission UNKNOWN (explicit universal = all_with_evidence, enumerated = listed, unresolved = unspecified)
-- [ ] 13b AGENT: the review asks for the same three states for route applicability; check whether a policy's route applicability is represented in ContractV2, and if not add an optional route scope (default listed = its own route; unspecified -> UNKNOWN) without changing frozen-arm behaviour, with tests
+- [x] 13b route applicability: PolicyV2.routes already had the three states and resolver_v2._applies uses them (new test). Added opt-in compile_contract(policy_route_scope='own'|'unspecified'); frozen default unchanged. Measured on all v2.1 contracts (experiments/v2/r13b_policy_route_scope.py): 'own' changes 0 answers, because every compiled contract is read from one route's documents and queried only for that route; 'unspecified' changes 172 answers and only lowers accuracy (e.g. deepseek-flash transfer strict 81->75, 85->79). So the route wildcard costs nothing in this design; it would matter only for contracts reused across routes.
 - [x] 14 daily/weekly windows · [ ] 14b AGENT: monthly windows in the temporal language (language only, frozen prompts unchanged; tests)
 - [x] 15 business-day calendars (us_federal, uk_england)
 - [ ] 16 AGENT: boundary test suite (inclusive/exclusive endpoints, time zones, DST gaps and overlaps)

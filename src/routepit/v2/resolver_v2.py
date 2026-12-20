@@ -56,7 +56,9 @@ def bounds(tc: Optional[TimingClaim], anchor) -> tuple[Optional[datetime], Optio
         return lo, hi
     if m in ("no_earlier_than", "typical"):
         return _win(tc.lower, anchor)[0] if tc.lower is not None else None, None
-    return None, None  # scheduled, none
+    if m == "scheduled":  # convention 3: a release time the route documentation states is a lower bound only
+        return (_win(tc.at, anchor)[0] if tc.at is not None else None), None
+    return None, None  # none
 
 
 def access(c: ContractV2, route_id: str, recipient: str, t: datetime, assumption=None) -> str:

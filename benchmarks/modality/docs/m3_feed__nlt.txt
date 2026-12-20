@@ -1,0 +1,1 @@
+Settlement prices are never posted to the subscriber feed before 09:00 local time on the release date.

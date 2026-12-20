@@ -1,0 +1,1 @@
+Index values usually appear on the registered-user API within a few hours on the release date; we do not publish a time.

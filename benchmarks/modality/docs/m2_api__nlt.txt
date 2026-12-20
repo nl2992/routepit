@@ -1,0 +1,1 @@
+Index values are never posted to the registered-user API before 09:00 local time on the release date.

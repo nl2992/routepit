@@ -7,7 +7,8 @@ Changes from v1:
       guaranteed_by      'available by U' (enforceable upper bound)                -> (anchor bound, U]
       no_earlier_than    'not before L'                                            -> (L, -)
       date_only          'on date D' with day precision                            -> (D 00:00, D+1 00:00]
-      scheduled          a scheduled / usual time, no guarantee                    -> no bound by itself
+      scheduled          a release time stated for the route, no guarantee         -> (T, -)  (convention 3: lower bound only;
+                         a calendar time used as the record anchor is not a route claim)
       typical            typical delay; may carry a stated lower bound             -> (L or -, -)
       none               no timing information                                     -> UNKNOWN
     Bounds are concrete datetimes or v2 temporal expressions (routepit.v2.temporal) evaluated at the anchor.

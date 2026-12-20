@@ -1,0 +1,1 @@
+Index values are posted to the registered-user API on the release date.

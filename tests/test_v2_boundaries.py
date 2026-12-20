@@ -119,3 +119,17 @@ def test_monthly_windows():
     assert evaluate(mon(5, if_holiday="next", **us), j).lower.date().isoformat() == "2027-07-06"
     assert evaluate(mon(5, if_holiday="skip", **us), j).lower.date().isoformat() == "2027-08-05"
     assert isinstance(evaluate(mon(0), a), Unresolved) and isinstance(evaluate(mon({"weekday": "friday", "nth": 9}), a), Unresolved)
+
+
+def test_monotone_answers_and_why_the_condition_is_needed():
+    """Proposition 3(b): monotone in t without permit end times; an ending permit breaks monotonicity."""
+    pro = {"policy_id": "e", "effect": "prohibit", "rule": "embargo", "recipients": {"kind": "all_with_evidence"},
+           "purposes": {"kind": "all_with_evidence"}, "active_until": clock("12:00"), "evidence": EV}
+    per = {**pro, "policy_id": "x", "effect": "permit", "active_until": clock("09:00")}
+    ORD = {"UNAVAILABLE": 0, "UNRESOLVED": 1, "AVAILABLE": 2}
+    grid = [datetime(2026, 3, 10, 6, tzinfo=ET) + timedelta(minutes=15 * k) for k in range(40)]
+    seq = lambda c: [ORD[resolve(c, "w", "public", "publication", t).final] for t in grid]
+    ok = seq(_c(WIN, [pro]))
+    assert all(b >= a for a, b in zip(ok, ok[1:]))
+    bad = seq(_c({**WIN, "lower": clock("07:00"), "upper": clock("07:05")}, [pro, per]))
+    assert any(b < a for a, b in zip(bad, bad[1:]))

@@ -48,9 +48,10 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] 28b-ii AGENT: consistency across repeated queries over dense cutoff grids and direct-QA latency (part of T3; needs a declared, capped run)
 
 ## Theory
-- [ ] T1 AGENT: route-blind limitation, generalised to any omitted query variable, with the measured penalty on RoutePIT pairs
-- [ ] T2 AGENT: conditional soundness of certification (resolver never returns AVAILABLE unless A, P, V are established, given faithful extraction)
-- [ ] T3 AGENT: contract reuse consistency (proof) + experiment: dense cutoff grid, contracts vs repeated direct QA; declared, capped (deepseek-flash)
+- [x] T1 Proposition 1 (paper Appendix 'Formal properties', sections_v2/theory.tex): variable-blind ceiling for any omitted variable, with Table of ceilings from gold labels (experiments/v2/t1_blind_ceiling.py): transfer route+recipient 0.89, purpose 0.94; documentation 0.57 modality, 0.78-0.80 perturbation; cutoff 0.56-0.86
+- [x] T2 Proposition 2 with conditions F1-F5 (faithful bounds, scopes, complete restrictions, validation, correct temporal evaluation) and proof; states that F3 is what the purpose errors break and that the converse fails
+- [x] T3a Proposition 3: determinism under reuse and monotone answers in t when no prohibition starts later and no permit ends; necessity shown by test; checked on all stored v2.1 contracts at 577 decision times: 0 non-monotone sequences in 10,896 (744 outside the condition, all gemma3:12b permits with end times) (experiments/v2/t3_monotone_check.py)
+- [ ] T3b AGENT: dense-grid experiment against repeated direct QA (deepseek-flash), declared and capped; also covers 28b-ii
 
 ## Analysis and manuscript
 - [x] M1 per-class P/R, AVAILABLE precision, coverage, selective accuracy for 19 transfer systems (experiments/v2/m1_class_metrics.py -> results_m1_class_metrics.json). Strict gold has only 4 AVAILABLE items: deepseek-flash compilers find all 4 at precision 1.00 in every arm and run; gpt-6-luna and gemma3:12b compilers never say AVAILABLE under strict (gemma without verifier r0 says it 4 times, all wrong). Practical (35 gold AVAILABLE): AVAILABLE precision 1.00 for every v2.1 compiler cell except gemma no-verifier r0 (0.88); direct QA 0.90 deepseek-flash, 0.69 luna, 0.37 gemma. Coverage strict: deepseek compiler 0.36-0.51 vs its direct QA 0.34. Paper still to state the 4-item strict AVAILABLE caveat (M5).

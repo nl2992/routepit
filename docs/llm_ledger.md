@@ -47,3 +47,4 @@
 | 2026-12-19 | K2 transfer direct QA + docs | deepseek-flash API | 95 | 95 | D-048; cap reached exactly; 316,220 prompt + 187,629 completion tokens |
 | **D2 total (D-048)** | | | **476** | **473** | 2 smoke + 141 + 95 + 141 + 95 live; 2 compile calls served from the smoke cache; no cap hit |
 | 2026-12-20 | D-053 declaration of Arm B (v2-core) for C3 | deepseek-flash API | 0 now; at C3 2 x compile units, max 200 (+ direct QA max 300) | 0 | D-053; no calls made; row reserved so the C3 cap is fixed before Hard exists |
+| 2026-12-20 | E2 paper-claim-audit reviewer (v2 rewrite) | gpt-6.1-sol / medium | 1 | 1 | D-055; files inlined; zero-context; raw FAIL, fixes in PAPER_CLAIM_AUDIT.md |

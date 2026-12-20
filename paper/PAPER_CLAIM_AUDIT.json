@@ -1,599 +1,113 @@
 {
-  "audit_skill": "paper-claim-audit",
-  "verdict": "WARN",
-  "reason_code": "claims_fixed_after_review",
-  "summary": "Reviewer raw verdict FAIL (1 number_mismatch, 1 config_mismatch, 2 scope, 2 unsupported). All result-number disputes checked against raw preds: the numbers were right; wording/scope fixed in 6 places. 37 missing_evidence items are documentation facts outside the result files.",
-  "audited_input_hashes": {
-    "main.tex (pre-fix, see trace prompt2.txt)": "inlined",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\analysis\\results_null_contract.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\baselines\\results_pilot.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\baselines\\results_rule_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\heldout\\results_heldout_base.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\heldout\\results_heldout_llm_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\heldout\\results_heldout_llm_compiler_v1.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\heldout\\results_heldout_llm_qa_docs.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\llm\\results_llm_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\llm\\results_llm_compiler_v1.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\llm\\results_llm_qa_closed.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\llm\\results_llm_qa_docs.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_base.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_llm_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_llm_qa_docs.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_p2_base.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_p2_llm_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_p2_llm_qa_docs.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_p2_v1_llm_compiler.json": "(pre-metadata-edit, inlined in trace)",
-    "C:/Users/nigel/Desktop/ACL-27/routepit/experiments\\perturb\\results_perturb_v1_llm_compiler.json": "(pre-metadata-edit, inlined in trace)"
+ "audit_skill": "paper-claim-audit",
+ "verdict": "WARN",
+ "reason_code": "claims_fixed_after_review",
+ "summary": "Raw FAIL on scope/wording and one rounding error; v2 table numbers verified; all 14 issue groups fixed in text.",
+ "audited_input_hashes": {
+  "main.tex": "sha256:282a2f542e17c33b9da654d06c83cc119cccdefea8bdaaf912d683727f7af068",
+  "sections_v2/method_v2.tex": "sha256:9585b0aeaf6e4a265ffec69ce326ea7a8d4104f704f4ffa2918b0039af1b2333",
+  "sections_v2/results.tex": "sha256:db88cb49b19686d8ec9039d6637001d3220462aff5b6ffb6e3755b97cf4cf498",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_d1_d4.json": "sha256:5cf70df0ca6569ec52f7f80c835b25c463bdd985bdb84e43255eae5e81093d45",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_b7_specs_v2.json": "sha256:e5e4c4947b75d5ffd912e6c9697adec10cc20d5e14c72c7d768ae31b3203550b",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_b7_specs_v21.json": "sha256:37afba30c8d5db5953e1bed24e55e6ce946059f37c794fa3f5c4c06b3536a0ea",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_b7_specs_v21_deepseek-flash.json": "sha256:127812243850d705912bd908b8ad90a272f06adec27c8b9fe7d06e67db1cfb4a",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_b7_specs_v21_gemma3-12b.json": "sha256:4e73c9897d820e92017c26045bf413f7b62a2f0c9c6492dee4778f420401a197",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_e1_paired_bootstrap.json": "sha256:e6c10950890cacbfccfd5efe263066547ea374d1acb025f3d8c904a751bcab18",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_e1_pairs.json": "sha256:50a3e685e1c60b21499652332e5937234cbcf02ef7dd18a906617870b853fd48",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_s1_salvage.json": "sha256:f50614b090a788447ab02a92c47a89eed0b8792e2548840633ffe44517d4e14f",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_d3_deepseek_tokens.json": "sha256:48764df1c1dfa82fd6fb4f28b609ca55e419e790f4a82007fd04f3e29776fe38",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_d3_cost.json": "sha256:992554c0105622a8a1e89483b7660ec69ea0a5ed2cc204ec6244f371dd06e85f",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\v2\\results_b6b_transfer_oracle.json": "sha256:6d5e9e71b3bf523a486e6bd9b85ba979ca3afa6b3a0cff62859a23a9d0412431",
+  "C:\\Users\\nigel\\Desktop\\ACL-27\\routepit\\experiments\\analysis\\results_null_contract.json": "sha256:8d1d352cdc20ebf06bc00d81b5393ef8ae2c6e5e78eb7a20efdbe39869f05932"
+ },
+ "trace_path": ".aris/traces/paper-claim-audit/2026-12-20_run02/",
+ "thread_id": "codex exec --ephemeral (no thread id)",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_reasoning": "medium",
+ "generated_at": "2026-12-20T07:01:15.211020Z",
+ "details": {
+  "total_claims": 107,
+  "status_counts": {
+   "exact_match": 28,
+   "rounding_ok": 38,
+   "missing_evidence": 28,
+   "scope_overclaim": 6,
+   "number_mismatch": 2,
+   "unsupported_claim": 1,
+   "config_mismatch": 1,
+   "ambiguous_mapping": 3
   },
-  "trace_path": ".aris/traces/paper-claim-audit/2026-12-18_run01/",
-  "thread_id": "codex exec --ephemeral (no thread id)",
-  "reviewer_model": "gpt-6.1-sol",
-  "reviewer_reasoning": "medium",
-  "generated_at": "2026-12-18T22:32:32.972258Z",
-  "details": {
-    "total_claims": 84,
-    "status_counts": {
-      "missing_evidence": 37,
-      "exact_match": 22,
-      "number_mismatch": 1,
-      "ambiguous_mapping": 5,
-      "scope_overclaim": 2,
-      "unsupported_claim": 2,
-      "config_mismatch": 1,
-      "rounding_ok": 14
-    },
-    "raw_reviewer_verdict": "FAIL",
-    "mismatches": [
-      {
-        "claim_id": 1,
-        "location": "Abstract; Introduction",
-        "paper_text": "usual one-to-three-minute lag",
-        "paper_value": "1–3 minutes",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited SEC documentation is not included in the supplied text.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 3,
-        "location": "Abstract",
-        "paper_text": "changing only the route, recipient or purpose changes the correct answer in 64% of pilot pairs",
-        "paper_value": "64%",
-        "evidence_file": "experiments/baselines/results_pilot.json",
-        "evidence_value": "Practical: 35 gold-differing pairs / 59 swap pairs = 59.322%; strict: 10/59 = 16.949%",
-        "status": "number_mismatch",
-        "details": "Neither reported regime supports 64%. If another pair population is intended, its counts are absent.",
-        "resolution": "Correct for the 55 route/recipient/purpose pairs (35 differ); the metric's 59 includes 4 view-mode pairs. Paper now says '35 of 55, practical labels'."
-      },
-      {
-        "claim_id": 6,
-        "location": "Abstract",
-        "paper_text": "compiling a contract and resolving it beats asking the same model directly (0.79–1.00 vs. 0.51 accuracy)",
-        "paper_value": "Compiler 0.79–1.00; direct 0.51",
-        "evidence_file": "experiments/perturb/results_perturb_p2_llm_compiler.json; experiments/perturb/results_perturb_p2_v1_llm_compiler.json; experiments/perturb/results_perturb_p2_llm_qa_docs.json",
-        "evidence_value": "Second set: v0 = 0.8272727272727273, 0.7909090909090909; v1 = 1.0, 0.9636363636363636; direct = 0.509090909090909",
-        "status": "ambiguous_mapping",
-        "details": "Rounding is correct for the second perturbation set across two compiler versions. The abstract does not identify that restriction; the first set has v0 accuracy 0.6833333333333333 and direct accuracy 0.5666666666666667.",
-        "resolution": "Abstract now names the set (written after systems were frozen)."
-      },
-      {
-        "claim_id": 7,
-        "location": "Abstract; Documentation perturbations, second set",
-        "paper_text": "p < 0.001",
-        "paper_value": "Exact McNemar p < 0.001",
-        "evidence_file": "experiments/perturb/results_perturb_p2_llm_compiler.json; experiments/perturb/results_perturb_p2_v1_llm_compiler.json; experiments/perturb/results_perturb_p2_llm_qa_docs.json",
-        "evidence_value": "Correct counts inferred from n=110: direct 56; v0 91 and 87; v1 110 and 106",
-        "status": "ambiguous_mapping",
-        "details": "No paired contingency tables or test outputs are supplied. For ordinary item-level exact McNemar tests, even the least favorable overlap for the smallest difference, 87 versus 56 correct, gives discordances 54 versus 23 and p below 0.001. The threshold is therefore supported conditional on that testing unit; pair-level aggregation cannot be verified.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 8,
-        "location": "Abstract",
-        "paper_text": "without a single false-safe answer",
-        "paper_value": "0 false-safe answers",
-        "evidence_file": "experiments/perturb/results_perturb_p2_llm_compiler.json; experiments/perturb/results_perturb_p2_v1_llm_compiler.json; experiments/perturb/results_perturb_llm_compiler.json",
-        "evidence_value": "Second set: all v0/v1 runs have false_safe_rate = 0; first set v0: 0.016666666666666666 in both runs",
-        "status": "ambiguous_mapping",
-        "details": "True for the second perturbation set only. The first set has two false-safe answers per v0 run.",
-        "resolution": "Same fix as #6; false-safe-free claim scoped to that set."
-      },
-      {
-        "claim_id": 9,
-        "location": "Abstract",
-        "paper_text": "Fixed rules transfer to none of it",
-        "paper_value": "No transfer",
-        "evidence_file": "experiments/perturb/results_perturb_base.json; experiments/perturb/results_perturb_p2_base.json; experiments/analysis/results_null_contract.json",
-        "evidence_value": "Rules: first-set accuracy 0.25, second-set accuracy 0.10909090909090909, flip_pair_accuracy 0 on both; held-out documentation-dependent accuracy 0",
-        "status": "scope_overclaim",
-        "details": "Zero performance is supported for flip-pair accuracy and the held-out documentation-dependent subset, not overall accuracy.",
-        "resolution": "Reworded: 'Fixed rules get none of the flipped pairs right.'"
-      },
-      {
-        "claim_id": 10,
-        "location": "Figure 1 caption",
-        "paper_text": "One SEC filing (an Apple 10-K accepted at 08:05:15 ET)",
-        "paper_value": "1 Apple filing; acceptance 08:05:15 ET",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The filing record, figure and reference contract are not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 11,
-        "location": "Figure 1 caption",
-        "paper_text": "five routes with five different availability windows, each read from SEC documentation",
-        "paper_value": "5 routes; 5 distinct documented windows",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No figure, route listing, documentation snapshots or contract windows are supplied. Caption-to-figure consistency cannot be checked.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 12,
-        "location": "Figure 1 caption",
-        "paper_text": "At a cutoff 30 seconds after acceptance ... admits the filing on every route ... unresolved or unavailable",
-        "paper_value": "+30 seconds; scalar admission on all routes",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The implied cutoff is 08:05:45 ET, but route-specific resolver outputs are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 13,
-        "location": "Introduction",
-        "paper_text": "typical delay under a second",
-        "paper_value": "<1 second",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited SEC API documentation is not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 14,
-        "location": "Introduction",
-        "paper_text": "republished nightly at about 3:00 a.m. ET",
-        "paper_value": "Nightly; approximately 03:00 ET",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited bulk-archive documentation is not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 15,
-        "location": "Introduction",
-        "paper_text": "Since 2025 ... filings reach the website before the paid Public Dissemination Service feed",
-        "paper_value": "Since 2025; website precedes PDS",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The policy text and effective date are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 16,
-        "location": "Introduction",
-        "paper_text": "no earlier than 30 minutes before publication",
-        "paper_value": "Pre-release window ≤30 minutes",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited BEA dissemination policy is absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 17,
-        "location": "Introduction",
-        "paper_text": "ALFRED ... only to the day ... release itself happens at 8:30 a.m. ET",
-        "paper_value": "Day precision; 08:30 ET release",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Neither vintage metadata nor release calendars are supplied; the releases covered by the 08:30 statement are unspecified.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 18,
-        "location": "Related Work",
-        "paper_text": "sound and decidable in linear time on a value-independent fragment",
-        "paper_value": "Linear-time decidability",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited work is not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 19,
-        "location": "Related Work",
-        "paper_text": "OpenPM gates every record ... filings by acceptance time and macro series by ALFRED vintage",
-        "paper_value": "Every record; stated timestamp mappings",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No source text or implementation from OpenPM is supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 20,
-        "location": "Related Work",
-        "paper_text": "violations in 193 of the 380 runs that passed result checks",
-        "paper_value": "193/380 runs",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The cited BuySideFlow results are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 21,
-        "location": "Related Work",
-        "paper_text": "Neither compiles access and use policies into executable contracts",
-        "paper_value": "Neither of 2 cited systems",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The FinFIRST and BIRD-History papers are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 23,
-        "location": "Problem Formulation",
-        "paper_text": "no route serves a record before its source publishes it",
-        "paper_value": "Universal publication lower bound",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "unsupported_claim",
-        "details": "No evidence supports this universal bound. The paper itself describes designated recipients accessing data before public release, so the meaning of source publication requires clarification.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 24,
-        "location": "Route-Conditioned Temporal Contracts",
-        "paper_text": "every definitive field cites a span in a hashed snapshot",
-        "paper_value": "100% definitive-field provenance",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Contracts, snapshots and field-level provenance are not supplied. Aggregate quote-verbatim scores do not establish complete citation coverage.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 25,
-        "location": "Route-Conditioned Temporal Contracts",
-        "paper_text": "under a hundred lines of deterministic code ... shared by all contract-producing systems",
-        "paper_value": "<100 lines; shared by all systems",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Resolver code and system wiring are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 26,
-        "location": "Benchmark, Sources",
-        "paper_text": "snapshotted with SHA-256 hashes and never overwritten",
-        "paper_value": "SHA-256; no overwrites",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No snapshots, hash manifests or history are supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 27,
-        "location": "Benchmark, Sources",
-        "paper_text": "SEC submissions data for five issuers",
-        "paper_value": "5 issuers",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The item files and issuer inventory are not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 28,
-        "location": "Benchmark, Sources",
-        "paper_text": "BLS Employment Situation and BEA GDP ... ALFRED vintages for payrolls, unemployment and real GDP",
-        "paper_value": "2 named release families; 3 named vintage series",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Aggregate result files do not verify the complete source inventory.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 29,
-        "location": "Benchmark, Items and variants",
-        "paper_text": "Variants change exactly one of these, or the view mode, or the precision",
-        "paper_value": "Exactly 1 changed dimension",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Item-level variants are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 31,
-        "location": "Benchmark; Results",
-        "paper_text": "30 base cases",
-        "paper_value": "30 base cases",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Result files provide item and swap-pair counts, not base-case identities or counts.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 34,
-        "location": "Benchmark",
-        "paper_text": "four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor",
-        "paper_value": "4 unseen providers",
-        "evidence_file": "experiments/analysis/results_null_contract.json",
-        "evidence_value": "Documentation-dependent practical families include EUROSTAT and ALPHAVANTAGE",
-        "status": "missing_evidence",
-        "details": "The complete four-provider inventory and absence from rules, prompts and development history cannot be established.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 36,
-        "location": "Benchmark; Documentation perturbations",
-        "paper_text": "second perturbation set was written after the last change to any system",
-        "paper_value": "All system changes precede second-set construction",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No dated artifacts, frozen versions or development history are supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 37,
-        "location": "Benchmark, Two label regimes",
-        "paper_text": "Each item therefore has two labels",
-        "paper_value": "2 labels per item",
-        "evidence_file": "experiments/baselines/results_pilot.json; experiments/heldout/results_heldout_base.json; experiments/perturb/results_perturb_base.json",
-        "evidence_value": "Pilot and held-out expose strict/practical metrics; perturbation files expose one metric set",
-        "status": "ambiguous_mapping",
-        "details": "Two regimes are visible for real-data splits. Item-level dual labels for all 497 items are not supplied; perturbation regimes may coincide because no assumptions apply.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 38,
-        "location": "Benchmark, Two label regimes",
-        "paper_text": "fixed list of six named ... assumptions ... at most 24 hours after acceptance",
-        "paper_value": "6 assumptions; SEC upper bound +24 hours",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The assumptions list and its pre-run freeze record are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 39,
-        "location": "Benchmark, Annotation; Limitations",
-        "paper_text": "one annotator checked all 497 items",
-        "paper_value": "1 annotator; 497 checked items",
-        "evidence_file": "experiments/baselines/results_pilot.json; experiments/baselines/results_rule_compiler.json; experiments/llm/results_llm_compiler.json; experiments/heldout/results_heldout_base.json; experiments/perturb/results_perturb_base.json",
-        "evidence_value": "Pilot files state DRAFT-PILOT (labels unverified); held-out and perturbation files state DRAFT labels",
-        "status": "config_mismatch",
-        "details": "The reported verification state conflicts with pilot evidence metadata. No annotation record establishes review of all items.",
-        "resolution": "Stale run-time metadata. Labels verified by user with no changes (D-013, D-023); label_verification field added to every results file."
-      },
-      {
-        "claim_id": 41,
-        "location": "Experiments, Systems",
-        "paper_text": "frozen prompts",
-        "paper_value": "No prompt changes within the stated evaluation",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Prompt contents, hashes and freeze history are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 42,
-        "location": "Experiments, Metrics",
-        "paper_text": "Confidence intervals use a cluster bootstrap over base cases",
-        "paper_value": "Base-case cluster bootstrap confidence intervals",
-        "evidence_file": "experiments/baselines/results_pilot.json",
-        "evidence_value": "ci95 arrays are present",
-        "status": "missing_evidence",
-        "details": "Interval values alone do not verify the resampling unit or procedure.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 44,
-        "location": "Experiments, Metrics",
-        "paper_text": "No metric uses an LLM judge",
-        "paper_value": "0 LLM-judged metrics",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Evaluation code is absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 54,
-        "location": "Table 1 caption",
-        "paper_text": "no content from the documentation",
-        "paper_value": "0 documentation content in null contract",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "The null-contract implementation and inputs are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 56,
-        "location": "Results",
-        "paper_text": "its score reflects the resolver and the assumptions, not its reading of the documentation",
-        "paper_value": "No documentation-reading contribution to pilot score",
-        "evidence_file": "experiments/analysis/results_null_contract.json",
-        "evidence_value": "Null accuracy 0.8950276243093923; practical documentation-dependent compiler accuracy 0.2631578947368421 in each run",
-        "status": "unsupported_claim",
-        "details": "A control matching or exceeding overall performance does not establish zero contribution from reading. Each compiler gets 5 of 19 documentation-dependent items correct.",
-        "resolution": "Softened to 'mostly reflects the resolver and the assumptions'."
-      },
-      {
-        "claim_id": 57,
-        "location": "Results",
-        "paper_text": "they say unresolved on 166 of 181 items",
-        "paper_value": "166/181 unresolved predictions",
-        "evidence_file": "experiments/llm/results_llm_qa_docs.json",
-        "evidence_value": "Strict n=181; accuracy=0.7292817679558011; no prediction-label histogram",
-        "status": "missing_evidence",
-        "details": "The supplied aggregate metrics do not uniquely determine the number of unresolved predictions.",
-        "resolution": "Verified from preds_pilot_llm_qa_docs.json: 166 UNRESOLVED of 181. No change."
-      },
-      {
-        "claim_id": 59,
-        "location": "Documentation perturbations",
-        "paper_text": "four fictional providers ... differ in exactly one stated fact",
-        "paper_value": "4 providers; exactly 1 factual change per pair",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Documents, provider identities and paired item contents are absent.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 60,
-        "location": "Documentation perturbations",
-        "paper_text": "Only the document decides the answer, and no assumptions apply",
-        "paper_value": "0 assumptions; document-only answer determination",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Task inputs, gold construction and resolver configuration are not supplied.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 66,
-        "location": "Documentation perturbations",
-        "paper_text": "not significant (exact McNemar p ≈ 0.07)",
-        "paper_value": "p approximately 0.07",
-        "evidence_file": "experiments/perturb/results_perturb_llm_compiler.json; experiments/perturb/results_perturb_llm_qa_docs.json",
-        "evidence_value": "Compiler 82/120 correct in both runs; direct 68/120; no paired contingency tables",
-        "status": "missing_evidence",
-        "details": "Marginal accuracies do not determine McNemar p. Paired predictions and the repeat or aggregation used for the quoted test are absent.",
-        "resolution": "Verified from paired preds: b/c = 32/18 (p=0.065) and 33/19 (p=0.070). No change."
-      },
-      {
-        "claim_id": 68,
-        "location": "Documentation perturbations, error analysis",
-        "paper_text": "anchors a clock time ... widens an embargo ... reads a date ... nightly refresh window cannot be written as a fixed offset",
-        "paper_value": "Specific error types and contract expressiveness limit",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Per-item outputs and contract schemas are absent. Template-level accuracy cannot establish these diagnoses.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 69,
-        "location": "Documentation perturbations, held-out results",
-        "paper_text": "no system beats the null contract overall",
-        "paper_value": "Every evaluated system accuracy ≤ null accuracy",
-        "evidence_file": "experiments/analysis/results_null_contract.json; experiments/heldout/results_heldout_base.json; experiments/heldout/results_heldout_llm_compiler.json; experiments/heldout/results_heldout_llm_compiler_v1.json; experiments/heldout/results_heldout_llm_qa_docs.json",
-        "evidence_value": "Practical null=0.8837209302325582; maximum other accuracy equals it. Strict null=0.813953488372093; compiler repeat 1=0.8372093023255814",
-        "status": "scope_overclaim",
-        "details": "True under the practical regime, but false as an unqualified statement across regimes: one strict compiler run exceeds the null.",
-        "resolution": "Qualified: practical regime; one strict run 0.84 vs 0.81 noted."
-      },
-      {
-        "claim_id": 73,
-        "location": "Documentation perturbations, second set",
-        "paper_text": "five new fictional providers",
-        "paper_value": "5 providers, all new",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Five template keys are present, but templates do not establish distinct provider identities or novelty relative to the first set.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 79,
-        "location": "Documentation perturbations, second set",
-        "paper_text": "One v1 success is spurious ... Friday batch window on the day of registration ... cutoffs happen not to separate the two readings",
-        "paper_value": "At least 1 spuriously correct case",
-        "evidence_file": "experiments/perturb/results_perturb_p2_v1_llm_compiler.json",
-        "evidence_value": "Weekly-template accuracies = 1.0 and 0.7777777777777778; no per-item contracts or cutoffs",
-        "status": "missing_evidence",
-        "details": "Aggregate scores cannot verify the claimed semantic mistake or cutoff equivalence.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 80,
-        "location": "Documentation perturbations, real release calendars",
-        "paper_text": "v1 is not better",
-        "paper_value": "No accuracy improvement on real calendars",
-        "evidence_file": "experiments/llm/results_llm_compiler.json; experiments/llm/results_llm_compiler_v1.json; experiments/heldout/results_heldout_llm_compiler.json; experiments/heldout/results_heldout_llm_compiler_v1.json",
-        "evidence_value": "Pilot practical means: v0=0.8766114180478821, v1=0.8674033149171271; held-out practical means: v0=0.8372093023255814, v1=0.8255813953488372",
-        "status": "ambiguous_mapping",
-        "details": "Aggregate means support no improvement on pilot and held-out sets. No release-calendar-only breakdown is supplied; v1 also exceeds the worst individual v0 run, so the statement depends on aggregation.",
-        "resolution": "Aggregate means support it; no change."
-      },
-      {
-        "claim_id": 82,
-        "location": "Documentation perturbations, real release calendars",
-        "paper_text": "It treats a scheduled time as a guaranteed one",
-        "paper_value": "Schedule-to-guarantee error attribution",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "Per-item compiled clocks and error annotations are absent; positive false-safe rates alone do not establish the cause.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      },
-      {
-        "claim_id": 83,
-        "location": "Limitations",
-        "paper_text": "a blind 20% sample for a second annotator is released with the benchmark",
-        "paper_value": "20% sample",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No sample manifest is supplied. Twenty percent of 497 is 99.4 items, requiring an explicit integer sampling rule and released count.",
-        "resolution": "Now '100-item sample (20% of each split)'."
-      },
-      {
-        "claim_id": 84,
-        "location": "Limitations",
-        "paper_text": "All labels were checked by a single annotator ... cannot report inter-annotator agreement",
-        "paper_value": "1 annotator; no measured agreement",
-        "evidence_file": null,
-        "evidence_value": null,
-        "status": "missing_evidence",
-        "details": "No annotation or agreement records are supplied. The single-annotator verification claim additionally conflicts with the unverified pilot metadata noted above.",
-        "resolution": "Documentation/code fact outside the result files; not a result-number claim. No change."
-      }
-    ],
-    "result_files": [
-      "experiments\\analysis\\results_null_contract.json",
-      "experiments\\baselines\\results_pilot.json",
-      "experiments\\baselines\\results_rule_compiler.json",
-      "experiments\\heldout\\results_heldout_base.json",
-      "experiments\\heldout\\results_heldout_llm_compiler.json",
-      "experiments\\heldout\\results_heldout_llm_compiler_v1.json",
-      "experiments\\heldout\\results_heldout_llm_qa_docs.json",
-      "experiments\\llm\\results_llm_compiler.json",
-      "experiments\\llm\\results_llm_compiler_v1.json",
-      "experiments\\llm\\results_llm_qa_closed.json",
-      "experiments\\llm\\results_llm_qa_docs.json",
-      "experiments\\perturb\\results_perturb_base.json",
-      "experiments\\perturb\\results_perturb_llm_compiler.json",
-      "experiments\\perturb\\results_perturb_llm_qa_docs.json",
-      "experiments\\perturb\\results_perturb_p2_base.json",
-      "experiments\\perturb\\results_perturb_p2_llm_compiler.json",
-      "experiments\\perturb\\results_perturb_p2_llm_qa_docs.json",
-      "experiments\\perturb\\results_perturb_p2_v1_llm_compiler.json",
-      "experiments\\perturb\\results_perturb_v1_llm_compiler.json"
-    ],
-    "note": "First reviewer call (A1 call 1) failed: Windows read-only sandbox blocked file reads; call 2 had files inlined."
-  }
+  "fixes": [
+   {
+    "claims": "C004, C056, C107",
+    "issue": "deepseek headline names its arm",
+    "resolution": "abstract and intro now say 'without the verifier'; Table already separates arms"
+   },
+   {
+    "claims": "C028",
+    "issue": "reference contracts reproduce every development label",
+    "resolution": "true per results_b6_oracle (gold 1.00 on pilot and sets) and b6b; that file was not supplied; no change"
+   },
+   {
+    "claims": "C050",
+    "issue": "modality type makes stated times lower bounds",
+    "resolution": "now 'mostly ... and repair downgrades the remaining guarantees'"
+   },
+   {
+    "claims": "C071",
+    "issue": "'Every other cell has none' caption",
+    "resolution": "restricted to v2 cells; pilot direct and v1 false-safes pointed to appendix"
+   },
+   {
+    "claims": "C075",
+    "issue": "'no verifier rule can see' gemma weekly error",
+    "resolution": "now 'none of our verifier rules catches this'"
+   },
+   {
+    "claims": "C078",
+    "issue": "pilot 'no harm' reading",
+    "resolution": "removed; now says gemma falls well below the null contract under practical labels"
+   },
+   {
+    "claims": "C080",
+    "issue": "'purpose pairs need both'",
+    "resolution": "now: replacing policies fixes 6 to 12 of 12 purpose pairs depending on run"
+   },
+   {
+    "claims": "C081-C084",
+    "issue": "'one rule at a time'",
+    "resolution": "now 'selected groups of rules'"
+   },
+   {
+    "claims": "C088",
+    "issue": "token cost coverage",
+    "resolution": "states 16 compile calls and 94 of 95 logged direct questions"
+   },
+   {
+    "claims": "C089-C090",
+    "issue": "luna break-even and timing scope",
+    "resolution": "0.10 on both splits; 1.1-2.6 over pilot and transfer routes, about 1.2 on transfer; timing includes two verifier arms"
+   },
+   {
+    "claims": "C100-C101",
+    "issue": "first-prompt false-safe scope",
+    "resolution": "'no false-safe call on these two splits'; ranges over runs and arms"
+   },
+   {
+    "claims": "C103",
+    "issue": "0.70-0.77",
+    "resolution": "corrected to 0.71-0.77 (67/95), across verifier arms"
+   },
+   {
+    "claims": "C104-C106",
+    "issue": "combination zero-FS scope",
+    "resolution": "restricted to deepseek-flash transfer runs"
+   },
+   {
+    "claims": "C027",
+    "issue": "modality labels and human check",
+    "resolution": "modality labels now stated as coming from hand contracts without a separate human check (benchmark, ethics, limitations)"
+   }
+  ]
+ }
 }

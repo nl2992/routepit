@@ -56,7 +56,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [x] P2.4 (experiments/v2/p24_recompile.py, D-089/D-090: ~2,450 tokens per changed version; stale contracts give 28-40 false-safe of 276-300 question-pairs, recompiled 0) Recompilation cost across documentation policy versions
 
 ## Blockers (section 3) not covered above
-- [ ] B3 Zero false-safe needs statistical support: report the one-sided 95% bound (3.10% on 95 independent items) and a cluster-aware bound over 14 scenarios / 4 providers; state that AVAILABLE has only 4 strict gold cases
+- [x] B3 (D-091; results.tex Safety paragraph: 3.1% item bound, 19% over 14 record clusters, 4 strict AVAILABLE; 91/60-item and per-provider bounds in the log) Zero false-safe needs statistical support: report the one-sided 95% bound (3.10% on 95 independent items) and a cluster-aware bound over 14 scenarios / 4 providers; state that AVAILABLE has only 4 strict gold cases
 - [ ] B4 Narrow the verifier claim in the paper: "evidence-grounded with deterministic consistency checks", list what is not checked (value entailment, missing possession quote, permit-overrides-prohibit precedence, validation steps)
 - [ ] B5 Keep the full-verifier degradation as a finding (structural checks help, lexical scope checks hurt contextual policy reading)
 

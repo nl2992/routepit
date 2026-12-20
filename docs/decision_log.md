@@ -261,3 +261,12 @@ G1 complete: 141 live calls + 1 cache hit, 1 parse error (transfer r1, counted a
 r0 / r1, no verifier -> repair: transfer strict 0.63 / 0.61 -> 0.57 / 0.61, practical 0.62 / 0.59 -> 0.52 / 0.59, false-safe 0.04 / 0.00 -> 0.00; pairs 2-5/26, purpose 0/12. Pilot strict 0.76 / 0.81 (FS 0.11 / 0.00) -> 0.87 / 0.76 (FS 0.00); practical 0.65-0.70. Set 1 0.68-0.77 (FS 0.05) -> 0.53-0.62 (FS 0.03-0.05); set 2 0.83-0.88 -> 0.74-0.81; modality set 0.82-0.86 (FS 0.10) -> 0.92-0.95 (FS 0.00). Weekly diagnostic 4/20 with 12 false-safes in every arm: gemma writes the weekly batch as a one-off window on the anchor day ("guaranteed_window 18:00-20:00 anchor_day"), which the quote supports as a guarantee, so the verifier cannot catch it.
 Reading: with the weakest compiler the verifier does what it was built for (it removes the pilot and modality-set false-safes, and repair raises pilot strict accuracy in r0), at an accuracy cost on the synthetic sets. Together with D-049 the verifier's value runs opposite to compiler strength: it helps gemma3:12b and gpt-6-luna and hurts deepseek-flash. A wrong expression that its quote supports (the weekly case, and the USDA lockup in B5a) passes every rule; set-1 false-safes of 0.03-0.05 remain after repair.
 
+## D-051 (2026-12-19) D2 closed: gemma3:12b direct QA (G2) and the cross-family summary
+G2: 95/95 live calls. gemma3:12b direct QA + docs on transfer: strict 0.54 (FS 0.05), practical 0.37 (FS 0.62); it gives the same answer to every route-swap pair where gold differs.
+Cross-family summary on transfer (results_d1_d4.json), compiler = frozen v2.1:
+- gpt-6-luna: compiler + repair 0.72 / 0.69, FS 0; direct QA 0.54 / 0.49, practical FS 0.10.
+- deepseek-flash: compiler (no verifier) 0.85-0.90 / 0.77-0.87, FS 0; direct QA 0.76 / 0.83, practical FS 0.04.
+- gemma3:12b: compiler + repair 0.57-0.61 / 0.52-0.59, FS 0; direct QA 0.54 / 0.37, practical FS 0.62.
+- qwen3:8b (legacy v1 rows only): direct QA 0.43 / 0.48, practical FS 0.22.
+So for every model family tested, compiling with v2 gives zero false-safe answers on transfer (after repair for the weaker two), while direct QA gives practical false-safes of 0.04-0.62. Accuracy: the compiler beats direct QA for gpt-6-luna and deepseek-flash under both labels and for gemma3:12b under practical labels; under strict labels gemma3:12b's compiler and direct QA are level (0.57-0.61 vs 0.54). Development numbers; v2.1 in-sample for gpt-6-luna only (D-047).
+

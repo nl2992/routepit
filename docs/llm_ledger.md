@@ -42,6 +42,7 @@
 | 2026-12-19 | S0 smoke D2 (longest compile prompt) | gemma3:12b via Ollama | 1 | 1 | D-048; OK: 7,408 prompt tokens fit 16k, 60 s, parsed |
 | 2026-12-19 | S0 smoke D2 (longest compile prompt) | deepseek-flash API | 1 | 1 | D-048; OK: 7,374 prompt + 9,242 completion tokens, 40 s, parsed |
 | 2026-12-19 | G1 v2.1 compiler, 5 dev splits x 2 | gemma3:12b via Ollama | 142 | 141 | D-048; +1 cache hit from S0; 1 parse error (transfer r1); max 7,894 prompt tokens |
-| 2026-12-19 | G2 transfer direct QA + docs | gemma3:12b via Ollama | 95 | 0 | D-048; declared, not yet run |
+| 2026-12-19 | G2 transfer direct QA + docs | gemma3:12b via Ollama | 95 | 95 | D-048; cap reached exactly; max 6,452 prompt tokens |
 | 2026-12-19 | K1 v2.1 compiler, 5 dev splits x 2 | deepseek-flash API | 142 | 141 | D-048; +1 cache hit from S0; 0 parse errors; 292,775 prompt + 153,593 completion tokens |
 | 2026-12-19 | K2 transfer direct QA + docs | deepseek-flash API | 95 | 95 | D-048; cap reached exactly; 316,220 prompt + 187,629 completion tokens |
+| **D2 total (D-048)** | | | **476** | **473** | 2 smoke + 141 + 95 + 141 + 95 live; 2 compile calls served from the smoke cache; no cap hit |

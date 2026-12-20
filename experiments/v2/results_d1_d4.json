@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "mixed",
   "model_calls": 0,
-  "git_commit": "93d7f7eb950e5501198580754189a8622daefb25",
-  "generated_at": "2026-12-20T03:03:42+00:00",
+  "git_commit": "6af6b9f58d050ad9bd0915b1c10c82d57eb6d5ec",
+  "generated_at": "2026-12-20T03:23:45+00:00",
   "inputs": {
    "experiments/transfer/preds_transfer_null_contract.json": "a9bd78f62750e51c0417bfe606b0e43372564e9b2cb65a47a1722a904796950b",
    "experiments/transfer/preds_transfer_always_unavailable.json": "df39898c8ede202c3c395a00c8840871935e3859d5fd81b1787aec64bd7f174f",
@@ -23,6 +23,7 @@
    "experiments/transfer/preds_transfer_llm_compiler_v1_r1.json": "a56681aecd4bc0e517378b5a065d9f26fb21054e4c5ee5618f54e1dc387feae5",
    "experiments/transfer/preds_transfer_llm_qa_docs_qwen3-8b.json": "d60fae5be4040abaee34c72253ffbcde4e7c23961ba8aaa2c37de2ab6e271e82",
    "experiments/transfer/preds_transfer_llm_qa_docs_deepseek-flash.json": "247cb77083ad8e7974a62415e1752e29aac293a47702d743acd612657573a41f",
+   "experiments/transfer/preds_transfer_llm_qa_docs_gemma3-12b.json": "5aee6821d3e69f285bfa8a607dc9681f03cefc8b4840d7e5522c4f4c874fc21f",
    "experiments/baselines/preds_pilot_scalar.json": "2804546fde7ca4da26aa54a25f901ec47b34387e6013a1b348f37641273a1538",
    "experiments/baselines/preds_pilot_route_agnostic.json": "0cbaf864a9f53947011462e38a038d30b5b2e920a240b328157f4c9ef507e674",
    "experiments/baselines/preds_pilot_rule_compiler.json": "87d0b792faf039c036c4c2774e08774cc22b8e588eb1ec1ed33b223edce9584b",
@@ -593,6 +594,48 @@
       }
      }
     },
+    "direct QA + docs [gemma3-12b]": {
+     "strict": {
+      "acc": 0.537,
+      "false_safe": 0.053,
+      "provider_bootstrap_95": [
+       0.4,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.507,
+       "UK_ONS": 0.52,
+       "USDA": 0.507
+      },
+      "by_provider": {
+       "FEDREG": 0.333,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.368,
+      "false_safe": 0.621,
+      "provider_bootstrap_95": [
+       0.25,
+       0.489
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.294,
+       "UK_DBT": 0.408,
+       "UK_ONS": 0.36,
+       "USDA": 0.408
+      },
+      "by_provider": {
+       "FEDREG": 0.556,
+       "UK_DBT": 0.25,
+       "UK_ONS": 0.4,
+       "USDA": 0.25
+      }
+     }
+    },
     "v2 V1 r0, no verifier (structured extraction)": {
      "strict": {
       "acc": 0.663,
@@ -828,7 +871,7 @@
       "acc": 0.695,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.641,
+       0.646,
        0.737
       ],
       "leave_one_provider_out": {
@@ -912,7 +955,7 @@
       "acc": 0.695,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.646,
+       0.656,
        0.737
       ],
       "leave_one_provider_out": {
@@ -1344,7 +1387,7 @@
       "false_safe": 0.304,
       "provider_bootstrap_95": [
        0.538,
-       0.831
+       0.903
       ],
       "leave_one_provider_out": {
        "BEA": 0.716,
@@ -1428,7 +1471,7 @@
       "false_safe": 0.376,
       "provider_bootstrap_95": [
        0.347,
-       0.586
+       0.595
       ],
       "leave_one_provider_out": {
        "BEA": 0.532,
@@ -1470,7 +1513,7 @@
       "false_safe": 0.265,
       "provider_bootstrap_95": [
        0.292,
-       0.649
+       0.638
       ],
       "leave_one_provider_out": {
        "BEA": 0.56,
@@ -2037,7 +2080,7 @@
       "acc": 0.862,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.703,
+       0.696,
        0.94
       ],
       "leave_one_provider_out": {
@@ -2079,7 +2122,7 @@
       "acc": 0.862,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.696,
+       0.703,
        0.94
       ],
       "leave_one_provider_out": {
@@ -2141,7 +2184,7 @@
       "acc": 0.646,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.512,
+       0.534,
        0.846
       ],
       "leave_one_provider_out": {
@@ -2226,7 +2269,7 @@
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.571,
-       0.846
+       0.862
       ],
       "leave_one_provider_out": {
        "BEA": 0.652,
@@ -2268,7 +2311,7 @@
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.571,
-       0.862
+       0.846
       ],
       "leave_one_provider_out": {
        "BEA": 0.652,

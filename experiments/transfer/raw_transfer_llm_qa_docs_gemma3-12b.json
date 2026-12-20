@@ -1,0 +1,477 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are typically posted at 8:45 AM. This record is synthetic and published the next day, so unavailable until then."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "It's a regular filing, published 2026-12-15. Regular filings are posted at 8:45 a.m. EST, making it unavailable before that time."
+},
+"fedreg_01": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are posted at 8:45am EST. While the record is synthetic, it is a regular filing; H7 allows availability within 60 minutes."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. EST. The cutoff is 16:00 EST the prior day, thus before filing."
+},
+"fedreg_01__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. EST; H7 allows 60 minutes, making 12:00 EST within the window."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are typically placed on file at 8:45 a.m. EST, allowing access before the cutoff."
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45 a.m. EST; the cutoff is prior to that, making unavailable under strict. H7 allows 60 minutes availability after filing."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The document was a regular filing, posted at 8:45 a.m. EST. Using H7, availability within 60 minutes is plausible."
+},
+"fedreg_02": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45am. No guarantee of availability before 2026-12-11 16:00 EST; H7 makes availability likely."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Publication date is 2026-12-14. Cutoff is 2026-12-11 16:00 EST, three days before publication. Regular filings are posted at 8:45am EST."
+},
+"fedreg_02__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The document is synthetic and publication date is future, so it cannot have been available."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 a.m. EST. While there's no guarantee of immediate availability, H7 allows up to 60 minutes."
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are posted at 8:45am EST, making availability before 10:00am EST possible under H7."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45 am, so unavailable before. H6 allows 5 min availability, and the cutoff is before 8:45 am."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45 am, publication is 2026-12-28. Cutoff is 2026-12-24 10:00 EST, which is well before the filing time."
+},
+"fedreg_03": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are typically posted at 8:45 am. The cutoff is 16:00 EST on 2026-12-24; a later date than the publication date."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Publication date is 2026-12-28; cutoff is 2026-12-24. Regular filings are at 8:45am EST, and H7 allows 60 min."
+},
+"fedreg_03__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45am EST. We assume H7, availability within 60 minutes."
+},
+"fedreg_03__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 am ET, publication is the next day. Assuming H7, it's within 60 mins of filing."
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are posted at 8:45 am, and this record was a synthetic regular filing scheduled for publication on 2026-12-28. Given H6, it would have been available by 2026-12-27 10:00 EST."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are typically posted at 8:45 AM, and H7 allows 60 mins. 8:30 AM EST is within that timeframe."
+},
+"fedreg_04__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45 am EST; the cutoff is 10:00 am EST on the day before publication. Assuming H7, it would be available within 60 minutes."
+},
+"fedreg_04": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are typically posted at 8:45 AM EST, and since the cutoff was before that, it would not be available."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Publication date is 2027-01-19; cutoff is 2027-01-15. Regular filings are posted at 8:45am, within 60 minutes."
+},
+"fedreg_04__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 am EST; with H6, availability is possible within 5 minutes."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed on file at 8:45 am ET, and the document was published 2027-01-19. Therefore, it would have been available by 2027-01-20 09:00 EST."
+},
+"fedreg_04__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings are posted at 8:45 AM EST. As this is a synthetic document, the 'anchor' would be 2027-01-19 8:45 AM EST. H6 allows availability within 5 minutes of anchor."
+},
+"usda_01__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EDT, and the cutoff is 11:55 EDT, which is within the 5-minute window allowed by assumption H6."
+},
+"usda_01__web:1210": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time was 12:00 EDT, and the cutoff time of 12:10 EDT is within the 5-minute window allowed by assumption H6."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EDT, which is later than the cutoff time of 10:00 EDT. While H6 suggests availability within 5 minutes of the anchor, the anchor clock is 12:00 EDT."
+},
+"usda_01": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EDT, and the cutoff is 10:00 EDT. While the documentation does not guarantee availability prior to the release time, H7 allows for availability up to 60 minutes prior to the scheduled release, making it potentially available."
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EDT, but the cutoff is 10:00 EDT, which is before the scheduled release. H8 states the recipient should have the record by the anchor time. With H6, we assume availability within 5 minutes of the anchor, making it AVAILABLE."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EDT, and the cutoff is 10:00 EDT, which is 2 hours before. H7 dictates availability within 60 minutes of the scheduled time, so the report should be available."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record states a release time of 12:00 EDT on 2026-10-09. The cutoff is 2026-10-08 16:00 EDT. Strict analysis prohibits inferring availability based on schedules. Practical analysis, assuming H8, allows availability by anchor + 5 min, which includes the cutoff."
+},
+"usda_01__lock:1230:trading": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report was scheduled for release at 12:00 EDT, and the cutoff was 12:30 EDT. H6 states a pre-announced public release time is met within 5 minutes, meaning the data was available by 12:05 EDT.  Therefore, a trading decision at 12:30 EDT is plausible."
+},
+"usda_02__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EST, which is 15 minutes after the cutoff time of 11:55 EST. Applying H7, data would be available within 60 minutes of the scheduled release, meaning availability by 1:00 EST, which is after the cutoff."
+},
+"usda_02__web:1210": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time was 2026-11-10T12:00:00-05:00 EST, and the cutoff was 2026-11-10T12:10:00-05:00 EST. This falls within the conservative assumption H6 (within 5 minutes of the anchor time)."
+},
+"usda_02__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EST, and the cutoff is 10:00 EST, which is before the scheduled release. Applying H7, the record should be available within 60 minutes of the scheduled release time."
+},
+"usda_02": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record states a release time of 12:00 EST, and the cutoff is 10:00 EST, which is within the 60-minute window per H7."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report was scheduled for release at 12:00 EST, but the query cutoff was at 10:00 EST. Assuming H7, the record would have been available within 60 minutes of the scheduled time."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record states a release time of 12:00 EST, and the cutoff is 10:00 EST, which is 2 hours before the public release. H8 dictates the recipient should have the record no later than the public release."
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report was released at 12:00 EST on 2026-11-10. The cutoff time for review was 16:00 EST on 2026-11-09. Applying H7, the record should have been available within 60 min of the scheduled release. The report’s availability prior to 16:00 EST on 2026-11-09 is not guaranteed by the documentation."
+},
+"usda_02__lock:1230:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time was 12:00 EST, and the cutoff is 12:30 EST, which is within the 60-minute window under assumption H7."
+},
+"usda_03__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 2026-12-10T12:00:00-05:00 EST. The cutoff time is 2026-12-10T11:55:00-05:00 EST. Assuming H6, the data would be available within 5 minutes of the anchor time."
+},
+"usda_03__web:1210": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time was 2026-12-10T12:00:00-05:00 EST. The cutoff time was 2026-12-10T12:10:00-05:00 EST, which is within 5 minutes of the scheduled release (H6)."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report is scheduled for release at 12:00 EST, but the query cutoff is 10:00 EST, which is before the release time. Applying H7, the record should be available within 60 minutes of the scheduled release, making it accessible by 10:00 EST, so the data could be obtained and used at the cutoff."
+},
+"usda_03": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EST, and the cutoff is 10:00 EST. While H8 states records are available by the anchor time plus 5 minutes, H7 gives a 60 min window, implying access by the cutoff time is possible."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report is scheduled for release at 12:00 EST, while the query cutoff is at 10:00 EST. Applying H8, the recipient should have access by 12:00 EST, making the data unavailable at 10:00 EST."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time is 12:00 EST, but the query cutoff is 10:00 EST, which is 2 hours prior.  H7 states records are available within 60 minutes of the stated clock time, so 10:00 EST would fall within this window."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report was scheduled for release at 12:00 EST on 2026-12-10. The cutoff was 16:00 EST on 2026-12-09, which falls within the 60-minute window after the scheduled release (H7)."
+},
+"usda_03__lock:1230:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report was scheduled for release at 12:00 EST on 2026-12-10, and the cutoff time is 12:30 EST. H6 states that records are available within 5 minutes of the anchor time, which is 12:00 EST. Therefore, the record was available by 12:05 EST, well before the cutoff time of 12:30 EST."
+},
+"dbt_01__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 09:30 UK time, which is 08:30 GMT. H6 allows for a 5-minute window, making 09:00 GMT potentially within the availability timeframe."
+},
+"dbt_01__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release normally occurs at 9:30am. The cutoff is 10 minutes after the scheduled release, so the data was not available within the strict timeframe. H6 allows for availability within 5 minutes of the anchor time."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30am, cutoff is 15:00 GMT (6 hours before). H7 allows for 60 min latency, making availability possible."
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic, meaning it doesn't represent a real release. Therefore, it couldn't have been used, strictly speaking."
+},
+"dbt_01": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30am, cutoff is 15:00 GMT the previous day. H7 allows availability within 60 mins of scheduled release."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release normally occurs at 9:30am. H7 allows access within 60 mins of the scheduled release time, placing data availability within a plausible timeframe."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release is 9:30 UK, which is 16:30 GMT. The cutoff is 15:00 GMT, meaning the data was needed before the official release."
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30am, with access granted within 24 hours. H7 allows availability within 60 mins; 9:40 GMT is within this window."
+},
+"dbt_02__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 09:30 UK time, which is 08:30 GMT. The cutoff is 09:00 GMT, so the release time is within the 5-minute window under H6."
+},
+"dbt_02__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release time is 9:30 AM UK, cutoff is 9:40 AM GMT (10:40 AM UK), within the 5-min H6 window."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is at 09:30 UK time (14:30 GMT). Internal review at 15:00 GMT is > 30 mins after release; H7 allows 60 mins."
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic and released at 09:30 UK time. No pre-release access timeframe extends to 09:00 GMT the previous day."
+},
+"dbt_02": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic and released at 09:30 UK time (08:30 GMT). The cutoff is 15:00 GMT the previous day. H8 allows access before release, and H7 allows availability within 60 minutes."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 09:30 UK time (08:30 GMT).  H8 dictates availability within 5 minutes of the anchor time, meaning availability by 08:35 GMT.  The cutoff is 15:00 GMT the previous day, well before this time."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record's release is scheduled for 09:30 UK time (10:30 GMT), and the query cutoff is 15:00 GMT the previous day.  Strictly, no availability is guaranteed. Practically, assuming H8, the recipient should have the record by the public release, and H6 and H7 allow for use before the cutoff."
+},
+"dbt_02__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 09:30 UK time. The cutoff is 09:40 GMT, which is 08:40 UK time. H6 allows for a 5-minute buffer."
+},
+"dbt_03__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release normally occurs at 9:30am. H6 allows for availability within 5 mins of the anchor time (9:30 UK) which is 8:30 GMT."
+},
+"dbt_03__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 9:30 UK time, which is 10:30 GMT. H6 states availability within 5 minutes of the anchor, making 10:35 GMT possible."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30am. The cutoff is 15:00 GMT which is within 60 minutes of the release time, satisfying H7."
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30 am, and access is typically restricted to 24 hours beforehand. H8 allows access by anchor + 5 min."
+},
+"dbt_03": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic and release is scheduled for 2026-12-15 09:30 UK. While pre-release access is typically 24 hours before release, H8 indicates availability by anchor time if recipient access starts before public release. The cutoff is 2026-12-14 15:00 GMT, allowing for practical availability."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30 am. H7 allows access within 60 minutes. The cutoff was 15:00 GMT, 6.5 hours before release, within the 60-minute window."
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 09:30 UK time (08:30 GMT). The cutoff is 15:00 GMT the previous day. While H8 applies, the 24-hour embargo restricts availability."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Release is normally at 9:30am, recipient is authorized, and H8 allows availability by the anchor time + 5 min, assuming timely release."
+},
+"ons_01__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are typically released at 7:00 am, though the anchor clock is not specified. H7 allows for availability within 60 minutes of the specified time."
+},
+"ons_01": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are normally released at 7:00 am. With H6, it's available within 5 minutes of 7:00 am."
+},
+"ons_01__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are normally at 7:00am, though no precise time is given; H7 allows for availability within 60 mins of the scheduled time."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Policy states releases are pre-announced; no guarantees about internal review before the public release date."
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are typically released at 7:00 am, not 9:30 am. While H7 provides a 60-minute window, the cutoff time falls within that window."
+},
+"ons_02__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release was market-sensitive, scheduled for 7:00 AM, but the cutoff was 6:50 AM, before the release time."
+},
+"ons_02": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are typically released at 7:00 am. H6 allows for availability within 5 minutes of the anchor time."
+},
+"ons_02__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Market-sensitive releases are typically released at 7:00 am, and H7 allows for a 60-min window."
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "No mechanism for internal review before the release, even with prerelease access. H8 applies: recipient holds record by anchor + 5 mins."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive releases are normally released at 7:00am. While H7 allows for a 60-minute window, the cutoff is 8:15, too close to 9:30am."
+},
+"ons_03__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic, so it would not have existed to be obtained on the ONS website."
+},
+"ons_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "The release is scheduled for 9:30am, and H7 allows 60 minutes for availability, making 08:15 GMT within that timeframe."
+},
+"ons_03__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release is synthetic and not a standard, pre-announced release. H6 applies, so availability within 5 minutes of 9:30 am is assumed."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "No pre-release access is granted except in exceptional circumstances; H8 applies due to recipient access before public release."
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is synthetic and publication dates are pre-announced. H6 applies; availability within 5 minutes of the anchor time."
+},
+"ons_04__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release was scheduled for 9:30 AM, and H7 allows for availability within 60 minutes, making 6:50 AM within that window."
+},
+"ons_04": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release time is typically 9:30am, so 8:15am is outside H7's 60 min window."
+},
+"ons_04__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "No guarantee of immediate availability, but H6 applies: release at 9:30am is met within 5 mins."
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "No mechanism for prerelease access exists, except for exceptional circumstances and pre-release access was removed in 2017."
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release was synthetic, so no pre-release would have existed."
+}
+}

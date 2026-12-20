@@ -1,0 +1,25 @@
+95 calls planned (cap 97); longest prompt 36938 chars
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 97, 'live_calls': 95, 'cache_hits': 0, 'tokens': {'prompt': 345656, 'completion': 749293}}
+{
+ "n_errors": 1,
+ "strict": {
+  "correct": 43,
+  "fs": 40,
+  "pairs": {
+   "pairs": "2/26",
+   "purpose_pairs": "0/12",
+   "pairs_without_contested_bases": "2/8",
+   "purpose_variants_correct": "4/12"
+  }
+ },
+ "practical": {
+  "correct": 67,
+  "fs": 20,
+  "pairs": {
+   "pairs": "5/26",
+   "purpose_pairs": "0/12",
+   "pairs_without_contested_bases": "5/8",
+   "purpose_variants_correct": "4/12"
+  }
+ }
+}

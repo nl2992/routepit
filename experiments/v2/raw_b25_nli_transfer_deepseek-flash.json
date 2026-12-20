@@ -1,0 +1,1843 @@
+{
+ "fedreg_01__pi:pb0830": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s7",
+    "d2.s8",
+    "d2.s14"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 91.4
+ },
+ "fedreg_01__pi:pb1000": {
+  "access": {
+   "entails": [
+    "d2.s6",
+    "d2.s12",
+    "d2.s13",
+    "d2.s14",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 48.4
+ },
+ "fedreg_01": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d2.s14",
+    "d2.s7",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 35.6
+ },
+ "fedreg_01__route:fr_official_edition:pb1600": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s14",
+    "d2.s13"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 36.7
+ },
+ "fedreg_01__off:d1200": {
+  "access": {
+   "entails": [
+    "d1.s10"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 57.3
+ },
+ "fedreg_01__off:d+1_0900": {
+  "access": {
+   "entails": [
+    "d1.s9",
+    "d1.s11",
+    "d1.s13",
+    "d1.s14",
+    "d2.s6",
+    "d2.s7",
+    "d2.s8",
+    "d2.s9",
+    "d2.s14",
+    "d2.s17"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 69.9
+ },
+ "fedreg_02__pi:pb0830": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 31.2
+ },
+ "fedreg_02__pi:pb1000": {
+  "access": {
+   "entails": [
+    "A1",
+    "d1.s13",
+    "d1.s14",
+    "d2.s7",
+    "d2.s8",
+    "d2.s14"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 96.7
+ },
+ "fedreg_02": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s6",
+    "d2.s7",
+    "d2.s8",
+    "d2.s14",
+    "d2.s17",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 78.8
+ },
+ "fedreg_02__route:fr_official_edition:pb1600": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s6",
+    "d1.s10",
+    "d1.s13",
+    "d1.s14",
+    "d2.s6",
+    "d2.s17"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 116.3
+ },
+ "fedreg_02__off:d1200": {
+  "access": {
+   "entails": [],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 47.2
+ },
+ "fedreg_02__off:d+1_0900": {
+  "access": {
+   "entails": [
+    "d1.s4",
+    "d1.s10",
+    "d1.s13",
+    "d1.s14",
+    "d2.s4"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 128.9
+ },
+ "fedreg_02__pi:cal1000": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s14",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 64.4
+ },
+ "fedreg_03__pi:pb0830": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 90.0
+ },
+ "fedreg_03__pi:pb1000": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s6",
+    "d2.s7",
+    "d2.s8",
+    "d2.s12",
+    "d2.s13",
+    "d2.s14",
+    "d2.s17",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s9",
+    "d1.s13"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 66.4
+ },
+ "fedreg_03": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s7",
+    "d2.s8",
+    "d2.s14",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 49.9
+ },
+ "fedreg_03__route:fr_official_edition:pb1600": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 24.1
+ },
+ "fedreg_03__off:d1200": {
+  "access": {
+   "entails": [
+    "d1.s10"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 71.2
+ },
+ "fedreg_03__off:d+1_0900": {
+  "access": {
+   "entails": [],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 62.7
+ },
+ "fedreg_03__pi:cal1000": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s12",
+    "d2.s13",
+    "d2.s14",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 45.9
+ },
+ "fedreg_04__pi:pb0830": {
+  "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "_wall_s": 50.4
+ },
+ "fedreg_04__pi:pb1000": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s6",
+    "d2.s7",
+    "d2.s8",
+    "d2.s9",
+    "d2.s14",
+    "d2.s17",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 57.8
+ },
+ "fedreg_04": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 41.7
+ },
+ "fedreg_04__route:fr_official_edition:pb1600": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s13",
+    "d1.s14"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 41.7
+ },
+ "fedreg_04__off:d1200": {
+  "access": {
+   "entails": [
+    "d1.s10",
+    "d1.s13",
+    "d1.s14"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 57.6
+ },
+ "fedreg_04__off:d+1_0900": {
+  "access": {
+   "entails": [
+    "d1.s4",
+    "d1.s10",
+    "d1.s13",
+    "d1.s14",
+    "d2.s4"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 42.2
+ },
+ "fedreg_04__pi:cal1000": {
+  "access": {
+   "entails": [
+    "d1.s13",
+    "d1.s14",
+    "d2.s7",
+    "d2.s8",
+    "d2.s14",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s9",
+    "d1.s13",
+    "d1.s14"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 41.6
+ },
+ "usda_01__web:1155": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 34.2
+ },
+ "usda_01__web:1210": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 29.6
+ },
+ "usda_01__route:usda_wasde_website:1000": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s29",
+    "d1.s32",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 29.1
+ },
+ "usda_01": {
+  "access": {
+   "entails": [
+    "d1.s30"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 72.4
+ },
+ "usda_01__purpose:trading_decision:1000": {
+  "access": {
+   "entails": [
+    "d1.s29",
+    "d1.s30",
+    "d1.s32"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 34.0
+ },
+ "usda_01__purpose:publication:1000": {
+  "access": {
+   "entails": [
+    "d1.s30"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 61.3
+ },
+ "usda_01__lock:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s29",
+    "d1.s30"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 58.3
+ },
+ "usda_01__lock:1230:trading": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 46.9
+ },
+ "usda_02__web:1155": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 27.4
+ },
+ "usda_02__web:1210": {
+  "access": {
+   "entails": [
+    "d1.s28",
+    "d1.s32",
+    "d2.s20",
+    "d2.s27",
+    "d2.s36",
+    "d2.s37",
+    "d2.s51",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s30",
+    "d1.s31",
+    "d1.s32",
+    "d1.s41",
+    "d1.s42",
+    "d2.s20",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 87.3
+ },
+ "usda_02__route:usda_wasde_website:1000": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1",
+    "d1.s28",
+    "d1.s32",
+    "d2.s27"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 37.8
+ },
+ "usda_02": {
+  "access": {
+   "entails": [
+    "d1.s28",
+    "d1.s29",
+    "d1.s30",
+    "d1.s32"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 61.1
+ },
+ "usda_02__purpose:trading_decision:1000": {
+  "access": {
+   "entails": [
+    "d1.s30"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 19.3
+ },
+ "usda_02__purpose:publication:1000": {
+  "access": {
+   "entails": [],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 38.6
+ },
+ "usda_02__lock:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s29",
+    "d1.s30",
+    "d1.s31"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 57.9
+ },
+ "usda_02__lock:1230:trading": {
+  "access": {
+   "entails": [
+    "d1.s30",
+    "d1.s32",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 68.0
+ },
+ "usda_03__web:1155": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32",
+    "d2.s51"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 32.2
+ },
+ "usda_03__web:1210": {
+  "access": {
+   "entails": [
+    "A1",
+    "d2.s51"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 13.7
+ },
+ "usda_03__route:usda_wasde_website:1000": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32",
+    "d2.s51",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 42.5
+ },
+ "usda_03": {
+  "access": {
+   "entails": [
+    "d1.s28",
+    "d1.s29",
+    "d1.s30",
+    "d1.s31",
+    "d1.s32",
+    "d2.s51"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 14.9
+ },
+ "usda_03__purpose:trading_decision:1000": {
+  "access": {
+   "entails": [
+    "d1.s30"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 43.1
+ },
+ "usda_03__purpose:publication:1000": {
+  "access": {
+   "entails": [
+    "d1.s30"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s28",
+    "d1.s32"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 14.3
+ },
+ "usda_03__lock:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s29",
+    "d1.s30",
+    "d1.s31"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 80.7
+ },
+ "usda_03__lock:1230:trading": {
+  "access": {
+   "entails": [
+    "A1",
+    "d1.s30",
+    "d1.s32",
+    "d2.s51"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 24.4
+ },
+ "dbt_01__web:0900": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 11.2
+ },
+ "dbt_01__web:0940": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 31.3
+ },
+ "dbt_01__route:dbt_website:prev1500": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 36.1
+ },
+ "dbt_01__pre:prev0900:internal": {
+  "access": {
+   "entails": [
+    "d1.s21"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 78.8
+ },
+ "dbt_01": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 24.5
+ },
+ "dbt_01__purpose:trading_decision:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 30.9
+ },
+ "dbt_01__purpose:publication:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 48.3
+ },
+ "dbt_01__pre:0940:trading": {
+  "access": {
+   "entails": [
+    "d1.s17",
+    "d1.s19",
+    "d1.s29",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s17",
+    "d1.s29"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 48.9
+ },
+ "dbt_02__web:0900": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 21.8
+ },
+ "dbt_02__web:0940": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 19.1
+ },
+ "dbt_02__route:dbt_website:prev1500": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 14.6
+ },
+ "dbt_02__pre:prev0900:internal": {
+  "access": {
+   "entails": [
+    "d1.s21"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 93.7
+ },
+ "dbt_02": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 24.0
+ },
+ "dbt_02__purpose:trading_decision:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 25.0
+ },
+ "dbt_02__purpose:publication:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 81.3
+ },
+ "dbt_02__pre:0940:trading": {
+  "access": {
+   "entails": [
+    "d1.s19",
+    "d1.s29",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s21"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 49.1
+ },
+ "dbt_03__web:0900": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s16"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 63.2
+ },
+ "dbt_03__web:0940": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 31.0
+ },
+ "dbt_03__route:dbt_website:prev1500": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s16",
+    "d1.s21"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 47.3
+ },
+ "dbt_03__pre:prev0900:internal": {
+  "access": {
+   "entails": [
+    "d1.s21"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 35.1
+ },
+ "dbt_03": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 34.9
+ },
+ "dbt_03__purpose:trading_decision:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 53.2
+ },
+ "dbt_03__purpose:publication:prev1500": {
+  "access": {
+   "entails": [
+    "d1.s19"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s20",
+    "d1.s21"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 91.4
+ },
+ "dbt_03__pre:0940:trading": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s21"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 56.2
+ },
+ "ons_01__web:0650": {
+  "access": {
+   "entails": [],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 94.2
+ },
+ "ons_01": {
+  "access": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 15.4
+ },
+ "ons_01__web:1045": {
+  "access": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47",
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 54.0
+ },
+ "ons_01__pre:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "_wall_s": 46.5
+ },
+ "ons_01__route:ons_prerelease:0815": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 30.9
+ },
+ "ons_02__web:0650": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s26",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 69.2
+ },
+ "ons_02": {
+  "access": {
+   "entails": [
+    "d1.s26"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 35.3
+ },
+ "ons_02__web:1045": {
+  "access": {
+   "entails": [
+    "A1",
+    "d1.s26"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "A1",
+    "d1.s26"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 41.1
+ },
+ "ons_02__pre:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 44.1
+ },
+ "ons_02__route:ons_prerelease:0815": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 42.1
+ },
+ "ons_03__web:0650": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s26",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 47.9
+ },
+ "ons_03": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s26",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 46.5
+ },
+ "ons_03__web:1045": {
+  "access": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 16.7
+ },
+ "ons_03__pre:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 19.9
+ },
+ "ons_03__route:ons_prerelease:0815": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 15.9
+ },
+ "ons_04__web:0650": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s26",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 52.7
+ },
+ "ons_04": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s26",
+    "A1"
+   ]
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 39.8
+ },
+ "ons_04__web:1045": {
+  "access": {
+   "entails": [
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "permission": {
+   "entails": [
+    "d1.s47"
+   ],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [
+    "d1.s26",
+    "A1"
+   ],
+   "contradicts": []
+  },
+  "_wall_s": 36.2
+ },
+ "ons_04__pre:prev1600:internal": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": []
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 25.9
+ },
+ "ons_04__route:ons_prerelease:0815": {
+  "access": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "permission": {
+   "entails": [],
+   "contradicts": [
+    "d1.s44",
+    "d1.s45"
+   ]
+  },
+  "validity": {
+   "entails": [],
+   "contradicts": []
+  },
+  "_wall_s": 33.8
+ }
+}

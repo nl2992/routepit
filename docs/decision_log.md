@@ -347,3 +347,6 @@ Stage: deepseek-flash, 154 calls planned (the 14 unmarked 0h prompts equal T3's 
 
 ## D-067 (2026-12-20) D-065 results (dense cutoff grid)
 No cap hit: 133 live calls, 21 cache hits (the 14 unmarked 0h prompts plus 7 grid points equal to other transfer items' prompts), 0 parse errors. Direct QA: non-monotone sequences 3/14 strict, 2/14 practical; answer changes 17 and 24; repeat disagreement at 0h 1/14 strict, 0/14 practical; mean wall time 10.7 s (median 9.0). deepseek-flash v2.1 contracts (2 runs x none/repair): 0 non-monotone in 28 sequences each, 37 changes, 0.14-0.19 ms per resolution; all 14 questions meet Proposition 3's condition in every contract set. Reported in the theory appendix.
+
+## D-068 (2026-12-20) D-063 results (clause-level NLI)
+95/95 calls, no cap hit, 1 connection reset (INVALID, no rerun). Strict 43/95 with 40 false-safe; practical 67/95 with 20; pairs 2 and 5 of 26, purpose pairs 0. Checked that the aggregation code is not the cause: the strict false-safe calls come from clauses stating usual or routine times (e.g. FEDREG "routinely placed on file at 8:45 a.m.") listed as entailing H_access despite the prompt's instruction; 29 of the 40 have gold UNRESOLVED, 11 UNAVAILABLE. Reported as run in the systems appendix.

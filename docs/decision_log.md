@@ -344,3 +344,6 @@ Stage: deepseek-flash, 154 calls planned (the 14 unmarked 0h prompts equal T3's 
 
 ## D-066 (2026-12-20) D-064 results (direct QA with equivalent verifier)
 95/95 calls, no cap hit, 1 parse error. First scoring pass crashed on a pairs-key format bug in the analysis code (fixed; rescored from the saved replies, no new calls). Unchecked: strict 64 (FS 2), practical 74 (FS 5), pairs 16 and 20 of 26. Checked: strict 66 (FS 0; 2 scheduled-only AVAILABLE downgraded), practical 71 (FS 0; 26 AVAILABLE kept on the item's named assumption, 11 downgraded for scheduled/typical without it). Plain direct answers (T3/K2): 72 and 79. Reported in the systems appendix.
+
+## D-067 (2026-12-20) D-065 results (dense cutoff grid)
+No cap hit: 133 live calls, 21 cache hits (the 14 unmarked 0h prompts plus 7 grid points equal to other transfer items' prompts), 0 parse errors. Direct QA: non-monotone sequences 3/14 strict, 2/14 practical; answer changes 17 and 24; repeat disagreement at 0h 1/14 strict, 0/14 practical; mean wall time 10.7 s (median 9.0). deepseek-flash v2.1 contracts (2 runs x none/repair): 0 non-monotone in 28 sequences each, 37 changes, 0.14-0.19 ms per resolution; all 14 questions meet Proposition 3's condition in every contract set. Reported in the theory appendix.

@@ -1,0 +1,62 @@
+{
+ "note": "DEVELOPMENT; D-065",
+ "offsets_h": [
+  -48,
+  -24,
+  -6,
+  -1,
+  0,
+  1,
+  6,
+  24,
+  48
+ ],
+ "results": {
+  "compiler r0 none": {
+   "sequences": 28,
+   "non_monotone": 0,
+   "changes": 37,
+   "ms_per_answer": 0.193
+  },
+  "compiler r0 full": {
+   "sequences": 28,
+   "non_monotone": 0,
+   "changes": 37,
+   "ms_per_answer": 0.139
+  },
+  "compiler r1 none": {
+   "sequences": 28,
+   "non_monotone": 0,
+   "changes": 37,
+   "ms_per_answer": 0.148
+  },
+  "compiler r1 full": {
+   "sequences": 28,
+   "non_monotone": 0,
+   "changes": 37,
+   "ms_per_answer": 0.139
+  },
+  "direct strict": {
+   "sequences": 14,
+   "non_monotone": 3,
+   "changes": 17,
+   "invalid": 0,
+   "repeat_disagree": 1,
+   "repeat_sets": 14
+  },
+  "direct practical": {
+   "sequences": 14,
+   "non_monotone": 2,
+   "changes": 24,
+   "invalid": 0,
+   "repeat_disagree": 0,
+   "repeat_sets": 14
+  },
+  "direct_wall_s": {
+   "mean": 10.7,
+   "median": 9.04,
+   "n": 135
+  },
+  "questions_meeting_condition_all_contract_sets": 14
+ }
+}

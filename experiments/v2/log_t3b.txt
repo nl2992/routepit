@@ -1,0 +1,53 @@
+154 direct calls planned (cap 160; the 14 0h/rep0 prompts may be cache hits only if identical to T3)
+Question: Using the Federal Register's Electronic Public Inspection Desk, could the record Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic) have been used for research backtest at 2026-12-12 16:00 EST?
+
+Record metadata (JSON): {"source": "FEDREG", "dataset": "Federal Register document (regular filing)", "record_id": "Federal Register document FR-SYN-001
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 160, 'live_calls': 133, 'cache_hits': 21, 'tokens': {'prompt': 424099, 'completion': 238207}}
+{
+ "compiler r0 none": {
+  "sequences": 28,
+  "non_monotone": 0,
+  "changes": 37,
+  "ms_per_answer": 0.193
+ },
+ "compiler r0 full": {
+  "sequences": 28,
+  "non_monotone": 0,
+  "changes": 37,
+  "ms_per_answer": 0.139
+ },
+ "compiler r1 none": {
+  "sequences": 28,
+  "non_monotone": 0,
+  "changes": 37,
+  "ms_per_answer": 0.148
+ },
+ "compiler r1 full": {
+  "sequences": 28,
+  "non_monotone": 0,
+  "changes": 37,
+  "ms_per_answer": 0.139
+ },
+ "direct strict": {
+  "sequences": 14,
+  "non_monotone": 3,
+  "changes": 17,
+  "invalid": 0,
+  "repeat_disagree": 1,
+  "repeat_sets": 14
+ },
+ "direct practical": {
+  "sequences": 14,
+  "non_monotone": 2,
+  "changes": 24,
+  "invalid": 0,
+  "repeat_disagree": 0,
+  "repeat_sets": 14
+ },
+ "direct_wall_s": {
+  "mean": 10.7,
+  "median": 9.04,
+  "n": 135
+ },
+ "questions_meeting_condition_all_contract_sets": 14
+}

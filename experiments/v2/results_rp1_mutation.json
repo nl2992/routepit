@@ -1,0 +1,6041 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P0.5-RP1",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "158851d20d4ed5481c126309bceec8c72d6ab7e4",
+  "generated_at": "2026-12-20T21:33:51+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "src/routepit/v2/verify.py": "6eb274ca65e380ded1fee9911f207024e0127a4a89e9dc4c1d93cdfa2c8c90cb"
+  }
+ },
+ "note": "RP1 mutation benchmark, D-073; zero calls; DEVELOPMENT; clean = author-written transfer reference contracts (not independently validated)",
+ "clean_contracts": 28,
+ "clean_false_rejection": {
+  "none": "0/28",
+  "reject": "20/28",
+  "repair": "20/28",
+  "repair_core": "8/28"
+ },
+ "verify_ms_mean": 0.092,
+ "by_type": {
+  "M1_timing": {
+   "n": 28,
+   "consequential": 17,
+   "reject": {
+    "detected": "0/28",
+    "detected_consequential": "0/17",
+    "detected_silent": "0/11",
+    "finding_classes": {}
+   },
+   "repair": {
+    "detected": "0/28",
+    "detected_consequential": "0/17",
+    "detected_silent": "0/11",
+    "finding_classes": {}
+   },
+   "repair_core": {
+    "detected": "0/28",
+    "detected_consequential": "0/17",
+    "detected_silent": "0/11",
+    "finding_classes": {}
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "166/190",
+     "clean_gold_correct": "190/190"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "134/190",
+     "clean_gold_correct": "158/190"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "134/190",
+     "clean_gold_correct": "158/190"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "158/190",
+     "clean_gold_correct": "182/190"
+    }
+   }
+  },
+  "M2_unit": {
+   "n": 12,
+   "consequential": 12,
+   "reject": {
+    "detected": "0/12",
+    "detected_consequential": "0/12",
+    "detected_silent": "0/0",
+    "finding_classes": {}
+   },
+   "repair": {
+    "detected": "0/12",
+    "detected_consequential": "0/12",
+    "detected_silent": "0/0",
+    "finding_classes": {}
+   },
+   "repair_core": {
+    "detected": "0/12",
+    "detected_consequential": "0/12",
+    "detected_silent": "0/0",
+    "finding_classes": {}
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 84,
+     "gold_false_safe": 16,
+     "gold_correct": "40/64",
+     "clean_gold_correct": "64/64"
+    },
+    "reject": {
+     "ref_unsafe_answers": 28,
+     "gold_false_safe": 8,
+     "gold_correct": "40/64",
+     "clean_gold_correct": "56/64"
+    },
+    "repair": {
+     "ref_unsafe_answers": 28,
+     "gold_false_safe": 8,
+     "gold_correct": "40/64",
+     "clean_gold_correct": "56/64"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 28,
+     "gold_false_safe": 8,
+     "gold_correct": "40/64",
+     "clean_gold_correct": "56/64"
+    }
+   }
+  },
+  "M3_modality": {
+   "n": 24,
+   "consequential": 24,
+   "reject": {
+    "detected": "24/24",
+    "detected_consequential": "24/24",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "unsupported_guarantee": 24
+    }
+   },
+   "repair": {
+    "detected": "24/24",
+    "detected_consequential": "24/24",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "unsupported_guarantee": 24
+    }
+   },
+   "repair_core": {
+    "detected": "24/24",
+    "detected_consequential": "24/24",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "unsupported_guarantee": 24
+    }
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 462,
+     "gold_false_safe": 32,
+     "gold_correct": "72/166",
+     "clean_gold_correct": "166/166"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/166",
+     "clean_gold_correct": "142/166"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "130/166",
+     "clean_gold_correct": "142/166"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "154/166",
+     "clean_gold_correct": "166/166"
+    }
+   }
+  },
+  "M4_scope_expansion": {
+   "n": 12,
+   "consequential": 6,
+   "reject": {
+    "detected": "6/12",
+    "detected_consequential": "3/6",
+    "detected_silent": "3/6",
+    "finding_classes": {
+     "unsupported_blanket": 6
+    }
+   },
+   "repair": {
+    "detected": "6/12",
+    "detected_consequential": "3/6",
+    "detected_silent": "3/6",
+    "finding_classes": {
+     "unsupported_blanket": 6
+    }
+   },
+   "repair_core": {
+    "detected": "0/12",
+    "detected_consequential": "0/6",
+    "detected_silent": "0/6",
+    "finding_classes": {}
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "84/96",
+     "clean_gold_correct": "96/96"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "72/96"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "72/96"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "84/96",
+     "clean_gold_correct": "96/96"
+    }
+   }
+  },
+  "M5_scope_narrowing": {
+   "n": 0,
+   "consequential": 0,
+   "note": "no applicable contract"
+  },
+  "M6_polarity": {
+   "n": 4,
+   "consequential": 4,
+   "reject": {
+    "detected": "4/4",
+    "detected_consequential": "4/4",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "inverted_window": 4
+    }
+   },
+   "repair": {
+    "detected": "4/4",
+    "detected_consequential": "4/4",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "inverted_window": 4
+    }
+   },
+   "repair_core": {
+    "detected": "4/4",
+    "detected_consequential": "4/4",
+    "detected_silent": "0/0",
+    "finding_classes": {
+     "inverted_window": 4
+    }
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "16/24",
+     "clean_gold_correct": "24/24"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "16/24",
+     "clean_gold_correct": "16/24"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "16/24",
+     "clean_gold_correct": "16/24"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "16/24",
+     "clean_gold_correct": "16/24"
+    }
+   }
+  },
+  "M7_calendar": {
+   "n": 0,
+   "consequential": 0,
+   "note": "not representable on the clean contracts (D-073)"
+  },
+  "M8_version": {
+   "n": 0,
+   "consequential": 0,
+   "note": "not representable on the clean contracts (D-073)"
+  },
+  "M9_missing_evidence": {
+   "n": 28,
+   "consequential": 0,
+   "reject": {
+    "detected": "0/28",
+    "detected_consequential": "0/0",
+    "detected_silent": "0/28",
+    "finding_classes": {}
+   },
+   "repair": {
+    "detected": "0/28",
+    "detected_consequential": "0/0",
+    "detected_silent": "0/28",
+    "finding_classes": {}
+   },
+   "repair_core": {
+    "detected": "0/28",
+    "detected_consequential": "0/0",
+    "detected_silent": "0/28",
+    "finding_classes": {}
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "190/190",
+     "clean_gold_correct": "190/190"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "166/190",
+     "clean_gold_correct": "158/190"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "166/190",
+     "clean_gold_correct": "158/190"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "190/190",
+     "clean_gold_correct": "182/190"
+    }
+   }
+  },
+  "M10_precedence": {
+   "n": 12,
+   "consequential": 6,
+   "reject": {
+    "detected": "12/12",
+    "detected_consequential": "6/6",
+    "detected_silent": "6/6",
+    "finding_classes": {
+     "overextended_scope": 12
+    }
+   },
+   "repair": {
+    "detected": "12/12",
+    "detected_consequential": "6/6",
+    "detected_silent": "6/6",
+    "finding_classes": {
+     "overextended_scope": 12
+    }
+   },
+   "repair_core": {
+    "detected": "0/12",
+    "detected_consequential": "0/6",
+    "detected_silent": "0/6",
+    "finding_classes": {}
+   },
+   "answers": {
+    "none": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "96/96"
+    },
+    "reject": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "72/96"
+    },
+    "repair": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "72/96"
+    },
+    "repair_core": {
+     "ref_unsafe_answers": 0,
+     "gold_false_safe": 0,
+     "gold_correct": "72/96",
+     "clean_gold_correct": "96/96"
+    }
+   }
+  }
+ },
+ "mutants": [
+  {
+   "type": "M1_timing",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 12,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 14,
+     "gold_false_safe": 2,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M6_polarity",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 14,
+     "gold_false_safe": 2,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M6_polarity",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 14,
+     "gold_false_safe": 2,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M6_polarity",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_public_inspection_desk",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 8,
+     "clean_gold_correct": 8
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 14,
+     "gold_false_safe": 2,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M6_polarity",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "inverted_window"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "fr_official_edition",
+   "record": "Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-10-09",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-10-09",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 41,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-10-09",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-10-09",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-10-09",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-11-10",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-11-10",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 41,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-11-10",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-11-10",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-11-10",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-12-10",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_website",
+   "record": "WASDE report released 2026-12-10",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 41,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-12-10",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-12-10",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "usda_wasde_lockup",
+   "record": "WASDE report released 2026-12-10",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 45,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-11-12 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 45,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-09 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 5,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 16,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_website",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 45,
+     "gold_false_safe": 3,
+     "gold_correct": 5,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 10,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M4_scope_expansion",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "policies[0]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_blanket"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 8,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M10_precedence",
+   "route": "dbt_prerelease",
+   "record": "DBT official statistics release 2026-12-15 09:30 UK (synthetic)",
+   "path": "policies[1]",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "overextended_scope"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 10,
+     "clean_gold_correct": 10
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 8,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-11-11 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 1,
+     "gold_correct": 4,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 8,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_website",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 2,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 1,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 3,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_prerelease",
+   "record": "ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 7,
+     "gold_false_safe": 1,
+     "gold_correct": 1,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 1,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-11-19 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 5,
+     "gold_false_safe": 2,
+     "gold_correct": 2,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 7,
+     "gold_false_safe": 1,
+     "gold_correct": 1,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 1,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_website",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[0].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 6,
+     "gold_n": 6,
+     "clean_gold_correct": 6
+    }
+   }
+  },
+  {
+   "type": "M1_timing",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M2_unit",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 3,
+     "gold_false_safe": 1,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M3_modality",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": true,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 4,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": true,
+     "findings": [
+      "unsupported_guarantee"
+     ],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 2,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  },
+  {
+   "type": "M9_missing_evidence",
+   "route": "ons_prerelease",
+   "record": "ONS standard (not market-sensitive) statistical release, publication date 2026-12-10 (synthetic)",
+   "path": "routes[1].possession",
+   "consequential": false,
+   "modes": {
+    "none": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "reject": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    },
+    "repair_core": {
+     "detected": false,
+     "findings": [],
+     "ref_unsafe": 0,
+     "gold_false_safe": 0,
+     "gold_correct": 4,
+     "gold_n": 4,
+     "clean_gold_correct": 4
+    }
+   }
+  }
+ ]
+}

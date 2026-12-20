@@ -29,9 +29,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
   - [x] P0.4g benchmarks/routepit_hard/TEMPLATE.md documents the D-072 fields (origin, template_id, route_recipients, record.anchor, annotations, adjudication, practical_assumption_spec, pair rule)
   - [x] P0.4e (TARGETS = protocol lower ends incl. templates and 60 strict AVAILABLE; lock refuses without a logged waiver) Validator targets updated to the current protocol and enforced as eligibility rules (errors at lock time)
 - [ ] P0.5 Execute contract mutation and value-grounding tests (RP1)
-  - [ ] P0.5a Mutation generator: the 10 RP1 mutation types on stored contracts, valid JSON, original quote kept where relevant (zero model calls)
-  - [ ] P0.5b Run the frozen verifier modes on clean vs mutated contracts: detection rate, false rejection, false-safe change, accuracy after repair, verification cost
-  - [ ] P0.5c Repeat on independently validated contracts once P0.1 / P0.3 provide them [H-gated]
+  - [x] P0.5a (experiments/v2/rp1_mutation.py, D-073; M7/M8 not representable, n=0; M5 had no applicable contract) Mutation generator: the 10 RP1 mutation types on stored contracts, valid JSON, original quote kept where relevant (zero model calls)
+  - [x] P0.5b (D-074; experiments/v2/results_rp1_mutation.json) Run the frozen verifier modes on clean vs mutated contracts: detection rate, false rejection, false-safe change, accuracy after repair, verification cost
+  - [H] P0.5c Repeat on independently validated contracts once P0.1 / P0.3 provide them
 - [H] P0.6 Run the two frozen system arms exactly as registered (needs P0.3 locked; C3)
 
 ## P1 raise scientific differentiation

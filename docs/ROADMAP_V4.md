@@ -40,7 +40,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] P1.2 Expand real purpose and exception contrasts (RP2 categories; human annotation of A, P, V per item)
   - [x] P1.2a (benchmarks/rp2_purpose/, scripts/score_rp2.py, D-079; dev decomposition: all permission_only errors are on purpose variants, deepseek 6/12, luna 12/12) AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
 - [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
-  - [ ] P1.3a Offline frontier from logged tokens and stored answers (zero calls)
+  - [x] P1.3a (experiments/v2/p13_frontier.py, D-080: break-even 0.95-2.74 queries/route; 81 tokens/query at n=100 vs 5,360; doc-change scenarios; matched-budget QA) Offline frontier from logged tokens and stored answers (zero calls)
   - [ ] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
 - [ ] P1.4 Downstream information-set replay (RP5): scalar timestamps, route-agnostic contracts, direct QA, RoutePIT, reference contracts; early inclusion, wrong exclusion, distortion, unresolved rate, cost
   - [ ] P1.4a Replay on development splits with existing contracts and answers (zero calls); reference contracts = human gold where it exists

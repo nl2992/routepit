@@ -1,0 +1,1226 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P1.3a-frontier",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "c3f75e61ebbcbf7e2b88215ea814e1cae251e960",
+  "generated_at": "2026-12-20T22:15:32+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "experiments/v2/results_d3_deepseek_tokens.json": "48764df1c1dfa82fd6fb4f28b609ca55e419e790f4a82007fd04f3e29776fe38",
+   "experiments/v2/cost_K1_deepseek-flash.jsonl": "264fa36c619f5ac8063ce6b7b6d9ad72e46f2f78d538b5f700eb213bfb3bee10"
+  }
+ },
+ "cost_model": {
+  "C0_tokens_per_route": {
+   "fr_official_edition": 5069,
+   "fr_public_inspection_desk": 5113,
+   "usda_wasde_website": 14541,
+   "usda_wasde_lockup": 14680,
+   "dbt_website": 6908,
+   "dbt_prerelease": 7733,
+   "ons_website": 5216,
+   "ons_prerelease": 5197
+  },
+  "C0_tokens_full_run": 64457,
+  "Cq_tokens_per_question": 5360,
+  "Cr_tokens": 0,
+  "break_even_queries_per_route": {
+   "fr_official_edition": 0.95,
+   "fr_public_inspection_desk": 0.95,
+   "usda_wasde_website": 2.71,
+   "usda_wasde_lockup": 2.74,
+   "dbt_website": 1.29,
+   "dbt_prerelease": 1.44,
+   "ons_website": 0.97,
+   "ons_prerelease": 0.97
+  }
+ },
+ "frontier": {
+  "strict": {
+   "fixed docs | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.622
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.641
+    }
+   },
+   "fixed docs | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.587
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.584
+    }
+   },
+   "fixed docs | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.481
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.48
+    }
+   },
+   "fixed docs | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.446
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.445
+    }
+   },
+   "fixed docs | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 322,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 322,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 322,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 322,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.425
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.424
+    }
+   },
+   "fixed docs | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 161,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 161,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 161,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 161,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.417
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.417
+    }
+   },
+   "fixed docs | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 81,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 81,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 81,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 81,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.414
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.414
+    }
+   },
+   "docs change every 10 queries | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.622
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.641
+    }
+   },
+   "docs change every 10 queries | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.587
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.584
+    }
+   },
+   "docs change every 10 queries | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.481
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.48
+    }
+   },
+   "docs change every 10 queries | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.446
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.445
+    }
+   },
+   "docs change every 10 queries | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 967,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 967,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 967,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 967,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.474
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.472
+    }
+   },
+   "docs change every 10 queries | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.465
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.464
+    }
+   },
+   "docs change every 10 queries | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.467
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.466
+    }
+   },
+   "docs change every 5 queries | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.622
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.641
+    }
+   },
+   "docs change every 5 queries | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.587
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.584
+    }
+   },
+   "docs change every 5 queries | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.481
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.48
+    }
+   },
+   "docs change every 5 queries | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.506
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.502
+    }
+   },
+   "docs change every 5 queries | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.519
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.518
+    }
+   },
+   "docs change every 5 queries | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.524
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.522
+    }
+   },
+   "docs change every 5 queries | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.856
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.898
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.728,
+     "matched_budget_accuracy": 0.526
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.747,
+     "matched_budget_accuracy": 0.524
+    }
+   }
+  },
+  "practical": {
+   "fixed docs | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.492
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.469
+    }
+   },
+   "fixed docs | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.396
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.372
+    }
+   },
+   "fixed docs | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.213
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.204
+    }
+   },
+   "fixed docs | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.152
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.148
+    }
+   },
+   "fixed docs | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 322,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 322,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 322,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 322,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.116
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.114
+    }
+   },
+   "fixed docs | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 161,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 161,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 161,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 161,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.104
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.103
+    }
+   },
+   "fixed docs | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 81,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 81,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 81,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 81,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.098
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.097
+    }
+   },
+   "docs change every 10 queries | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.492
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.469
+    }
+   },
+   "docs change every 10 queries | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.396
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.372
+    }
+   },
+   "docs change every 10 queries | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.213
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.204
+    }
+   },
+   "docs change every 10 queries | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.152
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.148
+    }
+   },
+   "docs change every 10 queries | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 967,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 967,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 967,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 967,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.21
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.197
+    }
+   },
+   "docs change every 10 queries | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.196
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.184
+    }
+   },
+   "docs change every 10 queries | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 806,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 806,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.202
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.189
+    }
+   },
+   "docs change every 5 queries | n=1": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 8057,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.492
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.469
+    }
+   },
+   "docs change every 5 queries | n=2": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 4029,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.396
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.372
+    }
+   },
+   "docs change every 5 queries | n=5": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.213
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.204
+    }
+   },
+   "docs change every 5 queries | n=10": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.267
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.247
+    }
+   },
+   "docs change every 5 queries | n=25": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.301
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.277
+    }
+   },
+   "docs change every 5 queries | n=50": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.312
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.286
+    }
+   },
+   "docs change every 5 queries | n=100": {
+    "compiler deepseek-flash none r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash repair_core r0": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.762
+    },
+    "compiler deepseek-flash none r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "compiler deepseek-flash repair_core r1": {
+     "tokens_per_query": 1611,
+     "accuracy": 0.867
+    },
+    "direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.82,
+     "matched_budget_accuracy": 0.316
+    },
+    "decomposed direct QA deepseek-flash": {
+     "tokens_per_query": 5360,
+     "accuracy": 0.719,
+     "matched_budget_accuracy": 0.29
+    }
+   }
+  }
+ },
+ "note": "zero calls; DEVELOPMENT; route-averaged accuracy (each of the 8 routes weighted equally); extrapolation assumes per-query accuracy independent of n; prompt caching for direct QA is not modelled (P1.3b)"
+}

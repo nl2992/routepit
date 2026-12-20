@@ -52,7 +52,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] T3 AGENT: contract reuse consistency (proof) + experiment: dense cutoff grid, contracts vs repeated direct QA; declared, capped (deepseek-flash)
 
 ## Analysis and manuscript
-- [ ] M1 AGENT: per-class precision/recall, precision among AVAILABLE, unresolved coverage, for all transfer systems; zero calls
+- [x] M1 per-class P/R, AVAILABLE precision, coverage, selective accuracy for 19 transfer systems (experiments/v2/m1_class_metrics.py -> results_m1_class_metrics.json). Strict gold has only 4 AVAILABLE items: deepseek-flash compilers find all 4 at precision 1.00 in every arm and run; gpt-6-luna and gemma3:12b compilers never say AVAILABLE under strict (gemma without verifier r0 says it 4 times, all wrong). Practical (35 gold AVAILABLE): AVAILABLE precision 1.00 for every v2.1 compiler cell except gemma no-verifier r0 (0.88); direct QA 0.90 deepseek-flash, 0.69 luna, 0.37 gemma. Coverage strict: deepseek compiler 0.36-0.51 vs its direct QA 0.34. Paper still to state the 4-item strict AVAILABLE caveat (M5).
 - [ ] M2 AGENT: provider-level paired comparisons for the headline claims; report accuracy, false-safe and unresolved coverage together; check no single provider or template drives a result (leave-one-provider-out, per-template)
 - [ ] M3 AGENT: restructure the paper around RQ1-RQ4; related work on document-level NLI (ContractNLI), policy/exception reasoning, NL-to-specification, temporal semantic parsing, evidence verification, selective prediction (only citations verified by citation-audit)
 - [ ] M4 AGENT: E2-style claim audit after M3 (declared, cap 1)

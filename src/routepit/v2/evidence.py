@@ -53,6 +53,14 @@ class DocStore:
                 self.rows[r["doc_id"]] = r
         self._cache: dict[str, Doc] = {}
 
+    @classmethod
+    def from_texts(cls, texts: dict[str, str]) -> "DocStore":
+        """In-memory store for plain-text documents (synthetic sets); hash = SHA-256 of the UTF-8 text."""
+        st = cls.__new__(cls)
+        st.root, st.rows = Path("."), {}
+        st._cache = {k: Doc(k, hashlib.sha256(v.encode("utf-8")).hexdigest(), normalise(v)) for k, v in texts.items()}
+        return st
+
     def get(self, doc_id: str) -> Doc | None:
         if doc_id in self._cache:
             return self._cache[doc_id]

@@ -1,0 +1,197 @@
+{
+ "provenance": {
+  "tracker_item": "E1-pairs",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "456568f1fa5dc30872d5a8e34cba7144a581e172",
+  "generated_at": "2026-12-20T06:39:04+00:00",
+  "inputs": {}
+ },
+ "note": "zero calls, DEVELOPMENT; D-043 pair metrics, original labels",
+ "results": {
+  "route-agnostic": {
+   "strict": {
+    "pairs": "2/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "0/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "v1 compiler r0": {
+   "strict": {
+    "pairs": "0/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "0/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "v1 compiler r1": {
+   "strict": {
+    "pairs": "3/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "5/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "direct QA [luna]": {
+   "strict": {
+    "pairs": "11/26",
+    "purpose_pairs": "5/12"
+   },
+   "practical": {
+    "pairs": "4/26",
+    "purpose_pairs": "3/12"
+   }
+  },
+  "direct QA [deepseek]": {
+   "strict": {
+    "pairs": "15/26",
+    "purpose_pairs": "7/12"
+   },
+   "practical": {
+    "pairs": "17/26",
+    "purpose_pairs": "7/12"
+   }
+  },
+  "direct QA [gemma]": {
+   "strict": {
+    "pairs": "1/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "1/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "luna v2.1 none r0": {
+   "strict": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "luna v2.1 none r1": {
+   "strict": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "luna v2.1 full r0": {
+   "strict": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "luna v2.1 full r1": {
+   "strict": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "6/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "deepseek v2.1 none r0": {
+   "strict": {
+    "pairs": "18/26",
+    "purpose_pairs": "6/12"
+   },
+   "practical": {
+    "pairs": "16/26",
+    "purpose_pairs": "6/12"
+   }
+  },
+  "deepseek v2.1 none r1": {
+   "strict": {
+    "pairs": "16/26",
+    "purpose_pairs": "6/12"
+   },
+   "practical": {
+    "pairs": "16/26",
+    "purpose_pairs": "6/12"
+   }
+  },
+  "deepseek v2.1 full r0": {
+   "strict": {
+    "pairs": "12/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "10/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "deepseek v2.1 full r1": {
+   "strict": {
+    "pairs": "10/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "10/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "gemma v2.1 none r0": {
+   "strict": {
+    "pairs": "5/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "3/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "gemma v2.1 none r1": {
+   "strict": {
+    "pairs": "2/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "3/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "gemma v2.1 full r0": {
+   "strict": {
+    "pairs": "2/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "3/26",
+    "purpose_pairs": "0/12"
+   }
+  },
+  "gemma v2.1 full r1": {
+   "strict": {
+    "pairs": "2/26",
+    "purpose_pairs": "0/12"
+   },
+   "practical": {
+    "pairs": "3/26",
+    "purpose_pairs": "0/12"
+   }
+  }
+ }
+}

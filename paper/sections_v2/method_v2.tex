@@ -1,0 +1,46 @@
+% DRAFT (E1), not yet \input in main.tex. Framing-independent description of the frozen v2 (tag v2-frozen).
+% Numbers are not stated here; results sections cite result files. No em-dashes.
+
+\section{Typed Contracts, Verification and Compilation}
+\label{sec:method}
+
+\paragraph{Contracts.}
+A v2 contract holds the record anchor, the publication clock, one entry per access route, a list of use policies and an optional validation requirement.
+A route entry names the provider, the channel, the recipient classes it serves and a possession claim: when a recipient of that class first holds the record through that route.
+Possession is stated separately from the end of any restriction, because the two are easy to confuse in prose (a lock-up that ends at release says nothing about when analysts inside it first see the data).
+
+\paragraph{Timing modality.}
+Each possession claim has a modality chosen before any time is written: observed, guaranteed window, guaranteed by, no earlier than, date only, scheduled, typical, or none.
+The modality fixes which bounds the claim may carry and how the resolver reads them.
+A guaranteed window gives a lower and an upper bound; ``guaranteed by'' gives only an upper bound; ``no earlier than'' and a scheduled time give only a lower bound; a typical delay gives at most a lower bound; a date gives the whole local day.
+So the same clock time means different things under different modalities: a filing ``always online by 10:05'' is available at 10:06, while one that ``goes live at 10:00'' is not provably available at any time.
+
+\paragraph{Scope.}
+Every policy has a purpose scope and a recipient scope, each of one of three kinds: listed (only the values the text names), all with evidence (the text itself says every use is covered), or unspecified (the text restricts something without saying what).
+An unspecified scope makes permission unknown rather than false.
+This separates ``we cannot tell which uses are covered'' from ``every use is covered'', which an empty list in our earlier format conflated.
+Policies are prohibitions or permits; an applicable permit overrides a prohibition.
+
+\paragraph{Temporal expressions.}
+Times are small expressions evaluated against the record anchor: an offset in minutes, a wall-clock time on a day relative to the anchor (the anchor's day, the previous or next day, the previous or next business day, or $k$ business days away), a whole local day, and daily or weekly windows.
+Business days use rule-based calendars (US federal and England holidays) plus listed extra dates.
+Times are resolved in the source time zone; a local time that does not exist because of a daylight-saving change, an unsupported operator or an ambiguous expression evaluates to unresolved, never to a guess.
+
+\paragraph{Resolution.}
+The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
+It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label through it.
+
+\paragraph{Evidence and verification.}
+Every claim cites a verbatim quote.
+The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
+A deterministic verifier then checks each claim against its quote, with no model in the loop.
+It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the verifier downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified.
+The verifier's cue lists were adjusted on development data and frozen with the rest of the system.
+
+\paragraph{Compiler.}
+The compiler is one prompt per route and document set.
+It asks the model, in order, for the possession modality and its bounds, then the scoped policies, then any validation step, each with a quote, and returns JSON.
+Fields that come from record metadata (route identity, recipient class, anchor, publication clock) are not asked of the model.
+A missing or malformed field becomes the safe default (modality none, scope unspecified); the conversion step repairs nothing.
+We wrote the prompt once, evaluated it, allowed ourselves one declared revision designed from its errors, and froze the revision whatever it scored; both versions are reported.

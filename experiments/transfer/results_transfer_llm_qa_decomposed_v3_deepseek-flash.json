@@ -1,0 +1,75 @@
+{
+  "status": "VERIFIED labels (transfer, D-028)",
+  "stage": "V3-07",
+  "budget": {
+    "model": "deepseek-flash",
+    "effort": "deepseek max_tokens=16000",
+    "max_calls": 95,
+    "live_calls": 95,
+    "cache_hits": 0,
+    "tokens": {
+      "prompt": 344594,
+      "completion": 576750
+    }
+  },
+  "n_invalid": {
+    "strict": 4,
+    "practical": 4
+  },
+  "resolution": {
+    "strict": {
+      "n": 95,
+      "accuracy": 0.7684210526315789,
+      "false_safe_rate": 0.0,
+      "fcr": 0.04878048780487805,
+      "n_invalid": 4,
+      "invalid_rate": 0.042105263157894736,
+      "route_swap_accuracy": 0.46153846153846156,
+      "same_answer_when_gold_differs": 0.3181818181818182,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.7142857142857143,
+          0.8235294117647058
+        ],
+        "false_safe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 32,
+        "c": 17,
+        "p": 0.04438416098714981
+      }
+    },
+    "practical": {
+      "n": 95,
+      "accuracy": 0.7368421052631579,
+      "false_safe_rate": 0.08421052631578947,
+      "fcr": 0.4,
+      "n_invalid": 4,
+      "invalid_rate": 0.042105263157894736,
+      "route_swap_accuracy": 0.5,
+      "same_answer_when_gold_differs": 0.2727272727272727,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 22,
+      "ci95": {
+        "accuracy": [
+          0.6630434782608695,
+          0.81
+        ],
+        "false_safe_rate": [
+          0.020833333333333332,
+          0.15730337078651685
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 30,
+        "c": 22,
+        "p": 0.3317497633694906
+      }
+    }
+  }
+}

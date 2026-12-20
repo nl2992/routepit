@@ -1,0 +1,2 @@
+llm_qa_decomposed_v3 {'strict': {'accuracy': 0.768, 'false_safe_rate': 0.0, 'fcr': 0.049, 'invalid_rate': 0.042, 'route_swap_accuracy': 0.462, 'same_answer_when_gold_differs': 0.318}, 'practical': {'accuracy': 0.737, 'false_safe_rate': 0.084, 'fcr': 0.4, 'invalid_rate': 0.042, 'route_swap_accuracy': 0.5, 'same_answer_when_gold_differs': 0.273}}
+{"model": "deepseek-flash", "effort": "deepseek max_tokens=16000", "max_calls": 95, "live_calls": 95, "cache_hits": 0, "tokens": {"prompt": 344594, "completion": 576750}}

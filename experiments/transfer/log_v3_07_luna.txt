@@ -1,0 +1,2 @@
+llm_qa_decomposed_v3 {'strict': {'accuracy': 0.526, 'false_safe_rate': 0.032, 'fcr': 0.488, 'invalid_rate': 0.0, 'route_swap_accuracy': 0.077, 'same_answer_when_gold_differs': 0.727}, 'practical': {'accuracy': 0.463, 'false_safe_rate': 0.095, 'fcr': 0.9, 'invalid_rate': 0.0, 'route_swap_accuracy': 0.077, 'same_answer_when_gold_differs': 0.727}}
+{"model": "gpt-6-luna", "effort": "low", "max_calls": 95, "live_calls": 95, "cache_hits": 0}

@@ -50,5 +50,5 @@
 | 2026-12-20 | E2 paper-claim-audit reviewer (v2 rewrite) | gpt-6.1-sol / medium | 1 | 1 | D-055; files inlined; zero-context; raw FAIL, fixes in PAPER_CLAIM_AUDIT.md |
 | 2026-12-20 | 06b neutral doc headers, v2.1 compiler, perturb+perturb2+modality x 2 | deepseek-flash API | 110 | 108 | D-056; 0 parse errors, 0 cache hits; 163,560 prompt + 68,387 completion tokens |
 | 2026-12-20 | 06b neutral doc headers, v2.1 compiler, perturb+perturb2+modality x 1 | gpt-6-luna / low | 56 | 54 | D-056; 0 parse errors, 0 cache hits |
-| 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | gpt-6-luna / low | 95 | (pending) | D-057 |
-| 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | deepseek-flash API | 95 | (pending) | D-057 |
+| 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | gpt-6-luna / low | 95 | 95 | D-057; cap reached exactly as planned; 0 parse errors |
+| 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | deepseek-flash API | 95 | 95 | D-057; cap reached exactly as planned; 4 errors scored INVALID (2 truncated at 16,000 tokens, 2 connection resets), no reruns; 344,594 prompt + 576,750 completion tokens |

@@ -4,7 +4,7 @@
 An external review of an earlier version proposed five requirements for the headline comparison. We state how each is met on the transfer split, for deepseek-flash contracts without the verifier against deepseek-flash answering directly, the strongest comparable baseline. All of this is development evidence.
 
 \paragraph{Gain over the strongest baseline, with uncertainty.}
-Under strict labels the compiler is right on 9 and 13 more of the 95 questions in its two runs (9.5 and 13.7 points; paired record bootstrap 95\% intervals [0.00, 0.19] and [0.05, 0.23]). Under practical labels the difference is $-6$ and $+4$ questions ([$-0.21$, 0.07], [$-0.04$, 0.12]), so the five-point requirement holds for strict labels only.
+Under strict labels the compiler is right on 9 and 13 more of the 95 questions in its two runs (9.5 and 13.7 points; paired record bootstrap 95\% intervals [0.00, 0.19] and [0.05, 0.23]). The decomposed direct prompt (v3) is one question better than direct answers under strict labels; against it the gains are 8 and 12 questions ([0.00, 0.16], [0.06, 0.19]). Under practical labels direct answers remain the strongest baseline and the difference is $-6$ and $+4$ questions ([$-0.21$, 0.07], [$-0.04$, 0.12]), so the five-point requirement holds for strict labels only.
 
 \paragraph{Provider-level pairing.}
 With 20 to 27 questions per provider, the strict gain comes from the Federal Register (+0.22 in both runs) and UK DBT (+0.21); USDA is $-0.04$ in both runs and UK ONS is $-0.05$ and +0.15. Leaving out any one provider keeps the strict gain positive (+0.04 to +0.20). The practical deficit of the first run comes from UK ONS alone ($-0.55$) (\texttt{experiments/v2/m2\_provider\_level.py}).

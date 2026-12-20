@@ -41,7 +41,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
   - [x] P1.2a (benchmarks/rp2_purpose/, scripts/score_rp2.py, D-079; dev decomposition: all permission_only errors are on purpose variants, deepseek 6/12, luna 12/12) AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
 - [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
   - [x] P1.3a (experiments/v2/p13_frontier.py, D-080: break-even 0.95-2.74 queries/route; 81 tokens/query at n=100 vs 5,360; doc-change scenarios; matched-budget QA) Offline frontier from logged tokens and stored answers (zero calls)
-  - [ ] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
+  - [~] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
+    - [x] P1.3b-i matched-budget accuracy (D-080) and offline caching cost bound from stored API usage (experiments/v2/p13b_caching.py, D-081/D-082: 0 observed cache hits; cache-friendly 82% hits, ~2,900-3,300 tokens/question incl. ~2,000 uncacheable completion)
+    - [ ] P1.3b-ii measure the accuracy of a cache-friendly (documentation-first) direct-QA prompt: deepseek-flash, transfer, 95 calls, declared and capped before calling
 - [ ] P1.4 Downstream information-set replay (RP5): scalar timestamps, route-agnostic contracts, direct QA, RoutePIT, reference contracts; early inclusion, wrong exclusion, distortion, unresolved rate, cost
   - [ ] P1.4a Replay on development splits with existing contracts and answers (zero calls); reference contracts = human gold where it exists
   - [H] P1.4b Interval-censored observed release timestamps (needs compliant public-endpoint observation over time)

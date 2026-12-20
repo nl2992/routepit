@@ -1,0 +1,40 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P1.3b-caching",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "QA_DOCS",
+  "model_calls": 0,
+  "git_commit": "b6bb5c878a2b7450d29bbf4b5f28d95ab0be14ef",
+  "generated_at": "2026-12-20T22:25:50+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+  }
+ },
+ "note": "D-081; zero calls; DEVELOPMENT; cache-friendly bound assumes the reordered prompt keeps T3's accuracy (not measured)",
+ "questions_found": 94,
+ "observed": {
+  "prompt_tokens_per_q": 3364,
+  "cache_hit_tokens_per_q": 0,
+  "cache_miss_tokens_per_q": 3364,
+  "completion_tokens_per_q": 1996,
+  "hit_share": 0.0
+ },
+ "cache_friendly_bound": {
+  "cache_hit_tokens_per_q": 2759,
+  "cache_miss_tokens_per_q": 605,
+  "hit_share": 0.82
+ },
+ "miss_equivalent_prompt_tokens_per_q": {
+  "hit/miss=0.1": {
+   "observed": 3364,
+   "cache_friendly": 881
+  },
+  "hit/miss=0.25": {
+   "observed": 3364,
+   "cache_friendly": 1295
+  }
+ }
+}

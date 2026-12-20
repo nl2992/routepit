@@ -17,7 +17,26 @@ The agent never chooses cases, never writes labels and never reads document text
 
 ## Targets (realistic, not gates)
 
-8-12 new providers not in any development split, at least 3 domains (for example statistics, regulation, markets, health, energy, transport), 60-80 base scenarios, 300-400 questions, 100+ minimal pairs. A smaller locked set is acceptable and is reported as it is.
+Targets from the ROADMAP_V3 review (collection targets, not gates; the final size depends on between-provider variability, annotation cost and power, and a smaller locked set is reported as it is):
+
+| Component | Target |
+|---|---|
+| New provider organisations (none in any development split) | 8-12 |
+| Independent document groups | 30-50 |
+| Independent record scenarios | 100+ |
+| New questions | 400-600 |
+| Route/purpose contrast pairs | 100-150 |
+| Independently authored synthetic templates (author has not seen the contract format) | 12-20 |
+| Human validation of primary test labels | 100% |
+
+Domains, at least one provider each where possible:
+- financial disclosures and official statistics
+- scientific data repositories (e.g. data release and embargo policies of archives)
+- weather and environmental data (forecast, observation and reanalysis release schedules)
+- public-sector information systems (registries, gazettes, procurement)
+- software/API data-distribution documentation (rate tiers, delayed feeds, bulk dumps)
+
+Adding paraphrased questions from existing records does not count toward these targets.
 
 ## Phenomena to cover (at least a few cases each)
 
@@ -29,6 +48,19 @@ The agent never chooses cases, never writes labels and never reads document text
 - validation or approval steps before use (no development split tests validity, A3a)
 - route and recipient scope (a statement about one route that does not apply to another)
 - revisions and versions (first release vs revised)
+
+Phenomena table (ROADMAP_V3; each row needs cases where only that factor varies):
+
+| Phenomenon | What to vary |
+|---|---|
+| Temporal modality | guaranteed vs scheduled vs typical |
+| Scope | internal use vs publication |
+| Recipient | authorised vs public recipients |
+| Route | API vs website vs bulk distribution |
+| Recurrence | daily vs weekly vs monthly refresh |
+| Version | provisional vs validated records |
+| Exceptions | general rule vs explicitly scoped exception |
+| Composition | several applicable clauses at once (including forms the contract format cannot state, which must resolve UNRESOLVED) |
 
 ## Minimal pairs
 

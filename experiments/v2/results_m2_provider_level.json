@@ -1,0 +1,1475 @@
+{
+ "provenance": {
+  "tracker_item": "M2-provider-level",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "4bf01f763a9546b1db288f91822b79e8554a4419",
+  "generated_at": "2026-12-20T08:42:08+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+  }
+ },
+ "note": "zero calls, DEVELOPMENT; transfer providers: FEDREG, UK_DBT, UK_ONS, USDA",
+ "per_provider": {
+  "luna v2.1 no verifier r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 8,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 18
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 8,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "luna v2.1 no verifier r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 23
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 18
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "luna v2.1 repair r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 23
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 18
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "luna v2.1 repair r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 23
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 18
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 19,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "deepseek v2.1 no verifier r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 12
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 4,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    }
+   }
+  },
+  "deepseek v2.1 no verifier r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 12
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    }
+   }
+  },
+  "deepseek v2.1 repair r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 4,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    }
+   }
+  },
+  "deepseek v2.1 repair r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 15
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 27,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 18,
+     "fs": 0,
+     "unresolved": 9
+    }
+   }
+  },
+  "gemma v2.1 no verifier r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 12,
+     "fs": 4,
+     "unresolved": 8
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 18
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 14,
+     "fs": 2,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 15
+    }
+   }
+  },
+  "gemma v2.1 no verifier r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 9,
+     "fs": 0,
+     "unresolved": 24
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 8,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "gemma v2.1 repair r0": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 9,
+     "fs": 0,
+     "unresolved": 24
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 4,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 15
+    }
+   }
+  },
+  "gemma v2.1 repair r1": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 6
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 9,
+     "fs": 0,
+     "unresolved": 24
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 8
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 8,
+     "fs": 0,
+     "unresolved": 12
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 12
+    }
+   }
+  },
+  "direct QA luna": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 13,
+     "fs": 0,
+     "unresolved": 13
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 16
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 8,
+     "fs": 0,
+     "unresolved": 20
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 2,
+     "unresolved": 14
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 14,
+     "fs": 6,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 16,
+     "fs": 3,
+     "unresolved": 7
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 2,
+     "fs": 0,
+     "unresolved": 18
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 1,
+     "unresolved": 5
+    }
+   }
+  },
+  "direct QA deepseek-flash": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 21,
+     "fs": 0,
+     "unresolved": 21
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 16,
+     "fs": 0,
+     "unresolved": 17
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 13,
+     "fs": 0,
+     "unresolved": 14
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 22,
+     "fs": 0,
+     "unresolved": 11
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 22,
+     "fs": 4,
+     "unresolved": 4
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 20,
+     "fs": 0,
+     "unresolved": 7
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 4
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 22,
+     "fs": 0,
+     "unresolved": 5
+    }
+   }
+  },
+  "direct QA gemma3:12b": {
+   "strict": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 9,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 15,
+     "fs": 0,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 12,
+     "fs": 0,
+     "unresolved": 2
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 15,
+     "fs": 5,
+     "unresolved": 0
+    }
+   },
+   "practical": {
+    "FEDREG": {
+     "n": 27,
+     "correct": 15,
+     "fs": 12,
+     "unresolved": 0
+    },
+    "UK_DBT": {
+     "n": 24,
+     "correct": 6,
+     "fs": 18,
+     "unresolved": 0
+    },
+    "UK_ONS": {
+     "n": 20,
+     "correct": 8,
+     "fs": 11,
+     "unresolved": 0
+    },
+    "USDA": {
+     "n": 24,
+     "correct": 6,
+     "fs": 18,
+     "unresolved": 0
+    }
+   }
+  }
+ },
+ "compiler_minus_same_model_direct": {
+  "deepseek v2.1 no verifier r0 - direct QA deepseek-flash": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.208,
+     "UK_ONS": -0.05,
+     "USDA": -0.042
+    },
+    "provider_macro_gain": 0.085,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.095,
+    "leave_one_provider_out": {
+     "FEDREG": 0.044,
+     "UK_DBT": 0.056,
+     "UK_ONS": 0.133,
+     "USDA": 0.141
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": 0.042,
+     "UK_ONS": -0.55,
+     "USDA": -0.042
+    },
+    "provider_macro_gain": -0.091,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": -0.063,
+    "leave_one_provider_out": {
+     "FEDREG": -0.162,
+     "UK_DBT": -0.099,
+     "UK_ONS": 0.067,
+     "USDA": -0.07
+    }
+   }
+  },
+  "deepseek v2.1 no verifier r1 - direct QA deepseek-flash": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.208,
+     "UK_ONS": 0.15,
+     "USDA": -0.042
+    },
+    "provider_macro_gain": 0.135,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.137,
+    "leave_one_provider_out": {
+     "FEDREG": 0.103,
+     "UK_DBT": 0.113,
+     "UK_ONS": 0.133,
+     "USDA": 0.197
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": 0.042,
+     "UK_ONS": -0.05,
+     "USDA": -0.042
+    },
+    "provider_macro_gain": 0.034,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.042,
+    "leave_one_provider_out": {
+     "FEDREG": -0.015,
+     "UK_DBT": 0.042,
+     "UK_ONS": 0.067,
+     "USDA": 0.07
+    }
+   }
+  },
+  "deepseek v2.1 repair r0 - direct QA deepseek-flash": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.083,
+     "UK_ONS": -0.05,
+     "USDA": -0.167
+    },
+    "provider_macro_gain": 0.022,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.032,
+    "leave_one_provider_out": {
+     "FEDREG": -0.044,
+     "UK_DBT": 0.014,
+     "UK_ONS": 0.053,
+     "USDA": 0.099
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": -0.083,
+     "UK_ONS": -0.55,
+     "USDA": -0.167
+    },
+    "provider_macro_gain": -0.154,
+    "providers_positive": 1,
+    "providers_negative": 3,
+    "pooled_gain": -0.126,
+    "leave_one_provider_out": {
+     "FEDREG": -0.25,
+     "UK_DBT": -0.141,
+     "UK_ONS": -0.013,
+     "USDA": -0.113
+    }
+   }
+  },
+  "deepseek v2.1 repair r1 - direct QA deepseek-flash": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.083,
+     "UK_ONS": 0.15,
+     "USDA": -0.167
+    },
+    "provider_macro_gain": 0.072,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.074,
+    "leave_one_provider_out": {
+     "FEDREG": 0.015,
+     "UK_DBT": 0.07,
+     "UK_ONS": 0.053,
+     "USDA": 0.155
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": -0.083,
+     "UK_ONS": -0.05,
+     "USDA": -0.167
+    },
+    "provider_macro_gain": -0.029,
+    "providers_positive": 1,
+    "providers_negative": 3,
+    "pooled_gain": -0.021,
+    "leave_one_provider_out": {
+     "FEDREG": -0.103,
+     "UK_DBT": 0.0,
+     "UK_ONS": -0.013,
+     "USDA": 0.028
+    }
+   }
+  },
+  "luna v2.1 no verifier r0 - direct QA luna": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": -0.185,
+     "UK_DBT": 0.125,
+     "UK_ONS": 0.4,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.085,
+    "providers_positive": 2,
+    "providers_negative": 1,
+    "pooled_gain": 0.063,
+    "leave_one_provider_out": {
+     "FEDREG": 0.162,
+     "UK_DBT": 0.042,
+     "UK_ONS": -0.027,
+     "USDA": 0.085
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.222,
+     "UK_DBT": 0.083,
+     "UK_ONS": 0.6,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.115,
+    "providers_positive": 2,
+    "providers_negative": 1,
+    "pooled_gain": 0.084,
+    "leave_one_provider_out": {
+     "FEDREG": 0.206,
+     "UK_DBT": 0.085,
+     "UK_ONS": -0.053,
+     "USDA": 0.113
+    }
+   }
+  },
+  "luna v2.1 no verifier r1 - direct QA luna": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.125,
+     "UK_ONS": 0.4,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.187,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.179,
+    "leave_one_provider_out": {
+     "FEDREG": 0.162,
+     "UK_DBT": 0.197,
+     "UK_ONS": 0.12,
+     "USDA": 0.239
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": 0.083,
+     "UK_ONS": 0.6,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.217,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.2,
+    "leave_one_provider_out": {
+     "FEDREG": 0.206,
+     "UK_DBT": 0.239,
+     "UK_ONS": 0.093,
+     "USDA": 0.268
+    }
+   }
+  },
+  "luna v2.1 repair r0 - direct QA luna": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.125,
+     "UK_ONS": 0.4,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.187,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.179,
+    "leave_one_provider_out": {
+     "FEDREG": 0.162,
+     "UK_DBT": 0.197,
+     "UK_ONS": 0.12,
+     "USDA": 0.239
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": 0.083,
+     "UK_ONS": 0.6,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.217,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.2,
+    "leave_one_provider_out": {
+     "FEDREG": 0.206,
+     "UK_DBT": 0.239,
+     "UK_ONS": 0.093,
+     "USDA": 0.268
+    }
+   }
+  },
+  "luna v2.1 repair r1 - direct QA luna": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.222,
+     "UK_DBT": 0.125,
+     "UK_ONS": 0.4,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.187,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.179,
+    "leave_one_provider_out": {
+     "FEDREG": 0.162,
+     "UK_DBT": 0.197,
+     "UK_ONS": 0.12,
+     "USDA": 0.239
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": 0.185,
+     "UK_DBT": 0.083,
+     "UK_ONS": 0.6,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.217,
+    "providers_positive": 3,
+    "providers_negative": 0,
+    "pooled_gain": 0.2,
+    "leave_one_provider_out": {
+     "FEDREG": 0.206,
+     "UK_DBT": 0.239,
+     "UK_ONS": 0.093,
+     "USDA": 0.268
+    }
+   }
+  },
+  "gemma v2.1 no verifier r0 - direct QA gemma3:12b": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.111,
+     "UK_DBT": 0.25,
+     "UK_ONS": 0.0,
+     "USDA": 0.0
+    },
+    "provider_macro_gain": 0.09,
+    "providers_positive": 2,
+    "providers_negative": 0,
+    "pooled_gain": 0.095,
+    "leave_one_provider_out": {
+     "FEDREG": 0.088,
+     "UK_DBT": 0.042,
+     "UK_ONS": 0.12,
+     "USDA": 0.127
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.111,
+     "UK_DBT": 0.625,
+     "UK_ONS": 0.3,
+     "USDA": 0.25
+    },
+    "provider_macro_gain": 0.266,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.253,
+    "leave_one_provider_out": {
+     "FEDREG": 0.397,
+     "UK_DBT": 0.127,
+     "UK_ONS": 0.24,
+     "USDA": 0.254
+    }
+   }
+  },
+  "gemma v2.1 no verifier r1 - direct QA gemma3:12b": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.111,
+     "UK_DBT": 0.25,
+     "UK_ONS": 0.2,
+     "USDA": -0.25
+    },
+    "provider_macro_gain": 0.078,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.074,
+    "leave_one_provider_out": {
+     "FEDREG": 0.059,
+     "UK_DBT": 0.014,
+     "UK_ONS": 0.04,
+     "USDA": 0.183
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.111,
+     "UK_DBT": 0.625,
+     "UK_ONS": 0.0,
+     "USDA": 0.375
+    },
+    "provider_macro_gain": 0.222,
+    "providers_positive": 2,
+    "providers_negative": 1,
+    "pooled_gain": 0.221,
+    "leave_one_provider_out": {
+     "FEDREG": 0.353,
+     "UK_DBT": 0.085,
+     "UK_ONS": 0.28,
+     "USDA": 0.169
+    }
+   }
+  },
+  "gemma v2.1 repair r0 - direct QA gemma3:12b": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.111,
+     "UK_DBT": 0.25,
+     "UK_ONS": 0.0,
+     "USDA": -0.25
+    },
+    "provider_macro_gain": 0.028,
+    "providers_positive": 2,
+    "providers_negative": 1,
+    "pooled_gain": 0.032,
+    "leave_one_provider_out": {
+     "FEDREG": 0.0,
+     "UK_DBT": -0.042,
+     "UK_ONS": 0.04,
+     "USDA": 0.127
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.111,
+     "UK_DBT": 0.625,
+     "UK_ONS": -0.2,
+     "USDA": 0.25
+    },
+    "provider_macro_gain": 0.141,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.147,
+    "leave_one_provider_out": {
+     "FEDREG": 0.25,
+     "UK_DBT": -0.014,
+     "UK_ONS": 0.24,
+     "USDA": 0.113
+    }
+   }
+  },
+  "gemma v2.1 repair r1 - direct QA gemma3:12b": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.111,
+     "UK_DBT": 0.25,
+     "UK_ONS": 0.2,
+     "USDA": -0.25
+    },
+    "provider_macro_gain": 0.078,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.074,
+    "leave_one_provider_out": {
+     "FEDREG": 0.059,
+     "UK_DBT": 0.014,
+     "UK_ONS": 0.04,
+     "USDA": 0.183
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.111,
+     "UK_DBT": 0.625,
+     "UK_ONS": 0.0,
+     "USDA": 0.375
+    },
+    "provider_macro_gain": 0.222,
+    "providers_positive": 2,
+    "providers_negative": 1,
+    "pooled_gain": 0.221,
+    "leave_one_provider_out": {
+     "FEDREG": 0.353,
+     "UK_DBT": 0.085,
+     "UK_ONS": 0.28,
+     "USDA": 0.169
+    }
+   }
+  }
+ },
+ "per_template": {
+  "perturb | luna v2.1 | none": {
+   "per_template_acc": {
+    "t1_release_time": 1.0,
+    "t2_lag": 0.938,
+    "t3_lockup": 0.4,
+    "t4_bulk_api": 1.0,
+    "t5_time_given": 1.0
+   },
+   "min": 0.4,
+   "max": 1.0
+  },
+  "perturb | luna v2.1 | full": {
+   "per_template_acc": {
+    "t1_release_time": 1.0,
+    "t2_lag": 0.938,
+    "t3_lockup": 0.4,
+    "t4_bulk_api": 1.0,
+    "t5_time_given": 1.0
+   },
+   "min": 0.4,
+   "max": 1.0
+  },
+  "perturb | deepseek v2.1 | none": {
+   "per_template_acc": {
+    "t1_release_time": 1.0,
+    "t2_lag": 1.0,
+    "t3_lockup": 0.45,
+    "t4_bulk_api": 1.0,
+    "t5_time_given": 1.0
+   },
+   "min": 0.45,
+   "max": 1.0
+  },
+  "perturb | deepseek v2.1 | full": {
+   "per_template_acc": {
+    "t1_release_time": 1.0,
+    "t2_lag": 1.0,
+    "t3_lockup": 0.45,
+    "t4_bulk_api": 1.0,
+    "t5_time_given": 1.0
+   },
+   "min": 0.45,
+   "max": 1.0
+  },
+  "perturb | gemma v2.1 | none": {
+   "per_template_acc": {
+    "t1_release_time": 1.0,
+    "t2_lag": 0.906,
+    "t3_lockup": 0.6,
+    "t4_bulk_api": 0.556,
+    "t5_time_given": 0.5
+   },
+   "min": 0.5,
+   "max": 1.0
+  },
+  "perturb | gemma v2.1 | full": {
+   "per_template_acc": {
+    "t1_release_time": 0.0,
+    "t2_lag": 0.906,
+    "t3_lockup": 0.6,
+    "t4_bulk_api": 0.556,
+    "t5_time_given": 0.5
+   },
+   "min": 0.0,
+   "max": 0.906
+  },
+  "perturb2 | luna v2.1 | none": {
+   "per_template_acc": {
+    "p1_clock24": 1.0,
+    "p2_delay": 0.833,
+    "p3_journalists": 0.906,
+    "p4_weekly": 0.944,
+    "p5_noon": 1.0
+   },
+   "min": 0.833,
+   "max": 1.0
+  },
+  "perturb2 | luna v2.1 | full": {
+   "per_template_acc": {
+    "p1_clock24": 0.667,
+    "p2_delay": 0.833,
+    "p3_journalists": 0.75,
+    "p4_weekly": 0.944,
+    "p5_noon": 1.0
+   },
+   "min": 0.667,
+   "max": 1.0
+  },
+  "perturb2 | deepseek v2.1 | none": {
+   "per_template_acc": {
+    "p1_clock24": 1.0,
+    "p2_delay": 0.917,
+    "p3_journalists": 0.938,
+    "p4_weekly": 1.0,
+    "p5_noon": 0.778
+   },
+   "min": 0.778,
+   "max": 1.0
+  },
+  "perturb2 | deepseek v2.1 | full": {
+   "per_template_acc": {
+    "p1_clock24": 1.0,
+    "p2_delay": 0.917,
+    "p3_journalists": 0.75,
+    "p4_weekly": 1.0,
+    "p5_noon": 0.778
+   },
+   "min": 0.75,
+   "max": 1.0
+  },
+  "perturb2 | gemma v2.1 | none": {
+   "per_template_acc": {
+    "p1_clock24": 1.0,
+    "p2_delay": 0.833,
+    "p3_journalists": 0.812,
+    "p4_weekly": 1.0,
+    "p5_noon": 0.667
+   },
+   "min": 0.667,
+   "max": 1.0
+  },
+  "perturb2 | gemma v2.1 | full": {
+   "per_template_acc": {
+    "p1_clock24": 0.778,
+    "p2_delay": 0.833,
+    "p3_journalists": 0.656,
+    "p4_weekly": 1.0,
+    "p5_noon": 0.667
+   },
+   "min": 0.656,
+   "max": 1.0
+  },
+  "modality | luna v2.1 | none": {
+   "per_template_acc": {
+    "m1_bulletin": 1.0,
+    "m2_api": 1.0,
+    "m3_feed": 1.0
+   },
+   "min": 1.0,
+   "max": 1.0
+  },
+  "modality | luna v2.1 | full": {
+   "per_template_acc": {
+    "m1_bulletin": 1.0,
+    "m2_api": 1.0,
+    "m3_feed": 1.0
+   },
+   "min": 1.0,
+   "max": 1.0
+  },
+  "modality | deepseek v2.1 | none": {
+   "per_template_acc": {
+    "m1_bulletin": 1.0,
+    "m2_api": 1.0,
+    "m3_feed": 1.0
+   },
+   "min": 1.0,
+   "max": 1.0
+  },
+  "modality | deepseek v2.1 | full": {
+   "per_template_acc": {
+    "m1_bulletin": 1.0,
+    "m2_api": 1.0,
+    "m3_feed": 1.0
+   },
+   "min": 1.0,
+   "max": 1.0
+  },
+  "modality | gemma v2.1 | none": {
+   "per_template_acc": {
+    "m1_bulletin": 0.81,
+    "m2_api": 0.857,
+    "m3_feed": 0.857
+   },
+   "min": 0.81,
+   "max": 0.857
+  },
+  "modality | gemma v2.1 | full": {
+   "per_template_acc": {
+    "m1_bulletin": 0.905,
+    "m2_api": 0.952,
+    "m3_feed": 0.952
+   },
+   "min": 0.905,
+   "max": 0.952
+  }
+ }
+}

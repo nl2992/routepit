@@ -7,8 +7,8 @@
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "88e2967b2b8020287268d30b6937cb4fe5d727f5",
-  "generated_at": "2026-12-20T00:35:00+00:00",
+  "git_commit": "82e4239241e221d8749a7b29b0158742b84bd231",
+  "generated_at": "2026-12-20T00:42:54+00:00",
   "inputs": {
    "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",

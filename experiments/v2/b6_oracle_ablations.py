@@ -69,15 +69,6 @@ def run(items, pred_fn, gold_fn, regs):
             "accuracy": {k: round(v / n, 3) for k, v in ok.items()}, "false_safe": {k: round(v / n, 3) for k, v in fs.items()}}
 
 
-out = {"note": "DEVELOPMENT analysis (D-040); zero model calls", "splits": {}}
-# ---------------------------------------------------------------------------------------------------- pilot ------
-pilot = [json.loads(l) for l in (ROOT / "benchmarks/pilot/cases.jsonl").read_text(encoding="utf-8").splitlines()]
-regs = [("strict", "strict", lambda q: None), ("practical", "practical", lambda q: ASSUMPTIONS.get(q["route"]))]
-for r, ver in (("r0", "v0"), ("r1", "v0"), ("r2", "v0"), ("v1_r0", "v1"), ("v1_r1", "v1")):
-    specs = json.loads((ROOT / f"experiments/llm/specs_llm_compiler_{r}.json").read_text(encoding="utf-8"))
-    out["splits"][f"pilot/{r}"] = run(pilot, lambda i: compile_item_llm(i, specs, ver), contract_for, regs)
-
-# ------------------------------------------------------------------------------------------- perturbation sets ---
 def hand_contracts(split, T):
     m = {}
     for t in T:
@@ -90,24 +81,38 @@ def hand_contracts(split, T):
     return m
 
 
-for split, T, runs in (("perturb", BP.T, [("perturb_llm_compiler_r0", "v0"), ("perturb_llm_compiler_r1", "v0"),
-                                          ("perturb_v1_llm_compiler_r0", "v1"), ("perturb_v1_llm_compiler_r1", "v1")]),
-                       ("perturb2", BP2.T2, [("perturb_p2_llm_compiler_r0", "v0"), ("perturb_p2_llm_compiler_r1", "v0"),
-                                             ("perturb_p2_v1_llm_compiler_r0", "v1"), ("perturb_p2_v1_llm_compiler_r1", "v1"),
-                                             ("perturb_p2_v1_qwen3-8b_llm_compiler_r0", "v1"), ("perturb_p2_v1_qwen3-8b_llm_compiler_r1", "v1")])):
-    RP.B = ROOT / f"benchmarks/{split}"
-    RP.META = json.loads((RP.B / "templates.json").read_text(encoding="utf-8"))
-    items = [json.loads(l) for l in (RP.B / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
-    H = hand_contracts(split, T)
-    for r, ver in runs:
-        specs = json.loads((ROOT / f"experiments/perturb/specs_{r}.json").read_text(encoding="utf-8"))
-        out["splits"][f"{split}/{r}"] = run(items, lambda i: RP.llm_contract(i, specs.get(i["doc_id"], {}), ver), lambda i: H[i["id"]],
-                                            [("doc", "doc", lambda q: None)])
+def main():
+    out = {"note": "DEVELOPMENT analysis (D-040); zero model calls", "splits": {}}
+    # ---------------------------------------------------------------------------------------------------- pilot ------
+    pilot = [json.loads(l) for l in (ROOT / "benchmarks/pilot/cases.jsonl").read_text(encoding="utf-8").splitlines()]
+    regs = [("strict", "strict", lambda q: None), ("practical", "practical", lambda q: ASSUMPTIONS.get(q["route"]))]
+    for r, ver in (("r0", "v0"), ("r1", "v0"), ("r2", "v0"), ("v1_r0", "v1"), ("v1_r1", "v1")):
+        specs = json.loads((ROOT / f"experiments/llm/specs_llm_compiler_{r}.json").read_text(encoding="utf-8"))
+        out["splits"][f"pilot/{r}"] = run(pilot, lambda i: compile_item_llm(i, specs, ver), contract_for, regs)
 
-for k, v in out["splits"].items():
-    acc = v["accuracy"]
-    regs_ = sorted({x.split(":")[0] for x in acc})
-    for reg in regs_:
-        print(f"{k:45s} {reg:9s} " + "  ".join(f"{c} {acc[f'{reg}:{c}']:.2f}/{v['false_safe'][f'{reg}:{c}']:.2f}" for c in CONDS), "| bridge", v["bridge_agrees_with_v1_resolver"])
-ins = ["benchmarks/pilot/cases.jsonl", "benchmarks/perturb/cases.jsonl", "benchmarks/perturb2/cases.jsonl"]
-write_result(ROOT / "experiments/v2/results_b6_oracle.json", out, stamp("B6", "pilot", ins))
+    # ------------------------------------------------------------------------------------------- perturbation sets ---
+    for split, T, runs in (("perturb", BP.T, [("perturb_llm_compiler_r0", "v0"), ("perturb_llm_compiler_r1", "v0"),
+                                              ("perturb_v1_llm_compiler_r0", "v1"), ("perturb_v1_llm_compiler_r1", "v1")]),
+                           ("perturb2", BP2.T2, [("perturb_p2_llm_compiler_r0", "v0"), ("perturb_p2_llm_compiler_r1", "v0"),
+                                                 ("perturb_p2_v1_llm_compiler_r0", "v1"), ("perturb_p2_v1_llm_compiler_r1", "v1"),
+                                                 ("perturb_p2_v1_qwen3-8b_llm_compiler_r0", "v1"), ("perturb_p2_v1_qwen3-8b_llm_compiler_r1", "v1")])):
+        RP.B = ROOT / f"benchmarks/{split}"
+        RP.META = json.loads((RP.B / "templates.json").read_text(encoding="utf-8"))
+        items = [json.loads(l) for l in (RP.B / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
+        H = hand_contracts(split, T)
+        for r, ver in runs:
+            specs = json.loads((ROOT / f"experiments/perturb/specs_{r}.json").read_text(encoding="utf-8"))
+            out["splits"][f"{split}/{r}"] = run(items, lambda i: RP.llm_contract(i, specs.get(i["doc_id"], {}), ver), lambda i: H[i["id"]],
+                                                [("doc", "doc", lambda q: None)])
+
+    for k, v in out["splits"].items():
+        acc = v["accuracy"]
+        regs_ = sorted({x.split(":")[0] for x in acc})
+        for reg in regs_:
+            print(f"{k:45s} {reg:9s} " + "  ".join(f"{c} {acc[f'{reg}:{c}']:.2f}/{v['false_safe'][f'{reg}:{c}']:.2f}" for c in CONDS), "| bridge", v["bridge_agrees_with_v1_resolver"])
+    ins = ["benchmarks/pilot/cases.jsonl", "benchmarks/perturb/cases.jsonl", "benchmarks/perturb2/cases.jsonl"]
+    write_result(ROOT / "experiments/v2/results_b6_oracle.json", out, stamp("B6", "pilot", ins))
+
+
+if __name__ == "__main__":
+    main()

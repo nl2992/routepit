@@ -93,6 +93,33 @@ Documentation:
 {docs}
 """
 
+# ROADMAP_V3 07 (D-057): V2 asked whether a validation step 'remained incomplete' (YES = bad) while requiring YES on
+# all three parts for AVAILABLE. V3 asks the validity part with the same polarity as access and permission
+# (YES = good). Everything else is V2 verbatim. Frozen before the first V3 call.
+QA_DECOMPOSED_V3 = """Question: {question}
+
+Record metadata (JSON): {record}
+Query (JSON): {query}
+
+{assumption_block}
+
+Modelling conventions (apply them in both regimes):
+- Permission: if no stated restriction applies to this recipient and purpose, use is permitted.
+- Anchor clock: the record's own time (filing acceptance, scheduled release time, publication or vintage date) is the reference point. If that time is a publication time (not just a schedule), nothing reaches a public route before it.
+- A stated usual release time ("normally at 9:30am", "releasing at 7:00am") is a lower bound: nothing is available on that route before it. It is not an upper bound: it does not prove availability after it.
+
+Use the documentation below for this route. Work in three separate parts before answering, for exactly this route, recipient, purpose and cutoff:
+1. access: could this recipient have held the record through this route at the cutoff? Give the earliest and latest time the documentation allows (or null if it states none) and quote the sentence you rely on. Authorised pre-release access counts as access even though the record is not yet public.
+2. permission: was this recipient allowed to use the record for this purpose at the cutoff, whatever it held? Quote the restriction, or answer YES if none applies.
+3. validity: was the record valid for use at the cutoff, that is, was every validation or approval step the documentation explicitly requires before use complete by then? YES if every required step was complete or none is required, NO if a required step was still incomplete, UNKNOWN if the documentation does not let you tell. Not yet being public does not make the record invalid.
+Each part is YES, NO or UNKNOWN. The record is AVAILABLE only if all three are YES, UNAVAILABLE if any is NO, otherwise UNRESOLVED. Do this once under strict and once under practical.
+
+Reply with only this JSON: {{"access": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "earliest": "<time or null>", "latest": "<time or null>", "quote": "..."}}, "permission": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "quote": "..."}}, "validity": {{"strict": "YES|NO|UNKNOWN", "practical": "YES|NO|UNKNOWN", "quote": "..."}}, "strict": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "practical": "AVAILABLE|UNAVAILABLE|UNRESOLVED", "reason": "<= 25 words"}}
+
+Documentation:
+{docs}
+"""
+
 QA_CLOSED = """Question: {question}
 
 Record metadata (JSON): {record}

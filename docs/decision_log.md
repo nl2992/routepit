@@ -303,3 +303,10 @@ Scope and caps: splits perturb (16 units), perturb2 (17), modality (21) = 54 uni
 - deepseek-flash: 2 runs = 108 calls, --max-calls 110.
 - gpt-6-luna (low): 1 run = 54 calls, --max-calls 56.
 Analysis: accuracy and false-safe per split, model and verifier arm (none, repair), neutral vs variant-coded, same scoring code (s1_salvage.contracts/answers). A cap hit is logged and partial results are not analysed. Labels unchanged; no model output becomes gold.
+
+## D-057 (2026-12-20) DECLARATION: corrected decomposed direct QA, validity polarity (ROADMAP_V3 07/23)
+Why: QA_DECOMPOSED (T4) asked whether anything made the record "not yet valid" and QA_DECOMPOSED_V2 (T5) asked whether a required validation step "remained incomplete", so in both a YES on the validity part means the record is not usable, while the combination rule requires YES on all three parts for AVAILABLE. QA_DECOMPOSED_V3 (src/routepit/llm/prompts.py) changes only the validity line to the same polarity as access and permission (YES = valid or no step required; NO = a required step incomplete; UNKNOWN). Same inputs as T3-T5 (question, record, query, assumptions H6-H8, route documentation). Frozen before the first call.
+Stages (one pass each, no reruns; experiments/transfer/run_transfer.py --systems qa_decomposed_v3):
+- gpt-6-luna low, transfer 95 items, --max-calls 95.
+- deepseek-flash, transfer 95 items, --max-calls 95.
+Primary score: the model's own strict/practical answer (as T3-T5); parse failures are INVALID (wrong, never false-safe). Secondary: the answer obtained by combining the model's three part answers in strong Kleene logic in code. Reported against T3 direct, T4, T5 and the v2 compilers; no reruns. A cap hit is logged and partial results are not analysed.

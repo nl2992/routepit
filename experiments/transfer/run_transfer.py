@@ -204,7 +204,7 @@ def show(name, res):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", choices=["base", "compiler", "qa", "qa_decomposed", "qa_decomposed_v2"], required=True)
+    ap.add_argument("--systems", choices=["base", "compiler", "qa", "qa_decomposed", "qa_decomposed_v2", "qa_decomposed_v3"], required=True)
     ap.add_argument("--max-calls", type=int, default=0)
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--workers", type=int, default=4)
@@ -250,7 +250,7 @@ def main():
         def one(i):
             rec = {k: v for k, v in i["record"].items()}
             docs = "\n\n".join(f"=== {d} ===\n{doc_text(d)}" for d in ROUTES[i["query"]["route"]][1])
-            p = {"qa": prompts.QA_DOCS, "qa_decomposed": prompts.QA_DECOMPOSED, "qa_decomposed_v2": prompts.QA_DECOMPOSED_V2}[a.systems].format(question=i["question"], record=json.dumps(rec), query=json.dumps(i["query"]), assumption_block=ablock, docs=docs)
+            p = {"qa": prompts.QA_DOCS, "qa_decomposed": prompts.QA_DECOMPOSED, "qa_decomposed_v2": prompts.QA_DECOMPOSED_V2, "qa_decomposed_v3": prompts.QA_DECOMPOSED_V3}[a.systems].format(question=i["question"], record=json.dumps(rec), query=json.dumps(i["query"]), assumption_block=ablock, docs=docs)
             try:
                 return i["id"], parse_json(cx.ask(p))
             except (BudgetExceeded, UsageLimit):
@@ -262,10 +262,10 @@ def main():
             raw = dict(ex.map(one, items))
         preds = {reg: {k: (v.get(reg) if v.get(reg) in VALID else "INVALID") for k, v in raw.items()} for reg in ("strict", "practical")}
         m = metrics(items, preds, ra)
-        QN = {"qa": "llm_qa_docs", "qa_decomposed": "llm_qa_decomposed", "qa_decomposed_v2": "llm_qa_decomposed_v2"}[a.systems]
+        QN = {"qa": "llm_qa_docs", "qa_decomposed": "llm_qa_decomposed", "qa_decomposed_v2": "llm_qa_decomposed_v2", "qa_decomposed_v3": "llm_qa_decomposed_v3"}[a.systems]
         (OUT / f"raw_transfer_{QN}{MT}.json").write_text(json.dumps(raw, indent=0, ensure_ascii=False), encoding="utf-8")
         (OUT / f"preds_transfer_{QN}{MT}.json").write_text(json.dumps(preds, indent=0), encoding="utf-8")
-        (OUT / f"results_transfer_{QN}{MT}.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": {"qa": "T3", "qa_decomposed": "T4", "qa_decomposed_v2": "T5"}[a.systems], "budget": cx.summary(),
+        (OUT / f"results_transfer_{QN}{MT}.json").write_text(json.dumps({"status": "VERIFIED labels (transfer, D-028)", "stage": {"qa": "T3", "qa_decomposed": "T4", "qa_decomposed_v2": "T5", "qa_decomposed_v3": "V3-07"}[a.systems], "budget": cx.summary(),
                                                                            "n_invalid": {r: sum(v == "INVALID" for v in p.values()) for r, p in preds.items()},
                                                                            "resolution": m}, indent=2), encoding="utf-8")
         show(QN, m)

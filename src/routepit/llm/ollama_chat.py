@@ -64,6 +64,9 @@ def make_client(max_calls: int, model: str | None):
     if not model:
         from routepit.llm.codex_chat import Codex
         return Codex(max_calls=max_calls)
+    if model.startswith("deepseek:"):
+        from routepit.llm.deepseek_chat import DeepSeek
+        return DeepSeek(max_calls=max_calls, model=model.split(":", 1)[1])
     if model.startswith("ollama:"):
         return Ollama(max_calls=max_calls, model=model.split(":", 1)[1])
     raise ValueError(f"unknown model spec {model!r}")

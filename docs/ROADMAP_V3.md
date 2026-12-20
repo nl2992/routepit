@@ -37,7 +37,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] C3 single sealed evaluation after C1b/C2
 
 ## P1 baselines and mechanistic ablations
-- [ ] 24 AGENT: query-specific extraction + deterministic resolution (extract a contract per question, not per route); declared, capped (deepseek-flash, transfer)
+- [x] 24 query-specific extraction (experiments/v2/b24_query_extraction.py; D-061/D-062, deepseek-flash 95 calls): no verifier 87 strict / 80 practical (pairs 19, 17; FS 0) vs per-route 81-85 / 73-83; repair 80 / 73; 736,667 tokens vs 64,457 per per-route pass (11x). Results Cost paragraph + Appendix Systems and budget
 - [ ] 25 AGENT: clause-level NLI + resolution (per clause: entails / contradicts / neutral for access, permission, validity, then strong Kleene); declared, capped (deepseek-flash, transfer)
 - [ ] 26 AGENT: direct QA with an equivalent verifier (direct QA must quote its timing evidence and modality; the same guarantee and quote checks downgrade unsupported AVAILABLE); declared, capped
 - [D] 27 stronger reasoning model: needs the user to name a model within budget rules (asked)

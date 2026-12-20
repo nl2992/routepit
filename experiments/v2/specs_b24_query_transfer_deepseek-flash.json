@@ -1,0 +1,3280 @@
+{
+ "fedreg_01__pi:pb0830": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_01__pi:pb1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_01": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_01__route:fr_official_edition:pb1600": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_01__off:d1200": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_01__off:d+1_0900": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__pi:pb0830": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__pi:pb1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register . Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__route:fr_official_edition:pb1600": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__off:d1200": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__off:d+1_0900": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_02__pi:cal1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__pi:pb0830": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__pi:pb1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__route:fr_official_edition:pb1600": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__off:d1200": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__off:d+1_0900": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_03__pi:cal1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register . Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__pi:pb0830": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__pi:pb1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register . Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register. Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__route:fr_official_edition:pb1600": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "We remove it from inspection on the morning it appears in the Federal Register ."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__off:d1200": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__off:d+1_0900": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fedreg_04__pi:cal1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "previous_business_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register . Regular Filing documents are posted on the Electronic Public Inspection Desk."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__web:1155": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__web:1210": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__route:usda_wasde_website:1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no premature release to any recipient",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__purpose:trading_decision:1000": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__purpose:publication:1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "unsupported",
+    "reason": "The documentation states only 'morning of release' on the anchor day, with no clock time."
+   },
+   "unknown_reason": null,
+   "evidence_quote": "the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__lock:prev1600:internal": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release of market-sensitive projections",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_01__lock:1230:trading": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation says only that analysts enter the secured area on the morning of release to finalize the report; it gives no clock time or other usable time at which this recipient class first holds the record.",
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__web:1155": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "2026 WASDE Release Dates (12:00pm ET) In 2026 the WASDE report will be released on Jan. 12, Feb. 10, Mar. 10, Apr. 9, May 12, Jun. 11, Jul. 10, Aug. 12, Sep. 11, Oct. 9, Nov. 10, and Dec. 10."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__web:1210": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__route:usda_wasde_website:1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "2026 WASDE Release Dates (12:00pm ET) In 2026 the WASDE report will be released on Jan. 12, Feb. 10, Mar. 10, Apr. 9, May 12, Jun. 11, Jul. 10, Aug. 12, Sep. 11, Oct. 9, Nov. 10, and Dec. 10."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__purpose:trading_decision:1000": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "No premature release of market-sensitive projections",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__purpose:publication:1000": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no premature release of WASDE projections",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__lock:prev1600:internal": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "unsupported",
+    "reason": "The documentation states only 'on the morning of release', with no clock time."
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release to any recipient",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "telephone and Internet communications during lockup",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_02__lock:1230:trading": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one,"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__web:1155": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__web:1210": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "December 2026 WASDE Report (Release time: 12:00 PM ET, December 10)"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__route:usda_wasde_website:1000": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "December 2026 WASDE Report (Release time: 12:00 PM ET, December 10)"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "unsupported",
+    "reason": "Text states only 'on the morning of release' for entry to the secured area to finalize the report; no clock time is given."
+   },
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__purpose:trading_decision:1000": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "Premature release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__purpose:publication:1000": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release to any recipient",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_03__lock:prev1600:internal": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  }
+ },
+ "usda_03__lock:1230:trading": {
+  "parse_error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "raw": ""
+ },
+ "dbt_01__web:0900": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__web:0940": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__route:dbt_website:prev1500": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__pre:prev0900:internal": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "secure and embargoed handling",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure to non-listed persons",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no indication of trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no use for personal gain",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no action for political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no exploitation to alter publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "Keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "must keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Disclose to an unlisted recipient",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Indicate size or direction of a trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Use access for personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Change or compromise publication content, presentation, or timing",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__purpose:trading_decision:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "restricted to a maximum of 24 hours before their public release on the following day"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "must keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclose to non-prerelease recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate size or direction of a trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use access for personal gain",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "take action for political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__purpose:publication:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "must keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to non-prerelease recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication content, presentation, or timing",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_01__pre:0940:trading": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclose to anyone not listed as a pre-release recipient",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate size or direction of a trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use access for personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__web:0900": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__web:0940": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__route:dbt_website:prev1500": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__pre:prev0900:internal": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "use beyond purposes necessary to allow ministerial response or action",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "pre-release access to official statistics must be: limited to the minimum number of persons deemed necessary to allow the minister to either: provide responses to questions, or make statements about those statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "insecure handling or failure to keep under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to any person not listed as a pre-release recipient",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicating size or direction of a revealed trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for personal gain",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "action for political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "changing or compromising publication content, presentation, or timing",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to non-listed persons",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__purpose:trading_decision:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "Keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No disclosure to a person not listed as a pre-release recipient",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No indication of trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No use for personal gain",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No action for political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No exploitation to change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__purpose:publication:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure outside listed pre-release recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no indication of size or direction of trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no exploitation to change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_02__pre:0940:trading": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to non-recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indication of size or direction of trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__web:0900": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__web:0940": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__route:dbt_website:prev1500": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__pre:prev0900:internal": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep_secure_under_embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_disclosure_to_non_recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_trend_indication",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_personal_gain_or_political_advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_compromising_publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclose to unlisted persons",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__purpose:trading_decision:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "insecure handling or breach of embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to non-listed persons",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "permit",
+    "rule": "disclosure to listed pre-release recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicating trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "changing or compromising publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Their advance access is limited to statistics which meet the eligibility criteria and which are in their final form prior to being published for the first time."
+  }
+ },
+ "dbt_03__purpose:publication:prev1500": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure to non-prerelease recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no indication of trend size or direction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no exploiting access to change publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_03__pre:0940:trading": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclose statistics to non-listed recipients",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicate size or direction of any trend",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use access for personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "change or compromise publication content, presentation, or timing",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_01__web:0650": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  }
+ },
+ "ons_01": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_01__web:1045": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_01__pre:prev1600:internal": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "No exceptional pre-release grant has been published, and the documentation gives no time at which this recipient holds the record through this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_01__route:ons_prerelease:0815": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Pre-release access is removed in all but exceptional circumstances, and no exceptional pre-release grant has been published for this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_02__web:0650": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_02": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_02__web:1045": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_02__pre:prev1600:internal": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "No exceptional pre-release grant is published, and the documentation gives no usable time at which this recipient class holds the record through this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_02__route:ons_prerelease:0815": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Pre-release access was removed except in exceptional circumstances, and no exceptional pre-release grant has been published for this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_03__web:0650": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_03": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_03__web:1045": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_03__pre:prev1600:internal": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Pre-release access is removed except in exceptional circumstances, and no exceptional pre-release grant is published for this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_03__route:ons_prerelease:0815": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Pre-release access was removed in all but exceptional circumstances, and no exceptional pre-release access grant is published on this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_04__web:0650": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_04": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_04__web:1045": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  }
+ },
+ "ons_04__pre:prev1600:internal": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Pre-release access was removed except in exceptional circumstances, and no exceptional grant is published for this route.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances. Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_04__route:ons_prerelease:0815": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "No exceptional pre-release grant has been published, and pre-release access was removed in all but exceptional circumstances.",
+   "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

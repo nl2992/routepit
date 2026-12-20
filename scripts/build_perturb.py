@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 from routepit.contract import TemporalContract
 from routepit.resolution.resolver import resolve
+from routepit.legacy_evidence import evidence  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks/perturb"
@@ -27,7 +28,7 @@ Z = timedelta(0)
 
 
 def ev(doc, span="see document"):
-    return [{"doc_id": doc, "doc_sha256": "0" * 64, "span": span}]
+    return evidence(doc, span, limit=10**6)
 
 
 def iv(lo, hi, doc):

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from routepit.contract import TemporalContract
+from routepit.legacy_evidence import evidence  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 ET = ZoneInfo("America/New_York")
@@ -74,7 +75,7 @@ def sentences(text: str, keywords: list[str]) -> list[str]:
 
 
 def _ev(doc, span):
-    return [{"doc_id": doc, "doc_sha256": "0" * 64, "span": span[:300]}]
+    return evidence(doc, span)
 
 
 def compile_route(family: str, route: str, anchor: datetime | None) -> tuple[dict, list[dict]]:

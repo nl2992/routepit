@@ -1,0 +1,131 @@
+{
+ "note": "zero calls; differ = answers that changed after the evidence-hash change",
+ "files": {
+  "transfer null": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer rule": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_qwen3-8b_r0": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_qwen3-8b_r1": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_r0": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_r1": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_v1_qwen3-8b_r0": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_v1_qwen3-8b_r1": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_v1_r0": {
+   "compared": 190,
+   "differ": 0
+  },
+  "transfer transfer_llm_compiler_v1_r1": {
+   "compared": 190,
+   "differ": 0
+  },
+  "heldout rule": {
+   "compared": 172,
+   "differ": 0
+  },
+  "heldout heldout_llm_compiler_r0": {
+   "compared": 172,
+   "differ": 0
+  },
+  "heldout heldout_llm_compiler_r1": {
+   "compared": 172,
+   "differ": 0
+  },
+  "heldout heldout_llm_compiler_r2": {
+   "compared": 172,
+   "differ": 0
+  },
+  "heldout heldout_llm_compiler_v1_r0": {
+   "compared": 172,
+   "differ": 0
+  },
+  "heldout heldout_llm_compiler_v1_r1": {
+   "compared": 172,
+   "differ": 0
+  },
+  "perturb null": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb rule": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb perturb_llm_compiler_r0": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb perturb_llm_compiler_r1": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb perturb_v1_llm_compiler_r0": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb perturb_v1_llm_compiler_r1": {
+   "compared": 120,
+   "differ": 0
+  },
+  "perturb2 null": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 rule": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_llm_compiler_r0": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_llm_compiler_r1": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_v1_llm_compiler_r0": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_v1_llm_compiler_r1": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_v1_qwen3-8b_llm_compiler_r0": {
+   "compared": 110,
+   "differ": 0
+  },
+  "perturb2 perturb_p2_v1_qwen3-8b_llm_compiler_r1": {
+   "compared": 110,
+   "differ": 0
+  }
+ },
+ "evidence_refs": {
+  "refs": 3369,
+  "real_hash": 3369,
+  "located": 2962
+ },
+ "total_differ": 0
+}

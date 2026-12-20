@@ -30,6 +30,10 @@ from routepit.llm import prompts  # noqa: E402
 from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json  # noqa: E402
 from routepit.llm.ollama_chat import make_client, tag  # noqa: E402
 from routepit.resolution.resolver import resolve  # noqa: E402
+from routepit.legacy_evidence import evidence  # noqa: E402
+from routepit.legacy_evidence import register_store as _reg_ev  # noqa: E402
+from routepit.v2.evidence import DocStore as _EvStore  # noqa: E402
+_reg_ev(_EvStore(Path(__file__).resolve().parents[2] / "data/transfer_documents/manifest.jsonl", Path(__file__).resolve().parents[2]))
 
 OUT = ROOT / "experiments/transfer"
 ET, UK = ZoneInfo("America/New_York"), ZoneInfo("Europe/London")
@@ -157,7 +161,7 @@ def llm_contract(item, spec, version="v0"):
                     "effective_to": a.isoformat() if p.get("effective_until") == "anchor" else None,
                     "applies_to": {"recipient_classes": [x for x in p.get("recipient_classes") or [] if isinstance(x, str)],
                                    "purposes": [x for x in p.get("purposes") or [] if isinstance(x, str)]},
-                    "rule": p["rule"], "evidence": [{"doc_id": doc, "doc_sha256": "0" * 64, "span": (p.get("evidence_quote") or "llm")[:300]}]})
+                    "rule": p["rule"], "evidence": evidence(doc, p.get("evidence_quote"))})
     return build_contract(item, tv, pol, f"llm_compiler_{version}")
 
 

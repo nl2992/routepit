@@ -15,6 +15,10 @@ from zoneinfo import ZoneInfo
 
 from routepit.contract import TemporalContract
 from routepit.resolution.resolver import Assumption, resolve
+from routepit.legacy_evidence import evidence  # noqa: E402
+from routepit.legacy_evidence import register_store as _reg_ev  # noqa: E402
+from routepit.v2.evidence import DocStore as _EvStore  # noqa: E402
+_reg_ev(_EvStore(Path(__file__).resolve().parents[1] / "data/heldout_documents/manifest.jsonl", Path(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks/heldout"
@@ -38,7 +42,7 @@ def prev_working_day(d: date) -> date:
 
 
 def ev(doc, span):
-    return [{"doc_id": doc, "doc_sha256": "0" * 64, "span": span}]
+    return evidence(doc, span, limit=10**6)
 
 
 def contract(family, record, clocks, access, policy=()):

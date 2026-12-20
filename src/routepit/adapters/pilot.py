@@ -13,11 +13,12 @@ from routepit.contract import TemporalContract
 from routepit.resolution.resolver import Assumption
 
 ET = ZoneInfo("America/New_York")
-H = "0" * 64  # evidence hashes are attached at the item level (evidence_docs); contracts here carry doc ids only
+H = "0" * 64  # kept for importers; evidence below carries the stored snapshot hash (ROADMAP_V3 09b)
 
 
 def _ev(doc_id, span):
-    return [{"doc_id": doc_id, "doc_sha256": H, "span": span}]
+    from routepit.legacy_evidence import evidence
+    return evidence(doc_id, span, limit=10**6)
 
 
 def _next_et(dt, hh):

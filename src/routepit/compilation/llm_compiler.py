@@ -10,6 +10,7 @@ from routepit.compilation.rule_compiler import ROUTES, ET, doc_text, registry
 from routepit.contract import TemporalContract
 from routepit.llm import prompts
 from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json
+from routepit.legacy_evidence import evidence  # noqa: E402
 
 ROUTE_DESC = {
     ("SEC", "sec_website"): "the public SEC EDGAR website (sec.gov filing pages)",
@@ -80,7 +81,7 @@ def _quote_check(spec: dict, full: str) -> list[bool]:
 
 
 def _ev(doc: str, quote: str | None):
-    return [{"doc_id": doc, "doc_sha256": "0" * 64, "span": (quote or "llm")[:300]}]
+    return evidence(doc, quote)
 
 
 def spec_to_tv(spec: dict, anchor: datetime | None, doc: str) -> dict:

@@ -26,7 +26,8 @@ def clock(t, tz, day="anchor_day"):
 
 
 def variants(tz, noun, place):
-    ev = lambda vid: [{"doc_id": vid, "doc_sha256": Z, "span": "see document"}]
+    from routepit.legacy_evidence import evidence
+    ev = lambda vid: evidence(vid, "see document", limit=10**6)
     return {
         "window": (f"{noun} are posted to {place} at 09:00 local time on the release date. They never appear earlier, and they are always online by 09:05.",
                    lambda v: {"modality": "guaranteed_window", "lower": clock("09:00", tz), "upper": clock("09:05", tz), "evidence": ev(v)}),

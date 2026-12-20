@@ -19,6 +19,7 @@ from routepit.llm import prompts
 from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json
 from routepit.llm.ollama_chat import make_client, tag
 from routepit.resolution.resolver import resolve
+from routepit.legacy_evidence import evidence  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 B = ROOT / "benchmarks/perturb"
@@ -100,7 +101,7 @@ def llm_contract(i, spec, version="v0"):
                      "effective_to": a.isoformat() if p.get("effective_until") == "anchor" else None,
                      "applies_to": {"recipient_classes": [x for x in p.get("recipient_classes") or [] if isinstance(x, str)],
                                     "purposes": [x for x in p.get("purposes") or [] if isinstance(x, str)]},
-                     "rule": p["rule"], "evidence": [{"doc_id": i["doc_id"], "doc_sha256": "0" * 64, "span": (p.get("evidence_quote") or "llm")[:300]}]})
+                     "rule": p["rule"], "evidence": evidence(i["doc_id"], p.get("evidence_quote"))})
     return contract(i, tv, pols, f"llm_compiler_{version}")
 
 

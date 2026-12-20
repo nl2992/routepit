@@ -1,0 +1,1532 @@
+{
+ "provenance": {
+  "tracker_item": "D1+D4",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "gpt-6-luna",
+  "prompt_id": "mixed",
+  "model_calls": 0,
+  "git_commit": "afe1750c275f0c3ec56e10466055cdd119fd3cd8",
+  "generated_at": "2026-12-20T01:43:16+00:00",
+  "inputs": {
+   "experiments/transfer/preds_transfer_null_contract.json": "a9bd78f62750e51c0417bfe606b0e43372564e9b2cb65a47a1722a904796950b",
+   "experiments/transfer/preds_transfer_always_unavailable.json": "df39898c8ede202c3c395a00c8840871935e3859d5fd81b1787aec64bd7f174f",
+   "experiments/transfer/preds_transfer_scalar.json": "a2ea7c09dd6aa59439b4f39903e215fbbc6e7c862e2cbca27a65d2359e1cd2e8",
+   "experiments/transfer/preds_transfer_route_agnostic.json": "b93c22cb5a83a4145c8e2a49cc9044a59138b50417654ab91069bd9b84a73618",
+   "experiments/transfer/preds_transfer_llm_qa_docs.json": "87ad627c20e30b6735aae692388bbd79590c27de3f17359f8fbe248dc5faf233",
+   "experiments/transfer/preds_transfer_llm_qa_decomposed.json": "0f8c21bee1ad31715da828b9cbf1d2a4807aaa99d6747050827d9f83848d9031",
+   "experiments/transfer/preds_transfer_llm_qa_decomposed_v2.json": "a4a5018b6b0c0ac9226c4f1b2c0569fb9d8357f2d95e5fe3e15de9c6c1e9846f",
+   "experiments/transfer/preds_transfer_llm_compiler_r0.json": "973441f936e649b881ecf718ddf2a866fe3840b282abe43aaad141aef2a10754",
+   "experiments/transfer/preds_transfer_llm_compiler_r1.json": "77d8f2197399d60e1cad8c9443727ae857537097753258dc9122b752703fcff4",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_r0.json": "826f715367077dae1976b05e5985528625cd402fccad8129fe5eab021a2e81b2",
+   "experiments/transfer/preds_transfer_llm_compiler_v1_r1.json": "a56681aecd4bc0e517378b5a065d9f26fb21054e4c5ee5618f54e1dc387feae5",
+   "experiments/baselines/preds_pilot_scalar.json": "2804546fde7ca4da26aa54a25f901ec47b34387e6013a1b348f37641273a1538",
+   "experiments/baselines/preds_pilot_route_agnostic.json": "0cbaf864a9f53947011462e38a038d30b5b2e920a240b328157f4c9ef507e674",
+   "experiments/baselines/preds_pilot_rule_compiler.json": "87d0b792faf039c036c4c2774e08774cc22b8e588eb1ec1ed33b223edce9584b",
+   "experiments/llm/preds_pilot_llm_qa_closed.json": "06ede6dc33c821a26f177da94ff404847f64cbedda83e8e0e0d051ac64d23fb0",
+   "experiments/llm/preds_pilot_llm_qa_docs.json": "3e679c0f5965cbea51464f8f2b893473dc9db394735e2c6ac9ed4f1250fb4ff1",
+   "experiments/llm/preds_pilot_llm_compiler_r0.json": "919fe7b000fce35a057855c915d89a70504ed1f2d130f673aac71d0fc5d0700d",
+   "experiments/llm/preds_pilot_llm_compiler_v1_r0.json": "c01cf02ded50a634587e93d4f5a8d1e12db012cbd867ddad6363a558585ee14a",
+   "experiments/llm/preds_pilot_llm_compiler_v1_r1.json": "c01cf02ded50a634587e93d4f5a8d1e12db012cbd867ddad6363a558585ee14a"
+  }
+ },
+ "note": "DEVELOPMENT numbers (D-040); v2.1 in-sample (D-047); gold contract = 1.00 by the B6b gate",
+ "not_run": {
+  "CoT direct QA": "not run: no CoT stage was declared before the freeze; adding one now is optional (declare + cap) and would be a new baseline, not a change to v2"
+ },
+ "splits": {
+  "transfer": {
+   "n": 95,
+   "providers": [
+    "FEDREG",
+    "UK_DBT",
+    "UK_ONS",
+    "USDA"
+   ],
+   "systems": {
+    "null contract (all unknown)": {
+     "strict": {
+      "acc": 0.442,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.375,
+       0.536
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.441,
+       "UK_DBT": 0.465,
+       "UK_ONS": 0.4,
+       "USDA": 0.465
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.375,
+       "UK_ONS": 0.6,
+       "USDA": 0.375
+      }
+     },
+     "practical": {
+      "acc": 0.484,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.321,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.5,
+       "UK_DBT": 0.437,
+       "UK_ONS": 0.56,
+       "USDA": 0.437
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.2,
+       "USDA": 0.625
+      }
+     }
+    },
+    "always UNAVAILABLE": {
+     "strict": {
+      "acc": 0.526,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.371,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.493,
+       "UK_ONS": 0.507,
+       "USDA": 0.493
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.526,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.371,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.493,
+       "UK_ONS": 0.507,
+       "USDA": 0.493
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.625
+      }
+     }
+    },
+    "scalar timestamp": {
+     "strict": {
+      "acc": 0.484,
+      "false_safe": 0.337,
+      "provider_bootstrap_95": [
+       0.321,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.5,
+       "UK_DBT": 0.437,
+       "UK_ONS": 0.56,
+       "USDA": 0.437
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.2,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.695,
+      "false_safe": 0.126,
+      "provider_bootstrap_95": [
+       0.511,
+       0.875
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.794,
+       "UK_DBT": 0.634,
+       "UK_ONS": 0.72,
+       "USDA": 0.634
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.6,
+       "USDA": 0.875
+      }
+     }
+    },
+    "route-agnostic": {
+     "strict": {
+      "acc": 0.611,
+      "false_safe": 0.126,
+      "provider_bootstrap_95": [
+       0.596,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.606,
+       "UK_ONS": 0.613,
+       "USDA": 0.606
+      },
+      "by_provider": {
+       "FEDREG": 0.593,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.653,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.393,
+       0.875
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.577,
+       "UK_ONS": 0.773,
+       "USDA": 0.577
+      },
+      "by_provider": {
+       "FEDREG": 0.593,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.2,
+       "USDA": 0.875
+      }
+     }
+    },
+    "direct QA + docs": {
+     "strict": {
+      "acc": 0.537,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.447,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.559,
+       "UK_DBT": 0.507,
+       "UK_ONS": 0.573,
+       "USDA": 0.507
+      },
+      "by_provider": {
+       "FEDREG": 0.481,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.4,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.495,
+      "false_safe": 0.105,
+      "provider_bootstrap_95": [
+       0.25,
+       0.646
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.485,
+       "UK_DBT": 0.437,
+       "UK_ONS": 0.6,
+       "USDA": 0.451
+      },
+      "by_provider": {
+       "FEDREG": 0.519,
+       "UK_DBT": 0.667,
+       "UK_ONS": 0.1,
+       "USDA": 0.625
+      }
+     }
+    },
+    "factorised QA (decomposed v1)": {
+     "strict": {
+      "acc": 0.663,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.505,
+       0.795
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.75,
+       "UK_DBT": 0.662,
+       "UK_ONS": 0.64,
+       "USDA": 0.606
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.667,
+       "UK_ONS": 0.75,
+       "USDA": 0.833
+      }
+     },
+     "practical": {
+      "acc": 0.484,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.345,
+       0.657
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.515,
+       "UK_DBT": 0.493,
+       "UK_ONS": 0.533,
+       "USDA": 0.394
+      },
+      "by_provider": {
+       "FEDREG": 0.407,
+       "UK_DBT": 0.458,
+       "UK_ONS": 0.3,
+       "USDA": 0.75
+      }
+     }
+    },
+    "factorised QA + deterministic combination (decomposed v2)": {
+     "strict": {
+      "acc": 0.526,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.383,
+       0.728
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.574,
+       "UK_DBT": 0.535,
+       "UK_ONS": 0.573,
+       "USDA": 0.423
+      },
+      "by_provider": {
+       "FEDREG": 0.407,
+       "UK_DBT": 0.5,
+       "UK_ONS": 0.35,
+       "USDA": 0.833
+      }
+     },
+     "practical": {
+      "acc": 0.474,
+      "false_safe": 0.211,
+      "provider_bootstrap_95": [
+       0.34,
+       0.652
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.515,
+       "UK_DBT": 0.479,
+       "UK_ONS": 0.52,
+       "USDA": 0.38
+      },
+      "by_provider": {
+       "FEDREG": 0.37,
+       "UK_DBT": 0.458,
+       "UK_ONS": 0.3,
+       "USDA": 0.75
+      }
+     }
+    },
+    "v0 compiler r0": {
+     "strict": {
+      "acc": 0.568,
+      "false_safe": 0.063,
+      "provider_bootstrap_95": [
+       0.471,
+       0.688
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.592,
+       "UK_ONS": 0.56,
+       "USDA": 0.507
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.5,
+       "UK_ONS": 0.6,
+       "USDA": 0.75
+      }
+     },
+     "practical": {
+      "acc": 0.611,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.34,
+       0.875
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.521,
+       "UK_ONS": 0.72,
+       "USDA": 0.521
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.2,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v0 compiler r1": {
+     "strict": {
+      "acc": 0.6,
+      "false_safe": 0.084,
+      "provider_bootstrap_95": [
+       0.486,
+       0.717
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.662,
+       "UK_DBT": 0.592,
+       "UK_ONS": 0.6,
+       "USDA": 0.549
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.75
+      }
+     },
+     "practical": {
+      "acc": 0.663,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.393,
+       0.875
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.592,
+       "UK_ONS": 0.787,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.63,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.2,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v1 compiler r0": {
+     "strict": {
+      "acc": 0.589,
+      "false_safe": 0.147,
+      "provider_bootstrap_95": [
+       0.536,
+       0.625
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.588,
+       "UK_DBT": 0.577,
+       "UK_ONS": 0.613,
+       "USDA": 0.577
+      },
+      "by_provider": {
+       "FEDREG": 0.593,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.5,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.758,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.638,
+       0.875
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.824,
+       "UK_DBT": 0.718,
+       "UK_ONS": 0.773,
+       "USDA": 0.718
+      },
+      "by_provider": {
+       "FEDREG": 0.593,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v1 compiler r1": {
+     "strict": {
+      "acc": 0.579,
+      "false_safe": 0.147,
+      "provider_bootstrap_95": [
+       0.525,
+       0.616
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.574,
+       "UK_DBT": 0.563,
+       "UK_ONS": 0.573,
+       "USDA": 0.606
+      },
+      "by_provider": {
+       "FEDREG": 0.593,
+       "UK_DBT": 0.625,
+       "UK_ONS": 0.6,
+       "USDA": 0.5
+      }
+     },
+     "practical": {
+      "acc": 0.768,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.659,
+       0.863
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.735,
+       "UK_DBT": 0.732,
+       "UK_ONS": 0.787,
+       "USDA": 0.817
+      },
+      "by_provider": {
+       "FEDREG": 0.852,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.7,
+       "USDA": 0.625
+      }
+     }
+    },
+    "v2 V1 r0, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.663,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.844
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.809,
+       "UK_DBT": 0.634,
+       "UK_ONS": 0.627,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.642,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.837
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.779,
+       "UK_DBT": 0.606,
+       "UK_ONS": 0.627,
+       "USDA": 0.563
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2 V1 r0, verify+repair": {
+     "strict": {
+      "acc": 0.663,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.859
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.809,
+       "UK_DBT": 0.634,
+       "UK_ONS": 0.627,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.642,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.837
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.779,
+       "UK_DBT": 0.606,
+       "UK_ONS": 0.627,
+       "USDA": 0.563
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2 V1 r1, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.663,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.844
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.809,
+       "UK_DBT": 0.634,
+       "UK_ONS": 0.627,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.642,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.837
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.779,
+       "UK_DBT": 0.606,
+       "UK_ONS": 0.627,
+       "USDA": 0.563
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2 V1 r1, verify+repair": {
+     "strict": {
+      "acc": 0.663,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.844
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.809,
+       "UK_DBT": 0.634,
+       "UK_ONS": 0.627,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.642,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.4,
+       0.837
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.779,
+       "UK_DBT": 0.606,
+       "UK_ONS": 0.627,
+       "USDA": 0.563
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2.1 frozen r0, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.6,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.396,
+       0.773
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.721,
+       "UK_DBT": 0.549,
+       "UK_ONS": 0.547,
+       "USDA": 0.592
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.579,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.376,
+       0.727
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.691,
+       "UK_DBT": 0.521,
+       "UK_ONS": 0.547,
+       "USDA": 0.563
+      },
+      "by_provider": {
+       "FEDREG": 0.296,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.625
+      }
+     }
+    },
+    "v2.1 frozen r0, verify+repair": {
+     "strict": {
+      "acc": 0.716,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.656,
+       0.773
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.721,
+       "UK_DBT": 0.704,
+       "UK_ONS": 0.693,
+       "USDA": 0.746
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.695,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.646,
+       0.737
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.691,
+       "UK_DBT": 0.676,
+       "UK_ONS": 0.693,
+       "USDA": 0.718
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.625
+      }
+     }
+    },
+    "v2.1 frozen r1, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.716,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.656,
+       0.773
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.721,
+       "UK_DBT": 0.704,
+       "UK_ONS": 0.693,
+       "USDA": 0.746
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.695,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.646,
+       0.737
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.691,
+       "UK_DBT": 0.676,
+       "UK_ONS": 0.693,
+       "USDA": 0.718
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.625
+      }
+     }
+    },
+    "v2.1 frozen r1, verify+repair": {
+     "strict": {
+      "acc": 0.716,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.656,
+       0.773
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.721,
+       "UK_DBT": 0.704,
+       "UK_ONS": 0.693,
+       "USDA": 0.746
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.695,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.641,
+       0.737
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.691,
+       "UK_DBT": 0.676,
+       "UK_ONS": 0.693,
+       "USDA": 0.718
+      },
+      "by_provider": {
+       "FEDREG": 0.704,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.625
+      }
+     }
+    }
+   }
+  },
+  "pilot": {
+   "n": 181,
+   "providers": [
+    "BEA",
+    "BLS",
+    "FRED",
+    "SEC"
+   ],
+   "systems": {
+    "scalar timestamp": {
+     "strict": {
+      "acc": 0.193,
+      "false_safe": 0.724,
+      "provider_bootstrap_95": [
+       0.087,
+       0.379
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.142,
+       "BLS": 0.224,
+       "FRED": 0.161,
+       "SEC": 0.275
+      },
+      "by_provider": {
+       "BEA": 0.375,
+       "BLS": 0.0,
+       "FRED": 0.385,
+       "SEC": 0.111
+      }
+     },
+     "practical": {
+      "acc": 0.58,
+      "false_safe": 0.392,
+      "provider_bootstrap_95": [
+       0.437,
+       0.652
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.603,
+       "BLS": 0.577,
+       "FRED": 0.613,
+       "SEC": 0.495
+      },
+      "by_provider": {
+       "BEA": 0.5,
+       "BLS": 0.6,
+       "FRED": 0.385,
+       "SEC": 0.667
+      }
+     }
+    },
+    "route-agnostic": {
+     "strict": {
+      "acc": 0.282,
+      "false_safe": 0.635,
+      "provider_bootstrap_95": [
+       0.087,
+       0.757
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.255,
+       "BLS": 0.327,
+       "FRED": 0.161,
+       "SEC": 0.451
+      },
+      "by_provider": {
+       "BEA": 0.375,
+       "BLS": 0.0,
+       "FRED": 1.0,
+       "SEC": 0.111
+      }
+     },
+     "practical": {
+      "acc": 0.669,
+      "false_safe": 0.304,
+      "provider_bootstrap_95": [
+       0.538,
+       0.831
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.716,
+       "BLS": 0.679,
+       "FRED": 0.613,
+       "SEC": 0.67
+      },
+      "by_provider": {
+       "BEA": 0.5,
+       "BLS": 0.6,
+       "FRED": 1.0,
+       "SEC": 0.667
+      }
+     }
+    },
+    "rule compiler": {
+     "strict": {
+      "acc": 0.945,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.795,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 1.0,
+       "BLS": 0.936,
+       "FRED": 0.935,
+       "SEC": 0.89
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.972,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.897,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 1.0,
+       "BLS": 0.968,
+       "FRED": 0.968,
+       "SEC": 0.945
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 1.0
+      }
+     }
+    },
+    "direct QA closed-book": {
+     "strict": {
+      "acc": 0.746,
+      "false_safe": 0.033,
+      "provider_bootstrap_95": [
+       0.636,
+       0.87
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.78,
+       "BLS": 0.705,
+       "FRED": 0.761,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 1.0,
+       "FRED": 0.654,
+       "SEC": 0.756
+      }
+     },
+     "practical": {
+      "acc": 0.514,
+      "false_safe": 0.376,
+      "provider_bootstrap_95": [
+       0.347,
+       0.586
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.532,
+       "BLS": 0.551,
+       "FRED": 0.51,
+       "SEC": 0.429
+      },
+      "by_provider": {
+       "BEA": 0.45,
+       "BLS": 0.28,
+       "FRED": 0.538,
+       "SEC": 0.6
+      }
+     }
+    },
+    "direct QA + docs": {
+     "strict": {
+      "acc": 0.729,
+      "false_safe": 0.006,
+      "provider_bootstrap_95": [
+       0.561,
+       0.879
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.794,
+       "BLS": 0.686,
+       "FRED": 0.742,
+       "SEC": 0.681
+      },
+      "by_provider": {
+       "BEA": 0.5,
+       "BLS": 1.0,
+       "FRED": 0.654,
+       "SEC": 0.778
+      }
+     },
+     "practical": {
+      "acc": 0.514,
+      "false_safe": 0.265,
+      "provider_bootstrap_95": [
+       0.292,
+       0.638
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.56,
+       "BLS": 0.564,
+       "FRED": 0.503,
+       "SEC": 0.374
+      },
+      "by_provider": {
+       "BEA": 0.35,
+       "BLS": 0.2,
+       "FRED": 0.577,
+       "SEC": 0.656
+      }
+     }
+    },
+    "v0 compiler r0": {
+     "strict": {
+      "acc": 0.84,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.561,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.814,
+       "FRED": 0.903,
+       "SEC": 0.681
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.895,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.878,
+       "FRED": 0.968,
+       "SEC": 0.791
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v1 compiler r0": {
+     "strict": {
+      "acc": 0.84,
+      "false_safe": 0.055,
+      "provider_bootstrap_95": [
+       0.561,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.814,
+       "FRED": 0.903,
+       "SEC": 0.681
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.867,
+      "false_safe": 0.028,
+      "provider_bootstrap_95": [
+       0.592,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.846,
+       "FRED": 0.935,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v1 compiler r1": {
+     "strict": {
+      "acc": 0.84,
+      "false_safe": 0.055,
+      "provider_bootstrap_95": [
+       0.561,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.814,
+       "FRED": 0.903,
+       "SEC": 0.681
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.867,
+      "false_safe": 0.028,
+      "provider_bootstrap_95": [
+       0.592,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.846,
+       "FRED": 0.935,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v2 V1 r0, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.757,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.529,
+       0.864
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.759,
+       "BLS": 0.782,
+       "FRED": 0.806,
+       "SEC": 0.626
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.812,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.592,
+       0.913
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.782,
+       "FRED": 0.871,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2 V1 r0, verify+repair": {
+     "strict": {
+      "acc": 0.729,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.517,
+       0.855
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.759,
+       "BLS": 0.75,
+       "FRED": 0.774,
+       "SEC": 0.571
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.84,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       0.939
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.814,
+       "FRED": 0.903,
+       "SEC": 0.791
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2 V1 r1, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.729,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.431,
+       0.851
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.723,
+       "BLS": 0.782,
+       "FRED": 0.774,
+       "SEC": 0.571
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 0.4,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.785,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.559,
+       0.871
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.794,
+       "BLS": 0.782,
+       "FRED": 0.839,
+       "SEC": 0.681
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2 V1 r1, verify+repair": {
+     "strict": {
+      "acc": 0.702,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.431,
+       0.851
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.723,
+       "BLS": 0.75,
+       "FRED": 0.742,
+       "SEC": 0.516
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 0.4,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.812,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       0.885
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.794,
+       "BLS": 0.814,
+       "FRED": 0.871,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2.1 frozen r0, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.812,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.529,
+       0.966
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.846,
+       "FRED": 0.871,
+       "SEC": 0.626
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.867,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.559,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.846,
+       "FRED": 0.935,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v2.1 frozen r0, verify+repair": {
+     "strict": {
+      "acc": 0.785,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.517,
+       0.953
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.814,
+       "FRED": 0.839,
+       "SEC": 0.571
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.895,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.878,
+       "FRED": 0.968,
+       "SEC": 0.791
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v2.1 frozen r1, no verifier (structured extraction)": {
+     "strict": {
+      "acc": 0.812,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.529,
+       0.966
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.846,
+       "FRED": 0.871,
+       "SEC": 0.626
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.867,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.592,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.846,
+       "FRED": 0.935,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.75,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    },
+    "v2.1 frozen r1, verify+repair": {
+     "strict": {
+      "acc": 0.785,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.517,
+       0.953
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.83,
+       "BLS": 0.814,
+       "FRED": 0.839,
+       "SEC": 0.571
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 0.6,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.895,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.901,
+       "BLS": 0.878,
+       "FRED": 0.968,
+       "SEC": 0.791
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,66 @@
+# RoutePIT roadmap v4: external review of the v2 manuscript ("When Could This Data Actually Be Used?")
+
+Source: the user's pasted review of 2026-12-20 (rated 7.8; target 8.5). Each item is tracked under its own ID from the review
+(P0.x / P1.x / P2.x from the review's section 7 list, which has 15 items; B1-B6 = the review's section 3 blockers;
+RP1-RP6 = its section 6 experiments; S = writing items from sections 2, 4, 5 and 9). An item is ticked only when its own
+criterion is met. Partial matches are split into sub-items (memory: routepit-mandated-todo-fidelity).
+
+Rules are the same as before: AGENTS.md applies. Declare every LLM stage and cap it in decision_log and llm_ledger
+before calling. No model output becomes gold, and no LLM judge is used for primary metrics. Development splits stay
+development (D-040). The frozen arms (v2-frozen, v2-arm-b) are never changed: new verifier layers are separate,
+versioned arms. RoutePIT-Hard must be authored independently, so the agent never writes Hard cases or labels. Tooling
+amendments are declared before any case is collected. Human-only items are BLOCKED-ON-HUMAN and the loop skips them.
+
+Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] needs user decision · [~] partial (see sub-items)
+
+## P0 mandatory before a convincing submission
+- [H] P0.1 Complete independent human annotation and pair adjudication (= ROADMAP_V3 01-04; sheets in benchmarks/second_annotator, benchmarks/pair_adjudication)
+- [ ] P0.2 Finalise explicit versus inferred purpose labels (B2)
+  - [ ] P0.2a AGENT: pre-classify each transfer purpose item as explicit / inferred / purpose-silent from its cited passage (draft, not gold), add an `evidence_kind_draft` column to the adjudication key, define the ambiguity subset that is reported separately (B2 "preserve contested cases")
+  - [H] P0.2b Human adjudication of explicit vs inferred; no label is tuned to the model
+- [H] P0.3 Construct independently authored RoutePIT-Hard (B1, RP3): 8-12 providers, 30-50 document groups, 100+ scenarios, 400-600 questions, 100-150 contrast pairs, 12-20 independent templates, 100% human validation
+  - [x] P0.3a (D-072; docs/ROUTEPIT_HARD_PROTOCOL.md 'Amendments from the v2 review': >= 60 strict AVAILABLE, origin natural/constructed reported apart, template authorship, cluster bootstrap over providers, document policy versions, evidence-span adjudication, decomposed direct QA as strongest baseline, RP3 gates with intervals) AGENT: amend docs/ROUTEPIT_HARD_PROTOCOL.md with the RP3 additions (enough AVAILABLE cases with a stated minimum, natural vs constructed reported apart, provider-level uncertainty, explicit document policy versions, evidence-span adjudication, strongest matched direct-QA baseline) and pre-register the RP3 gates with uncertainty reporting, before collection
+- [x] P0.4 (all sub-items, D-072) Fix locked-test validator, split adapter and evaluation-budget mismatch (B6)
+  - [x] P0.4a (D-072: compiler 2 x units, max 400/arm; direct QA questions x repeats + 2%, max 1,250) Call budgets: amend the direct-QA (and compiler) registration caps to cover 400-600 questions (declared amendment, before collection)
+  - [x] P0.4b (scripts/hard_validate.py annotation_errors, scripts/hard_lock.py check; tests/test_hard_tooling.py) Lock checker requires two independent annotations plus an adjudicated label for every case
+  - [x] P0.4c (hard_validate.pair_errors; test) Minimal-pair validator checks that only the declared dimension changes
+  - [x] P0.4d (experiments/v2/hard_split.py; test) Generic Hard split adapter for the compiler and baseline runners
+  - [x] P0.4e (TARGETS = protocol lower ends incl. templates and 60 strict AVAILABLE; lock refuses without a logged waiver) Validator targets updated to the current protocol and enforced as eligibility rules (errors at lock time)
+- [ ] P0.5 Execute contract mutation and value-grounding tests (RP1)
+  - [ ] P0.5a Mutation generator: the 10 RP1 mutation types on stored contracts, valid JSON, original quote kept where relevant (zero model calls)
+  - [ ] P0.5b Run the frozen verifier modes on clean vs mutated contracts: detection rate, false rejection, false-safe change, accuracy after repair, verification cost
+  - [ ] P0.5c Repeat on independently validated contracts once P0.1 / P0.3 provide them [H-gated]
+- [H] P0.6 Run the two frozen system arms exactly as registered (needs P0.3 locked; C3)
+
+## P1 raise scientific differentiation
+- [ ] P1.1 Numeric and temporal value-grounding verification as a separate versioned arm (RP1 Layer 2; B4)
+- [H] P1.2 Expand real purpose and exception contrasts (RP2 categories; human annotation of A, P, V per item)
+  - [ ] P1.2a AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
+- [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
+  - [ ] P1.3a Offline frontier from logged tokens and stored answers (zero calls)
+  - [ ] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
+- [ ] P1.4 Downstream information-set replay (RP5): scalar timestamps, route-agnostic contracts, direct QA, RoutePIT, reference contracts; early inclusion, wrong exclusion, distortion, unresolved rate, cost
+  - [ ] P1.4a Replay on development splits with existing contracts and answers (zero calls); reference contracts = human gold where it exists
+  - [H] P1.4b Interval-censored observed release timestamps (needs compliant public-endpoint observation over time)
+- [H] P1.5 Unseen non-financial documentation domains (needs new documents and human gold)
+
+## P2 conditional improvements
+- [ ] P2.1 Policy composition and precedence (conditional on explicit exception reasoning staying weak; separate versioned arm)
+- [ ] P2.2 Validation and revised-record cases (B4 "required validation steps not tested")
+- [ ] P2.3 Sensitivity to the named modelling conventions (RP6: guarantees only / current conventions / conservative / alternative sets; answer changes and false-safe changes; no selection by accuracy)
+- [ ] P2.4 Recompilation cost across documentation policy versions
+
+## Blockers (section 3) not covered above
+- [ ] B3 Zero false-safe needs statistical support: report the one-sided 95% bound (3.10% on 95 independent items) and a cluster-aware bound over 14 scenarios / 4 providers; state that AVAILABLE has only 4 strict gold cases
+- [ ] B4 Narrow the verifier claim in the paper: "evidence-grounded with deterministic consistency checks", list what is not checked (value entailment, missing possession quote, permit-overrides-prohibit precedence, validation steps)
+- [ ] B5 Keep the full-verifier degradation as a finding (structural checks help, lexical scope checks hurt contextual policy reading)
+
+## Writing (sections 2, 4, 5, 9)
+- [ ] S1 Promote reusable contracts / amortisation to a headline contribution alongside strict correctness (2.2, 5)
+- [ ] S2 Lead with the NLP problem, not financial backtesting; position against nl2spec, ContractNLI, ConditionalQA, Look-Ahead-Freedom (4)
+- [ ] S3 Restructure the body around the four experiments of section 9; move v0/v1 history, pilot and secondary development results to the appendix
+- [ ] S4 Retitle: "From Documentation to Executable Temporal Contracts: Route-Conditioned Point-in-Time Reasoning"
+- [ ] S5 State that the route-pair 10/10 subset was chosen after the development results (D-052) and needs prospective replication (2.3)
+
+## Decision trees (section 8): applied when their inputs exist
+- Tree A after P0.6; Tree B after P0.5/P1.1; Tree C after P0.2b and fresh purpose contrasts; Tree D after P1.3/P1.4.

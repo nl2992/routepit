@@ -15,9 +15,9 @@ RoutePIT-Hard is the locked test split. It is evaluated once (C3) with two pre-r
 
 The agent never chooses cases, never writes labels and never reads document text before the split is locked, except to compute hashes.
 
-## Targets (realistic, not gates)
+## Targets (eligibility rules since D-072)
 
-Targets from the ROADMAP_V3 review (collection targets, not gates; the final size depends on between-provider variability, annotation cost and power, and a smaller locked set is reported as it is):
+Targets from the ROADMAP_V3 review. Since D-072 (ROADMAP_V4 P0.4e, before any case exists) the lower end of each range is an eligibility rule that `scripts/hard_validate.py` checks and `scripts/hard_lock.py` enforces. A split below target can be locked only with a waiver: a decision-log entry stating each shortfall and why, which LOCK.json records. A smaller locked set is still reported as it is.
 
 | Component | Target |
 |---|---|
@@ -27,7 +27,8 @@ Targets from the ROADMAP_V3 review (collection targets, not gates; the final siz
 | New questions | 400-600 |
 | Route/purpose contrast pairs | 100-150 |
 | Independently authored synthetic templates (author has not seen the contract format) | 12-20 |
-| Human validation of primary test labels | 100% |
+| Human validation of primary test labels | 100% (two independent annotators + adjudication per case, D-072) |
+| Strict-gold AVAILABLE questions (D-072) | at least 60 |
 
 Domains, at least one provider each where possible:
 - financial disclosures and official statistics
@@ -37,6 +38,32 @@ Domains, at least one provider each where possible:
 - software/API data-distribution documentation (rate tiers, delayed feeds, bulk dumps)
 
 Adding paraphrased questions from existing records does not count toward these targets.
+
+## Amendments from the v2 review (ROADMAP_V4 RP3, D-072; written before any case exists)
+
+- **Enough AVAILABLE cases.** At least 60 questions with strict gold AVAILABLE, so availability precision and recall are measurable and a zero-false-safe result has a usable bound. The development transfer split has only 4.
+- **Natural and constructed cases, reported separately.** Every case has `origin` (`natural` = a real record and real documentation; `constructed` = a template-authored scenario on real or fictional documentation, with `template_id`). All metrics are reported for each origin and for the union; a gain on constructed cases alone is not ecological evidence.
+- **Independent provider and template authorship.** Template authors have not seen the contract format or any development split; the collector records who authored each template (outside the case file).
+- **Provider-level uncertainty.** Questions on one provider are not independent. The primary intervals are cluster bootstrap intervals over providers (resampling providers, then questions within them), and the false-safe upper bound is computed per provider cluster as well as per question.
+- **Explicit document policy versions.** Each snapshotted document carries its retrieval date and, where stated, its effective date; questions whose cutoff precedes the documented policy version are labelled against the version in force at the cutoff or flagged `version_uncertain` and reported separately (no historical semantic leakage).
+- **Evidence-span adjudication.** Each adjudicated label records the evidence kind (explicit / assumption / interpretation) and the quoted passage it rests on; purpose labels distinguish explicit from inferred prohibitions, and contested cases form a separately reported ambiguity subset.
+- **Strongest matched direct-QA baseline.** C3 runs, besides plain direct QA, the strongest development direct-QA variant (decomposed direct QA, ROADMAP_V3 E07) with the same model as each arm, under the same call budget rules.
+
+### Pre-registered reading (RP3 gates, D-072)
+
+Research targets, registered before scoring. Each is reported with its 95% cluster bootstrap interval; "met" is read from the interval, not from a rounded point estimate.
+
+| Metric | Development result | Hard target |
+|---|---|---|
+| Strict accuracy | 0.85-0.89 | >= 0.80 |
+| Practical accuracy | 0.77-0.87 | >= 0.85 |
+| Strict false-safe rate | 0 | <= 0.03 |
+| Strict pair accuracy | 0.62-0.69 | >= 0.65 |
+| Purpose pair accuracy | 0.50 | >= 0.65 |
+| Weekly recurrence | 1.00 | >= 0.90 |
+| Inter-annotator agreement | not measured | kappa >= 0.80 |
+
+D-053's reading for Arm B (strict >= 0.80, false-safe < 0.05, more gold-differing route pairs than deepseek-flash direct QA) stays the primary test of the method claim; the table above is reported beside it and does not replace it.
 
 ## Phenomena to cover (at least a few cases each)
 

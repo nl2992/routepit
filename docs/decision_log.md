@@ -359,3 +359,13 @@ One fresh zero-context reviewer call: gpt-6.1-sol, reasoning effort medium, `cod
 
 ## D-071 (2026-12-20) Item 27 skipped (user: "Skip item 27")
 No stronger-reasoning-model run. The paper makes no claim about stronger models beyond the three families evaluated.
+
+## D-072 (2026-12-20) DECLARATION: ROADMAP_V4 loop; RoutePIT-Hard tooling and budget amendments (P0.3a, P0.4a-e)
+Made before any RoutePIT-Hard case exists (benchmarks/routepit_hard holds only the template), so no Hard result has been seen. Frozen arms unchanged.
+- P0.4a budgets (replaces the D-053 hard maxima, which could not cover the 400-600-question target): compiler arms (A and B) cap = 2 x compile units of the locked split (unit = route x document set), absolute maximum 400 calls per arm; each direct-QA baseline cap = number of Hard questions x repeats + 2%, absolute maximum 1,250 per baseline. Ledger rows before any call, as before.
+- P0.4b lock requires, per case, >= 2 annotations by distinct annotators and an adjudicated label that `labels` copies.
+- P0.4c a minimal pair may differ only in its declared dimension (plus wording, labels and annotation fields).
+- P0.4d generic Hard split adapter experiments/v2/hard_split.py (compile unit = route x document set; structured practical_assumption_spec). New case fields: origin, template_id (constructed cases), route_recipients, record.anchor.
+- P0.4e targets updated to the protocol's lower ends (8 providers, 3 domains, 30 document groups, 100 scenarios, 400 questions, 100 pairs, 12 templates, 60 strict AVAILABLE) and enforced at lock; a below-target lock needs a waiver entry in this log, recorded in LOCK.json.
+- P0.3a protocol amendments (RP3) and pre-registered gates with cluster-bootstrap intervals: docs/ROUTEPIT_HARD_PROTOCOL.md "Amendments from the v2 review".
+Zero model calls.

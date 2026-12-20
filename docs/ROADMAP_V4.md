@@ -15,7 +15,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## P0 mandatory before a convincing submission
 - [H] P0.1 Complete independent human annotation and pair adjudication (= ROADMAP_V3 01-04; sheets in benchmarks/second_annotator, benchmarks/pair_adjudication)
-- [ ] P0.2 Finalise explicit versus inferred purpose labels (B2)
+- [~] P0.2 Finalise explicit versus inferred purpose labels (B2)
   - [x] P0.2a (scripts/make_purpose_evidence_draft.py; key.csv column evidence_kind_draft, labels unchanged; purpose_ambiguity_subset.json: draft puts all 12 purpose pairs in the ambiguity subset, 12 purpose_silent NO + 12 inferred_permit YES, none explicit) AGENT: pre-classify each transfer purpose item as explicit / inferred / purpose-silent from its cited passage (draft, not gold), add an `evidence_kind_draft` column to the adjudication key, define the ambiguity subset that is reported separately (B2 "preserve contested cases")
   - [H] P0.2b Human adjudication of explicit vs inferred; no label is tuned to the model
 - [H] P0.3 Construct independently authored RoutePIT-Hard (B1, RP3): 8-12 providers, 30-50 document groups, 100+ scenarios, 400-600 questions, 100-150 contrast pairs, 12-20 independent templates, 100% human validation
@@ -28,7 +28,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
   - [x] P0.4f (split from P0.4d: the direct-QA runners were transfer-specific) Hard direct-QA baseline runner experiments/v2/hard_direct_qa.py (QA_DOCS and QA_DECOMPOSED_V3; D-072 cap enforced; refuses calls without LOCK.json)
   - [x] P0.4g benchmarks/routepit_hard/TEMPLATE.md documents the D-072 fields (origin, template_id, route_recipients, record.anchor, annotations, adjudication, practical_assumption_spec, pair rule)
   - [x] P0.4e (TARGETS = protocol lower ends incl. templates and 60 strict AVAILABLE; lock refuses without a logged waiver) Validator targets updated to the current protocol and enforced as eligibility rules (errors at lock time)
-- [ ] P0.5 Execute contract mutation and value-grounding tests (RP1)
+- [~] P0.5 Execute contract mutation and value-grounding tests (RP1)
   - [x] P0.5a (experiments/v2/rp1_mutation.py, D-073; M7/M8 not representable, n=0; M5 had no applicable contract) Mutation generator: the 10 RP1 mutation types on stored contracts, valid JSON, original quote kept where relevant (zero model calls)
   - [x] P0.5b (D-074; experiments/v2/results_rp1_mutation.json) Run the frozen verifier modes on clean vs mutated contracts: detection rate, false rejection, false-safe change, accuracy after repair, verification cost
   - [H] P0.5c Repeat on independently validated contracts once P0.1 / P0.3 provide them
@@ -38,7 +38,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [x] P1.1 Numeric and temporal value-grounding verification as a separate versioned arm (RP1 Layer 2; B4): vg1 = src/routepit/v2/value_ground.py, D-075 declared, D-076 results (mutants: timing 17/28, unit 4/12, missing evidence 28/28 newly detected; clean false rejection 7/28; real gemma unit error found; risk-coverage trade-off)
   - [x] P1.1b (D-077 declared, D-078 results: clean false rejection 4/28 vs 7/28, M1 20/28, luna false positive removed, gemma unit error still caught) vg1.1 (post-hoc, declared before running): values equal to record metadata given to the compiler (anchor / scheduled release) count as grounded; report beside vg1, never instead of it
 - [H] P1.2 Expand real purpose and exception contrasts (RP2 categories; human annotation of A, P, V per item)
-  - [ ] P1.2a AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
+  - [x] P1.2a (benchmarks/rp2_purpose/, scripts/score_rp2.py, D-079; dev decomposition: all permission_only errors are on purpose variants, deepseek 6/12, luna 12/12) AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
 - [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
   - [ ] P1.3a Offline frontier from logged tokens and stored answers (zero calls)
   - [ ] P1.3b Matched-token-budget and document-caching baselines (capped, declared)

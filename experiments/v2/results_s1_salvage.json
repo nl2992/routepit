@@ -1,0 +1,2950 @@
+{
+ "provenance": {
+  "tracker_item": "S1-salvage",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2/V2_1",
+  "model_calls": 0,
+  "git_commit": "5df24e2feacaa7efc32f66bec6f283e0703238fd",
+  "generated_at": "2026-12-20T04:18:08+00:00",
+  "inputs": {
+   "benchmarks/factorised/transfer.jsonl": "feec2acddfb77e7324d4e726857da84880cfeb4bc9d0ec5a0cd72776a50466af"
+  }
+ },
+ "note": "exploratory, zero calls, DEVELOPMENT; see module docstring",
+ "ablation": {
+  "luna V1": {
+   "pilot": {
+    "none": [
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.785,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.84,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.702,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.84,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.702,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.84,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.702,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.84,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.702,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.729,
+       0.0
+      ],
+      "practical": [
+       0.84,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.702,
+       0.0
+      ],
+      "practical": [
+       0.812,
+       0.0
+      ]
+     }
+    ]
+   },
+   "transfer": {
+    "none": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.663,
+       0.0
+      ],
+      "practical": [
+       0.642,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb": {
+    "none": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.733,
+       0.017
+      ]
+     },
+     {
+      "doc": [
+       0.65,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb2": {
+    "none": [
+     {
+      "doc": [
+       0.782,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.745,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.782,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.745,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.764,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.727,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.764,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.727,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.782,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.745,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.764,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.727,
+       0.0
+      ]
+     }
+    ]
+   },
+   "modality": {
+    "none": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  "luna v2.1": {
+   "pilot": {
+    "none": [
+     {
+      "strict": [
+       0.812,
+       0.0
+      ],
+      "practical": [
+       0.867,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.812,
+       0.0
+      ],
+      "practical": [
+       0.867,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.785,
+       0.0
+      ],
+      "practical": [
+       0.895,
+       0.0
+      ]
+     }
+    ]
+   },
+   "transfer": {
+    "none": [
+     {
+      "strict": [
+       0.6,
+       0.0
+      ],
+      "practical": [
+       0.579,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.6,
+       0.0
+      ],
+      "practical": [
+       0.579,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.6,
+       0.0
+      ],
+      "practical": [
+       0.579,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.716,
+       0.0
+      ],
+      "practical": [
+       0.695,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb": {
+    "none": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.783,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.783,
+       0.017
+      ]
+     }
+    ]
+   },
+   "perturb2": {
+    "none": [
+     {
+      "doc": [
+       0.909,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.945,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.855,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.891,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.836,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.818,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.836,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.818,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.855,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.891,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.836,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.818,
+       0.0
+      ]
+     }
+    ]
+   },
+   "modality": {
+    "none": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  "deepseek v2.1": {
+   "pilot": {
+    "none": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.862,
+       0.0
+      ],
+      "practical": [
+       0.917,
+       0.0
+      ]
+     }
+    ]
+   },
+   "transfer": {
+    "none": [
+     {
+      "strict": [
+       0.853,
+       0.0
+      ],
+      "practical": [
+       0.768,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.895,
+       0.0
+      ],
+      "practical": [
+       0.874,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.853,
+       0.0
+      ],
+      "practical": [
+       0.768,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.895,
+       0.0
+      ],
+      "practical": [
+       0.874,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.789,
+       0.0
+      ],
+      "practical": [
+       0.705,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.832,
+       0.0
+      ],
+      "practical": [
+       0.811,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.789,
+       0.0
+      ],
+      "practical": [
+       0.705,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.863,
+       0.0
+      ],
+      "practical": [
+       0.842,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.853,
+       0.0
+      ],
+      "practical": [
+       0.768,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.895,
+       0.0
+      ],
+      "practical": [
+       0.874,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.789,
+       0.0
+      ],
+      "practical": [
+       0.705,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.832,
+       0.0
+      ],
+      "practical": [
+       0.811,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb": {
+    "none": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.733,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.9,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb2": {
+    "none": [
+     {
+      "doc": [
+       0.945,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.909,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.945,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.909,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.891,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.855,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.891,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.855,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.945,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.909,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.891,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.855,
+       0.0
+      ]
+     }
+    ]
+   },
+   "modality": {
+    "none": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  "gemma v2.1": {
+   "pilot": {
+    "none": [
+     {
+      "strict": [
+       0.757,
+       0.11
+      ],
+      "practical": [
+       0.646,
+       0.028
+      ]
+     },
+     {
+      "strict": [
+       0.812,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.757,
+       0.11
+      ],
+      "practical": [
+       0.646,
+       0.028
+      ]
+     },
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.867,
+       0.0
+      ],
+      "practical": [
+       0.674,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.867,
+       0.0
+      ],
+      "practical": [
+       0.674,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.867,
+       0.0
+      ],
+      "practical": [
+       0.674,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.757,
+       0.11
+      ],
+      "practical": [
+       0.646,
+       0.028
+      ]
+     },
+     {
+      "strict": [
+       0.757,
+       0.0
+      ],
+      "practical": [
+       0.702,
+       0.0
+      ]
+     }
+    ]
+   },
+   "transfer": {
+    "none": [
+     {
+      "strict": [
+       0.632,
+       0.042
+      ],
+      "practical": [
+       0.621,
+       0.021
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "strict": [
+       0.568,
+       0.0
+      ],
+      "practical": [
+       0.516,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "strict": [
+       0.568,
+       0.0
+      ],
+      "practical": [
+       0.516,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "strict": [
+       0.568,
+       0.0
+      ],
+      "practical": [
+       0.516,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "strict": [
+       0.568,
+       0.0
+      ],
+      "practical": [
+       0.516,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "strict": [
+       0.568,
+       0.0
+      ],
+      "practical": [
+       0.516,
+       0.0
+      ]
+     },
+     {
+      "strict": [
+       0.611,
+       0.0
+      ],
+      "practical": [
+       0.589,
+       0.0
+      ]
+     }
+    ]
+   },
+   "perturb": {
+    "none": [
+     {
+      "doc": [
+       0.767,
+       0.05
+      ]
+     },
+     {
+      "doc": [
+       0.683,
+       0.05
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.617,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.533,
+       0.05
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.617,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.533,
+       0.05
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.617,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.533,
+       0.05
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.617,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.533,
+       0.05
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.617,
+       0.033
+      ]
+     },
+     {
+      "doc": [
+       0.533,
+       0.05
+      ]
+     }
+    ]
+   },
+   "perturb2": {
+    "none": [
+     {
+      "doc": [
+       0.827,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.882,
+       0.0
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.827,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.827,
+       0.0
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.809,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.736,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.809,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.736,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.827,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.827,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.809,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.736,
+       0.0
+      ]
+     }
+    ]
+   },
+   "modality": {
+    "none": [
+     {
+      "doc": [
+       0.857,
+       0.095
+      ]
+     },
+     {
+      "doc": [
+       0.825,
+       0.095
+      ]
+     }
+    ],
+    "checks_only": [
+     {
+      "doc": [
+       0.857,
+       0.095
+      ]
+     },
+     {
+      "doc": [
+       0.825,
+       0.095
+      ]
+     }
+    ],
+    "full": [
+     {
+      "doc": [
+       0.952,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.921,
+       0.0
+      ]
+     }
+    ],
+    "no_restriction_rule_off": [
+     {
+      "doc": [
+       0.952,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.921,
+       0.0
+      ]
+     }
+    ],
+    "guarantee_and_checks_only": [
+     {
+      "doc": [
+       0.952,
+       0.0
+      ]
+     },
+     {
+      "doc": [
+       0.921,
+       0.0
+      ]
+     }
+    ],
+    "policy_rules_only": [
+     {
+      "doc": [
+       0.857,
+       0.095
+      ]
+     },
+     {
+      "doc": [
+       0.825,
+       0.095
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "agreement": {
+  "luna V1": {
+   "none": {
+    "pilot": {
+     "strict": [
+      0.757,
+      0.0
+     ],
+     "practical": [
+      0.812,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.663,
+      0.0
+     ],
+     "practical": [
+      0.642,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.65,
+      0.0
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.709,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "full": {
+    "pilot": {
+     "strict": [
+      0.729,
+      0.0
+     ],
+     "practical": [
+      0.84,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.663,
+      0.0
+     ],
+     "practical": [
+      0.642,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.65,
+      0.0
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.691,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "luna v2.1": {
+   "none": {
+    "pilot": {
+     "strict": [
+      0.812,
+      0.0
+     ],
+     "practical": [
+      0.867,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.716,
+      0.0
+     ],
+     "practical": [
+      0.579,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.783,
+      0.017
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.891,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "full": {
+    "pilot": {
+     "strict": [
+      0.785,
+      0.0
+     ],
+     "practical": [
+      0.895,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.716,
+      0.0
+     ],
+     "practical": [
+      0.695,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.783,
+      0.017
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.818,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "deepseek v2.1": {
+   "none": {
+    "pilot": {
+     "strict": [
+      0.862,
+      0.0
+     ],
+     "practical": [
+      0.917,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.853,
+      0.0
+     ],
+     "practical": [
+      0.768,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.717,
+      0.0
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.945,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "full": {
+    "pilot": {
+     "strict": [
+      0.862,
+      0.0
+     ],
+     "practical": [
+      0.917,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.789,
+      0.0
+     ],
+     "practical": [
+      0.705,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.717,
+      0.0
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.891,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemma v2.1": {
+   "none": {
+    "pilot": {
+     "strict": [
+      0.867,
+      0.0
+     ],
+     "practical": [
+      0.674,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.611,
+      0.0
+     ],
+     "practical": [
+      0.558,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.683,
+      0.05
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.827,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      0.825,
+      0.095
+     ]
+    }
+   },
+   "full": {
+    "pilot": {
+     "strict": [
+      0.812,
+      0.0
+     ],
+     "practical": [
+      0.674,
+      0.0
+     ]
+    },
+    "transfer": {
+     "strict": [
+      0.568,
+      0.0
+     ],
+     "practical": [
+      0.516,
+      0.0
+     ]
+    },
+    "perturb": {
+     "doc": [
+      0.533,
+      0.033
+     ]
+    },
+    "perturb2": {
+     "doc": [
+      0.736,
+      0.0
+     ]
+    },
+    "modality": {
+     "doc": [
+      0.921,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "hybrid": {
+  "luna v2.1": {
+   "none": [
+    {
+     "strict": [
+      0.463,
+      0.0
+     ],
+     "practical": [
+      0.347,
+      0.0
+     ]
+    },
+    {
+     "strict": [
+      0.547,
+      0.0
+     ],
+     "practical": [
+      0.389,
+      0.0
+     ]
+    }
+   ],
+   "full": [
+    {
+     "strict": [
+      0.547,
+      0.0
+     ],
+     "practical": [
+      0.389,
+      0.0
+     ]
+    },
+    {
+     "strict": [
+      0.547,
+      0.0
+     ],
+     "practical": [
+      0.389,
+      0.0
+     ]
+    }
+   ]
+  },
+  "deepseek v2.1": {
+   "none": [
+    {
+     "strict": [
+      0.674,
+      0.0
+     ],
+     "practical": [
+      0.653,
+      0.0
+     ]
+    },
+    {
+     "strict": [
+      0.726,
+      0.0
+     ],
+     "practical": [
+      0.758,
+      0.0
+     ]
+    }
+   ],
+   "full": [
+    {
+     "strict": [
+      0.632,
+      0.0
+     ],
+     "practical": [
+      0.611,
+      0.0
+     ]
+    },
+    {
+     "strict": [
+      0.684,
+      0.0
+     ],
+     "practical": [
+      0.716,
+      0.0
+     ]
+    }
+   ]
+  },
+  "gemma v2.1": {
+   "none": [
+    {
+     "strict": [
+      0.674,
+      0.0
+     ],
+     "practical": [
+      0.274,
+      0.021
+     ]
+    },
+    {
+     "strict": [
+      0.611,
+      0.0
+     ],
+     "practical": [
+      0.242,
+      0.0
+     ]
+    }
+   ],
+   "full": [
+    {
+     "strict": [
+      0.568,
+      0.0
+     ],
+     "practical": [
+      0.2,
+      0.0
+     ]
+    },
+    {
+     "strict": [
+      0.611,
+      0.0
+     ],
+     "practical": [
+      0.242,
+      0.0
+     ]
+    }
+   ]
+  }
+ },
+ "labels": {
+  "changed": {
+   "strict": 12,
+   "practical": 12
+  },
+  "luna V1": {
+   "none": [
+    "strict 0.66 practical 0.64",
+    "strict 0.66 practical 0.64"
+   ],
+   "full": [
+    "strict 0.66 practical 0.64",
+    "strict 0.66 practical 0.64"
+   ]
+  },
+  "luna v2.1": {
+   "none": [
+    "strict 0.73 practical 0.70",
+    "strict 0.84 practical 0.82"
+   ],
+   "full": [
+    "strict 0.84 practical 0.82",
+    "strict 0.84 practical 0.82"
+   ]
+  },
+  "deepseek v2.1": {
+   "none": [
+    "strict 0.85 practical 0.77",
+    "strict 0.90 practical 0.87"
+   ],
+   "full": [
+    "strict 0.92 practical 0.83",
+    "strict 0.96 practical 0.94"
+   ]
+  },
+  "gemma v2.1": {
+   "none": [
+    "strict 0.63 practical 0.62",
+    "strict 0.61 practical 0.59"
+   ],
+   "full": [
+    "strict 0.57 practical 0.52",
+    "strict 0.61 practical 0.59"
+   ]
+  },
+  "purpose_pairs_with_differing_gold_under_alt_labels": 0
+ },
+ "route_pairs": {
+  "v1 compiler r0": {
+   "strict": {
+    "all": "0/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "0/14",
+    "gold_differs": "0/10"
+   }
+  },
+  "v1 compiler r1": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "5/14",
+    "gold_differs": "5/10"
+   }
+  },
+  "route-agnostic": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "0/14",
+    "gold_differs": "0/10"
+   }
+  },
+  "direct QA [luna v2.1]": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "4/10"
+   },
+   "practical": {
+    "all": "1/14",
+    "gold_differs": "1/10"
+   }
+  },
+  "direct QA [deepseek v2.1]": {
+   "strict": {
+    "all": "8/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "7/10"
+   }
+  },
+  "direct QA [gemma v2.1]": {
+   "strict": {
+    "all": "1/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "1/14",
+    "gold_differs": "0/10"
+   }
+  },
+  "luna V1 none r0": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna V1 none r1": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna V1 full r0": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna V1 full r1": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna V1 guarantee_and_checks_only r0": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna V1 guarantee_and_checks_only r1": {
+   "strict": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "luna v2.1 none r0": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "luna v2.1 none r1": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "luna v2.1 full r0": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "luna v2.1 full r1": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "luna v2.1 guarantee_and_checks_only r0": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "luna v2.1 guarantee_and_checks_only r1": {
+   "strict": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   },
+   "practical": {
+    "all": "6/14",
+    "gold_differs": "6/10"
+   }
+  },
+  "deepseek v2.1 none r0": {
+   "strict": {
+    "all": "12/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "deepseek v2.1 none r1": {
+   "strict": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "deepseek v2.1 full r0": {
+   "strict": {
+    "all": "12/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "deepseek v2.1 full r1": {
+   "strict": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "deepseek v2.1 guarantee_and_checks_only r0": {
+   "strict": {
+    "all": "12/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "deepseek v2.1 guarantee_and_checks_only r1": {
+   "strict": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   },
+   "practical": {
+    "all": "10/14",
+    "gold_differs": "10/10"
+   }
+  },
+  "gemma v2.1 none r0": {
+   "strict": {
+    "all": "5/14",
+    "gold_differs": "3/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "gemma v2.1 none r1": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "gemma v2.1 full r0": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "gemma v2.1 full r1": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "gemma v2.1 guarantee_and_checks_only r0": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  },
+  "gemma v2.1 guarantee_and_checks_only r1": {
+   "strict": {
+    "all": "2/14",
+    "gold_differs": "0/10"
+   },
+   "practical": {
+    "all": "3/14",
+    "gold_differs": "3/10"
+   }
+  }
+ }
+}

@@ -91,3 +91,31 @@ def test_policy_active_until_is_exclusive():
 def test_cutoff_in_other_zone_compares_instants():
     t = datetime(2026, 3, 10, 12, 35, tzinfo=UTC)  # = 08:35 EDT
     assert resolve(_c(WIN), "w", "public", "research_backtest", t).final == "AVAILABLE"
+
+
+def mon(day, **kw):
+    return {"op": "monthly", "day": day, "start": "09:30", "end": "10:00", "tz": "America/New_York", **kw}
+
+
+def test_monthly_windows():
+    """ROADMAP_V3 14b."""
+    a = datetime(2026, 1, 20, 12, tzinfo=ET)
+    assert evaluate(mon(15), a).lower == datetime(2026, 2, 15, 9, 30, tzinfo=ET)  # 15th already passed -> next month
+    assert evaluate(mon(31), a).lower.date().isoformat() == "2026-01-31"
+    assert evaluate(mon(31), datetime(2026, 2, 1, tzinfo=ET)).lower.date().isoformat() == "2026-02-28"  # clamped
+    assert evaluate(mon("last"), datetime(2028, 2, 1, tzinfo=ET)).lower.date().isoformat() == "2028-02-29"
+    # first Friday of the month (US jobs report style)
+    assert evaluate(mon({"weekday": "friday", "nth": 1}), a).lower.date().isoformat() == "2026-02-06"
+    assert evaluate(mon({"weekday": "monday", "nth": -1}), datetime(2026, 5, 1, tzinfo=ET)).lower.date().isoformat() == "2026-05-25"
+    # 5th Friday does not exist in February 2026 -> next month that has one (May 2026)
+    assert evaluate(mon({"weekday": "friday", "nth": 5}), datetime(2026, 2, 1, tzinfo=ET)).lower.date().isoformat() == "2026-05-29"
+    # business-day forms with the US federal calendar: Jan 2026 starts Thu 1 Jan (holiday)
+    us = {"calendar": "us_federal"}
+    assert evaluate(mon({"business_day": 1}, **us), datetime(2025, 12, 31, tzinfo=ET)).lower.date().isoformat() == "2026-01-02"
+    assert evaluate(mon({"business_day": 3}, **us), datetime(2025, 12, 31, tzinfo=ET)).lower.date().isoformat() == "2026-01-06"
+    assert evaluate(mon("last_business_day", **us), datetime(2026, 5, 1, tzinfo=ET)).lower.date().isoformat() == "2026-05-29"
+    # a holiday on the fixed day: shift or skip as the text says (4 July 2027 is a Sunday, observed Monday 5 July)
+    j = datetime(2027, 6, 30, tzinfo=ET)
+    assert evaluate(mon(5, if_holiday="next", **us), j).lower.date().isoformat() == "2027-07-06"
+    assert evaluate(mon(5, if_holiday="skip", **us), j).lower.date().isoformat() == "2027-08-05"
+    assert isinstance(evaluate(mon(0), a), Unresolved) and isinstance(evaluate(mon({"weekday": "friday", "nth": 9}), a), Unresolved)

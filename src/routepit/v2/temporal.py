@@ -6,6 +6,10 @@ A compiled TIME expression is a small JSON object evaluated against a record anc
   {"op": "date_only", "day": DAY, "tz": TZ}                        whole local day [00:00, next 00:00)
   {"op": "daily",  "start": "HH:MM", "end": "HH:MM", "tz": TZ}     first daily window starting after the anchor
   {"op": "weekly", "weekday": "friday", "start": .., "end": .., "tz": TZ, ["calendar": CAL, "if_holiday": "skip|previous|next"]}
+  {"op": "monthly", "day": MDAY, "start": .., "end": .., "tz": TZ, ["calendar": CAL, "if_holiday": "skip|previous|next"]}
+      first monthly window starting after the anchor (ROADMAP_V3 14b; not emitted by the frozen prompts). MDAY is a
+      day of month 1..31 (clamped to the month's last day), "last", "last_business_day", {"business_day": k}
+      (k-th business day of the month) or {"weekday": "friday", "nth": n} (n = 1..5, or -1 for the last)
   {"op": "unsupported" | "ambiguous", "reason": "..."}             -> Unresolved (the predicate stays UNKNOWN)
 DAY is "anchor_day", "next_day", "previous_day", "next_business_day", "previous_business_day" or {"business_days": k}.
 Business days use a Calendar: weekends plus rule-based public holidays ("us_federal": 5 U.S.C. 6103 with weekend
@@ -132,6 +136,33 @@ class Calendar:
         return d
 
 
+def _month_day(y: int, m: int, spec, cal: "Calendar") -> Optional[date]:
+    last = (date(y + 1, 1, 1) if m == 12 else date(y, m + 1, 1)) - timedelta(days=1)
+    if isinstance(spec, bool):
+        raise ValueError(spec)
+    if isinstance(spec, int):
+        if not 1 <= spec <= 31:
+            raise ValueError(spec)
+        return date(y, m, min(spec, last.day))
+    if spec == "last":
+        return last
+    if spec == "last_business_day":
+        return last if cal.is_business_day(last) else cal.shift(last, -1)
+    if isinstance(spec, dict) and isinstance(spec.get("business_day"), int) and spec["business_day"] >= 1:
+        d = date(y, m, 1)
+        d = d if cal.is_business_day(d) else cal.shift(d, 1)
+        d = cal.shift(d, spec["business_day"] - 1) if spec["business_day"] > 1 else d
+        return d if d.month == m else None
+    if isinstance(spec, dict) and "weekday" in spec:
+        wd, n = WEEKDAYS.index(str(spec["weekday"]).lower()), spec.get("nth")
+        if n == -1:
+            return _last_weekday(y, m, wd)
+        if isinstance(n, int) and 1 <= n <= 5:
+            d = _nth_weekday(y, m, wd, n)
+            return d if d.month == m else None
+    raise ValueError(spec)
+
+
 # ----------------------------------------------------------------------------------------------- evaluation -------
 def _tz(name):
     try:
@@ -198,6 +229,26 @@ def evaluate(expr: dict, anchor: datetime, calendar: Optional[Calendar] = None) 
                 return Window(_local(d, 0, 0, tz), _local(d + timedelta(days=1), 0, 0, tz))
             at = _local(d, *_hm(expr["time"]), tz)
             return Instant(at) if at is not None else Unresolved("local time does not exist (DST gap)")
+        if op == "monthly":
+            sh, sm = _hm(expr["start"])
+            eh, em = _hm(expr["end"])
+            loc = anchor.astimezone(tz)
+            y, m = loc.year, loc.month
+            for _ in range(60):  # first window starting strictly after the anchor
+                d = _month_day(y, m, expr["day"], cal)
+                if d is not None and not cal.is_business_day(d) and expr.get("if_holiday") in ("previous", "next", "skip"):
+                    mode = expr["if_holiday"]
+                    d = None if mode == "skip" else cal.shift(d, -1 if mode == "previous" else 1)
+                if d is not None:
+                    lo, hi = _local(d, sh, sm, tz), _local(d, eh, em, tz)
+                    if lo is None or hi is None:
+                        return Unresolved("window boundary does not exist (DST gap)")
+                    if hi <= lo:
+                        hi = _local(d + timedelta(days=1), eh, em, tz)
+                    if lo > anchor:
+                        return Window(lo, hi)
+                y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+            return Unresolved("no window found within 60 periods")
         if op in ("daily", "weekly"):
             sh, sm = _hm(expr["start"])
             eh, em = _hm(expr["end"])

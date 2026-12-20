@@ -23,9 +23,9 @@ def _expr(x, tz: str, calendar: Optional[str]):
     if not isinstance(x, dict) or "op" not in x:
         return None
     e = dict(x)
-    if e["op"] in ("clock", "date_only", "daily", "weekly"):
+    if e["op"] in ("clock", "date_only", "daily", "weekly", "monthly"):
         e.setdefault("tz", tz)
-    if calendar and e["op"] in ("clock", "date_only", "weekly"):
+    if calendar and e["op"] in ("clock", "date_only", "weekly", "monthly"):
         e.setdefault("calendar", calendar)
     return e
 

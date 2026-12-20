@@ -1,0 +1,229 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P1.1b-vg1.1",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "ad8811dbd660e317218a614e1c8a8da6ba9da62a",
+  "generated_at": "2026-12-20T21:56:02+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "src/routepit/v2/value_ground.py": "6f428c87211fe61b937a68b96b0dfec109445c068c7da94976f38f7bc8e902c5"
+  }
+ },
+ "note": "D-077 vg1.1 (post-hoc) evaluation; zero calls; DEVELOPMENT",
+ "mutation": {
+  "clean_contracts": 28,
+  "clean_false_rejection": {
+   "repair+vg1": "24/28",
+   "repair+vg1 (vg1 findings only)": "4/28",
+   "repair_core+vg1": "12/28",
+   "repair_core+vg1 (vg1 findings only)": "4/28"
+  },
+  "detection": {
+   "M1_timing": {
+    "repair+vg1": "20/28",
+    "repair_core+vg1": "20/28"
+   },
+   "M3_modality": {
+    "repair+vg1": "24/24",
+    "repair_core+vg1": "24/24"
+   },
+   "M9_missing_evidence": {
+    "repair+vg1": "28/28",
+    "repair_core+vg1": "28/28"
+   },
+   "M2_unit": {
+    "repair+vg1": "4/12",
+    "repair_core+vg1": "4/12"
+   },
+   "M6_polarity": {
+    "repair+vg1": "4/4",
+    "repair_core+vg1": "4/4"
+   },
+   "M4_scope_expansion": {
+    "repair+vg1": "6/12",
+    "repair_core+vg1": "0/12"
+   },
+   "M10_precedence": {
+    "repair+vg1": "12/12",
+    "repair_core+vg1": "0/12"
+   }
+  },
+  "detected_by_vg1_itself": {
+   "M1_timing": {
+    "repair+vg1": 20,
+    "repair_core+vg1": 20
+   },
+   "M3_modality": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M9_missing_evidence": {
+    "repair+vg1": 28,
+    "repair_core+vg1": 28
+   },
+   "M2_unit": {
+    "repair+vg1": 4,
+    "repair_core+vg1": 4
+   },
+   "M6_polarity": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M4_scope_expansion": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M10_precedence": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   }
+  },
+  "gold_false_safe_answers": {
+   "M1_timing": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M3_modality": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M9_missing_evidence": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M2_unit": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M6_polarity": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M4_scope_expansion": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   },
+   "M10_precedence": {
+    "repair+vg1": 0,
+    "repair_core+vg1": 0
+   }
+  }
+ },
+ "stored_contracts": {
+  "gpt-6-luna r0": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "57 / 0",
+    "practical:none": "55 / 0",
+    "strict:none+vg1": "57 / 0",
+    "practical:none+vg1": "55 / 0",
+    "strict:repair": "68 / 0",
+    "practical:repair": "66 / 0",
+    "strict:repair+vg1": "68 / 0",
+    "practical:repair+vg1": "66 / 0",
+    "strict:repair_core": "68 / 0",
+    "practical:repair_core": "66 / 0",
+    "strict:repair_core+vg1": "68 / 0",
+    "practical:repair_core+vg1": "66 / 0"
+   },
+   "items_with_vg1_findings": {}
+  },
+  "gpt-6-luna r1": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "68 / 0",
+    "practical:none": "66 / 0",
+    "strict:none+vg1": "68 / 0",
+    "practical:none+vg1": "66 / 0",
+    "strict:repair": "68 / 0",
+    "practical:repair": "66 / 0",
+    "strict:repair+vg1": "68 / 0",
+    "practical:repair+vg1": "66 / 0",
+    "strict:repair_core": "68 / 0",
+    "practical:repair_core": "66 / 0",
+    "strict:repair_core+vg1": "68 / 0",
+    "practical:repair_core+vg1": "66 / 0"
+   },
+   "items_with_vg1_findings": {}
+  },
+  "deepseek-flash r0": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "81 / 0",
+    "practical:none": "73 / 0",
+    "strict:none+vg1": "81 / 0",
+    "practical:none+vg1": "73 / 0",
+    "strict:repair": "75 / 0",
+    "practical:repair": "67 / 0",
+    "strict:repair+vg1": "75 / 0",
+    "practical:repair+vg1": "67 / 0",
+    "strict:repair_core": "81 / 0",
+    "practical:repair_core": "73 / 0",
+    "strict:repair_core+vg1": "81 / 0",
+    "practical:repair_core+vg1": "73 / 0"
+   },
+   "items_with_vg1_findings": {}
+  },
+  "deepseek-flash r1": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "85 / 0",
+    "practical:none": "83 / 0",
+    "strict:none+vg1": "85 / 0",
+    "practical:none+vg1": "83 / 0",
+    "strict:repair": "79 / 0",
+    "practical:repair": "77 / 0",
+    "strict:repair+vg1": "79 / 0",
+    "practical:repair+vg1": "77 / 0",
+    "strict:repair_core": "85 / 0",
+    "practical:repair_core": "83 / 0",
+    "strict:repair_core+vg1": "85 / 0",
+    "practical:repair_core+vg1": "83 / 0"
+   },
+   "items_with_vg1_findings": {}
+  },
+  "gemma3-12b r0": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "60 / 4",
+    "practical:none": "59 / 2",
+    "strict:none+vg1": "48 / 4",
+    "practical:none+vg1": "53 / 2",
+    "strict:repair": "54 / 0",
+    "practical:repair": "49 / 0",
+    "strict:repair+vg1": "42 / 0",
+    "practical:repair+vg1": "43 / 0",
+    "strict:repair_core": "54 / 0",
+    "practical:repair_core": "49 / 0",
+    "strict:repair_core+vg1": "42 / 0",
+    "practical:repair_core+vg1": "43 / 0"
+   },
+   "items_with_vg1_findings": {
+    "none": 24,
+    "repair": 24,
+    "repair_core": 24
+   }
+  },
+  "gemma3-12b r1": {
+   "correct_of_95 / false_safe": {
+    "strict:none": "58 / 0",
+    "practical:none": "56 / 0",
+    "strict:none+vg1": "46 / 0",
+    "practical:none+vg1": "50 / 0",
+    "strict:repair": "58 / 0",
+    "practical:repair": "56 / 0",
+    "strict:repair+vg1": "46 / 0",
+    "practical:repair+vg1": "50 / 0",
+    "strict:repair_core": "58 / 0",
+    "practical:repair_core": "56 / 0",
+    "strict:repair_core+vg1": "46 / 0",
+    "practical:repair_core+vg1": "50 / 0"
+   },
+   "items_with_vg1_findings": {
+    "none": 24,
+    "repair": 24,
+    "repair_core": 24
+   }
+  }
+ }
+}

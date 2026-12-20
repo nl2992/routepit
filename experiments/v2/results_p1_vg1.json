@@ -7,11 +7,11 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "019c1185fb8bdc5c7ec3d5b1183069df208be418",
-  "generated_at": "2026-12-20T21:46:09+00:00",
+  "git_commit": "ad8811dbd660e317218a614e1c8a8da6ba9da62a",
+  "generated_at": "2026-12-20T21:55:38+00:00",
   "inputs": {
    "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
-   "src/routepit/v2/value_ground.py": "dae66c04843c6d7d7cbdfcd92a1144fb2ebc5bb0b138aaebf7d3a5775fbfa7a1"
+   "src/routepit/v2/value_ground.py": "6f428c87211fe61b937a68b96b0dfec109445c068c7da94976f38f7bc8e902c5"
   }
  },
  "note": "D-075 vg1 evaluation; zero calls; DEVELOPMENT",

@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+V11 = "--v11" in sys.argv  # read before imports: some imported runners reset sys.argv
 sys.path.insert(0, str(ROOT / "experiments/v2"))
 import b6b_transfer_oracle as G  # noqa: E402
 import rp1_mutation as RM  # noqa: E402
@@ -25,10 +26,17 @@ BASE_MODES = ("none", "repair", "repair_core")
 MODELS = {"gpt-6-luna": "", "deepseek-flash": "_deepseek-flash", "gemma3-12b": "_gemma3-12b"}
 
 
-def layered(c, mode, route, store, docs, tz):
+META = None  # vg1.1 (D-077): {unit_id: metadata text}; None = vg1
+
+
+def _meta(units, route):
+    return None if META is None else META[route]
+
+
+def layered(c, mode, route, store, docs, tz, meta=None):
     rep = verify(c, mode, store, docs)
     finds = {(f.cls, f.path) for f in rep.findings}
-    g = ground(rep.contract, route, tz)
+    g = ground(rep.contract, route, tz, meta)
     return g.contract, finds | {(f.cls, f.path) for f in g.findings}, {(f.cls, f.path) for f in g.findings}
 
 
@@ -43,13 +51,13 @@ def part1(s, units):
         clean = from_v1(G.gold_contract(items[0]))
         ri = next(k for k, r in enumerate(clean.routes) if r.route_id == route)
         n_clean += 1
-        cl = {m: layered(clean, m, route, s.store, docs, tz) for m in ("repair", "repair_core")}
+        cl = {m: layered(clean, m, route, s.store, docs, tz, _meta(units, route)) for m in ("repair", "repair_core")}
         for m in cl:
             fr[f"{m}+vg1"] += bool(cl[m][1]); fr[f"{m}+vg1 (vg1 findings only)"] += bool(cl[m][2])
         lab = {i["id"]: i["labels"] for i in items}
         for t, path, mut in RM.mutants(clean, ri):
             for m in ("repair", "repair_core"):
-                mc, mf, mvg = layered(mut, m, route, s.store, docs, tz)
+                mc, mf, mvg = layered(mut, m, route, s.store, docs, tz, _meta(units, route))
                 new = {f for f in mf - cl[m][1] if f[1].startswith(path)}
                 det[t][f"{m}+vg1"][0] += bool(new); det[t][f"{m}+vg1"][1] += 1
                 vg_only[t][f"{m}+vg1"] += bool({f for f in mvg - cl[m][2] if f[1].startswith(path)})
@@ -78,7 +86,7 @@ def part2(s, units):
                 q = i["query"]; t = datetime.fromisoformat(q["cutoff"])
                 for m in BASE_MODES:
                     v = verify(c, m, s.store, units[unit]["docs"]).contract
-                    g = ground(v, q["route"], tz)
+                    g = ground(v, q["route"], tz, _meta(units, unit))
                     if g.findings:
                         flagged[m] += 1
                     for tag, cc in ((m, v), (f"{m}+vg1", g.contract)):
@@ -92,11 +100,15 @@ def part2(s, units):
 
 
 def main():
+    global META
+    v11 = V11
     s = v2_splits.get("transfer")
     units = {u["unit_id"]: u for u in s.units()}
-    res = {"note": "D-075 vg1 evaluation; zero calls; DEVELOPMENT", "mutation": part1(s, units), "stored_contracts": part2(s, units)}
-    write_result(ROOT / "experiments/v2/results_p1_vg1.json", res,
-                 stamp("V4-P1.1-vg1", "transfer", ["benchmarks/transfer/cases.jsonl", "src/routepit/v2/value_ground.py"], model="mixed", prompt_id="COMPILER_V2_1"))
+    if v11:
+        META = {k: u["prompt_kw"]["route_desc"] + " " + u["prompt_kw"]["anchor_desc"] for k, u in units.items()}
+    res = {"note": ("D-077 vg1.1 (post-hoc)" if v11 else "D-075 vg1") + " evaluation; zero calls; DEVELOPMENT", "mutation": part1(s, units), "stored_contracts": part2(s, units)}
+    write_result(ROOT / f"experiments/v2/results_p1_vg1{'1' if v11 else ''}.json", res,
+                 stamp("V4-P1.1b-vg1.1" if v11 else "V4-P1.1-vg1", "transfer", ["benchmarks/transfer/cases.jsonl", "src/routepit/v2/value_ground.py"], model="mixed", prompt_id="COMPILER_V2_1"))
     print(json.dumps(res, indent=1))
 
 

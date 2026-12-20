@@ -39,8 +39,8 @@
 | 2026-12-19 | T6 perturb set 2 (no weekly) decomposed direct QA v2 | gpt-6-luna / low | 92 | 92 | D-037; one call per item, 0 invalid, cap reached exactly |
 | 2026-12-19 | V1 v2 compiler (COMPILER_V2), 5 dev splits x 2 repeats | gpt-6-luna / low | 142 | 142 | D-043; 0 parse errors; cap reached exactly, not exceeded |
 | 2026-12-19 | V2 v2 compiler v2.1 (COMPILER_V2_1), 5 dev splits x 2 repeats | gpt-6-luna / low | 142 | 142 | D-046; 0 parse errors; cap reached exactly, not exceeded |
-| 2026-12-19 | S0 smoke D2 (longest compile prompt) | gemma3:12b via Ollama | 1 | 0 | D-048; declared, not yet run |
-| 2026-12-19 | S0 smoke D2 (longest compile prompt) | deepseek-flash API | 1 | 0 | D-048; declared, not yet run |
+| 2026-12-19 | S0 smoke D2 (longest compile prompt) | gemma3:12b via Ollama | 1 | 1 | D-048; OK: 7,408 prompt tokens fit 16k, 60 s, parsed |
+| 2026-12-19 | S0 smoke D2 (longest compile prompt) | deepseek-flash API | 1 | 1 | D-048; OK: 7,374 prompt + 9,242 completion tokens, 40 s, parsed |
 | 2026-12-19 | G1 v2.1 compiler, 5 dev splits x 2 | gemma3:12b via Ollama | 142 | 0 | D-048; declared, not yet run |
 | 2026-12-19 | G2 transfer direct QA + docs | gemma3:12b via Ollama | 95 | 0 | D-048; declared, not yet run |
 | 2026-12-19 | K1 v2.1 compiler, 5 dev splits x 2 | deepseek-flash API | 142 | 0 | D-048; declared, not yet run |

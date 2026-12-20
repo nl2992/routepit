@@ -13,18 +13,21 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] 05 Freeze revised benchmark version (after 01-04); AGENT will write the diff report
 - [ ] 06 AGENT: audit every model input for answer leakage (assumption texts, question wording, record fields) across all prompts; zero calls
 - [ ] 07/23 AGENT: corrected decomposed direct QA (validity polarity) on transfer, same inputs; one declared, capped run (gpt-6-luna and deepseek-flash)
-- [ ] 08 AGENT: false-certification metric reports invalid outputs separately; recompute affected numbers; zero calls
-- [x] 09 v2 evidence uses real SHA-256 snapshot hashes and character offsets (src/routepit/v2/evidence.py); legacy _ev placeholder documented as legacy only
-- [x] 10 In reject/repair arms a quote not found in the document turns the claim into none (verify.py quote_not_found); stated in paper
+- [x] 08 metrics.point_metrics: FCR counts only AVAILABLE/UNAVAILABLE as definitive; n_invalid and invalid_rate reported (test added). Only invalid output in any run: 1 deepseek-flash direct answer on transfer (disclosed in the paper appendix); no reported FCR changes (the paper reports no FCR values).
+- [x] 09a v2 evidence uses real SHA-256 snapshot hashes and character offsets (src/routepit/v2/evidence.py)
+- [ ] 09b AGENT: replace the 64-zero placeholder in the legacy compiler `_ev()` and the legacy transfer/perturbation runners with real snapshot hashes and located spans (answers unchanged; regression check that every legacy prediction file is reproduced)
+- [x] 10a In reject/repair arms a quote not found in the document turns the claim into none (verify.py quote_not_found)
+- [ ] 10b AGENT: certification gate, the mandated form of 10: an AVAILABLE answer is allowed only if every definitive bound and policy it rests on has a located quote; otherwise the answer becomes UNRESOLVED. Implement as a resolver-side check usable with any arm (new code path; frozen arms unchanged), report its effect on all v2 contracts (zero calls)
 
 ## P0 stronger compiler (v2)
-- [x] 11 timing modality (8 values) · [x] 12 scope kinds for purpose and recipient · [x] 13 unspecified scope -> permission UNKNOWN
+- [x] 11 timing modality (8 values) · [x] 12 scope kinds for purpose and recipient · [x] 13 unspecified scope -> permission UNKNOWN (explicit universal = all_with_evidence, enumerated = listed, unresolved = unspecified)
+- [ ] 13b AGENT: the review asks for the same three states for route applicability; check whether a policy's route applicability is represented in ContractV2, and if not add an optional route scope (default listed = its own route; unspecified -> UNKNOWN) without changing frozen-arm behaviour, with tests
 - [x] 14 daily/weekly windows · [ ] 14b AGENT: monthly windows in the temporal language (language only, frozen prompts unchanged; tests)
 - [x] 15 business-day calendars (us_federal, uk_england)
 - [ ] 16 AGENT: boundary test suite (inclusive/exclusive endpoints, time zones, DST gaps and overlaps)
 - [x] 17 prohibit/permit exceptions · [ ] 17b AGENT: document what composition is not represented (conditions) in limitations
 - [x] 18 unsupported/ambiguous ops resolve to UNRESOLVED · [x] 19 evidence verifier · [x] 20 inverted window check
-- [D] 21 bounded model repair after a verifier failure (B5b, not in the frozen arms; would be a new registered arm)
+- [ ] 21 AGENT: bounded targeted repair (one model call per flagged field, max one round) after a verifier failure; implement, then run on development splits as a separate post-freeze arm (declared, capped; deepseek-flash and gpt-6-luna); development numbers only, frozen arms unchanged
 - [x] 22 frozen v2 (v2-frozen) and Arm B (v2-arm-b, D-053)
 
 ## P1 real-world test set
@@ -35,9 +38,11 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] 24 AGENT: query-specific extraction + deterministic resolution (extract a contract per question, not per route); declared, capped (deepseek-flash, transfer)
 - [ ] 25 AGENT: clause-level NLI + resolution (per clause: entails / contradicts / neutral for access, permission, validity, then strong Kleene); declared, capped (deepseek-flash, transfer)
 - [ ] 26 AGENT: direct QA with an equivalent verifier (direct QA must quote its timing evidence and modality; the same guarantee and quote checks downgrade unsupported AVAILABLE); declared, capped
-- [D] 27 stronger reasoning model (needs a model choice within budget rules)
+- [D] 27 stronger reasoning model: needs the user to name a model within budget rules (asked)
 - [ ] 28 AGENT: matched-budget comparison from logged tokens (accuracy vs tokens; zero calls)
 - [x] 29/30/31 oracles on v2.1 contracts, transfer (experiments/v2/o1_oracles_v2.py -> results_o1_oracles_v2.json). Strict: gold contract 95/95 for all. With reference timing every compiler's remaining errors are exactly the 12 purpose-denial items (83/95; deepseek-flash without verifier 89/95, keeping its 6 purpose pairs). With reference policies: deepseek-flash 87-91/95 (purpose pairs 12/12), gpt-6-luna 69-80, gemma3:12b 60-66. Tree D reading: for the strong compiler the bottleneck is permission scope; for the weaker two it is timing first. Zero false-safe under reference timing.
+
+- [ ] 28b AGENT: amortised-reasoning measurements (Section 6 of the review): model calls per document and route, input/output tokens, compile latency, resolve latency, reuse count per contract, consistency across repeated queries; zero calls from logs, plus the T3 experiment
 
 ## Theory
 - [ ] T1 AGENT: route-blind limitation, generalised to any omitted query variable, with the measured penalty on RoutePIT pairs
@@ -46,9 +51,11 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## Analysis and manuscript
 - [ ] M1 AGENT: per-class precision/recall, precision among AVAILABLE, unresolved coverage, for all transfer systems; zero calls
-- [ ] M2 AGENT: provider-level paired comparisons for the headline claims (exists for records; add provider macro)
+- [ ] M2 AGENT: provider-level paired comparisons for the headline claims; report accuracy, false-safe and unresolved coverage together; check no single provider or template drives a result (leave-one-provider-out, per-template)
 - [ ] M3 AGENT: restructure the paper around RQ1-RQ4; related work on document-level NLI (ContractNLI), policy/exception reasoning, NL-to-specification, temporal semantic parsing, evidence verification, selective prediction (only citations verified by citation-audit)
 - [ ] M4 AGENT: E2-style claim audit after M3 (declared, cap 1)
+
+- [ ] M5 AGENT: paper states the review's statistical requirements and how each is met or not: >= 5 pt over strongest comparable baseline with uncertainty, provider-level pairing, per-class P/R, coverage
 
 ## Acceptance targets (review's proposed gates; recorded, not tuned against)
 Practical transfer >= 85%, strict >= 80%, strict false-safe <= 3%, strict pair accuracy >= 65%, purpose pairs >= 65%, weekly >= 90%, kappa >= 0.80. Current development status per E1/D-054. Gates are evaluated only on RoutePIT-Hard.

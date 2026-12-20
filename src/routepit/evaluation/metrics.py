@@ -1,7 +1,8 @@
 """Evaluator: deterministic metrics over (items, predictions). Never imports a system under test.
 
 Metrics (plan E2/E3): accuracy; false-safe rate = P(pred AVAILABLE and gold != AVAILABLE);
-FCR = definitive predictions among gold-UNRESOLVED items; RouteSwapAccuracy over (base, swap) pairs at the same
+FCR = definitive (AVAILABLE/UNAVAILABLE) predictions among gold-UNRESOLVED items; invalid outputs are never
+counted as definitive and are reported separately (n_invalid, invalid_rate); RouteSwapAccuracy over (base, swap) pairs at the same
 cutoff; same-answer-when-gold-differs rate; cluster bootstrap CIs by base_id; exact McNemar for paired systems.
 """
 from __future__ import annotations
@@ -29,12 +30,14 @@ def point_metrics(items, preds, regime):
     acc = sum(preds[k] == g for k, g in gold.items()) / n
     fs = sum(preds[k] == "AVAILABLE" and g != "AVAILABLE" for k, g in gold.items()) / n
     unres = [k for k, g in gold.items() if g == "UNRESOLVED"]
-    fcr = sum(preds[k] != "UNRESOLVED" for k in unres) / len(unres) if unres else float("nan")
+    definitive = ("AVAILABLE", "UNAVAILABLE")
+    fcr = sum(preds[k] in definitive for k in unres) / len(unres) if unres else float("nan")
+    n_invalid = sum(preds[k] not in definitive + ("UNRESOLVED",) for k in gold)
     pairs = swap_pairs(items)
     rsa = sum(preds[b["id"]] == gold[b["id"]] and preds[v["id"]] == gold[v["id"]] for b, v in pairs) / len(pairs) if pairs else float("nan")
     differ = [(b, v) for b, v in pairs if gold[b["id"]] != gold[v["id"]]]
     same = sum(preds[b["id"]] == preds[v["id"]] for b, v in differ) / len(differ) if differ else float("nan")
-    return {"n": n, "accuracy": acc, "false_safe_rate": fs, "fcr": fcr, "route_swap_accuracy": rsa,
+    return {"n": n, "accuracy": acc, "false_safe_rate": fs, "fcr": fcr, "n_invalid": n_invalid, "invalid_rate": n_invalid / n, "route_swap_accuracy": rsa,
             "same_answer_when_gold_differs": same, "n_swap_pairs": len(pairs), "n_gold_differs": len(differ)}
 
 

@@ -63,3 +63,12 @@ def test_repair_core_only_drops_policy_cue_rules():
     assert "repair_core" in VF.MODES
     src = inspect.getsource(VF.verify)
     assert src.index('if mode == "repair_core"') < src.index("no_restriction_wording")
+
+
+def test_fcr_ignores_invalid_outputs():
+    """ROADMAP_V3 08: an invalid output on a gold-UNRESOLVED item is not a false certification."""
+    from routepit.evaluation.metrics import point_metrics
+    items = [{"id": "a", "base_id": "a", "variant_dim": None, "query": {"cutoff": "x"}, "labels": {"strict": "UNRESOLVED"}},
+             {"id": "b", "base_id": "b", "variant_dim": None, "query": {"cutoff": "x"}, "labels": {"strict": "UNRESOLVED"}}]
+    m = point_metrics(items, {"a": "INVALID", "b": "AVAILABLE"}, "strict")
+    assert m["fcr"] == 0.5 and m["n_invalid"] == 1

@@ -468,3 +468,6 @@ Method (paper/sections_v2/method_v2.tex): the verifier "checks each claim's quot
 
 ## D-093 (2026-12-20) B5: full-verifier degradation kept as a finding
 The results paragraph "What the verifier does" already reports it (guarantee check removes gemma3:12b false-safe calls at no cost; the three scope-wording rules help no model, flag 15 genuine restrictions worded as forbidden acts, cost deepseek-flash 6 of 95 transfer items and its purpose pairs 6 to 0), and the abstract says the verifier costs a strong compiler accuracy. The conclusion now names the split: structural checks protect weak compilers, lexical scope rules cost strong ones accuracy. Three conclusion phrases were shortened to keep the body at 8 pages (rebuilt). No number changed.
+
+## D-094 (2026-12-20) S5: route-pair subset caveat
+Results 'Pairs' paragraph: the 10 gold-differing route pairs (all right in every deepseek-flash run and arm) are now "a subset chosen after seeing the results, to be replicated on the locked test" (D-052). Two phrases in the same paragraph shortened to keep 8 pages (rebuilt).

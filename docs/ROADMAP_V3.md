@@ -11,7 +11,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] 03 Evidence per adjudicated label (explicit / assumption / interpretation); AGENT prepares the column in 02a
 - [H] 04 Agreement (raw, Cohen's kappa, class-level, prevalence); scorer ready, needs 01
 - [H] 05 Freeze revised benchmark version (after 01-04); AGENT will write the diff report
-- [ ] 06 AGENT: audit every model input for answer leakage (assumption texts, question wording, record fields) across all prompts; zero calls
+- [x] 06 input leakage audit (docs/A06_INPUT_LEAKAGE.md, experiments/audit/a06_input_leakage.py). Clean: no label/gold fields in prompts, record fields, question words, assumptions. FOUND: on modality and both perturbation sets the `=== doc_id ===` header names the variant (e.g. `__typical`, `__nlt`, `g10` vs `t10`); 54 headers, 1,030 calls, all systems alike. Transfer, pilot and held-out unaffected.
+- [ ] 06b AGENT: robustness rerun with neutral doc ids on modality, perturb, perturb2 (deepseek-flash v2.1 compile, 2 runs; gpt-6-luna v2.1 compile, 1 run); declared and capped; compare accuracy and false-safe to the variant-coded runs
+- [ ] 06c AGENT: state the header issue and the 06b effect in the paper (benchmark + limitations)
 - [ ] 07/23 AGENT: corrected decomposed direct QA (validity polarity) on transfer, same inputs; one declared, capped run (gpt-6-luna and deepseek-flash)
 - [x] 08 metrics.point_metrics: FCR counts only AVAILABLE/UNAVAILABLE as definitive; n_invalid and invalid_rate reported (test added). Only invalid output in any run: 1 deepseek-flash direct answer on transfer (disclosed in the paper appendix); no reported FCR changes (the paper reports no FCR values).
 - [x] 09a v2 evidence uses real SHA-256 snapshot hashes and character offsets (src/routepit/v2/evidence.py)

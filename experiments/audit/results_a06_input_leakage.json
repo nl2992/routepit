@@ -1,0 +1,713 @@
+{
+ "note": "zero calls",
+ "doc_headers": {
+  "n_distinct": 75,
+  "variant_named": {
+   "p3_journalists__wd17_pub": {
+    "encodes": [
+     "purpose",
+     "code:wd"
+    ],
+    "calls_by_model": {
+     "qwen3:8b": 10,
+     "gpt-6-luna": 24,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m3_feed__window": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2
+    }
+   },
+   "p3_journalists__d06_pub": {
+    "encodes": [
+     "purpose",
+     "code:d"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 24,
+     "qwen3:8b": 10,
+     "deepseek-flash": 2
+    }
+   },
+   "m2_api__by": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2
+    }
+   },
+   "p1_clock24__c1400p": {
+    "encodes": [
+     "code:c",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 20,
+     "deepseek-flash": 2,
+     "qwen3:8b": 8,
+     "gemma3:12b": 2
+    }
+   },
+   "p4_weekly__batchp": {
+    "encodes": [
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 14,
+     "qwen3:8b": 8,
+     "gemma3:12b": 2
+    }
+   },
+   "t2_lag__g60": {
+    "encodes": [
+     "code:g"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 16,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "m2_api__typical": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t4_bulk_api__same": {
+    "encodes": [
+     "timing"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "p2_delay__x20": {
+    "encodes": [
+     "code:x"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 20,
+     "qwen3:8b": 8,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t5_time_given__dateonly": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t3_lockup__n60_pub": {
+    "encodes": [
+     "purpose",
+     "code:n"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 18,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "p5_noon__g1200p": {
+    "encodes": [
+     "code:g",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "qwen3:8b": 8,
+     "gpt-6-luna": 20,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "t2_lag__g10": {
+    "encodes": [
+     "code:g"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 16,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "t2_lag__t10": {
+    "encodes": [
+     "code:t"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 16,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "p5_noon__day": {
+    "encodes": [],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 20,
+     "qwen3:8b": 8,
+     "gemma3:12b": 2
+    }
+   },
+   "t1_release_time__h0830p": {
+    "encodes": [
+     "code:h",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 14,
+     "gemma3:12b": 2
+    }
+   },
+   "p3_journalists__wd17_trade": {
+    "encodes": [
+     "purpose",
+     "code:wd"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 24,
+     "qwen3:8b": 10,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t3_lockup__n60_pubp": {
+    "encodes": [
+     "purpose",
+     "code:n",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 18,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m1_bulletin__nlt": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2
+    }
+   },
+   "p4_weekly__batch": {
+    "encodes": [],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "gemma3:12b": 2,
+     "qwen3:8b": 8,
+     "deepseek-flash": 2
+    }
+   },
+   "t1_release_time__h0830": {
+    "encodes": [
+     "code:h"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2
+    }
+   },
+   "p2_delay__t20": {
+    "encodes": [
+     "code:t"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 20,
+     "qwen3:8b": 8,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t4_bulk_api__nightlyp": {
+    "encodes": [
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "t4_bulk_api__nightly": {
+    "encodes": [
+     "timing"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m3_feed__sched": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2
+    }
+   },
+   "t5_time_given__t0600": {
+    "encodes": [
+     "code:t"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "t2_lag__g10p": {
+    "encodes": [
+     "code:g",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 16,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "p2_delay__x5": {
+    "encodes": [
+     "code:x"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 20,
+     "deepseek-flash": 2,
+     "qwen3:8b": 8
+    }
+   },
+   "t3_lockup__n60_trade": {
+    "encodes": [
+     "purpose",
+     "code:n"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 18,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "p5_noon__g1200": {
+    "encodes": [
+     "code:g"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 20,
+     "qwen3:8b": 8,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "m3_feed__by": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2
+    }
+   },
+   "t1_release_time__h1000": {
+    "encodes": [
+     "code:h"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "p4_weekly__g2h": {
+    "encodes": [
+     "code:g"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 14,
+     "deepseek-flash": 2,
+     "qwen3:8b": 8,
+     "gemma3:12b": 2
+    }
+   },
+   "p2_delay__x20p": {
+    "encodes": [
+     "code:x",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 20,
+     "gemma3:12b": 2,
+     "qwen3:8b": 8
+    }
+   },
+   "m3_feed__nlt": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "p3_journalists__wd17_pubp": {
+    "encodes": [
+     "purpose",
+     "code:wd",
+     "paraphrase_marker:p"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 24,
+     "deepseek-flash": 2,
+     "qwen3:8b": 10,
+     "gemma3:12b": 2
+    }
+   },
+   "t3_lockup__n30_pub": {
+    "encodes": [
+     "purpose",
+     "code:n"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 18,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m1_bulletin__window_para": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2
+    }
+   },
+   "p1_clock24__c0700": {
+    "encodes": [
+     "code:c"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 20,
+     "gemma3:12b": 2,
+     "qwen3:8b": 8
+    }
+   },
+   "p1_clock24__c1400": {
+    "encodes": [
+     "code:c"
+    ],
+    "calls_by_model": {
+     "qwen3:8b": 8,
+     "gpt-6-luna": 20,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m2_api__window": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m2_api__window_para": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   },
+   "m2_api__sched": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2
+    }
+   },
+   "m1_bulletin__sched": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m3_feed__window_para": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2
+    }
+   },
+   "m2_api__nlt": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m3_feed__dateonly": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m1_bulletin__by": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m2_api__dateonly": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2
+    }
+   },
+   "m1_bulletin__typical": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gemma3:12b": 2,
+     "gpt-6-luna": 4
+    }
+   },
+   "m1_bulletin__dateonly": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "deepseek-flash": 2,
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2
+    }
+   },
+   "m1_bulletin__window": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 4,
+     "gemma3:12b": 2,
+     "deepseek-flash": 2
+    }
+   },
+   "m3_feed__typical": {
+    "encodes": [
+     "modality"
+    ],
+    "calls_by_model": {
+     "gpt-6-luna": 4,
+     "deepseek-flash": 2,
+     "gemma3:12b": 2
+    }
+   }
+  },
+  "n_variant_named": 54,
+  "calls_with_variant_named_header": 1030
+ },
+ "prompts": {
+  "n_cached_prompts": 2334,
+  "forbidden_field_hits": {
+   "labels": 1
+  }
+ },
+ "items": {
+  "pilot": {
+   "n": 181,
+   "record_keys": {
+    "source": 181,
+    "dataset": 181,
+    "record_id": 181,
+    "version": 155,
+    "form": 90,
+    "local_receipt_utc": 90,
+    "acceptance_utc": 90,
+    "filing_date": 90,
+    "report_date": 90,
+    "observation_sha256": 116,
+    "scheduled_release_et": 65,
+    "first_vintage": 26,
+    "first_value": 26,
+    "revised_vintage": 26,
+    "revised_value": 26,
+    "release_day_et": 26
+   },
+   "question_label_words": {},
+   "record_label_words": {}
+  },
+  "heldout": {
+   "n": 86,
+   "record_keys": {
+    "source": 86,
+    "dataset": 86,
+    "record_id": 86,
+    "scheduled_release_et": 50,
+    "policy_version": 2,
+    "publication_date": 20,
+    "synthetic": 36,
+    "event_time_utc": 16
+   },
+   "question_label_words": {},
+   "record_label_words": {}
+  },
+  "perturb": {
+   "n": 120,
+   "record_keys": {
+    "source": 120,
+    "record_id": 120,
+    "synthetic": 120,
+    "release_date": 18,
+    "acceptance_time": 50,
+    "official_release_time": 40,
+    "publication_date": 12
+   },
+   "question_label_words": {},
+   "record_label_words": {}
+  },
+  "perturb2": {
+   "n": 110,
+   "record_keys": {
+    "source": 110,
+    "record_id": 110,
+    "synthetic": 110,
+    "publication_date": 36,
+    "execution_time": 24,
+    "official_publication_time": 32,
+    "registration_time": 18
+   },
+   "question_label_words": {
+    "embargoed": 32
+   },
+   "record_label_words": {}
+  },
+  "transfer": {
+   "n": 95,
+   "record_keys": {
+    "source": 95,
+    "dataset": 95,
+    "record_id": 95,
+    "publication_date": 47,
+    "filing_type": 27,
+    "synthetic": 71,
+    "scheduled_release_et": 24,
+    "scheduled_release_uk": 24,
+    "market_sensitive": 20
+   },
+   "question_label_words": {},
+   "record_label_words": {}
+  },
+  "modality": {
+   "n": 126,
+   "record_keys": {
+    "source": 126,
+    "record_id": 126,
+    "synthetic": 126,
+    "release_date": 126
+   },
+   "question_label_words": {},
+   "record_label_words": {}
+  }
+ },
+ "assumptions": {
+  "pilot": {
+   "file": "benchmarks\\pilot\\assumptions.json",
+   "n_entries": 6
+  },
+  "heldout": {
+   "file": "benchmarks\\heldout\\assumptions.json",
+   "n_entries": 5
+  },
+  "transfer": {
+   "file": "benchmarks\\transfer\\assumptions.json",
+   "n_entries": 3
+  }
+ },
+ "doc_bodies": {
+  "perturb": {
+   "scheduled": 3,
+   "no later than": 1,
+   "available": 2
+  },
+  "perturb2": {
+   "scheduled": 2,
+   "typically": 1,
+   "guaranteed": 3,
+   "available": 1,
+   "no later than": 1
+  },
+  "modality": {
+   "guaranteed": 3,
+   "no later than": 3
+  }
+ }
+}

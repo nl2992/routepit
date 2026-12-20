@@ -1,0 +1,12 @@
+142 compile calls planned (cap 142)
+r0 pilot: 9 units, parse errors 0
+r0 transfer: 8 units, parse errors 0
+r0 perturb: 16 units, parse errors 0
+r0 perturb2: 17 units, parse errors 0
+r0 modality: 21 units, parse errors 0
+r1 pilot: 9 units, parse errors 0
+r1 transfer: 8 units, parse errors 1
+r1 perturb: 16 units, parse errors 0
+r1 perturb2: 17 units, parse errors 0
+r1 modality: 21 units, parse errors 0
+{'model': 'gemma3:12b', 'effort': 'ollama num_ctx=16384 think=False', 'max_calls': 142, 'live_calls': 141, 'cache_hits': 1, 'max_prompt_tokens': 7894}

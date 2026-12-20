@@ -1,0 +1,332 @@
+{
+ "fr_official_edition": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register ."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fr_public_inspection_desk": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_wasde_website": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "00:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation does not specify a time when the public first holds the record; only that it is released at noon.",
+   "evidence_quote": "On the morning of release, doors in the “lockup” area are secured... and telephone and Internet communications are blocked."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "premature release",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   },
+   {
+    "effect": "permit",
+    "rule": "public release",
+    "purposes": {
+     "kind": "publication"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "The World Agricultural Supply and Demand Estimates (WASDE) report is prepared... and comprising representatives from...the Agricultural Marketing Service (AMS), Economic Research Service (ERS), Farm Service Agency (FSA) and Foreign Agricultural Service (FAS)."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_wasde_lockup": {
+  "parse_error": "JSONDecodeError: Expecting ':' delimiter: line 3 column 159 (char 709)",
+  "raw": "```json\n{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"09:50\", \"upper\": \"10:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"On the morning of release, doors in the “lockup” area are secured...analysts enter the secured area to finalize the WASDE report.\"},\n \"policies\": [{\"effect\": \"prohibit\", \"rule\": \"confidentiality\", \"purposes\": {\"kind\": \"unspecified\"}, \"recipients\": {\"kind\": \"all_with_evidence\"}, \"active_until\": \"release\", \"evidence_quote\": \"The WASDE report is prepared...under tight security in a designated “lockup” area.\"},\n{\"effect\": \"prohibit\", \"rule\": \"premature_release\", \"purposes\": {\"kind\": \"unspecified\"}, \"recipients\": {\"kind\": \"registered_api_user\", \"authorised_prerelease\"}, \"active_until\": \"release\", \"evidence_quote\": \"To ensure that the WASDE market-se"
+ },
+ "dbt_website": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -24
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosure",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal_gain",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid…using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "political_advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid…taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "compromise_content",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid…exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "dbt_prerelease": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -24
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosure to non-recipients",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for political advantage",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid... taking any action for political advantage"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for personal gain",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "They must avoid... using such access for personal gain"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "compromise content/timing",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_website": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "pre-release_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "authorised_prerelease"
+    },
+    "active_until": null,
+    "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+   },
+   {
+    "effect": "permit",
+    "rule": "user_requested_data",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": null,
+    "evidence_quote": "This service forms part of our vision of widening access to, and encouraging greater use of, our data."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "underlying_data_before_release",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The document does not specify a time when the recipient first holds the record.",
+   "evidence_quote": "Equality of access to official statistics is a fundamental principle of statistical good practice. As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "pre-release_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Equality of access to official statistics is a fundamental principle of statistical good practice. As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+   },
+   {
+    "effect": "permit",
+    "rule": "exceptional_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "authorised_prerelease"
+    },
+    "active_until": null,
+    "evidence_quote": "Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page ."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

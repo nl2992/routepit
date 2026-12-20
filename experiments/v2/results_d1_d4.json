@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "mixed",
   "model_calls": 0,
-  "git_commit": "a88954f381beb28d07ba03f6eee4e218c1259599",
-  "generated_at": "2026-12-20T02:23:43+00:00",
+  "git_commit": "93d7f7eb950e5501198580754189a8622daefb25",
+  "generated_at": "2026-12-20T03:03:42+00:00",
   "inputs": {
    "experiments/transfer/preds_transfer_null_contract.json": "a9bd78f62750e51c0417bfe606b0e43372564e9b2cb65a47a1722a904796950b",
    "experiments/transfer/preds_transfer_always_unavailable.json": "df39898c8ede202c3c395a00c8840871935e3859d5fd81b1787aec64bd7f174f",
@@ -1096,6 +1096,174 @@
        "USDA": 0.75
       }
      }
+    },
+    "v2.1 frozen [gemma3-12b] r0, no verifier": {
+     "strict": {
+      "acc": 0.632,
+      "false_safe": 0.042,
+      "provider_bootstrap_95": [
+       0.486,
+       0.812
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.706,
+       "UK_DBT": 0.549,
+       "UK_ONS": 0.64,
+       "USDA": 0.634
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.6,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.621,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.471,
+       0.795
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.691,
+       "UK_DBT": 0.535,
+       "UK_ONS": 0.6,
+       "USDA": 0.662
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.7,
+       "USDA": 0.5
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r0, verify+repair": {
+     "strict": {
+      "acc": 0.568,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.412,
+       0.758
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.618,
+       "UK_DBT": 0.465,
+       "UK_ONS": 0.56,
+       "USDA": 0.634
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.6,
+       "USDA": 0.375
+      }
+     },
+     "practical": {
+      "acc": 0.516,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.286,
+       0.758
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.544,
+       "UK_DBT": 0.394,
+       "UK_ONS": 0.6,
+       "USDA": 0.521
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.2,
+       "USDA": 0.5
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r1, no verifier": {
+     "strict": {
+      "acc": 0.611,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.412,
+       0.841
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.521,
+       "UK_ONS": 0.56,
+       "USDA": 0.69
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.8,
+       "USDA": 0.375
+      }
+     },
+     "practical": {
+      "acc": 0.589,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.426,
+       0.772
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.647,
+       "UK_DBT": 0.493,
+       "UK_ONS": 0.64,
+       "USDA": 0.577
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.4,
+       "USDA": 0.625
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r1, verify+repair": {
+     "strict": {
+      "acc": 0.611,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.412,
+       0.841
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.521,
+       "UK_ONS": 0.56,
+       "USDA": 0.69
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.8,
+       "USDA": 0.375
+      }
+     },
+     "practical": {
+      "acc": 0.589,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.426,
+       0.772
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.647,
+       "UK_DBT": 0.493,
+       "UK_ONS": 0.64,
+       "USDA": 0.577
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.4,
+       "USDA": 0.625
+      }
+     }
     }
    }
   },
@@ -1302,7 +1470,7 @@
       "false_safe": 0.265,
       "provider_bootstrap_95": [
        0.292,
-       0.638
+       0.649
       ],
       "leave_one_provider_out": {
        "BEA": 0.56,
@@ -1385,7 +1553,7 @@
       "acc": 0.867,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.559,
+       0.592,
        1.0
       ],
       "leave_one_provider_out": {
@@ -1427,7 +1595,7 @@
       "acc": 0.867,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.559,
+       0.592,
        1.0
       ],
       "leave_one_provider_out": {
@@ -1911,7 +2079,7 @@
       "acc": 0.862,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.703,
+       0.696,
        0.94
       ],
       "leave_one_provider_out": {
@@ -1945,6 +2113,174 @@
        "BLS": 1.0,
        "FRED": 1.0,
        "SEC": 0.889
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r0, no verifier": {
+     "strict": {
+      "acc": 0.757,
+      "false_safe": 0.11,
+      "provider_bootstrap_95": [
+       0.431,
+       0.885
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.723,
+       "BLS": 0.814,
+       "FRED": 0.806,
+       "SEC": 0.626
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.4,
+       "FRED": 0.462,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.646,
+      "false_safe": 0.028,
+      "provider_bootstrap_95": [
+       0.512,
+       0.846
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.582,
+       "BLS": 0.622,
+       "FRED": 0.677,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 0.556
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r0, verify+repair": {
+     "strict": {
+      "acc": 0.867,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.602,
+       0.983
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.865,
+       "BLS": 0.878,
+       "FRED": 0.935,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.674,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.534,
+       0.923
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.617,
+       "BLS": 0.622,
+       "FRED": 0.71,
+       "SEC": 0.791
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 0.462,
+       "SEC": 0.556
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r1, no verifier": {
+     "strict": {
+      "acc": 0.812,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.431,
+       0.962
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.794,
+       "BLS": 0.878,
+       "FRED": 0.871,
+       "SEC": 0.626
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.4,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.702,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.571,
+       0.846
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.652,
+       "BLS": 0.686,
+       "FRED": 0.742,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 0.667
+      }
+     }
+    },
+    "v2.1 frozen [gemma3-12b] r1, verify+repair": {
+     "strict": {
+      "acc": 0.757,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.431,
+       0.952
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.794,
+       "BLS": 0.814,
+       "FRED": 0.806,
+       "SEC": 0.516
+      },
+      "by_provider": {
+       "BEA": 0.625,
+       "BLS": 0.4,
+       "FRED": 0.462,
+       "SEC": 1.0
+      }
+     },
+     "practical": {
+      "acc": 0.702,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.571,
+       0.862
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.652,
+       "BLS": 0.686,
+       "FRED": 0.742,
+       "SEC": 0.736
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.8,
+       "FRED": 0.462,
+       "SEC": 0.667
       }
      }
     }

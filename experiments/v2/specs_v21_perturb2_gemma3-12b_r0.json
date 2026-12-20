@@ -1,0 +1,465 @@
+{
+ "p1_clock24__c0700": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "07:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "07:10",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Survey results are published on the website at 07:00 ET on the scheduled date. They never appear earlier, and they are always online by 07:10 ET."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p1_clock24__c1400": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "14:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "14:10",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Survey results are published on the website at 14:00 ET on the scheduled date. They never appear earlier, and they are always online by 14:10 ET."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p1_clock24__c1400p": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "14:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "14:10",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Results go on our website at 2 p.m. Eastern on the publication date, not a minute before, and are up within ten minutes of that."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p2_delay__t20": {
+  "possession": {
+   "modality": "typical",
+   "lower": {
+    "op": "offset",
+    "minutes": 20
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The delayed feed typically shows trades about 20 minutes after execution"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p2_delay__x20": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 20
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 20
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The delayed feed shows each trade exactly 20 minutes after it is executed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p2_delay__x20p": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 20
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 20
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Subscribers to the delayed product see every trade twenty minutes to the second after execution."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p2_delay__x5": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 5
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 5
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The delayed feed shows each trade exactly 5 minutes after it is executed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p3_journalists__d06_pub": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "06:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "06:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Accredited journalists receive embargoed copies at exactly 06:00 ET on the day of publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_pre_publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication",
+      "broadcast"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Journalists may not publish or broadcast the figures before the official publication time."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p3_journalists__wd17_pub": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "17:00",
+    "day": "previous_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "17:00",
+    "day": "previous_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Accredited journalists receive embargoed copies at exactly 17:00 ET on the working day before publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_publication_before_release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication",
+      "broadcast"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Journalists may not publish or broadcast the figures before the official publication time."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p3_journalists__wd17_pubp": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "17:00",
+    "day": "previous_business_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Embargoed copies go out to accredited media at 5 p.m. Eastern sharp on the last business day before release; the release itself is at 9 a.m."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_publication_before_release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Until 9 a.m. on release day, no figure may appear in print, online or on air."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p3_journalists__wd17_trade": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "17:00",
+    "day": "previous_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "17:00",
+    "day": "previous_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Accredited journalists receive embargoed copies at exactly 17:00 ET on the working day before publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_publication_or_trading",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication",
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Journalists may not publish or broadcast the figures, or trade on them, before the official publication time."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p4_weekly__batch": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "18:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "20:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "New registrations are added to the online search in a weekly batch, run every Friday between 18:00 and 20:00 ET. A registration appears in the first batch that starts after it was registered."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p4_weekly__batchp": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "18:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "20:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "each Friday evening a batch job, starting no earlier than 6 p.m. and finished by 8 p.m. Eastern, loads every registration made before it began."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p4_weekly__g2h": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 120
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "New registrations appear in the online search within 2 hours of being registered; this is guaranteed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p5_noon__day": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Tables are published on the portal on the date listed in the release calendar."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p5_noon__g1200": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "12:30",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Tables are published on the portal on the date listed in the release calendar, between 12:00 and 12:30 ET; never before 12:00."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "p5_noon__g1200p": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "12:30",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "On each calendar date, our tables go live on the portal no earlier than noon Eastern and no later than half past twelve."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

@@ -1,0 +1,477 @@
+{
+ "provenance": {
+  "tracker_item": "R21-model-repair",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1+REPAIR",
+  "model_calls": 0,
+  "git_commit": "69c61d3d4301f4652ebf5aa4a171789b08c937d7",
+  "generated_at": "2026-12-20T10:25:32+00:00",
+  "inputs": {}
+ },
+ "note": "DEVELOPMENT; D-059; post-freeze arm",
+ "cells": {
+  "gpt-6-luna | pilot | r0": {
+   "flags_before": 1,
+   "flags_after": 1,
+   "det_repair": {
+    "strict": {
+     "correct": 142,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 162,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 142,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 162,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | pilot | r1": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "strict": {
+     "correct": 142,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 162,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 147,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 157,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "answers_changed": 20
+  },
+  "gpt-6-luna | transfer | r0": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "strict": {
+     "correct": 68,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 66,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 68,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 66,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | transfer | r1": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "strict": {
+     "correct": 68,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 66,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 68,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 66,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | perturb | r0": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 94,
+     "n": 120,
+     "fs": 4
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 94,
+     "n": 120,
+     "fs": 4
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | perturb | r1": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 94,
+     "n": 120,
+     "fs": 2
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 94,
+     "n": 120,
+     "fs": 2
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | perturb2 | r0": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 92,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 98,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "answers_changed": 6
+  },
+  "gpt-6-luna | perturb2 | r1": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 90,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 96,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "answers_changed": 6
+  },
+  "gpt-6-luna | modality | r0": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 126,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 126,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gpt-6-luna | modality | r1": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 126,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 126,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gemma3:12b | pilot | r0": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "strict": {
+     "correct": 157,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 122,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 157,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 122,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gemma3:12b | pilot | r1": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "strict": {
+     "correct": 137,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 127,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 147,
+     "n": 181,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 127,
+     "n": 181,
+     "fs": 0
+    }
+   },
+   "answers_changed": 10
+  },
+  "gemma3:12b | transfer | r0": {
+   "flags_before": 8,
+   "flags_after": 4,
+   "det_repair": {
+    "strict": {
+     "correct": 54,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 49,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 58,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 59,
+     "n": 95,
+     "fs": 2
+    }
+   },
+   "answers_changed": 16
+  },
+  "gemma3:12b | transfer | r1": {
+   "flags_before": 7,
+   "flags_after": 6,
+   "det_repair": {
+    "strict": {
+     "correct": 58,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 56,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "strict": {
+     "correct": 58,
+     "n": 95,
+     "fs": 0
+    },
+    "practical": {
+     "correct": 56,
+     "n": 95,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gemma3:12b | perturb | r0": {
+   "flags_before": 4,
+   "flags_after": 3,
+   "det_repair": {
+    "doc": {
+     "correct": 74,
+     "n": 120,
+     "fs": 4
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 74,
+     "n": 120,
+     "fs": 6
+    }
+   },
+   "answers_changed": 4
+  },
+  "gemma3:12b | perturb | r1": {
+   "flags_before": 3,
+   "flags_after": 2,
+   "det_repair": {
+    "doc": {
+     "correct": 64,
+     "n": 120,
+     "fs": 6
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 70,
+     "n": 120,
+     "fs": 6
+    }
+   },
+   "answers_changed": 6
+  },
+  "gemma3:12b | perturb2 | r0": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 89,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 89,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gemma3:12b | perturb2 | r1": {
+   "flags_before": 1,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 81,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 87,
+     "n": 110,
+     "fs": 0
+    }
+   },
+   "answers_changed": 6
+  },
+  "gemma3:12b | modality | r0": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 120,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 120,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  },
+  "gemma3:12b | modality | r1": {
+   "flags_before": 0,
+   "flags_after": 0,
+   "det_repair": {
+    "doc": {
+     "correct": 116,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "model_plus_det_repair": {
+    "doc": {
+     "correct": 116,
+     "n": 126,
+     "fs": 0
+    }
+   },
+   "answers_changed": 0
+  }
+ }
+}

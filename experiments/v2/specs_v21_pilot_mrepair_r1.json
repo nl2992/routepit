@@ -1,0 +1,189 @@
+{
+ "SEC|sec_website": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load. We don’t guarantee and cannot predict this lag."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_submissions_api": {
+  "possession": {
+   "modality": "typical",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The submissions API is updated with a typical processing delay of less than a second; the xbrl APIs are updated with a typical processing delay of under a minute."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_bulk_zip": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "daily",
+    "start": "03:00",
+    "end": "03:00"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "This ZIP file is updated and republished nightly at approximately 3:00 a.m. ET."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_pds": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Transmission by Internet connection of all public filings acquired and accepted by EDGAR as soon as reasonably feasible following receipt of filing data by PDS."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Consumer Price Index November 2026 08:30 AM"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|api": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation gives API access details but no timing for when a public recipient first holds a record relative to its scheduled release.",
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "December 18 10:00 AM D ata Experimental Quarterly Consumer Spending by State"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|prerelease": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -30
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access to BEA’s five Principal Federal Economic Indicators to the Under Secretary for Economic Affairs and other Commerce Department policy officials in a secure environment."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "No release before public release",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person who receives such pre-release access must ensure there is no release prior to the public release."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "No external communication from secure environment",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "FRED|fred_api": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation explains how to query a historical real-time period but gives no timing for when a registered API user first holds the record through this route.",
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

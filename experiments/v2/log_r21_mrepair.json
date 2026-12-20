@@ -1,0 +1,71 @@
+{
+ "budget": {
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "max_calls": 6,
+  "live_calls": 4,
+  "cache_hits": 0
+ },
+ "calls": [
+  {
+   "split": "pilot",
+   "r": 0,
+   "unit": "BEA|website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 5.3,
+   "reply_chars": 241
+  },
+  {
+   "split": "pilot",
+   "r": 1,
+   "unit": "BEA|website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 4.3,
+   "reply_chars": 237
+  },
+  {
+   "split": "perturb2",
+   "r": 0,
+   "unit": "p1_clock24__c1400p",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 5.6,
+   "reply_chars": 341
+  },
+  {
+   "split": "perturb2",
+   "r": 1,
+   "unit": "p1_clock24__c1400p",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 4.5,
+   "reply_chars": 341
+  }
+ ]
+}

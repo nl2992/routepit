@@ -1,0 +1,381 @@
+{
+ "SEC|sec_website": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load, so no specific time is guaranteed.",
+   "evidence_quote": "Filings are often available on sec.gov within 1-3 minutes of the EDGAR system timestamp. The lag time can increase significantly with high server load."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "reuse EDGAR content",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "remove historical enforcement materials",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": null,
+    "evidence_quote": "We don’t remove historical enforcement materials at public request or attempt to influence search result rankings."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_submissions_api": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "These APIs do not require any authentication or API keys to access."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": null,
+    "evidence_quote": "These APIs do not require any authentication or API keys to access."
+   },
+   {
+    "effect": "permit",
+    "rule": "automated_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "Automated access must comply with SEC.gov’s Privacy and Security Policy."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_bulk_zip": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "03:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "This ZIP file is updated and republished nightly at approximately 3:00 a.m. ET."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "general_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": null,
+    "evidence_quote": "These APIs do not require any authentication or API keys to access."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "SEC|sec_pds": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "00:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Transmission by Internet connection of all public filings acquired and accepted by EDGAR as soon as reasonably feasible following receipt of filing data by PDS."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "subscription_agreement",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "subscriber",
+     "values": [
+      "subscriber"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Subscribers are required to enter into a paid Subscription Agreement with Maximus to access this service."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "subscription_agreement",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "subscriber",
+     "values": [
+      "subscriber"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Subscribers are required to enter into a paid Subscription Agreement with Maximus to access this service."
+   },
+   {
+    "effect": "permit",
+    "rule": "public_access",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Public filings are also available free of charge. Anyone can access and download this information or query it through a variety of EDGAR public searches ."
+   },
+   {
+    "effect": "permit",
+    "rule": "alternative_feed",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "subscriber",
+     "values": [
+      "subscriber"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Additional single or multiple public feed options."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "County Employment and Wages Second Quarter 2026 10:00 AM"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BLS|api": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "December 23 8:30 AM N ews GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "pre-release_communication",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "strict procedures are followed to ensure that data are not disseminated before the official release time, except as authorized under OMB’s Statistical Policy Directive Nos. 3 and 4."
+   },
+   {
+    "effect": "permit",
+    "rule": "principal_indicators_to_cea",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "chair of the council of economic advisers"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "pre-release information from BEA’s five Principal Federal Economic Indicators (GDP, Personal Income and Outlays, Corporate Profits, U.S. International Trade in Goods and Services, and the International Transactions Accounts) is provided to the President through the Chair of the Council of Economic Advisers."
+   },
+   {
+    "effect": "permit",
+    "rule": "principal_indicators_to_under_secretary",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "under secretary for economic affairs",
+      "other commerce department policy officials"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access to BEA’s five Principal Federal Economic Indicators to the Under Secretary for Economic Affairs and other Commerce Department policy officials in a secure environment."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "secure_environment_communication",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person who receives such pre-release access must ensure there is no release prior to the public release. No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "BEA|prerelease": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -30
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "No earlier than 30 minutes ahead of the official release time, the BEA Director may grant pre-release access"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_external_communication",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person who receives such pre-release access must ensure there is no release prior to the public release. No external communication of information from the secure environment is allowed until after the public release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "FRED|fred_api": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation does not specify a time when recipients first hold the record.",
+   "evidence_quote": "The real-time period set by realtime_start and realtime_end is a (closed, closed) period."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "Use of data",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "registered_api_user"
+    },
+    "active_until": null,
+    "evidence_quote": "Version 2 enables users to write programs and build applications that retrieve economic data from the FRED® website."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "budget": {
+  "model": "gemma3:12b",
+  "effort": "ollama num_ctx=16384 think=False",
+  "max_calls": 30,
+  "live_calls": 25,
+  "cache_hits": 0,
+  "max_prompt_tokens": 7654
+ },
+ "calls": [
+  {
+   "split": "pilot",
+   "r": 0,
+   "unit": "BEA|website",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 36.0,
+   "reply_chars": 546
+  },
+  {
+   "split": "pilot",
+   "r": 1,
+   "unit": "BEA|website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 12.9,
+   "reply_chars": 311
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "usda_wasde_website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 24.0,
+   "reply_chars": 286
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "usda_wasde_website",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 13.0,
+   "reply_chars": 355
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "usda_wasde_lockup",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 23.4,
+   "reply_chars": 372
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "dbt_website",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "error: JSONDecodeError: Extra data: line 1 column 306 (char 305)",
+   "wall_s": 18.5,
+   "reply_chars": 318
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "dbt_website",
+   "field": "policies[2]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 14.4,
+   "reply_chars": 363
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "dbt_prerelease",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 28.7,
+   "reply_chars": 298
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "dbt_prerelease",
+   "field": "policies[2]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 17.2,
+   "reply_chars": 538
+  },
+  {
+   "split": "transfer",
+   "r": 0,
+   "unit": "ons_website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 42.3,
+   "reply_chars": 245
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "usda_wasde_website",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 26.6,
+   "reply_chars": 507
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "usda_wasde_website",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 16.8,
+   "reply_chars": 379
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "dbt_website",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 15.3,
+   "reply_chars": 298
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "dbt_website",
+   "field": "policies[2]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 15.6,
+   "reply_chars": 386
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "dbt_website",
+   "field": "policies[3]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 14.3,
+   "reply_chars": 343
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "dbt_prerelease",
+   "field": "policies[1]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 15.0,
+   "reply_chars": 292
+  },
+  {
+   "split": "transfer",
+   "r": 1,
+   "unit": "dbt_prerelease",
+   "field": "policies[2]",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 18.1,
+   "reply_chars": 328
+  },
+  {
+   "split": "perturb",
+   "r": 0,
+   "unit": "t1_release_time__h0830",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 18.5,
+   "reply_chars": 440
+  },
+  {
+   "split": "perturb",
+   "r": 0,
+   "unit": "t1_release_time__h1000",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 14.7,
+   "reply_chars": 319
+  },
+  {
+   "split": "perturb",
+   "r": 0,
+   "unit": "t1_release_time__h0830p",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 17.7,
+   "reply_chars": 430
+  },
+  {
+   "split": "perturb",
+   "r": 0,
+   "unit": "t4_bulk_api__nightly",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 13.6,
+   "reply_chars": 278
+  },
+  {
+   "split": "perturb",
+   "r": 1,
+   "unit": "t1_release_time__h0830",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 16.5,
+   "reply_chars": 456
+  },
+  {
+   "split": "perturb",
+   "r": 1,
+   "unit": "t1_release_time__h1000",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 12.4,
+   "reply_chars": 319
+  },
+  {
+   "split": "perturb",
+   "r": 1,
+   "unit": "t1_release_time__h0830p",
+   "field": "possession",
+   "reasons": [
+    [
+     "inverted_window",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 15.9,
+   "reply_chars": 460
+  },
+  {
+   "split": "perturb2",
+   "r": 1,
+   "unit": "p1_clock24__c1400",
+   "field": "possession",
+   "reasons": [
+    [
+     "quote_not_found",
+     ""
+    ]
+   ],
+   "status": "replaced",
+   "wall_s": 18.3,
+   "reply_chars": 396
+  }
+ ]
+}

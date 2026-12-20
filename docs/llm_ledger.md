@@ -52,6 +52,6 @@
 | 2026-12-20 | 06b neutral doc headers, v2.1 compiler, perturb+perturb2+modality x 1 | gpt-6-luna / low | 56 | 54 | D-056; 0 parse errors, 0 cache hits |
 | 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | gpt-6-luna / low | 95 | 95 | D-057; cap reached exactly as planned; 0 parse errors |
 | 2026-12-20 | V3-07 decomposed direct QA v3 (validity polarity), transfer | deepseek-flash API | 95 | 95 | D-057; cap reached exactly as planned; 4 errors scored INVALID (2 truncated at 16,000 tokens, 2 connection resets), no reruns; 344,594 prompt + 576,750 completion tokens |
-| 2026-12-20 | V3-21 bounded model repair, flagged v2.1 fields (5 dev splits x 2 runs) | gpt-6-luna / low | 6 | (pending) | D-059; 4 planned |
+| 2026-12-20 | V3-21 bounded model repair, flagged v2.1 fields (5 dev splits x 2 runs) | gpt-6-luna / low | 6 | 4 | D-059; all 4 replies parsed |
 | 2026-12-20 | V3-21 bounded model repair | deepseek-flash API | 0 | 0 | D-059; no flagged fields, not run |
-| 2026-12-20 | V3-21 bounded model repair | gemma3:12b (local Ollama) | 30 | (pending) | D-059; 25 planned |
+| 2026-12-20 | V3-21 bounded model repair | gemma3:12b (local Ollama) | 30 | 25 | D-059; 1 reply unparseable (field kept, handled by deterministic verifier) |

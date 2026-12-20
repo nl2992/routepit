@@ -1,0 +1,472 @@
+{
+ "t1_release_time__h0830": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 5
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Eastbrook Statistics Office indicator releases are posted on the public website at 8:30 a.m. Eastern Time on the scheduled release date. Releases are never posted before that time and are always online within 5 minutes after it."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Eastbrook Statistics Office indicator releases are posted on the public website at 8:30 a.m. Eastern Time on the scheduled release date."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t1_release_time__h0830p": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "08:30",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 5
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "On each scheduled release date, our indicators go live on the public website at half past eight in the morning (ET). Nothing is published earlier than that, and every release is up no more than five minutes later."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t1_release_time__h1000": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 5
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Releases are never posted before that time and are always online within 5 minutes after it."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t2_lag__g10": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Every accepted filing appears on the public website within 10 minutes of its acceptance time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t2_lag__g10p": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "We guarantee that a filing is visible on our public website no later than ten minutes after we accept it."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t2_lag__g60": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 60
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Every accepted filing appears on the public website within 60 minutes of its acceptance time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t2_lag__t10": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Accepted filings usually appear on the public website within about 10 minutes of acceptance"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t3_lockup__n30_pub": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -30
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": -30
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Authorised recipients enter the lock-up, which opens exactly 30 minutes before the official release time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication_restriction",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Until the official release, recipients may not publish the figures or communicate them outside their organisation."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t3_lockup__n60_pub": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Authorised recipients enter the lock-up, which opens exactly 60 minutes before the official release time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Until the official release, recipients may not publish the figures or communicate them outside their organisation."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t3_lockup__n60_pubp": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The secure lock-up opens one hour ahead of the official release, no earlier and no later."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_public_disclosure",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Before the release, nobody in the lock-up may make the figures public or share them with anyone outside their own organisation."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t3_lockup__n60_trade": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": -60
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Authorised recipients enter the lock-up, which opens exactly 60 minutes before the official release time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "no_publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Until the official release, recipients may not publish the figures"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_communication",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Until the official release, recipients may not publish the figures, communicate them outside their organisation"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_trading",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Until the official release, recipients may not publish the figures, communicate them outside their organisation, or trade on them"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t4_bulk_api__nightly": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 60
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The website shows each accepted filing within 10 minutes of acceptance."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t4_bulk_api__nightlyp": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "02:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "04:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The bulk API works differently: it is rebuilt overnight, starting no earlier than 2 a.m. and finishing by 4 a.m. ET, and each rebuild picks up every filing accepted before it began."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t4_bulk_api__same": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": {
+    "op": "offset",
+    "minutes": 10
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The website shows each accepted filing within 10 minutes of acceptance, and the bulk API is updated at the same time as the website, so a filing is available through the API within 10 minutes of acceptance as well."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t5_time_given__dateonly": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Northgate Data Service publishes each dataset on its portal on the publication date shown in the calendar."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "t5_time_given__t0600": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "06:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Northgate Data Service publishes each dataset on its portal on the publication date shown in the calendar, between 6:00 and 6:15 a.m. Eastern Time, and never earlier."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

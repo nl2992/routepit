@@ -296,3 +296,10 @@ Two-step rounding of 3-decimal stored values gave wrong 2-decimal figures; count
 ## D-055 (2026-12-20) DECLARATION: E2 independent claim audit (user: "Run the audit")
 One fresh zero-context reviewer call: gpt-6.1-sol, reasoning effort medium, `codex exec --ephemeral` read-only, files inlined (sandbox blocks reads). Hard cap 1 live call. Inputs: paper/main.tex, paper/sections_v2/method_v2.tex, paper/sections_v2/results.tex, and raw result files only (experiments/v2/results_{d1_d4,b7_specs_v2,b7_specs_v21,b7_specs_v21_deepseek-flash,b7_specs_v21_gemma3-12b,e1_paired_bootstrap,e1_pairs,s1_salvage,d3_deepseek_tokens,d3_cost,b6b_transfer_oracle}.json, experiments/analysis/results_null_contract.json). No logs, decision log, plan or executor summary. Scope: main text and the v2 appendix paragraphs; the legacy appendix (earlier formats) was audited in A1 and is out of scope. Not an LLM-as-judge for any metric. If the call fails, REVIEW_UNAVAILABLE is recorded and no retry beyond the cap.
 
+
+## D-056 (2026-12-20) DECLARATION: 06b neutral document headers rerun (ROADMAP_V3 06b; robustness check, not a new arm)
+Why: A06 found that on the perturbation and modality sets the prompt header `=== <doc_id> ===` names the variant (e.g. `__typical`, `g10`). This rerun shows the same documents under `=== document k ===` (experiments/v2/run_v2_compiler.py --neutral-doc-ids); prompt text, frozen COMPILER_V2_1, parser, verifier and resolver otherwise unchanged. Outputs specs_v21_<split>[tag]_neutral_r<k>.json; the variant-coded runs stay the reported numbers until 06c decides how to report both.
+Scope and caps: splits perturb (16 units), perturb2 (17), modality (21) = 54 units.
+- deepseek-flash: 2 runs = 108 calls, --max-calls 110.
+- gpt-6-luna (low): 1 run = 54 calls, --max-calls 56.
+Analysis: accuracy and false-safe per split, model and verifier arm (none, repair), neutral vs variant-coded, same scoring code (s1_salvage.contracts/answers). A cap hit is logged and partial results are not analysed. Labels unchanged; no model output becomes gold.

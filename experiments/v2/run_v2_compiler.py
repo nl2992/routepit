@@ -19,6 +19,14 @@ from routepit.v2 import prompts_v2  # noqa: E402
 OUT = ROOT / "experiments/v2"
 
 
+def neutralise(prompt: str, docs: list[str]) -> str:
+    """Replace document headers that name the document (and may encode its variant) with neutral ones."""
+    for k, d in enumerate(docs, 1):
+        assert f"=== {d} ===" in prompt, d
+        prompt = prompt.replace(f"=== {d} ===", f"=== document {k} ===")
+    return prompt
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True)
@@ -28,6 +36,8 @@ def main():
     ap.add_argument("--model", default=None)
     ap.add_argument("--prompt", default="COMPILER_V2", choices=["COMPILER_V2", "COMPILER_V2_1"])
     ap.add_argument("--dry-run", action="store_true", help="build prompts and count units; no calls")
+    ap.add_argument("--neutral-doc-ids", action="store_true",
+                    help="ROADMAP_V3 06b: show documents as '=== document k ===' instead of their ids; outputs get suffix _neutral")
     a = ap.parse_args()
     COMPILER_V2 = getattr(prompts_v2, a.prompt)
     pfx = "specs_v2" if a.prompt == "COMPILER_V2" else "specs_v21"
@@ -52,6 +62,8 @@ def main():
                 specs = {}
                 for u in s.units():
                     p = COMPILER_V2.format(**u["prompt_kw"]) + (f"\n(run {r})\n" if r else "")
+                    if a.neutral_doc_ids:
+                        p = neutralise(p, u["docs"])
                     live0, t0 = cx.live, time.time()
                     raw = ""
                     try:
@@ -65,7 +77,7 @@ def main():
                         cost.write(json.dumps({"stage": a.stage, "split": s.name, "unit": u["unit_id"], "repeat": r, "wall_s": round(time.time() - t0, 2),
                                                "prompt_chars": len(p), "reply_chars": len(raw)}) + "\n"); cost.flush()
                     specs[u["unit_id"]] = spec
-                (OUT / f"{pfx}_{s.name}{t}_r{r}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
+                (OUT / f"{pfx}_{s.name}{t}{'_neutral' if a.neutral_doc_ids else ''}_r{r}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
                 print(f"r{r} {s.name}: {len(specs)} units, parse errors {sum('parse_error' in x for x in specs.values())}", flush=True)
     except (BudgetExceeded, UsageLimit) as e:
         print("STOPPED:", e, "- do not analyse partial results", flush=True)

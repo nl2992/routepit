@@ -59,4 +59,4 @@
 | 2026-12-20 | V3-25 clause-level NLI, transfer x 1 | deepseek-flash API | 97 | 95 | D-063; 1 connection reset scored INVALID; 345,656 prompt + 749,293 completion tokens |
 | 2026-12-20 | V3-26 direct QA with equivalent verifier, transfer x 1 | deepseek-flash API | 97 | 95 | D-064; 1 parse error; 338,490 prompt + 365,652 completion tokens |
 | 2026-12-20 | V3-T3b dense cutoff grid, direct QA, 14 base questions x 9 times + 28 repeats | deepseek-flash API | 160 | 133 | D-065; + 21 cache hits (154 answers); 0 parse errors; 424,099 prompt + 238,207 completion tokens |
-| 2026-12-20 | M4 paper-claim-audit reviewer (after RQ restructure) | gpt-6.1-sol / medium | 1 | (pending) | D-069; files inlined; zero-context |
+| 2026-12-20 | M4 paper-claim-audit reviewer (after RQ restructure) | gpt-6.1-sol / medium | 1 | 1 | D-069; files inlined; zero-context; verdict FAIL -> fixed (paper/PAPER_CLAIM_AUDIT_M4.md) |

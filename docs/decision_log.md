@@ -353,3 +353,6 @@ No cap hit: 133 live calls, 21 cache hits (the 14 unmarked 0h prompts plus 7 gri
 
 ## D-069 (2026-12-20) DECLARATION: M4 claim audit after the RQ restructure (ROADMAP_V3 M4)
 One fresh zero-context reviewer call: gpt-6.1-sol, reasoning effort medium, `codex exec --ephemeral` read-only, files inlined (experiments/audit/m4_claim_audit.py). Hard cap 1 live call. Inputs: main.tex, method_v2, results, theory, stat_checks, and 21 raw result files (prompt saved at .aris/traces/paper-claim-audit/2026-12-20_run03/prompt.txt). Scope: main text, Systems and budget, Formal properties, Statistical checks; legacy appendix out of scope (A1). Not an LLM-as-judge for any metric. On failure REVIEW_UNAVAILABLE, no retry.
+
+## D-070 (2026-12-20) D-069 results (M4 claim audit)
+1/1 call. Raw verdict FAIL: 1 aggregation (direct definitive coverage 0.34 -> 0.33), 2 number (providers positive 2 -> 2 and 3; cutoff "everywhere"), 7 scope, 1 config, 2 unsupported (degenerate-interval proof wording, blind-ceiling caption). All fixed in text; the dense-grid timing recomputed over the 133 live answers (10.86 s). No result changed; no new model calls. Report: paper/PAPER_CLAIM_AUDIT_M4.md.

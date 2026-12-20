@@ -1,0 +1,24 @@
+341925 chars
+{'model': 'gpt-6.1-sol', 'effort': 'medium', 'max_calls': 1, 'live_calls': 1, 'cache_hits': 0}
+C108–C112, C114:** Supply stage-level budget declarations, call/cache logs, configurations, scoring code and prompt diffs. Aggregate result metadata does not verify cap compliance or detailed runtime claims.
+- **C117:** Flag totals support 25 flagged fields and 10 fixes; supply logs for 25 repair calls and the unparseable reply.
+- **C123–C124:** Supply NLI error logs and item-level judgments for the connection-failure cause, 29 unresolved-gold false-safes and causal wording diagnosis.
+- **C128–C134, C137–C140:** Supply the referenced legacy analysis files for the in-scope Systems appendix’s document bootstraps, sensitivity counts, weekly diagnostic and decomposed-parts calculations. References to the separately audited legacy appendix are plausible but do not replace missing raw outputs.
+- **C135:** Supply Qwen compiler provider-level results for its .79 provider-macro score.
+- **C141:** Supply the v2/v3 prompt diff and execution chronology.
+- **C147:** Change the blind-ceiling caption to: “1.00 means no conflicting gold answers within an equivalence class.” It does not establish absence of pairs.
+- **C148:** Change “cutoff is the costliest omission everywhere” to acknowledge modality: documentation blindness caps accuracy at .57, below cutoff blindness at .71.
+- **C149–C150, C152:** Supply implementation/tests and stored contract fields for the formal-to-code correspondence. Grid checks establish sampled behavior, not general correctness.
+- **C153:** Supply dense-grid cache/call accounting. The stated 154 answers and 21 cache hits imply 133 uncached answers, while the timing result records 135 observations.
+- **C159:** Plain direct answers are not the strongest strict direct baseline: decomposed v3 scores 73/95 versus 72/95. Define “comparable,” and distinguish the later question-conditioned compiler.
+- **C162:** Replace “ONS alone” with “primarily ONS”; USDA also contributes a negative practical gain.
+- **C166:** Correct direct strict definitive coverage to **31/95 = .33**, or explicitly label .34 as non-abstention coverage including an invalid output.
+- **C167:** Report **two positive providers in r0 and three in r1**, with two positive in both.
+- **C168:** Restrict the ≥.78 non-lock-up template claim to **no-verifier template aggregates**. Repair scores include .667 and .750.
+- **C171–C172:** Supply review/registration chronology and neutral-rerun call logs.
+- **C176:** Specify **no-verifier cells** when saying two neutral cells have two false-safe calls; including repair gives four cells.
+- **C179:** Scope universal statements: two runs apply to the primary per-route compilers; the monotonicity audit covers none/full arms; clarify the released split inventory.
+
+The primary accuracy tables include both compiler runs and largely match count-recovered evidence. The principal substantive problems are scope/configuration statements, one definitive-coverage aggregation error, and several unsupported provenance/budget claims.
+
+Overall verdict: FAIL

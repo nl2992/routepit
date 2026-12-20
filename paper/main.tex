@@ -39,6 +39,7 @@ All numbers are development results; we specify a locked test split and register
 \end{figure*}
 
 \section{Introduction}
+\label{sec:intro}
 
 A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
 A common implementation stamps each filing with its EDGAR acceptance time and admits it once the backtest clock passes that stamp.
@@ -62,7 +63,7 @@ We frame this as a semantic compilation problem: map heterogeneous documentation
 We built the format around the errors of our own earlier compilers (\S\ref{sec:earlier}). They read a published schedule as a guarantee, took the end of a lock-up for the moment analysts first hold the data, and widened an embargo on publication into a ban on every use.
 The contract format therefore makes the model choose a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified. A verifier then checks each claim against the quote it cites.
 
-Three findings follow. First, on real documentation compiling is safe across model families: on the transfer split, no compiled contract set calls a question available when its gold label is not (the weakest model needs the verifier for this), while direct answers from the same three models do so on 4--62\% of questions under practical labels. Second, with a capable model compiling is more accurate than answering directly under strict labels and level under practical ones, and much cheaper: deepseek-flash contracts without the verifier score 0.85--0.89 under strict labels against 0.76 for its direct answers, at 0.13 of the tokens, and every answer traces to a quoted span. Third, the verifier is a safety layer whose value depends on the compiler, and purpose-scoped embargoes remain unsolved, partly because our labels read embargoes more broadly than their text.
+We ask four questions. \emph{RQ1: when does route-blind reasoning fail?} Ignoring route and recipient caps accuracy on our real transfer split at 0.89, and the scalar gate scores 0.48 there with 34\% false-safe answers. \emph{RQ2: does compiling help on controlled documentation?} Compiled formats beat direct answers on pairs that differ in one stated fact (0.96--1.00 against 0.51) and keep timing modalities apart. \emph{RQ3: does it transfer?} On four new providers no compiled contract set makes a false-safe call (the weakest model needs the verifier), while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.85--0.89 strict against 0.76 for its direct answers and are level under practical labels. Purpose-scoped embargoes remain unsolved. \emph{RQ4: do reusable contracts help consistency and efficiency?} A compile pass costs 0.13 of answering directly, and over nine decision times contracts never move backwards while direct answers do on 3 of 14 questions.
 
 \paragraph{Contributions.}
 (1) Verified route-conditioned contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and a deterministic verifier with ablation modes (\S\ref{sec:method}).
@@ -89,14 +90,14 @@ Valid time versus transaction time \citep{snodgrass1999developing} and real-time
 Our contribution is upstream of both: inferring which clock a documented route provides, and with what certainty.
 \paragraph{Context-dependent and time-sensitive QA.}
 SituatedQA shows that many open-domain questions change their answer depending on when or where they are asked \citep{zhang2021situatedqa}, and TimeQA tests reasoning over facts that change over time \citep{chen2021timeqa}.
-In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another.
+In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another. Our temporal language is a small target for temporal semantic parsing \citep{lee2014context}, with a modality on every bound.
 
 \paragraph{From documents to executable specifications.}
 nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
-We sit between the two: the input is operational documentation, as in policy QA, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+ContractNLI and ConditionalQA test document-level inference and answers that hold only under stated conditions \citep{koreeda2021contractnli,sun2022conditionalqa}. We sit between these: the input is operational documentation with scoped policies and exceptions, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
 
-\paragraph{Abstention.}
-Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
+\paragraph{Evidence and abstention.}
+Unlike learned fact verification and attribution \citep{thorne2018fever,rashkin2023ais}, our verifier is deterministic: a quote must occur in a hashed snapshot and its wording must support the claimed modality and scope. Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
 
 \section{Problem Formulation}
 \label{sec:problem}
@@ -155,7 +156,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 \input{sections_v2/results}
 
 \section{Conclusion}
-When a record could have been used depends on the route, the recipient and the purpose, and the evidence is in prose. Compiling that prose into contracts with typed timing modalities and scoped policies, each claim tied to a quote and checked by a deterministic verifier, made no false-safe call on real documentation from four new providers with any of three model families (gemma3:12b only after repair; on synthetic documentation pairs a few remain), while direct answers from the same models made up to 62\%. With a capable model and no verifier it was also more accurate than answering directly under strict labels and level under practical ones, at about an eighth of the tokens. The verifier is a safety layer for weak compilers and a cost for strong ones. Purpose-scoped embargoes remain open, both for the systems and for how a benchmark should label them. These are development results; the locked test and its two registered arms come next.
+When a record could have been used depends on route, recipient and purpose, and the evidence is in prose. Compiling that prose into verified contracts with typed timing modalities and scoped policies made no false-safe call on real documentation from four new providers with any of three model families (gemma3:12b only after repair), while direct answers made up to 62\%. With a capable model it was also more accurate than answering directly under strict labels and level under practical ones, at an eighth of the tokens, and its answers stay consistent across decision times. The verifier is a safety layer for weak compilers and a cost for strong ones. Purpose-scoped embargoes remain open, both for the systems and for how a benchmark should label them. These are development results; the locked test and its two registered arms come next.
 
 \section{Limitations}
 \label{sec:limitations}

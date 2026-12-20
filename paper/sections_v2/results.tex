@@ -1,8 +1,39 @@
 \section{Results}
 \label{sec:results}
-All numbers are development results (\S\ref{sec:benchmark}). The gpt-6-luna rows for the frozen prompt are in-sample, because its one revision was designed from gpt-6-luna's errors on these splits; deepseek-flash and gemma3:12b were run only on the frozen prompt.
+All numbers are development results (\S\ref{sec:benchmark}). The gpt-6-luna rows for the frozen prompt are in-sample, because its one revision was designed from gpt-6-luna's errors on these splits; deepseek-flash and gemma3:12b were run only on the frozen prompt. We take the four questions of \S\ref{sec:intro} in turn.
 
-\subsection{Real documentation from new providers}
+\subsection{RQ1: Where route-blind answers fail}
+\label{sec:rq1}
+A system blind to a query variable gives one answer to all questions that differ only in it, so it gets no pair with different gold answers right (Proposition~1, Appendix~\ref{app:theory}); on our labels this caps a route- and recipient-blind system at 0.89 on the transfer split. The route-blind baselines stay well below that: the scalar gate scores 0.48 strict with a false-safe rate of 0.34, the route-agnostic contract 0.61 with 0.13 (Table~\ref{tab:v2transfer}).
+
+\subsection{RQ2: Pilot, perturbations, modality}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+System & Pilot S/P & Set 1 & Set 2 & Modality & Weekly \\
+\midrule
+gpt-6-luna direct & 0.73/0.51 & 0.57 & 0.51 & -- & -- \\
+gpt-6-luna v1 & 0.84/0.87 & 0.85--0.95$^\dagger$ & 0.96--1.00 & -- & 4 (10--12) \\
+\midrule
+gpt-6-luna v2 & 0.81/0.87 & 0.78$^*$ & 0.91--0.95 & 1.00 & 12--20 \\
+\quad + repair & 0.78/0.90 & 0.78$^*$ & 0.82--0.84 & 1.00 & 12--20 \\
+deepseek v2 & 0.86/0.92 & 0.73--0.90 & 0.91--0.95 & 1.00 & 20 \\
+\quad + repair & 0.86/0.92 & 0.73--0.90 & 0.85--0.89 & 1.00 & 20 \\
+gemma v2 & 0.76--0.81/0.65--0.70$^*$ & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 (12) \\
+\quad + repair & 0.76--0.87/0.67--0.70 & 0.53--0.62$^*$ & 0.74--0.81 & 0.92--0.95 & 4 (12) \\
+\bottomrule
+\end{tabular}}
+\caption{Accuracy on the other splits. Pilot: strict/practical (181 items). Sets 1 and 2: documentation perturbations (120, 110). Modality: 126 items. Weekly: correct of 20 diagnostic questions on the weekly-batch template, false-safe calls in parentheses. Ranges span two runs. $^*$Some false-safe calls: on set 1, gpt-6-luna 2--4 of 120 in every arm and gemma3:12b 6 without the verifier and 4--6 with repair; gemma3:12b 12 of 126 on the modality set without the verifier, and 20 strict and 5 practical of 181 on the pilot in its first run without the verifier. Every other v2 cell has none; direct answers and v1 on the pilot do make false-safe calls (Appendix~\ref{app:legacy}). $^\dagger$Set 1 was development data for v1. All rows are development results.}
+\label{tab:v2other}
+\end{table}
+
+Table~\ref{tab:v2other} covers the other splits. On the modality set, where pairs differ only in how one stated time is worded (guaranteed by, no earlier than, scheduled, typical, date only, or a paraphrase), gpt-6-luna and deepseek-flash contracts are right on all 126 items and all 60 pairs; gemma3:12b misreads scheduled times as guarantees (12 false-safe calls in each run) until repair downgrades them. On the weekly-batch template, which v1 could not express and where it certified records early, v2 contracts from gpt-6-luna and deepseek-flash make no false-safe call (deepseek-flash 20 of 20 correct in both runs); gemma3:12b writes the batch as a one-off window on the registration day and fails as v1 did; none of our verifier rules catches this. On set 2, v2 is a little below v1 (0.91--0.95 against 0.96--1.00), and repair lowers it further, mostly on paraphrases. On the pilot no compiler is clearly above a null contract that reads no documentation (0.84 strict, 0.90 practical; Appendix~\ref{app:legacy}): deepseek-flash reaches 0.86/0.92 and gpt-6-luna 0.78--0.81/0.87--0.90. The pilot therefore says little about reading, and gemma3:12b's contracts fall well below the null contract under practical labels. On synthetic documentation a few false-safe calls remain (Table~\ref{tab:v2other}).
+
+\subsection{RQ3: Transfer to new providers}
 \label{sec:v2transfer}
 
 \begin{table}[t]
@@ -49,33 +80,6 @@ Table~\ref{tab:v2transfer} gives the results on the transfer split (\S\ref{sec:t
 
 \paragraph{Pairs.} With deepseek-flash, compiled contracts get both members right on 16--18 of 26 pairs under strict labels and 16 under practical labels, against 15 and 17 for its direct answers; gpt-6-luna and gemma3:12b compilers get at most 6. On the 14 route pairs, which the contested purpose labels do not touch, the 10 pairs whose gold answers differ are all right in every deepseek-flash compiler run and arm, against 6 and 7 for its direct answers (an analysis chosen after seeing the results). Purpose pairs are the weak point. Of the 12, deepseek-flash contracts without the verifier get 6 and its direct answers 7; every other compiler run gets none. We return to them in \S\ref{sec:diagnosis}.
 
-\subsection{Pilot, documentation pairs and modality}
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
-System & Pilot S/P & Set 1 & Set 2 & Modality & Weekly \\
-\midrule
-gpt-6-luna direct & 0.73/0.51 & 0.57 & 0.51 & -- & -- \\
-gpt-6-luna v1 & 0.84/0.87 & 0.85--0.95$^\dagger$ & 0.96--1.00 & -- & 4 (10--12) \\
-\midrule
-gpt-6-luna v2 & 0.81/0.87 & 0.78$^*$ & 0.91--0.95 & 1.00 & 12--20 \\
-\quad + repair & 0.78/0.90 & 0.78$^*$ & 0.82--0.84 & 1.00 & 12--20 \\
-deepseek v2 & 0.86/0.92 & 0.73--0.90 & 0.91--0.95 & 1.00 & 20 \\
-\quad + repair & 0.86/0.92 & 0.73--0.90 & 0.85--0.89 & 1.00 & 20 \\
-gemma v2 & 0.76--0.81/0.65--0.70$^*$ & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 (12) \\
-\quad + repair & 0.76--0.87/0.67--0.70 & 0.53--0.62$^*$ & 0.74--0.81 & 0.92--0.95 & 4 (12) \\
-\bottomrule
-\end{tabular}}
-\caption{Accuracy on the other splits. Pilot: strict/practical (181 items). Sets 1 and 2: documentation perturbations (120, 110). Modality: 126 items. Weekly: correct of 20 diagnostic questions on the weekly-batch template, false-safe calls in parentheses. Ranges span two runs. $^*$Some false-safe calls: on set 1, gpt-6-luna 2--4 of 120 in every arm and gemma3:12b 6 without the verifier and 4--6 with repair; gemma3:12b 12 of 126 on the modality set without the verifier, and 20 strict and 5 practical of 181 on the pilot in its first run without the verifier. Every other v2 cell has none; direct answers and v1 on the pilot do make false-safe calls (Appendix~\ref{app:legacy}). $^\dagger$Set 1 was development data for v1. All rows are development results.}
-\label{tab:v2other}
-\end{table}
-
-Table~\ref{tab:v2other} covers the other splits. On the modality set, where pairs differ only in how one stated time is worded (guaranteed by, no earlier than, scheduled, typical, date only, or a paraphrase), gpt-6-luna and deepseek-flash contracts are right on all 126 items and all 60 pairs; gemma3:12b misreads scheduled times as guarantees (12 false-safe calls in each run) until repair downgrades them. On the weekly-batch template, which v1 could not express and where it certified records early, v2 contracts from gpt-6-luna and deepseek-flash make no false-safe call (deepseek-flash 20 of 20 correct in both runs); gemma3:12b writes the batch as a one-off window on the registration day and fails as v1 did; none of our verifier rules catches this. On set 2, v2 is a little below v1 (0.91--0.95 against 0.96--1.00), and repair lowers it further, mostly on paraphrases. On the pilot no compiler is clearly above a null contract that reads no documentation (0.84 strict, 0.90 practical; Appendix~\ref{app:legacy}): deepseek-flash reaches 0.86/0.92 and gpt-6-luna 0.78--0.81/0.87--0.90. The pilot therefore says little about reading, and gemma3:12b's contracts fall well below the null contract under practical labels. On synthetic documentation a few false-safe calls remain (Table~\ref{tab:v2other}).
-
 \subsection{Where the errors are}
 \label{sec:diagnosis}
 \paragraph{Timing is most of the gap.} Replacing a compiled contract's timing by the reference timing while keeping its policies raises gpt-6-luna's earlier contracts to 0.91--0.94 on the transfer split under both label regimes; replacing the policies instead changes accuracy little but fixes 6 to 12 of the 12 purpose pairs, depending on the run (output: \path|experiments/v2/results_b6b_transfer_oracle.json|).
@@ -83,8 +87,9 @@ Table~\ref{tab:v2other} covers the other splits. On the modality set, where pair
 \paragraph{Purpose pairs and our labels.} Every one of the 12 transfer items where our label denies permission for a purpose rests on a quote that names no purpose, such as a duty to keep statistics ``secure and under embargo''. Read the way the contract format reads it, such a quote leaves the scope unspecified and permission unknown. Relabelling those 12 items that way raises accuracy (deepseek-flash with repair 0.92--0.96 strict) but leaves no purpose pair with different gold answers, so it removes the test rather than passing it. We keep the original labels, report this as a question about the benchmark, and leave it to the second annotator (\S\ref{sec:limitations}).
 \paragraph{Other errors.} gpt-6-luna's two transfer runs without the verifier differ by 0.12 under strict labels, mostly in whether a stated release time is written as a guaranteed window, which repair downgrades. Run-to-run variance of this size is one reason we report both runs of every compiler.
 
-\subsection{Cost}
-Contracts are compiled once per route and document version and reused for every question. deepseek-flash used 8{,}057 tokens per compile call and 5{,}360 per direct question on the transfer split (16 compile calls and the 94 of 95 direct questions whose usage was logged), so one compile pass cost 0.13 of answering its questions directly and pays off after 1.5 questions per route (output: \path|experiments/v2/results_d3_deepseek_tokens.json|). For gpt-6-luna, whose interface reports no token counts, prompt and output characters give the same picture (0.10 on both splits; break-even after 1.1--2.6 questions over pilot and transfer routes, about 1.2 on transfer). Conversion, verification in two arms and resolution take 0.6--1.8\,ms per question. Extracting a contract per question instead of per route (one deepseek-flash run after the freeze) is right on 87 strict and 80 practical answers without the verifier, against 81--85 and 73--83 per route, but costs 7{,}754 tokens per question, 11 times a per-route compile pass (Appendix~\ref{app:systems}).
+\subsection{RQ4: Consistency and cost}
+\label{sec:rq4}
+Contracts are compiled once per route and document version and reused for every question. deepseek-flash used 8{,}057 tokens per compile call and 5{,}360 per direct question on the transfer split (16 compile calls and the 94 of 95 direct questions whose usage was logged), so one compile pass cost 0.13 of answering its questions directly and pays off after 1.5 questions per route (output: \path|experiments/v2/results_d3_deepseek_tokens.json|). For gpt-6-luna, whose interface reports no token counts, prompt and output characters give the same picture (0.10 on both splits; break-even after 1.1--2.6 questions over pilot and transfer routes, about 1.2 on transfer). Conversion, verification in two arms and resolution take 0.6--1.8\,ms per question. Extracting a contract per question instead of per route (one deepseek-flash run after the freeze) is right on 87 strict and 80 practical answers without the verifier, against 81--85 and 73--83 per route, but costs 7{,}754 tokens per question, 11 times a per-route compile pass (Appendix~\ref{app:systems}). Reuse also keeps answers consistent: asked the 14 transfer base questions at nine decision times ($\pm$48\,h), deepseek-flash's direct answers move backwards in time on 3 of 14 strict and 2 of 14 practical questions, its contracts on none, and a contract resolves in 0.2\,ms against 10.7\,s per direct answer (Appendix~\ref{app:theory}).
 
 \subsection{Earlier formats}
 \label{sec:earlier}

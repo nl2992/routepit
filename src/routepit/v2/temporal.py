@@ -184,7 +184,8 @@ def evaluate(expr: dict, anchor: datetime, calendar: Optional[Calendar] = None) 
         return Unresolved(f"{op}: {expr.get('reason', '')}".strip())
     try:
         if op == "offset":
-            return Instant(anchor + timedelta(minutes=float(expr["minutes"])))
+            # elapsed time, not wall-clock time: aware arithmetic in a DST zone would add wall time (ROADMAP_V3 16)
+            return Instant((anchor.astimezone(timezone.utc) + timedelta(minutes=float(expr["minutes"]))).astimezone(anchor.tzinfo))
         tz = _tz(expr.get("tz", "UTC"))
         if tz is None:
             return Unresolved(f"unknown time zone {expr.get('tz')!r}")

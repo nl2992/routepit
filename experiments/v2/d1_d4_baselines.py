@@ -24,6 +24,9 @@ LEG = {"transfer": {
     "v0 compiler r1": "experiments/transfer/preds_transfer_llm_compiler_r1.json",
     "v1 compiler r0": "experiments/transfer/preds_transfer_llm_compiler_v1_r0.json",
     "v1 compiler r1": "experiments/transfer/preds_transfer_llm_compiler_v1_r1.json",
+    "direct QA + docs [qwen3-8b]": "experiments/transfer/preds_transfer_llm_qa_docs_qwen3-8b.json",
+    "direct QA + docs [deepseek-flash]": "experiments/transfer/preds_transfer_llm_qa_docs_deepseek-flash.json",
+    "direct QA + docs [gemma3-12b]": "experiments/transfer/preds_transfer_llm_qa_docs_gemma3-12b.json",
 }, "pilot": {
     "scalar timestamp": "experiments/baselines/preds_pilot_scalar.json",
     "route-agnostic": "experiments/baselines/preds_pilot_route_agnostic.json",
@@ -37,8 +40,8 @@ LEG = {"transfer": {
 NOT_RUN = {"CoT direct QA": "not run: no CoT stage was declared before the freeze; adding one now is optional (declare + cap) and would be a new baseline, not a change to v2"}
 
 
-def v2_preds(s, prefix, r, arm):
-    specs = json.loads((ROOT / f"experiments/v2/{prefix}_{s.name}_r{r}.json").read_text(encoding="utf-8"))
+def v2_preds(s, prefix, r, arm, tag=""):
+    specs = json.loads((ROOT / f"experiments/v2/{prefix}_{s.name}{tag}_r{r}.json").read_text(encoding="utf-8"))
     C, _, _ = E.contracts(s, specs)
     P = E.answers(s, C)
     return {reg: P[f"{reg}:{arm}"] for reg in s.regimes}
@@ -59,12 +62,21 @@ def main():
         items = s.items
         systems = {}
         for k, f in LEG[name].items():
+            if not (ROOT / f).exists():
+                continue
             d = json.loads((ROOT / f).read_text(encoding="utf-8"))
             systems[k] = {reg: d[reg] for reg in s.regimes if reg in d}
         for prefix, lab in (("specs_v2", "v2 V1"), ("specs_v21", "v2.1 frozen")):
             for r in (0, 1):
                 systems[f"{lab} r{r}, no verifier (structured extraction)"] = v2_preds(s, prefix, r, "none")
                 systems[f"{lab} r{r}, verify+repair"] = v2_preds(s, prefix, r, "repair")
+        for tg in ("_deepseek-flash", "_gemma3-12b"):
+            if (ROOT / f"experiments/v2/RUNNING_{'G1' if 'gemma' in tg else 'K1'}.lock").exists():
+                continue  # stage still running: no rows from partial runs
+            for r in (0, 1):
+                if (ROOT / f"experiments/v2/specs_v21_{name}{tg}_r{r}.json").exists():
+                    systems[f"v2.1 frozen [{tg[1:]}] r{r}, no verifier"] = v2_preds(s, "specs_v21", r, "none", tg)
+                    systems[f"v2.1 frozen [{tg[1:]}] r{r}, verify+repair"] = v2_preds(s, "specs_v21", r, "repair", tg)
         fams = sorted({i["family"] for i in items})
         table = {}
         for k, P in systems.items():
@@ -90,7 +102,7 @@ def main():
         for k, row in table.items():
             print(f"  {k:62s} " + "  ".join(f"{reg} {v['acc']:.2f} [{v['provider_bootstrap_95'][0]:.2f},{v['provider_bootstrap_95'][1]:.2f}] FS {v['false_safe']:.2f}" for reg, v in row.items()))
     write_result(ROOT / "experiments/v2/results_d1_d4.json", res,
-                 stamp("D1+D4", "transfer", [f for d in LEG.values() for f in d.values()], model="gpt-6-luna", prompt_id="mixed"))
+                 stamp("D1+D4", "transfer", [f for d in LEG.values() for f in d.values() if (ROOT / f).exists()], model="gpt-6-luna", prompt_id="mixed"))
 
 
 if __name__ == "__main__":

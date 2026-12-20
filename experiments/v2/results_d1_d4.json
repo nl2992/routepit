@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "mixed",
   "model_calls": 0,
-  "git_commit": "afe1750c275f0c3ec56e10466055cdd119fd3cd8",
-  "generated_at": "2026-12-20T01:43:16+00:00",
+  "git_commit": "a88954f381beb28d07ba03f6eee4e218c1259599",
+  "generated_at": "2026-12-20T02:23:43+00:00",
   "inputs": {
    "experiments/transfer/preds_transfer_null_contract.json": "a9bd78f62750e51c0417bfe606b0e43372564e9b2cb65a47a1722a904796950b",
    "experiments/transfer/preds_transfer_always_unavailable.json": "df39898c8ede202c3c395a00c8840871935e3859d5fd81b1787aec64bd7f174f",
@@ -21,6 +21,8 @@
    "experiments/transfer/preds_transfer_llm_compiler_r1.json": "77d8f2197399d60e1cad8c9443727ae857537097753258dc9122b752703fcff4",
    "experiments/transfer/preds_transfer_llm_compiler_v1_r0.json": "826f715367077dae1976b05e5985528625cd402fccad8129fe5eab021a2e81b2",
    "experiments/transfer/preds_transfer_llm_compiler_v1_r1.json": "a56681aecd4bc0e517378b5a065d9f26fb21054e4c5ee5618f54e1dc387feae5",
+   "experiments/transfer/preds_transfer_llm_qa_docs_qwen3-8b.json": "d60fae5be4040abaee34c72253ffbcde4e7c23961ba8aaa2c37de2ab6e271e82",
+   "experiments/transfer/preds_transfer_llm_qa_docs_deepseek-flash.json": "247cb77083ad8e7974a62415e1752e29aac293a47702d743acd612657573a41f",
    "experiments/baselines/preds_pilot_scalar.json": "2804546fde7ca4da26aa54a25f901ec47b34387e6013a1b348f37641273a1538",
    "experiments/baselines/preds_pilot_route_agnostic.json": "0cbaf864a9f53947011462e38a038d30b5b2e920a240b328157f4c9ef507e674",
    "experiments/baselines/preds_pilot_rule_compiler.json": "87d0b792faf039c036c4c2774e08774cc22b8e588eb1ec1ed33b223edce9584b",
@@ -507,6 +509,90 @@
       }
      }
     },
+    "direct QA + docs [qwen3-8b]": {
+     "strict": {
+      "acc": 0.432,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.375,
+       0.514
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.382,
+       "UK_DBT": 0.451,
+       "UK_ONS": 0.44,
+       "USDA": 0.451
+      },
+      "by_provider": {
+       "FEDREG": 0.556,
+       "UK_DBT": 0.375,
+       "UK_ONS": 0.4,
+       "USDA": 0.375
+      }
+     },
+     "practical": {
+      "acc": 0.484,
+      "false_safe": 0.221,
+      "provider_bootstrap_95": [
+       0.404,
+       0.562
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.529,
+       "UK_DBT": 0.465,
+       "UK_ONS": 0.493,
+       "USDA": 0.451
+      },
+      "by_provider": {
+       "FEDREG": 0.37,
+       "UK_DBT": 0.542,
+       "UK_ONS": 0.45,
+       "USDA": 0.583
+      }
+     }
+    },
+    "direct QA + docs [deepseek-flash]": {
+     "strict": {
+      "acc": 0.758,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.659,
+       0.879
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.75,
+       "UK_DBT": 0.789,
+       "UK_ONS": 0.787,
+       "USDA": 0.704
+      },
+      "by_provider": {
+       "FEDREG": 0.778,
+       "UK_DBT": 0.667,
+       "UK_ONS": 0.65,
+       "USDA": 0.917
+      }
+     },
+     "practical": {
+      "acc": 0.832,
+      "false_safe": 0.042,
+      "provider_bootstrap_95": [
+       0.774,
+       0.889
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.838,
+       "UK_DBT": 0.831,
+       "UK_ONS": 0.853,
+       "USDA": 0.803
+      },
+      "by_provider": {
+       "FEDREG": 0.815,
+       "UK_DBT": 0.833,
+       "UK_ONS": 0.75,
+       "USDA": 0.917
+      }
+     }
+    },
     "v2 V1 r0, no verifier (structured extraction)": {
      "strict": {
       "acc": 0.663,
@@ -555,7 +641,7 @@
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
-       0.859
+       0.844
       ],
       "leave_one_provider_out": {
        "FEDREG": 0.809,
@@ -742,7 +828,7 @@
       "acc": 0.695,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.646,
+       0.641,
        0.737
       ],
       "leave_one_provider_out": {
@@ -826,7 +912,7 @@
       "acc": 0.695,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.641,
+       0.646,
        0.737
       ],
       "leave_one_provider_out": {
@@ -840,6 +926,174 @@
        "UK_DBT": 0.75,
        "UK_ONS": 0.7,
        "USDA": 0.625
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r0, no verifier": {
+     "strict": {
+      "acc": 0.853,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.679,
+       0.971
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.794,
+       "UK_DBT": 0.845,
+       "UK_ONS": 0.92,
+       "USDA": 0.845
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.6,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.768,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.393,
+       0.971
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.732,
+       "UK_ONS": 0.92,
+       "USDA": 0.732
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.2,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r0, verify+repair": {
+     "strict": {
+      "acc": 0.789,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.643,
+       0.943
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.706,
+       "UK_DBT": 0.803,
+       "UK_ONS": 0.84,
+       "USDA": 0.803
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.6,
+       "USDA": 0.75
+      }
+     },
+     "practical": {
+      "acc": 0.705,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.357,
+       0.943
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.588,
+       "UK_DBT": 0.69,
+       "UK_ONS": 0.84,
+       "USDA": 0.69
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.2,
+       "USDA": 0.75
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r1, no verifier": {
+     "strict": {
+      "acc": 0.895,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.821,
+       0.971
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.853,
+       "UK_DBT": 0.901,
+       "UK_ONS": 0.92,
+       "USDA": 0.901
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.8,
+       "USDA": 0.875
+      }
+     },
+     "practical": {
+      "acc": 0.874,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.75,
+       0.971
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.824,
+       "UK_DBT": 0.873,
+       "UK_ONS": 0.92,
+       "USDA": 0.873
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.7,
+       "USDA": 0.875
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r1, verify+repair": {
+     "strict": {
+      "acc": 0.832,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.75,
+       0.943
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.765,
+       "UK_DBT": 0.859,
+       "UK_ONS": 0.84,
+       "USDA": 0.859
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.8,
+       "USDA": 0.75
+      }
+     },
+     "practical": {
+      "acc": 0.811,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.714,
+       0.943
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.735,
+       "UK_DBT": 0.831,
+       "UK_ONS": 0.84,
+       "USDA": 0.831
+      },
+      "by_provider": {
+       "FEDREG": 1.0,
+       "UK_DBT": 0.75,
+       "UK_ONS": 0.7,
+       "USDA": 0.75
       }
      }
     }
@@ -1131,7 +1385,7 @@
       "acc": 0.867,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.592,
+       0.559,
        1.0
       ],
       "leave_one_provider_out": {
@@ -1173,7 +1427,7 @@
       "acc": 0.867,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.592,
+       0.559,
        1.0
       ],
       "leave_one_provider_out": {
@@ -1383,7 +1637,7 @@
       "acc": 0.867,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.559,
+       0.592,
        1.0
       ],
       "leave_one_provider_out": {
@@ -1523,6 +1777,174 @@
        "BLS": 1.0,
        "FRED": 0.462,
        "SEC": 1.0
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r0, no verifier": {
+     "strict": {
+      "acc": 0.862,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.703,
+       0.94
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.858,
+       "BLS": 0.904,
+       "FRED": 0.839,
+       "SEC": 0.835
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.6,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.917,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.885,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.929,
+       "BLS": 0.904,
+       "FRED": 0.903,
+       "SEC": 0.945
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r0, verify+repair": {
+     "strict": {
+      "acc": 0.862,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.703,
+       0.94
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.858,
+       "BLS": 0.904,
+       "FRED": 0.839,
+       "SEC": 0.835
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.6,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.917,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.885,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.929,
+       "BLS": 0.904,
+       "FRED": 0.903,
+       "SEC": 0.945
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r1, no verifier": {
+     "strict": {
+      "acc": 0.862,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.703,
+       0.94
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.858,
+       "BLS": 0.904,
+       "FRED": 0.839,
+       "SEC": 0.835
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.6,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.917,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.885,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.929,
+       "BLS": 0.904,
+       "FRED": 0.903,
+       "SEC": 0.945
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     }
+    },
+    "v2.1 frozen [deepseek-flash] r1, verify+repair": {
+     "strict": {
+      "acc": 0.862,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.703,
+       0.94
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.858,
+       "BLS": 0.904,
+       "FRED": 0.839,
+       "SEC": 0.835
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 0.6,
+       "FRED": 1.0,
+       "SEC": 0.889
+      }
+     },
+     "practical": {
+      "acc": 0.917,
+      "false_safe": 0.0,
+      "provider_bootstrap_95": [
+       0.885,
+       1.0
+      ],
+      "leave_one_provider_out": {
+       "BEA": 0.929,
+       "BLS": 0.904,
+       "FRED": 0.903,
+       "SEC": 0.945
+      },
+      "by_provider": {
+       "BEA": 0.875,
+       "BLS": 1.0,
+       "FRED": 1.0,
+       "SEC": 0.889
       }
      }
     }

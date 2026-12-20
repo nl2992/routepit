@@ -1,0 +1,178 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P1.4a-replay",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "d60584e0384dc8ef13749e909dc64260ca91942a",
+  "generated_at": "2026-12-20T22:45:12+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "experiments/v2/raw_t3b_grid_deepseek-flash.json": "07bd174c85baefd1b1a1386acd37da2f8c7e04b3a5fdda0191bc9f25b8d67b94"
+  }
+ },
+ "note": "D-084; zero calls; DEVELOPMENT; reference = author-written contracts",
+ "results": {
+  "strict": {
+   "points": 126,
+   "reference_available": 0,
+   "reference_unresolved": 85,
+   "systems": {
+    "scalar timestamp": {
+     "early_inclusion": 45,
+     "wrong_exclusion": 0,
+     "unresolved": 0,
+     "agreement": 31,
+     "distortion": 0.754,
+     "model_calls_per_point": 0
+    },
+    "route-agnostic contract": {
+     "early_inclusion": 24,
+     "wrong_exclusion": 0,
+     "unresolved": 21,
+     "agreement": 42,
+     "distortion": 0.667,
+     "model_calls_per_point": 0
+    },
+    "direct QA deepseek-flash": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 93,
+     "agreement": 118,
+     "distortion": 0.063,
+     "model_calls_per_point": 1.0
+    },
+    "RoutePIT deepseek-flash none r0": {
+     "early_inclusion": 6,
+     "wrong_exclusion": 0,
+     "unresolved": 89,
+     "agreement": 110,
+     "distortion": 0.127,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash none r1": {
+     "early_inclusion": 6,
+     "wrong_exclusion": 0,
+     "unresolved": 73,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash repair_core r0": {
+     "early_inclusion": 6,
+     "wrong_exclusion": 0,
+     "unresolved": 89,
+     "agreement": 110,
+     "distortion": 0.127,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash repair_core r1": {
+     "early_inclusion": 6,
+     "wrong_exclusion": 0,
+     "unresolved": 73,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT gpt-6-luna repair r0": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 85,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT gpt-6-luna repair r1": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 85,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    }
+   }
+  },
+  "practical": {
+   "points": 126,
+   "reference_available": 59,
+   "reference_unresolved": 26,
+   "systems": {
+    "scalar timestamp": {
+     "early_inclusion": 12,
+     "wrong_exclusion": 26,
+     "unresolved": 0,
+     "agreement": 64,
+     "distortion": 0.492,
+     "model_calls_per_point": 0
+    },
+    "route-agnostic contract": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 26,
+     "unresolved": 21,
+     "agreement": 57,
+     "distortion": 0.548,
+     "model_calls_per_point": 0
+    },
+    "direct QA deepseek-flash": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 29,
+     "agreement": 123,
+     "distortion": 0.024,
+     "model_calls_per_point": 1.0
+    },
+    "RoutePIT deepseek-flash none r0": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 52,
+     "agreement": 100,
+     "distortion": 0.206,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash none r1": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 4,
+     "unresolved": 24,
+     "agreement": 120,
+     "distortion": 0.048,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash repair_core r0": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 0,
+     "unresolved": 52,
+     "agreement": 100,
+     "distortion": 0.206,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT deepseek-flash repair_core r1": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 4,
+     "unresolved": 24,
+     "agreement": 120,
+     "distortion": 0.048,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT gpt-6-luna repair r0": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 4,
+     "unresolved": 30,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    },
+    "RoutePIT gpt-6-luna repair r1": {
+     "early_inclusion": 0,
+     "wrong_exclusion": 4,
+     "unresolved": 30,
+     "agreement": 114,
+     "distortion": 0.095,
+     "model_calls_per_point": 0.063
+    }
+   }
+  }
+ }
+}

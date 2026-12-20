@@ -39,13 +39,13 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
   - [x] P1.1b (D-077 declared, D-078 results: clean false rejection 4/28 vs 7/28, M1 20/28, luna false positive removed, gemma unit error still caught) vg1.1 (post-hoc, declared before running): values equal to record metadata given to the compiler (anchor / scheduled release) count as grounded; report beside vg1, never instead of it
 - [H] P1.2 Expand real purpose and exception contrasts (RP2 categories; human annotation of A, P, V per item)
   - [x] P1.2a (benchmarks/rp2_purpose/, scripts/score_rp2.py, D-079; dev decomposition: all permission_only errors are on purpose variants, deepseek 6/12, luna 12/12) AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
-- [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
+- [x] P1.3 (sub-items a, b-i, b-ii) Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)
   - [x] P1.3a (experiments/v2/p13_frontier.py, D-080: break-even 0.95-2.74 queries/route; 81 tokens/query at n=100 vs 5,360; doc-change scenarios; matched-budget QA) Offline frontier from logged tokens and stored answers (zero calls)
-  - [~] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
+  - [x] P1.3b Matched-token-budget and document-caching baselines (capped, declared)
     - [x] P1.3b-i matched-budget accuracy (D-080) and offline caching cost bound from stored API usage (experiments/v2/p13b_caching.py, D-081/D-082: 0 observed cache hits; cache-friendly 82% hits, ~2,900-3,300 tokens/question incl. ~2,000 uncacheable completion)
-    - [ ] P1.3b-ii measure the accuracy of a cache-friendly (documentation-first) direct-QA prompt: deepseek-flash, transfer, 95 calls, declared and capped before calling
-- [ ] P1.4 Downstream information-set replay (RP5): scalar timestamps, route-agnostic contracts, direct QA, RoutePIT, reference contracts; early inclusion, wrong exclusion, distortion, unresolved rate, cost
-  - [ ] P1.4a Replay on development splits with existing contracts and answers (zero calls); reference contracts = human gold where it exists
+    - [x] P1.3b-ii (D-083/D-086: strict 75, practical 81 vs T3 72/79; 77% measured cache hits; ~2,350-2,750 tokens/question) measure the accuracy of a cache-friendly (documentation-first) direct-QA prompt: deepseek-flash, transfer, 95 calls, declared and capped before calling
+- [~] P1.4 Downstream information-set replay (RP5): scalar timestamps, route-agnostic contracts, direct QA, RoutePIT, reference contracts; early inclusion, wrong exclusion, distortion, unresolved rate, cost
+  - [x] P1.4a (experiments/v2/p14_replay.py, D-084/D-085: distortion strict scalar 0.75, route-agnostic 0.67, direct QA 0.06, RoutePIT 0.10-0.13; 0.063 calls/point) Replay on development splits with existing contracts and answers (zero calls); reference contracts = human gold where it exists
   - [H] P1.4b Interval-censored observed release timestamps (needs compliant public-endpoint observation over time)
 - [H] P1.5 Unseen non-financial documentation domains (needs new documents and human gold)
 

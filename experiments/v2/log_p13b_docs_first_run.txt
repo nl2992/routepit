@@ -1,0 +1,34 @@
+95 calls planned (cap 97); first prompt starts: 'Documentation:\n=== dbt_release_practice ===\nRelease practice'
+{
+ "note": "D-083; DEVELOPMENT; docs-first QA_DOCS",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 97,
+  "live_calls": 95,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 318141,
+   "completion": 127239
+  }
+ },
+ "score_of_95": {
+  "strict": {
+   "correct": 75,
+   "false_safe": 2,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 81,
+   "false_safe": 0,
+   "invalid": 0
+  }
+ },
+ "tokens_per_question": {
+  "prompt_tokens": 3349,
+  "prompt_cache_hit_tokens": 2594,
+  "prompt_cache_miss_tokens": 755,
+  "completion_tokens": 1339
+ },
+ "usage_found": 95
+}

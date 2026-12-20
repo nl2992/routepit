@@ -45,3 +45,11 @@ def test_well_formed_lockup_reading_gets_purpose_pairs():
     for iid, (ans, gold, c) in r.items():
         assert c.policies[0].evidence[0].char_start is not None   # quote located in the real snapshot
         assert ans == gold, (iid, ans, gold)
+
+
+def test_every_base_contract_has_an_anchor():
+    import v2_splits
+    for n in ("pilot", "transfer", "perturb", "perturb2", "modality"):
+        s = v2_splits.get(n)
+        for i in s.items:
+            assert s.base(i)[0].anchor is not None, (n, i["id"])

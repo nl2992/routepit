@@ -1,0 +1,431 @@
+{
+ "m1_bulletin__by": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins are guaranteed to be on the public website by 09:05 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__dateonly": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins are posted to the public website on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__nlt": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins are never posted to the public website before 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__sched": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins are released on the public website at 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__typical": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins usually appear on the public website within a few hours on the release date; we do not publish a time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__window": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Bulletins are posted to the public website at 09:00 local time on the release date. They never appear earlier, and they are always online by 09:05."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m1_bulletin__window_para": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Not a minute before 9 a.m. local time on release day, and no later than five past nine, bulletins go up on the public website."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__by": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Index values are guaranteed to be on the registered-user API by 09:05 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__dateonly": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Index values are posted to the registered-user API on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__nlt": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Index values are never posted to the registered-user API before 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__sched": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Index values are released on the registered-user API at 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__typical": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "Usually appears within a few hours; no specific time is published.",
+   "evidence_quote": "Index values usually appear on the registered-user API within a few hours on the release date; we do not publish a time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__window": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Index values are posted to the registered-user API at 09:00 local time on the release date. They never appear earlier, and they are always online by 09:05."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m2_api__window_para": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Not a minute before 9 a.m. local time on release day, and no later than five past nine, index values go up on the registered-user API."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__by": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices are guaranteed to be on the subscriber feed by 09:05 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__dateonly": {
+  "possession": {
+   "modality": "date_only",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "date_only",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices are posted to the subscriber feed on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__nlt": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices are never posted to the subscriber feed before 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__sched": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices are released on the subscriber feed at 09:00 local time on the release date."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__typical": {
+  "possession": {
+   "modality": "typical",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices usually appear on the subscriber feed within a few hours on the release date; we do not publish a time."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__window": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Settlement prices are posted to the subscriber feed at 09:00 local time on the release date. They never appear earlier, and they are always online by 09:05."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "m3_feed__window_para": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "09:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "09:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Not a minute before 9 a.m. local time on release day, and no later than five past nine, settlement prices go up on the subscriber feed."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

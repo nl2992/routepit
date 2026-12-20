@@ -37,4 +37,4 @@
 | 2026-12-19 | T4 transfer decomposed direct QA + docs | gpt-6-luna / low | 95 | 95 | D-035; one call per item, 0 invalid, cap reached exactly, not exceeded |
 | 2026-12-19 | T5 transfer decomposed direct QA v2 + docs | gpt-6-luna / low | 95 | 95 | D-037; one call per item, 0 invalid, cap reached exactly |
 | 2026-12-19 | T6 perturb set 2 (no weekly) decomposed direct QA v2 | gpt-6-luna / low | 92 | 92 | D-037; one call per item, 0 invalid, cap reached exactly |
-| 2026-12-19 | V1 v2 compiler (COMPILER_V2), 5 dev splits x 2 repeats | gpt-6-luna / low | 142 | 0 | D-043; declared, not yet run |
+| 2026-12-19 | V1 v2 compiler (COMPILER_V2), 5 dev splits x 2 repeats | gpt-6-luna / low | 142 | 142 | D-043; 0 parse errors; cap reached exactly, not exceeded |

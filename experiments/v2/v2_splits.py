@@ -58,7 +58,13 @@ class Pilot(Split):
         return None if i["query"]["route"] == "local_store" else f"{i['family']}|{i['query']['route']}"
 
     def base(self, i):
-        return from_v1(LC.compile_item_llm(i, {}, "v0")), i["family"] == "FRED"
+        c = from_v1(LC.compile_item_llm(i, {}, "v0"))
+        if i["family"] == "FRED":  # anchor as in llm_compiler: 00:00 ET on the vintage / release day
+            from datetime import date, datetime
+            day = i["record"]["revised_vintage"] if i["query"].get("version") == "revised" else i["record"]["release_day_et"]
+            d = date.fromisoformat(day)
+            c = c.model_copy(update={"anchor": datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("America/New_York"))})
+        return c, i["family"] == "FRED"
 
     def ctx(self, i):
         return "America/New_York", CAL[i["family"]]
@@ -124,7 +130,8 @@ class Perturb(Split):
 
     def base(self, i):
         RP.B, RP.META = ROOT / f"benchmarks/{self.name}", self.meta
-        return from_v1(RP.contract(i, {"state": "unknown", "unknown_reason": "base"}, [], "v2-base")), False
+        c = from_v1(RP.contract(i, {"state": "unknown", "unknown_reason": "base"}, [], "v2-base"))
+        return c.model_copy(update={"anchor": RP.anchor_of(i)}), False  # anchor as in run_perturb (record metadata)
 
     def ctx(self, i):
         return "America/New_York", None

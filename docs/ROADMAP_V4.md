@@ -24,7 +24,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
   - [x] P0.4a (D-072: compiler 2 x units, max 400/arm; direct QA questions x repeats + 2%, max 1,250) Call budgets: amend the direct-QA (and compiler) registration caps to cover 400-600 questions (declared amendment, before collection)
   - [x] P0.4b (scripts/hard_validate.py annotation_errors, scripts/hard_lock.py check; tests/test_hard_tooling.py) Lock checker requires two independent annotations plus an adjudicated label for every case
   - [x] P0.4c (hard_validate.pair_errors; test) Minimal-pair validator checks that only the declared dimension changes
-  - [x] P0.4d (experiments/v2/hard_split.py; test) Generic Hard split adapter for the compiler and baseline runners
+  - [x] P0.4d Generic Hard split adapter (experiments/v2/hard_split.py; registered as v2_splits.get('routepit_hard') so run_v2_compiler.py / b7_eval.py select it; end-to-end compile -> verify -> resolve smoke test on the fictional template)
+  - [x] P0.4f (split from P0.4d: the direct-QA runners were transfer-specific) Hard direct-QA baseline runner experiments/v2/hard_direct_qa.py (QA_DOCS and QA_DECOMPOSED_V3; D-072 cap enforced; refuses calls without LOCK.json)
+  - [x] P0.4g benchmarks/routepit_hard/TEMPLATE.md documents the D-072 fields (origin, template_id, route_recipients, record.anchor, annotations, adjudication, practical_assumption_spec, pair rule)
   - [x] P0.4e (TARGETS = protocol lower ends incl. templates and 60 strict AVAILABLE; lock refuses without a logged waiver) Validator targets updated to the current protocol and enforced as eligibility rules (errors at lock time)
 - [ ] P0.5 Execute contract mutation and value-grounding tests (RP1)
   - [ ] P0.5a Mutation generator: the 10 RP1 mutation types on stored contracts, valid JSON, original quote kept where relevant (zero model calls)

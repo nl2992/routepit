@@ -87,3 +87,47 @@ def test_hard_adapter_units_and_base(tmp_path):
 def test_hard_split_is_locked_not_dev():
     from routepit.v2.provenance import DEV_SPLITS, LOCKED_SPLITS
     assert "routepit_hard" in LOCKED_SPLITS and "routepit_hard" not in DEV_SPLITS
+
+
+def test_hard_adapter_end_to_end_smoke(tmp_path):
+    """compile -> verify(repair_core) -> resolve on the fictional template (base contract has no publication clock)."""
+    import hashlib
+    from datetime import datetime
+    import hard_split
+    from routepit.v2.compiler_v2 import compile_contract
+    from routepit.v2.resolver_v2 import resolve
+    from routepit.v2.verify import verify
+    base, c = _pair(tmp_path)
+    text = "Pre-release access is granted to accredited recipients. The index is guaranteed to be released by 09:30 on release day."
+    (tmp_path / "doc.txt").write_text(text, encoding="utf-8")
+    man = tmp_path / "m.jsonl"
+    man.write_text(json.dumps({"doc_id": "example_release_policy", "path": str(tmp_path / "doc.txt"),
+                               "sha256": hashlib.sha256((tmp_path / "doc.txt").read_bytes()).hexdigest()}), encoding="utf-8")
+    (tmp_path / "cases.jsonl").write_text("\n".join(json.dumps(x) for x in (base, c)), encoding="utf-8")
+    h = hard_split.Hard(tmp_path, man)
+    u = h.units()[0]
+    spec = {"possession": {"modality": "guaranteed_by", "upper": {"op": "clock", "time": "09:30", "day": "anchor_day"},
+                           "evidence_quote": "The index is guaranteed to be released by 09:30 on release day."}, "policies": []}
+    k, pub = h.base(base)
+    tz, cal = h.ctx(base)
+    cc = compile_contract(spec, k, base["query"]["route"], h.store, u["docs"], tz, cal, pub)
+    rep = verify(cc, "repair_core", h.store, u["docs"])
+    assert rep.findings == []
+    q = base["query"]
+    rec = base["route_recipients"][0]
+    early = resolve(rep.contract, q["route"], rec, q["purpose"], datetime.fromisoformat("2027-04-14T09:10:00+01:00")).final
+    late = resolve(rep.contract, q["route"], rec, q["purpose"], datetime.fromisoformat("2027-04-14T09:31:00+01:00")).final
+    assert early == "UNRESOLVED" and late == "AVAILABLE"
+
+
+def test_hard_registered_in_split_registry():
+    import v2_splits
+    assert type(v2_splits.get("routepit_hard")).__name__ == "Hard"
+
+
+def test_hard_direct_qa_cap_and_lock_guard():
+    import hard_direct_qa
+    assert hard_direct_qa.cap_for(500, 1) == 510 and hard_direct_qa.cap_for(600, 2) == 1224 and hard_direct_qa.cap_for(700, 2) == 1250
+    import pytest
+    with pytest.raises(SystemExit):  # no LOCK.json in the repo: refuses to call
+        hard_direct_qa.main(["--system", "qa", "--max-calls", "1"])

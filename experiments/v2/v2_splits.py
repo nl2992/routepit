@@ -183,4 +183,7 @@ class Modality(Split):
 
 
 def get(name):
+    if name == "routepit_hard":  # ROADMAP_V4 P0.4d: locked split; scoring it is C3 only
+        import hard_split
+        return hard_split.Hard()
     return {"pilot": Pilot, "transfer": Transfer, "modality": Modality}.get(name, lambda: Perturb(name))() if name not in ("perturb", "perturb2") else Perturb(name)

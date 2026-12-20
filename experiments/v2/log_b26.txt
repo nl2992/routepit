@@ -1,0 +1,19 @@
+95 calls planned (cap 97); longest prompt 36813 chars
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 97, 'live_calls': 95, 'cache_hits': 0, 'tokens': {'prompt': 338490, 'completion': 365652}}
+Traceback (most recent call last):
+  File "C:\Users\nigel\Desktop\ACL-27\routepit\experiments\v2\b26_direct_verified.py", line 140, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nigel\Desktop\ACL-27\routepit\experiments\v2\b26_direct_verified.py", line 130, in main
+    pr = E.transfer_pairs(s, {"x": P[stage][reg]})["x"]
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nigel\Desktop\ACL-27\routepit\experiments\v2\b7_eval.py", line 109, in transfer_pairs
+    out[k] = {"pairs": f"{sum(ok(a, b) for a, b, _ in pairs)}/{len(pairs)}",
+                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nigel\Desktop\ACL-27\routepit\experiments\v2\b7_eval.py", line 109, in <genexpr>
+    out[k] = {"pairs": f"{sum(ok(a, b) for a, b, _ in pairs)}/{len(pairs)}",
+                              ~~^^^^^^
+  File "C:\Users\nigel\Desktop\ACL-27\routepit\experiments\v2\b7_eval.py", line 107, in <lambda>
+    ok = lambda a, b: p[a] == lab[a][reg] and p[b] == lab[b][reg]
+                              ~~~~~~^^^^^
+KeyError: 'x'

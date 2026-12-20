@@ -57,5 +57,5 @@
 | 2026-12-20 | V3-21 bounded model repair | gemma3:12b (local Ollama) | 30 | 25 | D-059; 1 reply unparseable (field kept, handled by deterministic verifier) |
 | 2026-12-20 | V3-24 query-specific extraction, transfer x 1 | deepseek-flash API | 97 | 95 | D-061; 1 parse error; 420,859 prompt + 315,808 completion tokens |
 | 2026-12-20 | V3-25 clause-level NLI, transfer x 1 | deepseek-flash API | 97 | (pending) | D-063; 95 planned |
-| 2026-12-20 | V3-26 direct QA with equivalent verifier, transfer x 1 | deepseek-flash API | 97 | (pending) | D-064; 95 planned |
+| 2026-12-20 | V3-26 direct QA with equivalent verifier, transfer x 1 | deepseek-flash API | 97 | 95 | D-064; 1 parse error; 338,490 prompt + 365,652 completion tokens |
 | 2026-12-20 | V3-T3b dense cutoff grid, direct QA, 14 base questions x 9 times + 28 repeats | deepseek-flash API | 160 | (pending) | D-065; 154 planned |

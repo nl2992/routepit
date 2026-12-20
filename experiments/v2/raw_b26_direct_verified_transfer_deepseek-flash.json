@@ -1,0 +1,851 @@
+{
+ "fedreg_01__pi:pb0830": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "For a 2026-12-15 regular filing, the desk posts at 8:45 a.m. ET on 2026-12-14, 15 minutes after the cutoff."
+ },
+ "fedreg_01__pi:pb1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "H7 allows up to 60 minutes after 8:45 EST, i.e. 9:45, before 10:00 cutoff; strict evidence only supports a scheduled/routine posting."
+ },
+ "fedreg_01": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict lacks guaranteed electronic posting by cutoff; H7 makes practical availability certain by 09:45, before 16:00."
+ },
+ "fedreg_01__route:fr_official_edition:pb1600": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register .",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Only routine 8:45 filing is documented; strict cannot prove access by cutoff. Under H7, posting within 60 minutes is before 16:00."
+ },
+ "fedreg_01__off:d1200": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register .",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict cannot rely on routine or 'as soon after 8:45' posting. H7 gives availability by 9:45 the prior business day, before cutoff."
+ },
+ "fedreg_01__off:d+1_0900": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "guaranteed",
+  "assumption": "H8",
+  "permission_quote": null,
+  "reason": "Strict cannot prove official-edition release; practical H8 ties early public access to release by 2026-12-15."
+ },
+ "fedreg_02__pi:pb0830": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "The 2026-12-14 regular filing could enter the desk only at 8:45 a.m. on Friday 2026-12-11, after the 08:30 cutoff."
+ },
+ "fedreg_02__pi:pb1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict cannot guarantee posting by cutoff; under H7, the 8:45 filing posts by 9:45, before 10:00."
+ },
+ "fedreg_02": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Regular filing for Monday posts Friday; H7 gives desk access by 09:45 EST, before cutoff. Strict lacks guarantee due routine/approximate wording."
+ },
+ "fedreg_02__route:fr_official_edition:pb1600": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Official edition publication date 2026-12-14 is after the 2026-12-11 cutoff; public inspection is a different route."
+ },
+ "fedreg_02__off:d1200": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register.",
+  "reason": "Strict lacks guaranteed timing. H7 makes the regular-filing record available within 60 minutes after 8:45 a.m. the prior business day, well before cutoff."
+ },
+ "fedreg_02__off:d+1_0900": {
+  "error": "RuntimeError: DeepSeek reply truncated at max_tokens=16000"
+ },
+ "fedreg_02__pi:cal1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: routine and as-soon-as-possible timing does not guarantee access. Practical: H7 makes the Electronic Desk posting available well before the cutoff."
+ },
+ "fedreg_03__pi:pb0830": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "For Monday 12/28 publication, Thursday 12/24 is the filing day; cutoff 08:30 precedes 08:45, and no assumption advances release."
+ },
+ "fedreg_03__pi:pb1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Regular filing for Monday 12/28 is due 8:45 prior business day 12/24; H7 gives 9:45, before cutoff; strict lacks guarantee."
+ },
+ "fedreg_03": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Regular filing for Monday 12/28 posts Thu 12/24; H7 guarantees by 9:45, before cutoff. Strict has only routine/scheduled timing."
+ },
+ "fedreg_03__route:fr_official_edition:pb1600": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Regular Filing documents are routinely placed on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register .",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Practical H7 puts regular filing posting by 9:45 on Dec. 24; strict wording 'routinely' gives no guarantee."
+ },
+ "fedreg_03__off:d1200": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public-inspection 8:45 timing is a different route; official edition timing is only 'morning' on publication date, so noon availability is not guaranteed."
+ },
+ "fedreg_03__off:d+1_0900": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Only scheduled official publication is shown; 8:45 posting concerns public inspection, not official edition, and no assumption guarantees that route by cutoff."
+ },
+ "fedreg_03__pi:cal1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Posting time is only approximate; strict cannot guarantee it. H7 bounds posting by 9:45, before the 10:00 cutoff."
+ },
+ "fedreg_04__pi:pb0830": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "At 08:30 EST, before the 08:45 posting; H6 and H7 only place availability after 08:45, not before the cutoff."
+ },
+ "fedreg_04__pi:pb1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Jan 19 regular filing anchors on Jan 15 8:45; H7 permits posting by 9:45, before 10:00 cutoff; strict lacks guarantee."
+ },
+ "fedreg_04": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Preholiday regular filing was Friday 8:45; strict lacks guaranteed Desk posting, but H7 ensures by 9:45, before cutoff."
+ },
+ "fedreg_04__route:fr_official_edition:pb1600": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Official publication is 2027-01-19; regular filing at 8:45 a.m. the prior day, both after the cutoff."
+ },
+ "fedreg_04__off:d1200": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict posting timing is approximate; H7 allows availability within 60 minutes of 8:45, before the noon cutoff."
+ },
+ "fedreg_04__off:d+1_0900": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible.",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict lacks actual-release guarantee; posting is approximate and publication scheduled. H7 bounds list posting after 8:45 to 09:45 before cutoff."
+ },
+ "fedreg_04__pi:cal1000": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "A new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day.",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict schedule/as-soon-as-possible timing is not guaranteed by cutoff; practical H7 places posting by 9:45, before 10:00."
+ },
+ "usda_01__web:1155": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public release is at 12:00 noon ET; cutoff 11:55 is five minutes earlier, with lockup preventing premature access."
+ },
+ "usda_01__web:1210": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "FAQ commits release at noon Eastern; by 12:10 EDT the public WASDE record was available for use."
+ },
+ "usda_01__route:usda_wasde_website:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public release occurs at 12:00 noon ET, two hours after the 10:00 EDT cutoff; no pre-release access."
+ },
+ "usda_01": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Lockup analysts may finalize prerelease, yet no clock time guarantees the final record by 10:00; assumptions only bound availability by noon."
+ },
+ "usda_01__purpose:trading_decision:1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "No guarantee the record was finalized or held by 10:00; scheduled noon release alone cannot establish availability or certain unavailability."
+ },
+ "usda_01__purpose:publication:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Documentation sets lockup lift and simultaneous release at 12:00 noon ET, two hours after cutoff; neither assumption advances availability."
+ },
+ "usda_01__lock:prev1600:internal": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Cutoff precedes morning-of-release lockup; scheduled release is 2026-10-09 noon; no assumption advances access by a day."
+ },
+ "usda_01__lock:1230:trading": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "FAQ guarantees release and lockup lifting at noon ET; the 12:30 EDT cutoff is 30 minutes later."
+ },
+ "usda_02__web:1155": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public release is at 12:00 noon ET, after the 11:55 cutoff; no stated pre-release public access or applicable assumption advances availability."
+ },
+ "usda_02__web:1210": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: noon release is scheduled, not guaranteed by cutoff. Practical: H6 gives availability by 12:05 ET, before 12:10."
+ },
+ "usda_02__route:usda_wasde_website:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public release occurs at 12:00 noon ET, two hours after cutoff; H6 does not advance availability."
+ },
+ "usda_02": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Lockup allows analysts to finalize before noon, but no time guarantees the final record exists by 10:00; H8 only bounds access by noon."
+ },
+ "usda_02__purpose:trading_decision:1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Pre-cutoff analyst access is possible but unclocked; noon release and H6/H8 only bound availability by about 12:05."
+ },
+ "usda_02__purpose:publication:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building.",
+  "reason": "Release and lockup lift occur at 12:00 noon ET; cutoff is 10:00 ET, and premature release is prohibited."
+ },
+ "usda_02__lock:prev1600:internal": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Cutoff precedes release-day lockup and noon release; documentation gives no earlier access to this record."
+ },
+ "usda_02__lock:1230:trading": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: schedule alone does not prove release; practical H6 ensures availability by 12:05, before 12:30 cutoff."
+ },
+ "usda_03__web:1155": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Release is at noon, five minutes after cutoff; lockup prevents premature public access."
+ },
+ "usda_03__web:1210": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "scheduled",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Scheduled noon release is not strict proof; H6 implies availability by 12:05 EST, before the 12:10 cutoff."
+ },
+ "usda_03__route:usda_wasde_website:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Release is at 12:00 noon ET, two hours after the 10:00 EST cutoff; no earlier access is permitted."
+ },
+ "usda_03": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Docs establish noon lockup lift and analyst finalization, but no time by which the final report is available inside lockup at 10:00."
+ },
+ "usda_03__purpose:trading_decision:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building.",
+  "reason": "Lockup lifts only at noon release, after 10:00 cutoff; prerelease access cannot be used prematurely for trading."
+ },
+ "usda_03__purpose:publication:1000": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": "To ensure that the WASDE market-sensitive projections are released simultaneously to all end-users, and not prematurely to any one, the WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building.",
+  "reason": "Publication at 10:00 precedes noon release and would breach simultaneous-release lockup; practical assumptions do not permit earlier use."
+ },
+ "usda_03__lock:prev1600:internal": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.",
+  "access_modality": "guaranteed",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Lockup access to finalize the report begins morning of Dec 10; cutoff is Dec 9 16:00 EST, so unavailable."
+ },
+ "usda_03__lock:1230:trading": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report.",
+  "access_modality": "none",
+  "assumption": "H8",
+  "permission_quote": null,
+  "reason": "Strictly, actual release is only scheduled; under H8 the prerelease analyst holds it by noon+5, before 12:30."
+ },
+ "dbt_01__web:0900": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: scheduled/typical time leaves availability undetermined. Practical: H6 confines availability to 09:30–09:35, after the cutoff."
+ },
+ "dbt_01__web:0940": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: schedule/typical time does not guarantee release by 09:40. Practical: H6 makes 09:30 anchor available by 09:35, before cutoff."
+ },
+ "dbt_01__route:dbt_website:prev1500": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public release occurs after the cutoff; pre-release access is restricted to eligible recipients, not the public."
+ },
+ "dbt_01__pre:prev0900:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "Aside from the circumstances described, the Chief Statistician may also allow access to statistics ahead of their release to a limited number of people in a limited number of special circumstances, sometimes for more than 24 hours.",
+  "reason": "At cutoff, standard access has not begun (earliest about 24 hours before 12 Nov 09:30), but special circumstances allow longer advance access; unresolved."
+ },
+ "dbt_01": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "At cutoff access was possible within the 24-hour pre-release window, but no guarantee recipient already held it; public-release assumptions fall after cutoff."
+ },
+ "dbt_01__purpose:trading_decision:prev1500": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient providing any indication of the size or direction of any trend revealed by the statistics using such access for personal gain, or taking any action for political advantage exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics",
+  "reason": "Trading use would exploit pre-release access for personal gain, which the conditions prohibit."
+ },
+ "dbt_01__purpose:publication:prev1500": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": "H6",
+  "permission_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.",
+  "reason": "Strict: schedule alone does not guarantee release timing. Practical: H6 places release after cutoff; prerelease embargo bars publication before release."
+ },
+ "dbt_01__pre:0940:trading": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "In the context described above, the phrase ‘pre-release access’ covers privileged access to statistical releases in their final form prior to being placed in the public domain.",
+  "access_modality": "guaranteed",
+  "assumption": "H8",
+  "permission_quote": null,
+  "reason": "Under H8 access exists by 09:35, after public release, so trading use is permitted at 09:40; strict lacks guaranteed timing."
+ },
+ "dbt_02__web:0900": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Strict: typical 9:30 timing and schedule do not establish availability at 09:00. Practical: H6 places synthetic release no earlier than 09:30, after cutoff."
+ },
+ "dbt_02__web:0940": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Practical H6 permits availability by 09:35 GMT, before 09:40 cutoff; strict cannot rely on normal timing."
+ },
+ "dbt_02__route:dbt_website:prev1500": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Schedule alone proves nothing and early public release is not excluded. Under practical H6, public availability begins at the later anchor; cutoff precedes it."
+ },
+ "dbt_02__pre:prev0900:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "",
+  "access_modality": "none",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: actual release time unguaranteed. Practical: H6 makes public release earliest 09:30 on 9 Dec; 24h pre-release earliest 09:30 on 8 Dec, past cutoff."
+ },
+ "dbt_02": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Maximum 24-hour window permits but does not guarantee access by cutoff; assumptions guarantee only by public release, after cutoff."
+ },
+ "dbt_02__purpose:trading_decision:prev1500": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "using such access for personal gain, or taking any action for political advantage",
+  "reason": "Trading use of pre-release access is prohibited as personal gain; timing evidence also does not guarantee access by cutoff."
+ },
+ "dbt_02__purpose:publication:prev1500": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.",
+  "reason": "Early publication would breach the pre-release embargo and prohibition on disclosing statistics before release."
+ },
+ "dbt_02__pre:0940:trading": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "H6 makes public release available by 09:35, before cutoff; strict cannot prove public release, and pre-release trading use is prohibited."
+ },
+ "dbt_03__web:0900": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "09:00 precedes the 09:30 scheduled anchor. Strict cannot treat the schedule or usual time as conclusive; practical H6 places availability after 09:30."
+ },
+ "dbt_03__web:0940": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "H6 bounds availability to 09:30–09:35, before 09:40 cutoff; strict cannot rely on schedule or typical timing."
+ },
+ "dbt_03__route:dbt_website:prev1500": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Release normally occurs at 9:30am.",
+  "access_modality": "typical",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Strict: schedule or typical timing neither proves nor excludes earlier public release. Practical H6 places availability after cutoff, so unavailable."
+ },
+ "dbt_03__pre:prev0900:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "guaranteed",
+  "assumption": "H6",
+  "permission_quote": null,
+  "reason": "Strict: scheduled/typical 9:30 does not exclude earlier release; practical H6 fixes release from 09:30, placing 24-hour window after cutoff."
+ },
+ "dbt_03": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Documentation gives only a 24-hour maximum; no guaranteed access start by 18.5 hours before release."
+ },
+ "dbt_03__purpose:trading_decision:prev1500": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Pre-release access may not be used for personal gain; a trading decision falls within that prohibited use."
+ },
+ "dbt_03__purpose:publication:prev1500": {
+  "strict": "UNRESOLVED",
+  "practical": "UNAVAILABLE",
+  "access_quote": "In line with the practices recommended in the Code of Practice for Statistics , and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008 , pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": "H6",
+  "permission_quote": "Those who are given access to DBT ’s statistics ahead of their release must keep the statistics secure and under embargo, and they must abide by certain conditions of access.",
+  "reason": "Strict: actual release timing and pre-release start are unproven. Practical: H6 puts public release after cutoff; pre-release embargo then bars publication."
+ },
+ "dbt_03__pre:0940:trading": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "using such access for personal gain, or taking any action for political advantage",
+  "reason": "Recipients must avoid using pre-release access for personal gain, so trading use is barred."
+ },
+ "ons_01__web:0650": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Cutoff precedes 7:00 market-sensitive release; schedule can prove neither availability nor unavailability; practical assumptions only give a latest bound."
+ },
+ "ons_01": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: standard practice is not guaranteed by cutoff. Practical H7 allows release by 08:00 after 07:00 market-sensitive release."
+ },
+ "ons_01__web:1045": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: 7:00am is standard practice/scheduled, not proof. Practical: H7 gives availability within 60 minutes, by 08:00, before cutoff."
+ },
+ "ons_01__pre:prev1600:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page.",
+  "reason": "Exceptional pre-release is possible but no record-specific grant is documented; public and assumed timings postdate cutoff."
+ },
+ "ons_01__route:ons_prerelease:0815": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict cannot guarantee exceptional pre-release or absence of delay. Practical H7 makes the scheduled 07:00 release available by 08:00, before cutoff."
+ },
+ "ons_02__web:0650": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Cutoff precedes 7:00 market-sensitive standard; scheduled time proves neither availability at 06:50 nor impossibility of earlier posting."
+ },
+ "ons_02": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: standard practice does not prove actual availability. Practical: H7 makes it available by 08:00, before the 08:15 cutoff."
+ },
+ "ons_02__web:1045": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: 7:00am standard practice is scheduled, not guaranteed. Practical: H7 allows availability by 08:00, before the 10:45 cutoff."
+ },
+ "ons_02__pre:prev1600:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances.",
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Exceptional pre-release is possible but not documented for this record; scheduled public release is after cutoff."
+ },
+ "ons_02__route:ons_prerelease:0815": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Standard market-sensitive release time is 7:00am; H7 gives availability by 08:00, before cutoff. Strict cannot guarantee release timing."
+ },
+ "ons_03__web:0650": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Public website standard releases are scheduled for 09:30; cutoff is 06:50, before the scheduled release. No early public access is documented."
+ },
+ "ons_03": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "releasing publications at 9:30am on the scheduled day",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "The 9:30am time is standard practice, not a guarantee; at 08:15 neither certainty of availability nor unavailability is documented."
+ },
+ "ons_03__web:1045": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "scheduled",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "H7 makes the 09:30 scheduled release available by 10:30, before the 10:45 cutoff; strict lacks a guaranteed time."
+ },
+ "ons_03__pre:prev1600:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances.",
+  "reason": "Exceptional pre-release is possible but not documented for this record; scheduled public release follows cutoff."
+ },
+ "ons_03__route:ons_prerelease:0815": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Pre-release is removed except exceptionally; no grant documented. Standard release at 09:30 is after 08:15; no assumption closes the gap."
+ },
+ "ons_04__web:0650": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "typical",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Standard 09:30 practice is not guaranteed; H7 only guarantees later availability by 10:30, not at 06:50."
+ },
+ "ons_04": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "access_quote": "releasing publications at 9:30am on the scheduled day",
+  "access_modality": "scheduled",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Scheduled standard public release is 09:30; cutoff 08:15 precedes it, and documented pre-release access does not apply to public website access."
+ },
+ "ons_04__web:1045": {
+  "strict": "UNRESOLVED",
+  "practical": "AVAILABLE",
+  "access_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR)",
+  "access_modality": "typical",
+  "assumption": "H7",
+  "permission_quote": null,
+  "reason": "Strict: schedule alone proves nothing. Practical H7: documented 09:30 release plus 60 minutes precedes 10:45 GMT cutoff."
+ },
+ "ons_04__pre:prev1600:internal": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Exceptional pre-release access is possible but undocumented; scheduled public release is after cutoff. Evidence cannot establish availability or exclusion before cutoff."
+ },
+ "ons_04__route:ons_prerelease:0815": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "access_quote": null,
+  "access_modality": "none",
+  "assumption": null,
+  "permission_quote": null,
+  "reason": "Exceptional pre-release access is possible, but no documented access time shows the record held by 08:15."
+ }
+}

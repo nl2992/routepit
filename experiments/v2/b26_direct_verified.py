@@ -127,7 +127,7 @@ def main():
                 r = raw[i["id"]]
                 ans, w = check(r, reg, i, s, units[i["query"]["route"]]["docs"]) if stage == "checked" else ((r.get(reg) if r.get(reg) in VALID else "INVALID"), "")
                 P[stage][reg][i["id"]] = ans; why[w] = why.get(w, 0) + 1
-            pr = E.transfer_pairs(s, {"x": P[stage][reg]})["x"]
+            pr = E.transfer_pairs(s, {f"{reg}:x": P[stage][reg]})[f"{reg}:x"]
             res[f"{stage} {reg}"] = {"correct": sum(P[stage][reg][i["id"]] == i["labels"][reg] for i in s.items),
                                      "fs": sum(P[stage][reg][i["id"]] == "AVAILABLE" and i["labels"][reg] != "AVAILABLE" for i in s.items),
                                      "pairs": pr, "check_outcomes": why if stage == "checked" else None}

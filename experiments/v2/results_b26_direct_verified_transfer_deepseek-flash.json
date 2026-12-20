@@ -1,0 +1,60 @@
+{
+ "note": "DEVELOPMENT; D-064",
+ "results": {
+  "n_errors": 1,
+  "unchecked strict": {
+   "correct": 64,
+   "fs": 2,
+   "pairs": {
+    "pairs": "16/26",
+    "purpose_pairs": "8/12",
+    "pairs_without_contested_bases": "4/8",
+    "purpose_variants_correct": "8/12"
+   },
+   "check_outcomes": null
+  },
+  "unchecked practical": {
+   "correct": 74,
+   "fs": 5,
+   "pairs": {
+    "pairs": "20/26",
+    "purpose_pairs": "10/12",
+    "pairs_without_contested_bases": "4/8",
+    "purpose_variants_correct": "10/12"
+   },
+   "check_outcomes": null
+  },
+  "checked strict": {
+   "correct": 66,
+   "fs": 0,
+   "pairs": {
+    "pairs": "16/26",
+    "purpose_pairs": "8/12",
+    "pairs_without_contested_bases": "4/8",
+    "purpose_variants_correct": "8/12"
+   },
+   "check_outcomes": {
+    "unchanged": 92,
+    "invalid": 1,
+    "unsupported_modality:scheduled": 2
+   }
+  },
+  "checked practical": {
+   "correct": 71,
+   "fs": 0,
+   "pairs": {
+    "pairs": "20/26",
+    "purpose_pairs": "10/12",
+    "pairs_without_contested_bases": "4/8",
+    "purpose_variants_correct": "10/12"
+   },
+   "check_outcomes": {
+    "unchanged": 57,
+    "supported_by_assumption": 26,
+    "unsupported_modality:typical": 6,
+    "unsupported_modality:scheduled": 5,
+    "invalid": 1
+   }
+  }
+ }
+}

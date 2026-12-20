@@ -57,7 +57,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## Blockers (section 3) not covered above
 - [x] B3 (D-091; results.tex Safety paragraph: 3.1% item bound, 19% over 14 record clusters, 4 strict AVAILABLE; 91/60-item and per-provider bounds in the log) Zero false-safe needs statistical support: report the one-sided 95% bound (3.10% on 95 independent items) and a cluster-aware bound over 14 scenarios / 4 providers; state that AVAILABLE has only 4 strict gold cases
-- [ ] B4 Narrow the verifier claim in the paper: "evidence-grounded with deterministic consistency checks", list what is not checked (value entailment, missing possession quote, permit-overrides-prohibit precedence, validation steps)
+- [x] B4 (D-092; method sentence + Limitations paragraph with RP1 detection rates) Narrow the verifier claim in the paper: "evidence-grounded with deterministic consistency checks", list what is not checked (value entailment, missing possession quote, permit-overrides-prohibit precedence, validation steps)
 - [ ] B5 Keep the full-verifier degradation as a finding (structural checks help, lexical scope checks hurt contextual policy reading)
 
 ## Writing (sections 2, 4, 5, 9)

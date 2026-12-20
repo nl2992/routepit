@@ -350,3 +350,6 @@ No cap hit: 133 live calls, 21 cache hits (the 14 unmarked 0h prompts plus 7 gri
 
 ## D-068 (2026-12-20) D-063 results (clause-level NLI)
 95/95 calls, no cap hit, 1 connection reset (INVALID, no rerun). Strict 43/95 with 40 false-safe; practical 67/95 with 20; pairs 2 and 5 of 26, purpose pairs 0. Checked that the aggregation code is not the cause: the strict false-safe calls come from clauses stating usual or routine times (e.g. FEDREG "routinely placed on file at 8:45 a.m.") listed as entailing H_access despite the prompt's instruction; 29 of the 40 have gold UNRESOLVED, 11 UNAVAILABLE. Reported as run in the systems appendix.
+
+## D-069 (2026-12-20) DECLARATION: M4 claim audit after the RQ restructure (ROADMAP_V3 M4)
+One fresh zero-context reviewer call: gpt-6.1-sol, reasoning effort medium, `codex exec --ephemeral` read-only, files inlined (experiments/audit/m4_claim_audit.py). Hard cap 1 live call. Inputs: main.tex, method_v2, results, theory, stat_checks, and 21 raw result files (prompt saved at .aris/traces/paper-claim-audit/2026-12-20_run03/prompt.txt). Scope: main text, Systems and budget, Formal properties, Statistical checks; legacy appendix out of scope (A1). Not an LLM-as-judge for any metric. On failure REVIEW_UNAVAILABLE, no retry.

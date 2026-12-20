@@ -101,3 +101,16 @@ def test_validation_requirement():
     c = _c(LOCK, validation=v)
     assert resolve(c, "pre", "authorised_prerelease", "internal_review", T10).final == "UNRESOLVED"
     assert resolve(c, "pre", "authorised_prerelease", "internal_review", T10 + timedelta(hours=6)).validity == "YES"
+
+
+def test_certification_gate_needs_located_quotes():
+    """ROADMAP_V3 10b: AVAILABLE stands only with located quotes for the claims it rests on."""
+    from routepit.v2.certify import certify
+    loc = [{"doc_id": "d", "doc_sha256": Z, "span": "s", "char_start": 0, "char_end": 1}]
+    pol = _pol({"kind": "listed", "values": ["publication"]})
+    a, miss = certify(_c(LOCK, [pol]), "pre", "authorised_prerelease", "publication", T10 + timedelta(hours=3))
+    assert a.final == "UNRESOLVED" and miss == ["access:possession", "permission:expired_prohibit:p"]
+    a, miss = certify(_c({**LOCK, "evidence": loc}, [{**pol, "evidence": loc}]), "pre", "authorised_prerelease", "publication", T10 + timedelta(hours=3))
+    assert a.final == "AVAILABLE" and miss == []
+    a, _ = certify(_c(LOCK, [pol]), "pre", "authorised_prerelease", "publication", T10)  # non-AVAILABLE answers pass through
+    assert a.final == "UNAVAILABLE"

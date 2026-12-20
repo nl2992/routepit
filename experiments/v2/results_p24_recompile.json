@@ -1,0 +1,76 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P2.4-recompile",
+  "split": "perturb2",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "d9bb10a692ca7ec9a94a6721a8f29ee8b598e109",
+  "generated_at": "2026-12-20T23:05:27+00:00",
+  "inputs": {}
+ },
+ "note": "D-089; zero calls; DEVELOPMENT; deepseek-flash v2.1 repair_core",
+ "results": {
+  "tokens_per_char": 0.3846,
+  "perturb": {
+   "versions": 16,
+   "templates": 5,
+   "recompile_tokens_per_version": 2511,
+   "runs": {
+    "r0": {
+     "doc": {
+      "n": 300,
+      "recompiled_correct": 204,
+      "stale_correct": 134,
+      "recompiled_false_safe": 0,
+      "stale_false_safe": 28,
+      "answer_changed": 100,
+      "gold_changed": 100
+     }
+    },
+    "r1": {
+     "doc": {
+      "n": 300,
+      "recompiled_correct": 264,
+      "stale_correct": 172,
+      "recompiled_false_safe": 0,
+      "stale_false_safe": 40,
+      "answer_changed": 148,
+      "gold_changed": 100
+     }
+    }
+   }
+  },
+  "perturb2": {
+   "versions": 17,
+   "templates": 5,
+   "recompile_tokens_per_version": 2431,
+   "runs": {
+    "r0": {
+     "doc": {
+      "n": 276,
+      "recompiled_correct": 262,
+      "stale_correct": 158,
+      "recompiled_false_safe": 0,
+      "stale_false_safe": 38,
+      "answer_changed": 124,
+      "gold_changed": 112
+     }
+    },
+    "r1": {
+     "doc": {
+      "n": 276,
+      "recompiled_correct": 250,
+      "stale_correct": 168,
+      "recompiled_false_safe": 0,
+      "stale_false_safe": 38,
+      "answer_changed": 104,
+      "gold_changed": 112
+     }
+    }
+   }
+  }
+ }
+}

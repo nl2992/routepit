@@ -1,0 +1,25 @@
+\section{Statistical checks}
+\label{app:stats}
+
+An external review of an earlier version proposed five requirements for the headline comparison. We state how each is met on the transfer split, for deepseek-flash contracts without the verifier against deepseek-flash answering directly, the strongest comparable baseline. All of this is development evidence.
+
+\paragraph{Gain over the strongest baseline, with uncertainty.}
+Under strict labels the compiler is right on 9 and 13 more of the 95 questions in its two runs (9.5 and 13.7 points; paired record bootstrap 95\% intervals [0.00, 0.19] and [0.05, 0.23]). Under practical labels the difference is $-6$ and $+4$ questions ([$-0.21$, 0.07], [$-0.04$, 0.12]), so the five-point requirement holds for strict labels only.
+
+\paragraph{Provider-level pairing.}
+With 20 to 27 questions per provider, the strict gain comes from the Federal Register (+0.22 in both runs) and UK DBT (+0.21); USDA is $-0.04$ in both runs and UK ONS is $-0.05$ and +0.15. Leaving out any one provider keeps the strict gain positive (+0.04 to +0.20). The practical deficit of the first run comes from UK ONS alone ($-0.55$) (\texttt{experiments/v2/m2\_provider\_level.py}).
+
+\paragraph{Per-class precision and recall.}
+Only 4 of the 95 strict gold answers are \textsc{available}. deepseek-flash contracts give \textsc{available} exactly on those 4 in every arm and run (precision and recall 1.00); its direct answers find 1. Under practical labels (35 gold \textsc{available}) the precision of \textsc{available} is 1.00 for the contracts and 0.90 for direct answers, with recall 0.77 to 0.89 and 0.97 (\texttt{experiments/v2/m1\_class\_metrics.py}).
+
+\paragraph{Accuracy, false-safe calls and coverage together.}
+The contracts make no false-safe call under either label set. They give a definitive answer on 0.42 and 0.51 of strict questions, against 0.34 for direct answers, and are right on 1.00 and 0.96 of the questions they answer definitively.
+
+\paragraph{No single provider or template.}
+The strict gain depends on two of four providers, as above. On the synthetic sets, gpt-6-luna and deepseek-flash contracts score 0.40 to 0.45 on one template of perturbation set 1 (a purpose-scoped lock-up) and at least 0.78 on every other template; on the modality set they are right on every template.
+
+\paragraph{Proposed gates.}
+The review also proposed targets for a final evaluation. On development data, deepseek-flash contracts without the verifier meet strict accuracy at least 0.80 (0.85 to 0.89), strict false-safe rate at most 0.03 (0.00) and weekly-batch accuracy at least 0.90 (20 of 20 in both runs); they do not yet meet practical accuracy at least 0.85 (0.77 to 0.87), strict pair accuracy at least 0.65 (16 to 18 of 26, 0.62 to 0.69) or purpose-pair accuracy at least 0.65 (6 of 12). Inter-annotator agreement is not measured. We treat these targets as applying to RoutePIT-Hard only, and did not tune against them.
+
+\paragraph{Neutral document headers.}
+The perturbation and modality prompts showed each document under its file name, which encodes the variant (e.g.\ \texttt{m1\_bulletin\_\_typical}, \texttt{t2\_lag\_\_g10}). We reran the compiler with headers \emph{document 1}, \emph{document 2} (deepseek-flash two runs, gpt-6-luna one run; 162 calls). Modality answers were identical (126 of 126 for both models). On perturbation set 1, deepseek-flash scored 92 and 88 of 120 with neutral headers against 88 and 108 originally, two original runs that themselves differ by 20; gpt-6-luna scored 100 against 94. On perturbation set 2 neutral headers scored as high or higher (deepseek-flash 106 and 104 against 104 and 100; gpt-6-luna 102 against 100), with 2 false-safe calls in two neutral cells against none (\texttt{experiments/v2/e06b\_neutral\_compare.py}).

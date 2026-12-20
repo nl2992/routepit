@@ -13,7 +13,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] 05 Freeze revised benchmark version (after 01-04); AGENT will write the diff report
 - [x] 06 input leakage audit (docs/A06_INPUT_LEAKAGE.md, experiments/audit/a06_input_leakage.py). Clean: no label/gold fields in prompts, record fields, question words, assumptions. FOUND: on modality and both perturbation sets the `=== doc_id ===` header names the variant (e.g. `__typical`, `__nlt`, `g10` vs `t10`); 54 headers, 1,030 calls, all systems alike. Transfer, pilot and held-out unaffected.
 - [x] 06b neutral-header rerun (D-056: deepseek-flash 108 calls, gpt-6-luna 54; experiments/v2/e06b_neutral_compare.py). Modality set: identical answers (126/126 for both models, every arm). Perturbation set 1: deepseek-flash 92 and 88/120 neutral vs 88 and 108 coded (the two coded runs themselves differ by 20), gpt-6-luna 100 vs 94; perturbation set 2: neutral equal or higher (deepseek-flash 106/104 vs 104/100; luna 102 vs 100) with 2 false-safe calls in two neutral cells (0 coded). No sign that the headers inflated accuracy; differences are within run-to-run variation.
-- [ ] 06c AGENT: state the header issue and the 06b effect in the paper (benchmark + limitations)
+- [x] 06c paper: benchmark 'Modality set' paragraph and Limitations state the header issue and the neutral rerun; details in new Appendix 'Statistical checks'
 - [ ] 07/23 AGENT: corrected decomposed direct QA (validity polarity) on transfer, same inputs; one declared, capped run (gpt-6-luna and deepseek-flash)
 - [x] 08 metrics.point_metrics: FCR counts only AVAILABLE/UNAVAILABLE as definitive; n_invalid and invalid_rate reported (test added). Only invalid output in any run: 1 deepseek-flash direct answer on transfer (disclosed in the paper appendix); no reported FCR changes (the paper reports no FCR values).
 - [x] 09a v2 evidence uses real SHA-256 snapshot hashes and character offsets (src/routepit/v2/evidence.py)
@@ -59,7 +59,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] M3 AGENT: restructure the paper around RQ1-RQ4; related work on document-level NLI (ContractNLI), policy/exception reasoning, NL-to-specification, temporal semantic parsing, evidence verification, selective prediction (only citations verified by citation-audit)
 - [ ] M4 AGENT: E2-style claim audit after M3 (declared, cap 1)
 
-- [ ] M5 AGENT: paper states the review's statistical requirements and how each is met or not: >= 5 pt over strongest comparable baseline with uncertainty, provider-level pairing, per-class P/R, coverage
+- [x] M5 new Appendix 'Statistical checks' (sections_v2/stat_checks.tex): >=5 pt holds for strict only (9.5 and 13.7 pt, CIs [0.00,0.19], [0.05,0.23]; practical -6/+4 questions); provider pairing (gain from 2 of 4 providers, LOPO positive); per-class P/R incl. the 4-item strict AVAILABLE caveat; coverage; template dependence; the review's gates met/not met on development data (met: strict acc, FS, weekly; not met: practical acc, pairs, purpose pairs; kappa not measured)
 
 ## Acceptance targets (review's proposed gates; recorded, not tuned against)
 Practical transfer >= 85%, strict >= 80%, strict false-safe <= 3%, strict pair accuracy >= 65%, purpose pairs >= 65%, weekly >= 90%, kappa >= 0.80. Current development status per E1/D-054. Gates are evaluated only on RoutePIT-Hard.

@@ -1,0 +1,734 @@
+{
+ "provenance": {
+  "tracker_item": "V4-P2.3-RP6",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "828efd486a819a7aa1a2a810af9595952619ef90",
+  "generated_at": "2026-12-20T22:55:30+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+  }
+ },
+ "note": "D-087; zero calls; DEVELOPMENT; transfer; gold labels assume the current conventions",
+ "results": {
+  "reference | strict": {
+   "current": {
+    "correct_vs_current_gold": 95,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 91,
+    "changed_vs_current": 4,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 95,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 37,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 26
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 57,
+    "changed_vs_current": 38,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 34,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 37,
+    "changes": {
+     "UNRESOLVED->AVAILABLE": 37
+    },
+    "false_safe_vs_current_gold": 37
+   }
+  },
+  "reference | practical": {
+   "current": {
+    "correct_vs_current_gold": 95,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 60,
+    "changed_vs_current": 35,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 35
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 95,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 33,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 14,
+     "AVAILABLE->UNRESOLVED": 8
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 38,
+    "changed_vs_current": 57,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 22,
+     "AVAILABLE->UNRESOLVED": 35
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 89,
+    "changed_vs_current": 6,
+    "changes": {
+     "UNRESOLVED->AVAILABLE": 6
+    },
+    "false_safe_vs_current_gold": 6
+   }
+  },
+  "deepseek-flash none r0 | strict": {
+   "current": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 77,
+    "changed_vs_current": 4,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 77,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 23,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 12
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 57,
+    "changed_vs_current": 24,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 20,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 52,
+    "changed_vs_current": 29,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 12,
+     "UNRESOLVED->AVAILABLE": 6
+    },
+    "false_safe_vs_current_gold": 6
+   }
+  },
+  "deepseek-flash none r0 | practical": {
+   "current": {
+    "correct_vs_current_gold": 73,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 46,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 69,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 11,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 38,
+    "changed_vs_current": 35,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 11,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11
+    },
+    "false_safe_vs_current_gold": 0
+   }
+  },
+  "deepseek-flash none r1 | strict": {
+   "current": {
+    "correct_vs_current_gold": 85,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 4,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 31,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 57,
+    "changed_vs_current": 32,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 28,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 48,
+    "changed_vs_current": 41,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 20,
+     "UNRESOLVED->AVAILABLE": 10
+    },
+    "false_safe_vs_current_gold": 10
+   }
+  },
+  "deepseek-flash none r1 | practical": {
+   "current": {
+    "correct_vs_current_gold": 83,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 52,
+    "changed_vs_current": 31,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 31
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 79,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 23,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 38,
+    "changed_vs_current": 47,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 16,
+     "AVAILABLE->UNRESOLVED": 31
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 66,
+    "changed_vs_current": 19,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 8
+    },
+    "false_safe_vs_current_gold": 0
+   }
+  },
+  "deepseek-flash repair_core r0 | strict": {
+   "current": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 77,
+    "changed_vs_current": 4,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 77,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 23,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 12
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 57,
+    "changed_vs_current": 24,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 20,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 52,
+    "changed_vs_current": 29,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 12,
+     "UNRESOLVED->AVAILABLE": 6
+    },
+    "false_safe_vs_current_gold": 6
+   }
+  },
+  "deepseek-flash repair_core r0 | practical": {
+   "current": {
+    "correct_vs_current_gold": 73,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 46,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 69,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 11,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 38,
+    "changed_vs_current": 35,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 11,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11
+    },
+    "false_safe_vs_current_gold": 0
+   }
+  },
+  "deepseek-flash repair_core r1 | strict": {
+   "current": {
+    "correct_vs_current_gold": 85,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 4,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 81,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 58,
+    "changed_vs_current": 31,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 57,
+    "changed_vs_current": 32,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 28,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 48,
+    "changed_vs_current": 41,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 20,
+     "UNRESOLVED->AVAILABLE": 10
+    },
+    "false_safe_vs_current_gold": 10
+   }
+  },
+  "deepseek-flash repair_core r1 | practical": {
+   "current": {
+    "correct_vs_current_gold": 83,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 52,
+    "changed_vs_current": 31,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 31
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 79,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 23,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 38,
+    "changed_vs_current": 47,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 16,
+     "AVAILABLE->UNRESOLVED": 31
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 66,
+    "changed_vs_current": 19,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNAVAILABLE->UNRESOLVED": 8
+    },
+    "false_safe_vs_current_gold": 0
+   }
+  },
+  "gpt-6-luna repair r0 | strict": {
+   "current": {
+    "correct_vs_current_gold": 68,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 68,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 64,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 45,
+    "changed_vs_current": 35,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 15,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 44,
+    "changed_vs_current": 28,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 28
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 35,
+    "changed_vs_current": 53,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 15,
+     "UNRESOLVED->AVAILABLE": 18,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 14
+   }
+  },
+  "gpt-6-luna repair r0 | practical": {
+   "current": {
+    "correct_vs_current_gold": 66,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 39,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 49,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNRESOLVED->UNAVAILABLE": 4,
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 25,
+    "changed_vs_current": 43,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 16,
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 53,
+    "changed_vs_current": 31,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNRESOLVED->UNAVAILABLE": 4,
+     "UNRESOLVED->AVAILABLE": 8,
+     "UNAVAILABLE->UNRESOLVED": 8
+    },
+    "false_safe_vs_current_gold": 4
+   }
+  },
+  "gpt-6-luna repair r1 | strict": {
+   "current": {
+    "correct_vs_current_gold": 68,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 68,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 64,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 45,
+    "changed_vs_current": 35,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 15,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 44,
+    "changed_vs_current": 28,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 28
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 35,
+    "changed_vs_current": 53,
+    "changes": {
+     "UNRESOLVED->UNAVAILABLE": 15,
+     "UNRESOLVED->AVAILABLE": 18,
+     "UNAVAILABLE->UNRESOLVED": 20
+    },
+    "false_safe_vs_current_gold": 14
+   }
+  },
+  "gpt-6-luna repair r1 | practical": {
+   "current": {
+    "correct_vs_current_gold": 66,
+    "changed_vs_current": 0,
+    "changes": {},
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C1": {
+    "correct_vs_current_gold": 39,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C2": {
+    "correct_vs_current_gold": 62,
+    "changed_vs_current": 4,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "no_C3": {
+    "correct_vs_current_gold": 49,
+    "changed_vs_current": 27,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNRESOLVED->UNAVAILABLE": 4,
+     "UNAVAILABLE->UNRESOLVED": 8,
+     "AVAILABLE->UNRESOLVED": 4
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "guarantees_only": {
+    "correct_vs_current_gold": 25,
+    "changed_vs_current": 43,
+    "changes": {
+     "UNAVAILABLE->UNRESOLVED": 16,
+     "AVAILABLE->UNRESOLVED": 27
+    },
+    "false_safe_vs_current_gold": 0
+   },
+   "usual_as_exact": {
+    "correct_vs_current_gold": 53,
+    "changed_vs_current": 31,
+    "changes": {
+     "AVAILABLE->UNAVAILABLE": 11,
+     "UNRESOLVED->UNAVAILABLE": 4,
+     "UNRESOLVED->AVAILABLE": 8,
+     "UNAVAILABLE->UNRESOLVED": 8
+    },
+    "false_safe_vs_current_gold": 4
+   }
+  }
+ }
+}

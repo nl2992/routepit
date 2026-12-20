@@ -50,9 +50,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] P1.5 Unseen non-financial documentation domains (needs new documents and human gold)
 
 ## P2 conditional improvements
-- [ ] P2.1 Policy composition and precedence (conditional on explicit exception reasoning staying weak; separate versioned arm)
-- [ ] P2.2 Validation and revised-record cases (B4 "required validation steps not tested")
-- [ ] P2.3 Sensitivity to the named modelling conventions (RP6: guarantees only / current conventions / conservative / alternative sets; answer changes and false-safe changes; no selection by accuracy)
+- [H] P2.1 Policy composition and precedence (conditional on explicit exception reasoning staying weak; separate versioned arm). Gate: no development split has explicit-exception items (D-079: all purpose items are purpose-silent), so 'stays weak' can only be read from the human-written RP2 set (P1.2). Code evidence meanwhile: permit-overrides-prohibit is the resolver's only precedence rule, and the precedence mutation (RP1 M10) goes undetected under repair_core (D-074)
+- [H] P2.2 Validation and revised-record cases (B4 "required validation steps not tested"): cases need human authorship; docs/ROUTEPIT_HARD_PROTOCOL.md already requires validation/approval steps and provisional-vs-validated versions. Agent note: ContractV2 has no version field, so revised-record semantics are not representable (RP1 M8 n=0); a version-aware contract would be a new versioned arm, declared before Hard collection if wanted
+- [x] P2.3 (experiments/v2/p23_conventions.py, D-087/D-088: strict labels hinge on C3 (37/95), practical on C1 (35) and C3 (33); usual_as_exact is the false-safe mode) Sensitivity to the named modelling conventions (RP6: guarantees only / current conventions / conservative / alternative sets; answer changes and false-safe changes; no selection by accuracy)
 - [ ] P2.4 Recompilation cost across documentation policy versions
 
 ## Blockers (section 3) not covered above

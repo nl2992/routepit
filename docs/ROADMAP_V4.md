@@ -35,7 +35,8 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] P0.6 Run the two frozen system arms exactly as registered (needs P0.3 locked; C3)
 
 ## P1 raise scientific differentiation
-- [ ] P1.1 Numeric and temporal value-grounding verification as a separate versioned arm (RP1 Layer 2; B4)
+- [x] P1.1 Numeric and temporal value-grounding verification as a separate versioned arm (RP1 Layer 2; B4): vg1 = src/routepit/v2/value_ground.py, D-075 declared, D-076 results (mutants: timing 17/28, unit 4/12, missing evidence 28/28 newly detected; clean false rejection 7/28; real gemma unit error found; risk-coverage trade-off)
+  - [ ] P1.1b vg1.1 (post-hoc, declared before running): values equal to record metadata given to the compiler (anchor / scheduled release) count as grounded; report beside vg1, never instead of it
 - [H] P1.2 Expand real purpose and exception contrasts (RP2 categories; human annotation of A, P, V per item)
   - [ ] P1.2a AGENT: RP2 annotation sheet and scorer that separates permission errors from temporal-extraction errors
 - [ ] P1.3 Accuracy-cost frontier across query counts (RP4: 1, 2, 5, 10, 25, 50, 100 queries; doc versions; matched budgets; caching baseline)

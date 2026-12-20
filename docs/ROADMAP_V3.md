@@ -7,7 +7,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 ## P0 benchmark and evaluation integrity
 - [H] 01 Second annotator on the 119-item blind sample (sheet + scorer exist: scripts/make_second_annotator_sheet.py, scripts/score_agreement.py)
 - [H] 02 Independent annotation of the 26 transfer route/purpose pairs, adjudication
-- [ ] 02a AGENT: prepare the 26-pair adjudication sheet with quotes, factorised labels and the A3c purpose-silent flag (no labels changed)
+- [x] 02a benchmarks/pair_adjudication/: blind sheet.csv (52 questions, 26 pairs, documents to read, columns for labels, predicates, evidence type and passage), key.csv (current and factorised labels, author-cited passages, purpose-silent flag on 12 questions), README with instructions; scripts/make_pair_adjudication_sheet.py. No label changed
 - [H] 03 Evidence per adjudicated label (explicit / assumption / interpretation); AGENT prepares the column in 02a
 - [H] 04 Agreement (raw, Cohen's kappa, class-level, prevalence); scorer ready, needs 01
 - [H] 05 Freeze revised benchmark version (after 01-04); AGENT will write the diff report
@@ -27,13 +27,13 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [x] 14 daily/weekly windows · [x] 14b monthly windows: op `monthly` with day of month (clamped), last, last business day, k-th business day, n-th / last weekday, and the holiday rule skip/previous/next (src/routepit/v2/temporal.py; test_monthly_windows covers clamping, leap year, 5th-weekday gaps, US holidays). Language only: the frozen prompts do not offer it and no stored spec contains it, so no answer changes; a prompt that offers it would be a new post-freeze arm
 - [x] 15 business-day calendars (us_federal, uk_england)
 - [x] 16 boundary suite tests/test_v2_boundaries.py (9 tests): exclusive lower / inclusive upper access endpoints, exclusive policy end, cross-zone cutoffs, DST gap -> Unresolved, DST fold -> first occurrence, 23-hour DST day, windows across midnight, US and England holiday shifts. Found and fixed one bug: `offset` added wall-clock rather than elapsed time across a DST change (01:30 EST + 120 min gave 03:30 EDT, one hour short). Fix changes no reported answer: all 60 v2.1 contract cells identical, all label-reproduction gates pass (record anchors carry fixed UTC offsets).
-- [x] 17 prohibit/permit exceptions · [ ] 17b AGENT: document what composition is not represented (conditions) in limitations
+- [x] 17 prohibit/permit exceptions · [x] 17b Limitations state the flat composition (one conjunction of route/recipient/purpose scopes plus active period per policy; permit overrides all prohibitions) and what cannot be stated: other conditions (licence tier, rate/volume, attribution, geography), exceptions to exceptions, precedence, disjunction; the compiler writes no prohibition start times; such text resolves UNRESOLVED
 - [x] 18 unsupported/ambiguous ops resolve to UNRESOLVED · [x] 19 evidence verifier · [x] 20 inverted window check
 - [ ] 21 AGENT: bounded targeted repair (one model call per flagged field, max one round) after a verifier failure; implement, then run on development splits as a separate post-freeze arm (declared, capped; deepseek-flash and gpt-6-luna); development numbers only, frozen arms unchanged
 - [x] 22 frozen v2 (v2-frozen) and Arm B (v2-arm-b, D-053)
 
 ## P1 real-world test set
-- [H] Expansion to 8-12 providers, 30-50 document groups, 100+ scenarios, 400-600 questions, 100-150 contrast pairs, independently authored templates: this is RoutePIT-Hard (C1b/C2); protocol and tooling ready (docs/ROUTEPIT_HARD_PROTOCOL.md). AGENT: [ ] P1a extend the protocol with the domain list (science repositories, weather/environment, public sector, software/API docs) and the phenomena table (modality, scope, recipient, route, recurrence, version, exceptions, composition) before any case exists
+- [H] Expansion to 8-12 providers, 30-50 document groups, 100+ scenarios, 400-600 questions, 100-150 contrast pairs, independently authored templates: this is RoutePIT-Hard (C1b/C2); protocol and tooling ready (docs/ROUTEPIT_HARD_PROTOCOL.md). AGENT: [x] P1a docs/ROUTEPIT_HARD_PROTOCOL.md carries the review's targets table (8-12 providers, 30-50 document groups, 100+ scenarios, 400-600 questions, 100-150 contrast pairs, 12-20 independently authored templates, 100% human validation), the five domains, and the eight-row phenomena table (modality, scope, recipient, route, recurrence incl. monthly, version, exceptions, composition)
 - [H] C3 single sealed evaluation after C1b/C2
 
 ## P1 baselines and mechanistic ablations

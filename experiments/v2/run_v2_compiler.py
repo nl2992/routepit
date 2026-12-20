@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "experiments/v2"))
 import v2_splits  # noqa: E402
 from routepit.llm.codex_chat import BudgetExceeded, UsageLimit, parse_json  # noqa: E402
 from routepit.llm.ollama_chat import make_client, tag  # noqa: E402
-from routepit.v2.prompts_v2 import COMPILER_V2  # noqa: E402
+from routepit.v2 import prompts_v2  # noqa: E402
 
 OUT = ROOT / "experiments/v2"
 
@@ -26,8 +26,11 @@ def main():
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--max-calls", type=int, required=True)
     ap.add_argument("--model", default=None)
+    ap.add_argument("--prompt", default="COMPILER_V2", choices=["COMPILER_V2", "COMPILER_V2_1"])
     ap.add_argument("--dry-run", action="store_true", help="build prompts and count units; no calls")
     a = ap.parse_args()
+    COMPILER_V2 = getattr(prompts_v2, a.prompt)
+    pfx = "specs_v2" if a.prompt == "COMPILER_V2" else "specs_v21"
     splits = [v2_splits.get(s) for s in a.splits]
     n_units = sum(len(s.units()) for s in splits) * a.repeats
     print(f"{n_units} compile calls planned (cap {a.max_calls})")
@@ -62,7 +65,7 @@ def main():
                         cost.write(json.dumps({"stage": a.stage, "split": s.name, "unit": u["unit_id"], "repeat": r, "wall_s": round(time.time() - t0, 2),
                                                "prompt_chars": len(p), "reply_chars": len(raw)}) + "\n"); cost.flush()
                     specs[u["unit_id"]] = spec
-                (OUT / f"specs_v2_{s.name}{t}_r{r}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
+                (OUT / f"{pfx}_{s.name}{t}_r{r}.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False), encoding="utf-8")
                 print(f"r{r} {s.name}: {len(specs)} units, parse errors {sum('parse_error' in x for x in specs.values())}", flush=True)
     except (BudgetExceeded, UsageLimit) as e:
         print("STOPPED:", e, "- do not analyse partial results", flush=True)

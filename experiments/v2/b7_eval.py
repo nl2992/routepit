@@ -29,6 +29,21 @@ def a3a_modality(tc):
     return A3A.get(m, m)
 
 
+COARSE_DRAFT = {"guaranteed_window": "upper_bounded", "observed_exact": "upper_bounded", "guaranteed_by": "upper_bounded", "date_only_interval": "date_only",
+                "lower_bound_only": "lower_only", "scheduled": "lower_only", "typical_no_guarantee": "no_bound", "none": "no_bound", "route_not_described": "no_bound"}
+
+
+def coarse_v2(tc):
+    m = tc.modality
+    if m in ("guaranteed_window", "guaranteed_by", "observed"):
+        return "upper_bounded"
+    if m == "date_only":
+        return "date_only"
+    if m in ("no_earlier_than", "scheduled") or (m == "typical" and tc.lower is not None):
+        return "lower_only"
+    return "no_bound"
+
+
 def contracts(s, specs):
     units = {u["unit_id"]: u for u in s.units()}
     out, findings, model_repair = {}, Counter(), 0
@@ -160,8 +175,15 @@ def modality_agreement(s, C):
                 continue
             r = next(r for r in C[i["id"]]["none"].routes if r.route_id == i["query"]["route"])
             gold[i["id"]], pred[i["id"]] = rows[i["id"]], a3a_modality(r.possession)
-    agree = sum(pred[k] == gold[k] for k in gold)
-    return {"agreement_with_DRAFT_labels": f"{agree}/{len(gold)}", "confusion": dict(Counter(f"{gold[k]}->{pred[k]}" for k in gold if pred[k] != gold[k]).most_common(8))}
+            coarse_g, coarse_p = COARSE_DRAFT.get(rows[i["id"]], "no_bound"), coarse_v2(r.possession)
+            gold[i["id"] + "#c"], pred[i["id"] + "#c"] = coarse_g, coarse_p
+    fine = [k for k in gold if not k.endswith("#c")]
+    coarse = [k for k in gold if k.endswith("#c")]
+    agree = sum(pred[k] == gold[k] for k in fine)
+    if coarse:
+        return {"agreement_with_DRAFT_labels": f"{agree}/{len(fine)}", "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": f"{sum(pred[k] == gold[k] for k in coarse)}/{len(coarse)}",
+                "confusion": dict(Counter(f"{gold[k]}->{pred[k]}" for k in coarse if pred[k] != gold[k]).most_common(8))}
+    return {"agreement_with_DRAFT_labels": f"{agree}/{len(fine)}", "confusion": dict(Counter(f"{gold[k]}->{pred[k]}" for k in gold if pred[k] != gold[k]).most_common(8))}
 
 
 def main():
@@ -199,7 +221,7 @@ def main():
                 print("    weekly", row["weekly_diagnostic"])
             if "flips" in row:
                 print("    flips", {k: v["flip_pairs_both_correct"] for k, v in row["flips"].items()})
-            print("    modality", row["modality"] and row["modality"]["agreement_with_DRAFT_labels"], "| findings", findings, "| model-repair fields", mr)
+            print("    modality", row["modality"] and {k: v for k, v in row["modality"].items() if "agreement" in k}, "| findings", findings, "| model-repair fields", mr)
     out = Path(a.out) if a.out else ROOT / f"experiments/v2/results_b7_{a.prefix}{a.tag}.json"
     write_result(out, res, stamp("B7b", "transfer", ins, model="gpt-6-luna" if not a.tag else a.tag.strip("_"), prompt_id="COMPILER_V2"))
 

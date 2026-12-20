@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "COMPILER_V2",
   "model_calls": 0,
-  "git_commit": "8b9a40cec5987f29db552a00fafe11f9668c9e6e",
-  "generated_at": "2026-12-20T01:11:00+00:00",
+  "git_commit": "1d9049e8a3dcacebe93f7e748253bafdb328ae36",
+  "generated_at": "2026-12-20T01:15:15+00:00",
   "inputs": {
    "experiments/v2/specs_v2_pilot_r0.json": "39b77c2fa31175d6bdd24fd6c2715d8ee6a8867df52b256873e7639762a8f44c",
    "experiments/v2/specs_v2_transfer_r0.json": "d0856398fd9b1642a095ca8a7d161d351ec459a6cb4aed66923887f0ddd449b4",
@@ -67,10 +67,10 @@
    "model_repair_fields": 5,
    "modality": {
     "agreement_with_DRAFT_labels": "45/171",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "55/171",
     "confusion": {
-     "typical_no_guarantee->lower_bound_only": 90,
-     "date_only_interval->none": 26,
-     "none->typical_no_guarantee": 10
+     "no_bound->lower_only": 90,
+     "date_only->no_bound": 26
     }
    }
   },
@@ -177,10 +177,10 @@
    "model_repair_fields": 0,
    "modality": {
     "agreement_with_DRAFT_labels": "48/120",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "78/120",
     "confusion": {
-     "guaranteed_window->lower_bound_only": 36,
-     "guaranteed_window->guaranteed_by": 30,
-     "guaranteed_window->date_only_interval": 6
+     "upper_bounded->lower_only": 36,
+     "upper_bounded->date_only": 6
     }
    },
    "flips": {
@@ -233,11 +233,11 @@
    "model_repair_fields": 0,
    "modality": {
     "agreement_with_DRAFT_labels": "70/110",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "76/110",
     "confusion": {
-     "guaranteed_window->lower_bound_only": 22,
-     "guaranteed_window->none": 6,
-     "guaranteed_window->guaranteed_by": 6,
-     "guaranteed_window->date_only_interval": 6
+     "upper_bounded->lower_only": 22,
+     "upper_bounded->no_bound": 6,
+     "upper_bounded->date_only": 6
     }
    },
    "flips": {
@@ -383,10 +383,10 @@
    "model_repair_fields": 5,
    "modality": {
     "agreement_with_DRAFT_labels": "45/171",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "55/171",
     "confusion": {
-     "typical_no_guarantee->lower_bound_only": 90,
-     "date_only_interval->none": 26,
-     "none->typical_no_guarantee": 10
+     "no_bound->lower_only": 90,
+     "date_only->no_bound": 26
     }
    }
   },
@@ -495,10 +495,10 @@
    "model_repair_fields": 0,
    "modality": {
     "agreement_with_DRAFT_labels": "38/120",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "68/120",
     "confusion": {
-     "guaranteed_window->lower_bound_only": 46,
-     "guaranteed_window->guaranteed_by": 30,
-     "guaranteed_window->date_only_interval": 6
+     "upper_bounded->lower_only": 46,
+     "upper_bounded->date_only": 6
     }
    },
    "flips": {
@@ -552,11 +552,11 @@
    "model_repair_fields": 0,
    "modality": {
     "agreement_with_DRAFT_labels": "56/110",
+    "coarse_agreement (upper_bounded/lower_only/date_only/no_bound; draft labels use v1 categories)": "62/110",
     "confusion": {
-     "guaranteed_window->lower_bound_only": 36,
-     "guaranteed_window->none": 6,
-     "guaranteed_window->guaranteed_by": 6,
-     "guaranteed_window->date_only_interval": 6
+     "upper_bounded->lower_only": 36,
+     "upper_bounded->no_bound": 6,
+     "upper_bounded->date_only": 6
     }
    },
    "flips": {

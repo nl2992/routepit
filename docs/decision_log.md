@@ -322,3 +322,7 @@ Analysis: accuracy and false-safe per split and run, arm "deterministic repair" 
 
 ## D-060 (2026-12-20) D-059 results (bounded model repair)
 No cap hit (luna 4/6, gemma3:12b 25/30, deepseek-flash 0). luna: 3 of 4 flagged fields fixed (the BEA pilot quote in run 0 still fails); set 2 92->98 and 90->96 of 110; pilot run 1 strict 142->147, practical 162->157; no false-safe change. gemma3:12b: flags 25->15; 24 replies replaced the field, 1 unparseable; accuracy up in 4 of 10 split-run cells, down in none; false-safe calls added on transfer r0 practical (0->2) and set 1 r0 (4->6). Development arm only; not adopted into any frozen arm. Reported in the Systems and budget appendix.
+
+## D-061 (2026-12-20) DECLARATION: query-specific extraction baseline (ROADMAP_V3 24)
+What: experiments/v2/b24_query_extraction.py. One call per transfer question (95) instead of one per route (8): the frozen COMPILER_V2_1 prompt for the item's route plus the question, record and query fields, asking for the same JSON contract with that question in mind and without answering it. Compiled and resolved by the unchanged deterministic code, verifier arms none and repair. Suffix text frozen in the committed script before the first call. Post-freeze baseline; development numbers; labels never shown.
+Stage: deepseek-flash, transfer, 1 run, 95 calls, --max-calls 97. Parse errors compile to safe defaults (counted). Reported against the per-route v2.1 compiler (same model, two runs) and direct answers. A cap hit is logged and partial results are not analysed.

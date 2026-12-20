@@ -1,0 +1,52 @@
+{
+ "provenance": {
+  "tracker_item": "A3c",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "657a0a341a78609d61e905352c27dfdf8a5bb3b0",
+  "generated_at": "2026-12-20T01:22:56+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "scripts/build_transfer.py": "c6d47236dc20764060f0510e41a909a3dbc2058ffa60055747ac33f25b53e267"
+  }
+ },
+ "n": 95,
+ "recombines_to_label": true,
+ "summary": {
+  "strict": {
+   "access": {
+    "NO": 38,
+    "UNKNOWN": 53,
+    "YES": 4
+   },
+   "permission": {
+    "YES": 83,
+    "NO": 12
+   },
+   "modality": {
+    "lower_bound_only": 83,
+    "date_only_interval": 12
+   }
+  },
+  "practical": {
+   "access": {
+    "NO": 38,
+    "YES": 35,
+    "UNKNOWN": 22
+   },
+   "permission": {
+    "YES": 83,
+    "NO": 12
+   },
+   "modality": {
+    "lower_bound_only": 83,
+    "date_only_interval": 12
+   }
+  }
+ },
+ "strict_P_no_on_unnamed_scope": 12
+}

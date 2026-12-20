@@ -37,7 +37,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] 26 AGENT: direct QA with an equivalent verifier (direct QA must quote its timing evidence and modality; the same guarantee and quote checks downgrade unsupported AVAILABLE); declared, capped
 - [D] 27 stronger reasoning model (needs a model choice within budget rules)
 - [ ] 28 AGENT: matched-budget comparison from logged tokens (accuracy vs tokens; zero calls)
-- [ ] 29/30/31 AGENT: gold-access/predicted-permission, predicted-access/gold-permission and gold-contract oracles on the v2 contracts of all three models; zero calls
+- [x] 29/30/31 oracles on v2.1 contracts, transfer (experiments/v2/o1_oracles_v2.py -> results_o1_oracles_v2.json). Strict: gold contract 95/95 for all. With reference timing every compiler's remaining errors are exactly the 12 purpose-denial items (83/95; deepseek-flash without verifier 89/95, keeping its 6 purpose pairs). With reference policies: deepseek-flash 87-91/95 (purpose pairs 12/12), gpt-6-luna 69-80, gemma3:12b 60-66. Tree D reading: for the strong compiler the bottleneck is permission scope; for the weaker two it is timing first. Zero false-safe under reference timing.
 
 ## Theory
 - [ ] T1 AGENT: route-blind limitation, generalised to any omitted query variable, with the measured penalty on RoutePIT pairs

@@ -1,0 +1,715 @@
+{
+ "provenance": {
+  "tracker_item": "O1-oracles-v2",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "d03c809b1c09ef863c850eee37f9fa55b24ad7c3",
+  "generated_at": "2026-12-20T07:29:31+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+  }
+ },
+ "note": "zero calls, DEVELOPMENT; v2.1 contracts x reference parts; pairs of 26, purpose pairs of 12",
+ "results": {
+  "luna v2.1 none r0": {
+   "strict:pred": {
+    "correct": 57,
+    "acc": 0.6,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 55,
+    "acc": 0.579,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 69,
+    "acc": 0.726,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 67,
+    "acc": 0.705,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "luna v2.1 none r1": {
+   "strict:pred": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 66,
+    "acc": 0.695,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 80,
+    "acc": 0.842,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 78,
+    "acc": 0.821,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "luna v2.1 full r0": {
+   "strict:pred": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 66,
+    "acc": 0.695,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 80,
+    "acc": 0.842,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 78,
+    "acc": 0.821,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "luna v2.1 full r1": {
+   "strict:pred": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 66,
+    "acc": 0.695,
+    "fs": 0.0,
+    "pairs": 6,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 80,
+    "acc": 0.842,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 78,
+    "acc": 0.821,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "deepseek v2.1 none r0": {
+   "strict:pred": {
+    "correct": 81,
+    "acc": 0.853,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 6
+   },
+   "practical:pred": {
+    "correct": 73,
+    "acc": 0.768,
+    "fs": 0.0,
+    "pairs": 16,
+    "purpose_pairs": 6
+   },
+   "strict:goldA+predP": {
+    "correct": 89,
+    "acc": 0.937,
+    "fs": 0.0,
+    "pairs": 20,
+    "purpose_pairs": 6
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 18,
+    "purpose_pairs": 6
+   },
+   "strict:predA+goldP": {
+    "correct": 87,
+    "acc": 0.916,
+    "fs": 0.0,
+    "pairs": 24,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 79,
+    "acc": 0.832,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "deepseek v2.1 none r1": {
+   "strict:pred": {
+    "correct": 85,
+    "acc": 0.895,
+    "fs": 0.0,
+    "pairs": 16,
+    "purpose_pairs": 6
+   },
+   "practical:pred": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 16,
+    "purpose_pairs": 6
+   },
+   "strict:goldA+predP": {
+    "correct": 89,
+    "acc": 0.937,
+    "fs": 0.0,
+    "pairs": 20,
+    "purpose_pairs": 6
+   },
+   "practical:goldA+predP": {
+    "correct": 89,
+    "acc": 0.937,
+    "fs": 0.0,
+    "pairs": 20,
+    "purpose_pairs": 6
+   },
+   "strict:predA+goldP": {
+    "correct": 91,
+    "acc": 0.958,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 89,
+    "acc": 0.937,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "deepseek v2.1 full r0": {
+   "strict:pred": {
+    "correct": 75,
+    "acc": 0.789,
+    "fs": 0.0,
+    "pairs": 12,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 67,
+    "acc": 0.705,
+    "fs": 0.0,
+    "pairs": 10,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 77,
+    "acc": 0.811,
+    "fs": 0.0,
+    "pairs": 12,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 87,
+    "acc": 0.916,
+    "fs": 0.0,
+    "pairs": 24,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 79,
+    "acc": 0.832,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "deepseek v2.1 full r1": {
+   "strict:pred": {
+    "correct": 79,
+    "acc": 0.832,
+    "fs": 0.0,
+    "pairs": 10,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 77,
+    "acc": 0.811,
+    "fs": 0.0,
+    "pairs": 10,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 91,
+    "acc": 0.958,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "practical:predA+goldP": {
+    "correct": 89,
+    "acc": 0.937,
+    "fs": 0.0,
+    "pairs": 22,
+    "purpose_pairs": 12
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "gemma v2.1 none r0": {
+   "strict:pred": {
+    "correct": 60,
+    "acc": 0.632,
+    "fs": 0.042,
+    "pairs": 5,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 59,
+    "acc": 0.621,
+    "fs": 0.021,
+    "pairs": 3,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 80,
+    "acc": 0.842,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 66,
+    "acc": 0.695,
+    "fs": 0.042,
+    "pairs": 11,
+    "purpose_pairs": 6
+   },
+   "practical:predA+goldP": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.021,
+    "pairs": 9,
+    "purpose_pairs": 6
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "gemma v2.1 none r1": {
+   "strict:pred": {
+    "correct": 58,
+    "acc": 0.611,
+    "fs": 0.0,
+    "pairs": 2,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 56,
+    "acc": 0.589,
+    "fs": 0.0,
+    "pairs": 3,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 77,
+    "acc": 0.811,
+    "fs": 0.0,
+    "pairs": 12,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 64,
+    "acc": 0.674,
+    "fs": 0.0,
+    "pairs": 8,
+    "purpose_pairs": 6
+   },
+   "practical:predA+goldP": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.021,
+    "pairs": 9,
+    "purpose_pairs": 6
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "gemma v2.1 full r0": {
+   "strict:pred": {
+    "correct": 54,
+    "acc": 0.568,
+    "fs": 0.0,
+    "pairs": 2,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 49,
+    "acc": 0.516,
+    "fs": 0.0,
+    "pairs": 3,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 80,
+    "acc": 0.842,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 60,
+    "acc": 0.632,
+    "fs": 0.0,
+    "pairs": 8,
+    "purpose_pairs": 6
+   },
+   "practical:predA+goldP": {
+    "correct": 58,
+    "acc": 0.611,
+    "fs": 0.0,
+    "pairs": 9,
+    "purpose_pairs": 6
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  },
+  "gemma v2.1 full r1": {
+   "strict:pred": {
+    "correct": 58,
+    "acc": 0.611,
+    "fs": 0.0,
+    "pairs": 2,
+    "purpose_pairs": 0
+   },
+   "practical:pred": {
+    "correct": 56,
+    "acc": 0.589,
+    "fs": 0.0,
+    "pairs": 3,
+    "purpose_pairs": 0
+   },
+   "strict:goldA+predP": {
+    "correct": 83,
+    "acc": 0.874,
+    "fs": 0.0,
+    "pairs": 14,
+    "purpose_pairs": 0
+   },
+   "practical:goldA+predP": {
+    "correct": 77,
+    "acc": 0.811,
+    "fs": 0.0,
+    "pairs": 12,
+    "purpose_pairs": 0
+   },
+   "strict:predA+goldP": {
+    "correct": 64,
+    "acc": 0.674,
+    "fs": 0.0,
+    "pairs": 8,
+    "purpose_pairs": 6
+   },
+   "practical:predA+goldP": {
+    "correct": 68,
+    "acc": 0.716,
+    "fs": 0.021,
+    "pairs": 9,
+    "purpose_pairs": 6
+   },
+   "strict:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   },
+   "practical:gold": {
+    "correct": 95,
+    "acc": 1.0,
+    "fs": 0.0,
+    "pairs": 26,
+    "purpose_pairs": 12
+   }
+  }
+ }
+}

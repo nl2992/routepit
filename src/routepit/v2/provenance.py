@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 LOCKED_SPLITS = {"routepit_hard"}
 # Development splits = the existing benchmark folders (D-040); listed from disk so this module names no split.
 DEV_SPLITS = {d.name for d in (ROOT / "benchmarks").iterdir() if d.is_dir() and any(d.glob("*.jsonl"))} - LOCKED_SPLITS
-SCHEMA_VERSION = "v1"  # bumped when contract_v2 lands
+SCHEMA_VERSION = "v2.0"  # routepit.v2.contract_v2
 
 
 def _sha(p: Path) -> str:

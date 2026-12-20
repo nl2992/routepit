@@ -278,3 +278,15 @@ User asked to salvage the method from existing runs. experiments/v2/s1_salvage.p
 4. Repeat agreement and compiler+QA agreement keep zero false-safe but lose accuracy (deepseek practical 0.61-0.76, gemma 0.20-0.27); dropped.
 5. Real tokens (deepseek-flash, transfer): compile 8,057 tokens per route call, direct QA 5,360 per question; one compile repeat = 0.13 of answering all 94 matched questions directly; break-even 1.5 questions per route and document version.
 
+## D-053 (2026-12-20) DECLARATION: second pre-registered arm for RoutePIT-Hard (user approved "Declare the arm")
+Declared before any RoutePIT-Hard case exists (C1b not started), so no Hard result has been seen.
+Arm B ("v2-core"), frozen at tag `v2-arm-b`:
+- Compiler model: deepseek-flash via the DeepSeek API (src/routepit/llm/deepseek_chat.py, max_tokens 16000, key from DEEPSEEK_API_KEY env only).
+- Prompt: COMPILER_V2_1 unchanged (sha256 prefix d25bb76a4926); converter compile_contract unchanged; resolver unchanged; frozen lexicons (D-042) unchanged.
+- Verifier: new mode `repair_core` = `repair` without the three policy cue rules (no_restriction_wording, overextended_scope, unsupported_blanket). experiments/v2/d053_equivalence.py shows it gives the same answer as the D-052 `guarantee_and_checks_only` analysis on all 7,264 cached (model, split, repeat, regime, item) answers. Existing modes are byte-for-byte unchanged in behaviour (71 tests pass).
+- Repeats: 2; both reported, no selection between them.
+Why it exists: chosen after seeing development results (D-052), so its development numbers (transfer strict 0.85-0.90, practical 0.77-0.87, 10/10 gold-differing route pairs) are in-sample and are never reported as evidence for it. Its only evidence is RoutePIT-Hard.
+C3 then evaluates, once and side by side: Arm A = `v2-frozen` (gpt-6-luna, COMPILER_V2_1, `repair`, as D-045/D-047), Arm B = this, and the matched baselines (route-agnostic, direct QA + docs with gpt-6-luna and with deepseek-flash). Both arms are primary; neither replaces the other, and the paper reports both whatever they score.
+Pre-stated reading for Arm B on Hard: it supports the method claim if strict accuracy >= 0.80, strict false-safe < 0.05, and it gets both members right on more gold-differing route pairs than deepseek-flash direct QA. Purpose pairs are reported separately and are not part of the test (D-052.3).
+LLM budget for Arm B at C3: cap = 2 x (number of compile units in the locked Hard split), hard maximum 200 calls; direct-QA baseline cap = number of Hard items, hard maximum 300 calls. Both get ledger rows before any call, as AGENTS.md requires; zero calls are made by this declaration.
+

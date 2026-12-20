@@ -1,6 +1,6 @@
 # RoutePIT-Hard collection protocol (ROADMAP_V2 C1)
 
-RoutePIT-Hard is the locked test split. It is evaluated once (C3) with the frozen v2 (tag `v2-frozen`) and the matched baselines. No prompt, lexicon or converter changes happen after any RoutePIT-Hard result is seen.
+RoutePIT-Hard is the locked test split. It is evaluated once (C3) with two pre-registered arms, the frozen v2 (tag `v2-frozen`, Arm A) and the DeepSeek compiler with the reduced verifier (tag `v2-arm-b`, Arm B, D-053), plus the matched baselines. No prompt, lexicon or converter changes happen after any RoutePIT-Hard result is seen.
 
 ## Who does what
 

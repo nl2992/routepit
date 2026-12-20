@@ -13,7 +13,10 @@ Model repair is reserved for findings whose action is 'model_repair'; this modul
 
 Ablation modes (B5): 'none' (contract as compiled), 'verify' (findings only, contract unchanged),
 'reject' (any finding on a route or policy -> that part becomes unknown: route possession none, policy scope
-unspecified), 'repair' (deterministic repairs above), 'full' = repair + model repair (run in B7)."""
+unspecified), 'repair' (deterministic repairs above), 'full' = repair + model repair (run in B7).
+'repair_core' (D-053, declared after v2-frozen for RoutePIT-Hard only): 'repair' without the three policy cue rules
+(no_restriction_wording, overextended_scope, unsupported_blanket); quote, expression, window and guarantee checks kept.
+The other modes are unchanged."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -24,7 +27,7 @@ from routepit.v2.contract_v2 import ContractV2
 from routepit.v2.evidence import DocStore, scope as span_scope, supports
 from routepit.v2.temporal import Unresolved, evaluate
 
-MODES = ("none", "verify", "reject", "repair", "full")
+MODES = ("none", "verify", "reject", "repair", "full", "repair_core")
 
 
 @dataclass
@@ -127,6 +130,8 @@ def verify(c: ContractV2, mode: str = "repair", store: Optional[DocStore] = None
             rep.findings.append(Finding("quote_not_found", path, "model_repair"))
             rep.model_repair.append(path); bad_parts.add(path)
             p["purposes"] = {"kind": "unspecified", "values": []}
+            continue
+        if mode == "repair_core":
             continue
         if p["effect"] == "prohibit" and not supports("restriction", span):
             rep.findings.append(Finding("no_restriction_wording", path, "unspecified"))

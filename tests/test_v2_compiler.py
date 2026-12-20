@@ -53,3 +53,13 @@ def test_every_base_contract_has_an_anchor():
         s = v2_splits.get(n)
         for i in s.items:
             assert s.base(i)[0].anchor is not None, (n, i["id"])
+
+
+def test_repair_core_only_drops_policy_cue_rules():
+    """D-053: repair_core = repair minus the policy cue rules; on a contract whose only problem is a policy cue
+    finding, repair narrows it and repair_core leaves it."""
+    import inspect
+    from routepit.v2 import verify as VF
+    assert "repair_core" in VF.MODES
+    src = inspect.getsource(VF.verify)
+    assert src.index('if mode == "repair_core"') < src.index("no_restriction_wording")

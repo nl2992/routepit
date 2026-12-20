@@ -1,0 +1,327 @@
+{
+ "provenance": {
+  "tracker_item": "E06b-neutral-headers",
+  "split": "perturb",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "0098f6728ed68f02aba3759706991e99ad2f486f",
+  "generated_at": "2026-12-20T09:41:50+00:00",
+  "inputs": {
+   "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
+   "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",
+   "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
+  }
+ },
+ "note": "DEVELOPMENT; D-056; coded = original runs with variant-naming headers",
+ "cells": {
+  "perturb | deepseek-flash | no verifier | r0": {
+   "coded": {
+    "correct": 88,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 92,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "answers_changed": 8
+  },
+  "perturb | deepseek-flash | no verifier | r1": {
+   "coded": {
+    "correct": 108,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 42,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 88,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "answers_changed": 24
+  },
+  "perturb | deepseek-flash | repair | r0": {
+   "coded": {
+    "correct": 88,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 92,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "answers_changed": 8
+  },
+  "perturb | deepseek-flash | repair | r1": {
+   "coded": {
+    "correct": 108,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 42,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 88,
+    "n": 120,
+    "fs": 0,
+    "doc_pairs_both_right": 30,
+    "doc_pairs": 50
+   },
+   "answers_changed": 24
+  },
+  "perturb | gpt-6-luna | no verifier | r0": {
+   "coded": {
+    "correct": 94,
+    "n": 120,
+    "fs": 4,
+    "doc_pairs_both_right": 34,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 100,
+    "n": 120,
+    "fs": 4,
+    "doc_pairs_both_right": 36,
+    "doc_pairs": 50
+   },
+   "answers_changed": 6
+  },
+  "perturb | gpt-6-luna | repair | r0": {
+   "coded": {
+    "correct": 94,
+    "n": 120,
+    "fs": 4,
+    "doc_pairs_both_right": 34,
+    "doc_pairs": 50
+   },
+   "neutral": {
+    "correct": 100,
+    "n": 120,
+    "fs": 4,
+    "doc_pairs_both_right": 36,
+    "doc_pairs": 50
+   },
+   "answers_changed": 6
+  },
+  "perturb2 | deepseek-flash | no verifier | r0": {
+   "coded": {
+    "correct": 104,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 52,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 106,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 52,
+    "doc_pairs": 56
+   },
+   "answers_changed": 2
+  },
+  "perturb2 | deepseek-flash | no verifier | r1": {
+   "coded": {
+    "correct": 100,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 40,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 104,
+    "n": 110,
+    "fs": 2,
+    "doc_pairs_both_right": 44,
+    "doc_pairs": 56
+   },
+   "answers_changed": 6
+  },
+  "perturb2 | deepseek-flash | repair | r0": {
+   "coded": {
+    "correct": 98,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 46,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 98,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 46,
+    "doc_pairs": 56
+   },
+   "answers_changed": 0
+  },
+  "perturb2 | deepseek-flash | repair | r1": {
+   "coded": {
+    "correct": 94,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 34,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 104,
+    "n": 110,
+    "fs": 2,
+    "doc_pairs_both_right": 44,
+    "doc_pairs": 56
+   },
+   "answers_changed": 12
+  },
+  "perturb2 | gpt-6-luna | no verifier | r0": {
+   "coded": {
+    "correct": 100,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 38,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 102,
+    "n": 110,
+    "fs": 2,
+    "doc_pairs_both_right": 41,
+    "doc_pairs": 56
+   },
+   "answers_changed": 8
+  },
+  "perturb2 | gpt-6-luna | repair | r0": {
+   "coded": {
+    "correct": 92,
+    "n": 110,
+    "fs": 0,
+    "doc_pairs_both_right": 36,
+    "doc_pairs": 56
+   },
+   "neutral": {
+    "correct": 96,
+    "n": 110,
+    "fs": 2,
+    "doc_pairs_both_right": 39,
+    "doc_pairs": 56
+   },
+   "answers_changed": 8
+  },
+  "modality | deepseek-flash | no verifier | r0": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  },
+  "modality | deepseek-flash | no verifier | r1": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  },
+  "modality | deepseek-flash | repair | r0": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  },
+  "modality | deepseek-flash | repair | r1": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  },
+  "modality | gpt-6-luna | no verifier | r0": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  },
+  "modality | gpt-6-luna | repair | r0": {
+   "coded": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "neutral": {
+    "correct": 126,
+    "n": 126,
+    "fs": 0,
+    "doc_pairs_both_right": 216,
+    "doc_pairs": 216
+   },
+   "answers_changed": 0
+  }
+ }
+}

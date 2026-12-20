@@ -1,0 +1,5 @@
+54 compile calls planned (cap 56)
+r0 perturb: 16 units, parse errors 0
+r0 perturb2: 17 units, parse errors 0
+r0 modality: 21 units, parse errors 0
+{'model': 'gpt-6-luna', 'effort': 'low', 'max_calls': 56, 'live_calls': 54, 'cache_hits': 0}

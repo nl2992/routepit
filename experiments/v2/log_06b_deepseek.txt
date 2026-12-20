@@ -1,0 +1,8 @@
+108 compile calls planned (cap 110)
+r0 perturb: 16 units, parse errors 0
+r0 perturb2: 17 units, parse errors 0
+r0 modality: 21 units, parse errors 0
+r1 perturb: 16 units, parse errors 0
+r1 perturb2: 17 units, parse errors 0
+r1 modality: 21 units, parse errors 0
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 110, 'live_calls': 108, 'cache_hits': 0, 'tokens': {'prompt': 163560, 'completion': 68387}}

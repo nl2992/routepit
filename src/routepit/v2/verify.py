@@ -17,6 +17,7 @@ unspecified), 'repair' (deterministic repairs above), 'full' = repair + model re
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import timedelta
 from typing import Optional
 
 from routepit.v2.contract_v2 import ContractV2
@@ -101,7 +102,14 @@ def verify(c: ContractV2, mode: str = "repair", store: Optional[DocStore] = None
             bad_parts.add(path)
             tc.update(modality="none", lower=None, upper=None, at=None, unknown_reason="invalid timing expression")
             continue
-        if m in ("guaranteed_window", "guaranteed_by") and span and not supports("guaranteed_bound", span):
+        whole_day = False
+        if m == "guaranteed_window" and c.anchor is not None:
+            lo_r, hi_r = (evaluate(tc[k], c.anchor) if isinstance(tc[k], dict) else None for k in ("lower", "upper"))
+            lt, ht = getattr(lo_r, "at", None), getattr(hi_r, "at", None)
+            whole_day = bool(lt and ht and ht - lt == timedelta(days=1) and lt.hour == lt.minute == 0)
+        if whole_day and supports("date_only", span):
+            pass  # a whole-day window backed by date wording is a date-only claim, which is supported
+        elif m in ("guaranteed_window", "guaranteed_by") and span and not supports("guaranteed_bound", span):
             stated = tc.get("lower") if m == "guaranteed_window" else tc.get("upper")
             new = "scheduled" if supports("timing_value", span) and stated is not None else "typical"
             rep.findings.append(Finding("unsupported_guarantee", path, "downgrade", f"{m} -> {new}"))

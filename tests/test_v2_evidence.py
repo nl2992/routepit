@@ -44,3 +44,29 @@ def test_scope_flags_overextended_purposes():
 
 def test_schedule_wording_is_not_a_guarantee():
     assert not supports("guaranteed_bound", "Lockup is lifted when the report is released at 12:00 noon Eastern time.")
+
+
+def test_guarantee_wording_variants():
+    for g in ("Releases are never posted before that time and are always online within 5 minutes after it.",
+              "the lock-up, which opens exactly 30 minutes before the official release time",
+              "The secure lock-up opens one hour ahead of the official release, no earlier and no later.",
+              "Every accepted filing appears on the public website within 10 minutes of its acceptance time."):
+        assert supports("guaranteed_bound", g), g
+    for h in ("Accepted filings usually appear within about 10 minutes, but we cannot guarantee any particular time.",
+              "Regular Filing Documents are routinely placed on file at 8:45 a.m. Eastern Time"):
+        assert not supports("guaranteed_bound", h), h
+
+
+def test_more_guarantee_and_date_and_recipient_inheritance():
+    assert supports("guaranteed_bound", "Nothing is published earlier than that, and every release is up no more than five minutes later.")
+    assert supports("guaranteed_bound", "between 6:00 and 6:15 a.m. Eastern Time, and never earlier")
+    assert supports("date_only", "publishes each dataset on its portal on the publication date shown in the calendar")
+    assert scope([], ["authorised_prerelease"], "Until the official release, recipients may not publish the figures.")["unsupported_recipients"] == []
+    assert scope([], ["subscriber"], "Pre-release access is for accredited officials only.")["unsupported_recipients"] == ["subscriber"]
+
+
+def test_trailing_digit_patterns_match():
+    assert supports("guaranteed_bound", "between 12:00 and 12:30 ET; never before 12:00")
+    assert supports("guaranteed_bound", "always available by 9:00")
+    assert supports("guaranteed_bound", "Embargoed copies go out to accredited media at 5 p.m. Eastern sharp")
+    assert supports("restriction", "Until 9 a.m. on release day, no figure may appear in print, online or on air.")

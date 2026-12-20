@@ -96,10 +96,13 @@ class DocStore:
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2}|\d{1,2}\s*(a\.?m\.?|p\.?m\.?)|noon|midnight|\d+\s*(minutes?|hours?|days?)|"
                      r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|next (business |working )?day|nightly|daily|weekly)\b", re.I)
 # Schedule wording ("is released at 12:00") is NOT a guarantee (LABEL_CHECK convention; temporal_ontology.md).
-GUARANTEE_RE = re.compile(r"\b(guarantee[sd]?|will be (available|published|released)|no later than|by \d|at the latest)\b", re.I)
-HEDGE_RE = re.compile(r"\b(typically|usually|approximately|about|around|generally|normally|aim to|expect(ed)?|may|cannot predict|don't guarantee|do not guarantee|not guaranteed)\b", re.I)
+GUARANTEE_RE = re.compile(r"\b(guarantee[sd]?|will be (available|published|released|online)|no later than|by \d|at the latest|always|exactly|"
+                          r"within (\d+|one|two|three|five|ten|fifteen|thirty|sixty)\b|no earlier and no later|no more than|"
+                          r"between \d{1,2}([:.]\d{2})?\s*(a\.?m\.?|p\.?m\.?)? and \d|every\b.{0,80}\b(appears?|is (available|posted|online)) within|sharp\b|to the second\b)", re.I)
+HEDGE_RE = re.compile(r"\b(typically|usually|routinely|approximately|about|around|generally|normally|aim to|expect(ed)?|may|in most cases|not always|"
+                      r"cannot predict|cannot guarantee|can't guarantee|don't guarantee|do not guarantee|not guaranteed)\b", re.I)
 LOWER_RE = re.compile(r"\b(no earlier than|not (be )?(released|disseminated|published|available) (before|until|prior to)|embargoed until|after)\b", re.I)
-RESTRICT_RE = re.compile(r"\b(embargo|must not|may not|shall not|not (be )?(permitted|allowed)|prohibit|no external|lockup|lock-up|strictly|confidential|until (the )?(official |public )?release)\b", re.I)
+RESTRICT_RE = re.compile(r"\b(embargo|must not|may not|shall not|no \w+ (may|can) (appear|be)|not (be )?(permitted|allowed)|prohibit|no external|lockup|lock-up|strictly|confidential|until (the )?(official |public )?release)\b", re.I)
 
 PURPOSE_CUES = {
     "publication": r"publi(sh|c(ation|ly)?)|communicat|disclos|media|press|broadcast|share|outside|external|tweet|post",
@@ -108,12 +111,13 @@ PURPOSE_CUES = {
     "research_backtest": r"research|analy[sz]|any (use|purpose)|all (uses|purposes)",
 }
 RECIPIENT_CUES = {
-    "authorised_prerelease": r"pre-?release|lock-?up|authori[sz]ed|accredited|privileged|in advance|ahead of",
+    "authorised_prerelease": r"pre-?release|lock-?up|authori[sz]ed|accredited|privileged|in advance|ahead of|journalist|media|press|embargoed cop",
     "subscriber": r"subscri|feed|vendor|licen[cs]e",
     "public": r"public|website|anyone|everyone|general",
     "registered_api_user": r"api|key|register",
     "internal_system": r"internal|local",
 }
+DATE_RE = re.compile(r"\b(on|for) (the|each|its) .{0,40}\b(date|day)\b|\bdates? only\b", re.I)
 BLANKET = re.compile(r"\b(any (use|purpose)|all (uses|purposes)|for any reason|in any way|whatsoever)\b", re.I)
 
 
@@ -127,6 +131,8 @@ def supports(field: str, span: str) -> bool:
         return bool(HEDGE_RE.search(s)) or bool(TIME_RE.search(s))
     if field == "lower_bound":
         return bool(LOWER_RE.search(s))
+    if field == "date_only":
+        return bool(DATE_RE.search(s))
     if field == "restriction":
         return bool(RESTRICT_RE.search(s))
     raise KeyError(field)
@@ -137,6 +143,8 @@ def scope(purposes: list[str], recipients: list[str], span: str) -> dict:
     s = span or ""
     blanket = bool(BLANKET.search(s))
     ok_p = [p for p in purposes if blanket or re.search(PURPOSE_CUES.get(p, r"$^"), s, re.I)]
-    ok_r = [r for r in recipients if re.search(RECIPIENT_CUES.get(r, r"$^"), s, re.I)]
+    any_r = any(re.search(c, s, re.I) for c in RECIPIENT_CUES.values())
+    # a span that names no recipient class at all ('recipients may not ...') inherits the route's recipients
+    ok_r = list(recipients) if not any_r else [r for r in recipients if re.search(RECIPIENT_CUES.get(r, r"$^"), s, re.I)]
     return {"blanket": blanket, "supported_purposes": ok_p, "unsupported_purposes": [p for p in purposes if p not in ok_p],
             "supported_recipients": ok_r, "unsupported_recipients": [r for r in recipients if r not in ok_r]}

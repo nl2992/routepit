@@ -1,0 +1,7 @@
+{"id": "example_01__purpose:publication", "base_id": "example_01", "provider": "Example Statistics Office (fictional)", "domain": "statistics",
+ "variant_dim": "purpose:publication", "phenomena": ["pre_release_lockup", "purpose_named_restriction"],
+ "question": "Using the Example Office lock-up, could an analyst have used the March index for publication at 09:10 on release day?",
+ "record": {"record_id": "example index, March", "scheduled_release": "2027-04-14T09:30:00+01:00"},
+ "query": {"route": "example_lockup", "recipient": "authorised_prerelease", "purpose": "publication", "cutoff": "2027-04-14T09:10:00+01:00"},
+ "route_desc": "the Example Office pre-release lock-up", "anchor_desc": "the scheduled release time", "tz": "Europe/London", "calendar": "uk_england",
+ "doc_ids": ["example_release_policy"], "labels": {}, "practical_assumption": "", "factorised": null}

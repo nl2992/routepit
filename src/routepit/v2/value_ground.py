@@ -85,7 +85,7 @@ def _local_minute(t: datetime, tz: str) -> int:
     return m % 1440
 
 
-def check_claim(tc: dict, tz: str, path: str) -> list[VGFinding]:
+def check_claim(tc: dict, tz: str, path: str, meta_times: Optional[set] = None) -> list[VGFinding]:
     if tc.get("modality") in (None, "none"):
         return []
     evs = tc.get("evidence") or []
@@ -116,7 +116,7 @@ def check_claim(tc: dict, tz: str, path: str) -> list[VGFinding]:
             if m is None:
                 continue
             times = time_mentions(span) if times is None else times
-            if m not in times:
+            if m not in times and m not in (meta_times or set()):
                 out.append(VGFinding("ungrounded_time", f"{path}.{k}", f"{m // 60:02d}:{m % 60:02d}"))
     return out
 
@@ -129,18 +129,25 @@ def _hm(s) -> Optional[int]:
         return None
 
 
-def ground(c: ContractV2, route_id: str, tz: str) -> VGReport:
-    """vg1 on the possession claim of route_id. Returns findings and the (possibly downgraded) contract."""
+def ground(c: ContractV2, route_id: str, tz: str, metadata: Optional[str] = None) -> VGReport:
+    """vg1 on the possession claim of route_id. Returns findings and the (possibly downgraded) contract.
+    metadata (vg1.1, D-077, post-hoc): text the compiler was shown (route / anchor descriptions); a time equal to the
+    anchor's local time or mentioned in that text counts as grounded. None = vg1 unchanged."""
     d = c.model_dump(mode="python")
     rep = VGReport()
+    meta = None
+    if metadata is not None:
+        meta = time_mentions(metadata)
+        if c.anchor is not None:
+            meta.add(_local_minute(c.anchor, tz))
     for ri, r in enumerate(d["routes"]):
         if r["route_id"] != route_id:
             continue
         path = f"routes[{ri}].possession"
-        f = check_claim(r["possession"], tz, path)
+        f = check_claim(r["possession"], tz, path, meta)
         if f:
             rep.findings += f
-            r["possession"] = {"modality": "none", "unknown_reason": f"{VERSION}: value not grounded",
+            r["possession"] = {"modality": "none", "unknown_reason": f"{VERSION if meta is None else VERSION + '.1'}: value not grounded",
                                "evidence": r["possession"].get("evidence", [])}
     rep.contract = ContractV2.model_validate(d)
     return rep

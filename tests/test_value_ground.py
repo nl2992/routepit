@@ -34,3 +34,13 @@ def test_missing_evidence_and_expressions():
     assert ok.findings == []
     off = ground(_c({"modality": "guaranteed_by", "upper": {"op": "offset", "minutes": 120}, "evidence": EV}), "w", "UTC")
     assert [f.cls for f in off.findings] == ["ungrounded_duration"]
+
+
+def test_vg11_metadata_grounding():
+    anchor_time = _c({"modality": "typical", "lower": datetime(2027, 1, 14, 9, 30, tzinfo=timezone.utc), "evidence": EV})
+    anchor_time = ContractV2.model_validate(dict(anchor_time.model_dump(), anchor=datetime(2027, 1, 14, 9, 30, tzinfo=timezone.utc)))
+    assert [f.cls for f in ground(anchor_time, "w", "UTC").findings] == ["ungrounded_time"]  # vg1 unchanged
+    assert ground(anchor_time, "w", "UTC", metadata="the scheduled release time").findings == []  # equals the anchor
+    other = _c({"modality": "typical", "lower": datetime(2027, 1, 14, 7, 0, tzinfo=timezone.utc), "evidence": EV})
+    assert ground(other, "w", "UTC", metadata="release at 07:00 local time").findings == []
+    assert ground(other, "w", "UTC", metadata="no time here").findings != []

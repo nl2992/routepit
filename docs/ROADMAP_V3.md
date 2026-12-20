@@ -41,10 +41,11 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [ ] 25 AGENT: clause-level NLI + resolution (per clause: entails / contradicts / neutral for access, permission, validity, then strong Kleene); declared, capped (deepseek-flash, transfer)
 - [ ] 26 AGENT: direct QA with an equivalent verifier (direct QA must quote its timing evidence and modality; the same guarantee and quote checks downgrade unsupported AVAILABLE); declared, capped
 - [D] 27 stronger reasoning model: needs the user to name a model within budget rules (asked)
-- [ ] 28 AGENT: matched-budget comparison from logged tokens (accuracy vs tokens; zero calls)
+- [x] 28 matched budget (experiments/v2/b28_budget_amortisation.py): with the compiler's budget (deepseek-flash 64,457 tokens per run; 5,360 tokens per direct question) direct QA can answer 12 of 95 questions and must leave the rest UNRESOLVED: expected 44.9/95 strict, 18.7 practical, against the compiler's 81-85 strict and 73-83 practical without verifier (75-79 / 67-77 with repair) and full-budget direct QA 72 / 79. gpt-6-luna (characters as proxy): 9 affordable questions, 41.9 / 13.5 expected vs compiler with repair 68 / 66.
 - [x] 29/30/31 oracles on v2.1 contracts, transfer (experiments/v2/o1_oracles_v2.py -> results_o1_oracles_v2.json). Strict: gold contract 95/95 for all. With reference timing every compiler's remaining errors are exactly the 12 purpose-denial items (83/95; deepseek-flash without verifier 89/95, keeping its 6 purpose pairs). With reference policies: deepseek-flash 87-91/95 (purpose pairs 12/12), gpt-6-luna 69-80, gemma3:12b 60-66. Tree D reading: for the strong compiler the bottleneck is permission scope; for the weaker two it is timing first. Zero false-safe under reference timing.
 
-- [ ] 28b AGENT: amortised-reasoning measurements (Section 6 of the review): model calls per document and route, input/output tokens, compile latency, resolve latency, reuse count per contract, consistency across repeated queries; zero calls from logs, plus the T3 experiment
+- [x] 28b-i amortisation from logs (results_b28_budget_amortisation.json): 8 compile calls per run vs 95 direct calls (0.084 per question); 11.9 questions per contract (8-15); deepseek-flash tokens compile/QA 0.13; gpt-6-luna characters 0.096, median break-even 1.2 questions; luna compile 4.8-7.6 s per route; deterministic resolve 1.8 ms per question; compile-run agreement in results_s1_salvage.json
+- [ ] 28b-ii AGENT: consistency across repeated queries over dense cutoff grids and direct-QA latency (part of T3; needs a declared, capped run)
 
 ## Theory
 - [ ] T1 AGENT: route-blind limitation, generalised to any omitted query variable, with the measured penalty on RoutePIT pairs

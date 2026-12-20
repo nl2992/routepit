@@ -356,3 +356,6 @@ One fresh zero-context reviewer call: gpt-6.1-sol, reasoning effort medium, `cod
 
 ## D-070 (2026-12-20) D-069 results (M4 claim audit)
 1/1 call. Raw verdict FAIL: 1 aggregation (direct definitive coverage 0.34 -> 0.33), 2 number (providers positive 2 -> 2 and 3; cutoff "everywhere"), 7 scope, 1 config, 2 unsupported (degenerate-interval proof wording, blind-ceiling caption). All fixed in text; the dense-grid timing recomputed over the 133 live answers (10.86 s). No result changed; no new model calls. Report: paper/PAPER_CLAIM_AUDIT_M4.md.
+
+## D-071 (2026-12-20) Item 27 skipped (user: "Skip item 27")
+No stronger-reasoning-model run. The paper makes no claim about stronger models beyond the three families evaluated.

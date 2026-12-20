@@ -386,3 +386,13 @@ Zero calls; 28 clean contracts; 124 mutants. Detection = finding on the mutated 
 - M5 scope narrowing: n 0 (no reference prohibit policy has a blanket recipient or purpose scope). M7 calendar, M8 version: n 0 (not representable, as declared).
 - Clean false rejection (any finding on an author-written contract): reject/repair 20/28, repair_core 8/28 (unsupported_guarantee on reference guaranteed windows whose spans lack guarantee words, and policy cue findings). Verification 0.09 ms per call.
 Reading (Tree B): structural checks (modality wording, window inversion) work; value grounding (numbers, units) and evidence presence are not checked at all. This motivates P1.1 as a separate versioned layer and the narrower verifier claim (B4).
+
+## D-075 (2026-12-20) DECLARATION: value-grounding verifier layer vg1 (ROADMAP_V4 P1.1; RP1 Layer 2)
+Zero model calls; rules frozen in src/routepit/v2/value_ground.py before the first evaluation. A separate, versioned layer applied AFTER a frozen verifier mode; verify.py and both frozen arms are unchanged, and vg1 is not part of any RoutePIT-Hard arm (adding it at C3 would need a new declared arm before collection).
+Checks on the queried route's possession claim (modality not none):
+- missing_evidence: no evidence span at all.
+- ungrounded_time: a bound's local clock time (route time zone, rounded to the minute; midnight = date-level bound, skipped) is not mentioned in the evidence span (H:MM, H.MM, H am/pm, noon, midnight; 12-hour times without am/pm match either half of the day).
+- ungrounded_duration: an offset expression's duration (minutes, or as whole hours / days / business days) is not mentioned in the span (digits or number words one..thirty with a unit).
+Recurring and clock expressions check their stated times; date_only and day relations are not checked (no Layer 2 claim about calendars).
+Action on any finding: the possession claim becomes modality none ("value not grounded"), so access is UNKNOWN (never more permissive).
+Evaluation (development): (1) the D-073 mutants and clean contracts: detection per type and clean false rejection for repair_core+vg1 and repair+vg1; (2) the stored deepseek-flash, gpt-6-luna and gemma v2.1 transfer contracts (2 runs each): accuracy, false-safe, flagged-claim counts with and without vg1 on top of none, repair, repair_core. Results reported whatever they are.

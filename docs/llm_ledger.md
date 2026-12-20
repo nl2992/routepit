@@ -56,3 +56,4 @@
 | 2026-12-20 | V3-21 bounded model repair | deepseek-flash API | 0 | 0 | D-059; no flagged fields, not run |
 | 2026-12-20 | V3-21 bounded model repair | gemma3:12b (local Ollama) | 30 | 25 | D-059; 1 reply unparseable (field kept, handled by deterministic verifier) |
 | 2026-12-20 | V3-24 query-specific extraction, transfer x 1 | deepseek-flash API | 97 | 95 | D-061; 1 parse error; 420,859 prompt + 315,808 completion tokens |
+| 2026-12-20 | V3-25 clause-level NLI, transfer x 1 | deepseek-flash API | 97 | (pending) | D-063; 95 planned |

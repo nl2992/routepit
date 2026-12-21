@@ -21,14 +21,11 @@
 \maketitle
 
 \begin{abstract}
-Point-in-time (PIT) research pipelines usually admit a record once the decision time passes one availability timestamp, often borrowed from a related clock.
-We argue that availability is a relation over a record version, an access route, a recipient, a purpose and a decision time, and that its meaning has to be read from natural-language documentation.
-We compile that documentation into typed contracts. Each route's possession claim has a timing modality (guaranteed, scheduled, typical, date-only and others), each use policy has a purpose and recipient scope that may be left unspecified, and every claim quotes a span of a hashed snapshot. A deterministic verifier checks each claim against its quote before a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved}.
-We evaluate on five splits of RoutePIT (632 questions): SEC, BLS, BEA and ALFRED records, real documentation from four providers collected after our earlier systems were frozen, and synthetic documentation pairs.
-With one frozen prompt and three model families, compiled contracts make no false-safe call on the real transfer split (for the weakest model, only after verification), while direct answers from the same models call up to 62\% of questions available when they are not.
-With deepseek-flash, a model the prompt was never revised for, compiled contracts without the verifier reach 0.85--0.89 strict accuracy against 0.76 for its direct answers, at about an eighth of the tokens; under practical labels the two are level.
-The verifier removes a weak compiler's false-safe calls and costs a strong one accuracy, and no system handles purpose-scoped embargoes reliably.
-All numbers are development results; we specify a locked test split and register two frozen system arms for it.
+Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose; whether a backtest or AI agent saw only available data depends on reading it.
+We frame this as semantic compilation: a model maps documentation to a typed, executable contract in which each route's possession claim has a timing modality (guaranteed, scheduled, typical and others), each use policy has a scope that may be left unspecified, and every claim quotes a hashed snapshot. Deterministic checks test each claim against its quote, and a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved} at any decision time. Each contract is compiled once per document version and reused.
+On RoutePIT's real documentation from four providers collected after freezing our earlier systems, contracts from three model families make no false-safe call (the weakest only after verification), while the same models' direct answers do on up to 62\% of questions.
+With deepseek-flash, contracts reach 0.85--0.89 strict accuracy against 0.76 for direct answers at an eighth of the tokens, or about a quarter of the cost when direct answers use prompt caching; under practical labels the two are level.
+All numbers are development results; purpose-scoped embargoes remain unsolved.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -41,9 +38,13 @@ All numbers are development results; we specify a locked test split and register
 \section{Introduction}
 \label{sec:intro}
 
-A quantitative researcher backtesting a strategy on company filings needs to know, for every decision time, which filings could have been read.
-A common implementation stamps each filing with its EDGAR acceptance time and admits it once the backtest clock passes that stamp.
-Recent PIT systems for LLM agents do exactly this, with a gate of the form $ts_{\text{available}} \le T$ and filings stamped by EDGAR's \texttt{acceptanceDateTime} \citep{cai2026openpm}.
+Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose.
+These statements are hedged in ways a single timestamp cannot hold: a typical latency is not a guarantee, a lock-up gives access without permission to act, and an embargo may cover one purpose and not another.
+We frame reading them as semantic compilation: a model maps heterogeneous documentation to a typed, executable contract that a deterministic resolver evaluates for any later question.
+Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}.
+
+Point-in-time (PIT) pipelines usually reduce this to one timestamp.
+A researcher backtesting on company filings stamps each filing with its EDGAR acceptance time and admits it once the clock passes that stamp; recent PIT systems for LLM agents use exactly this gate, $ts_{\text{available}} \le T$ \citep{cai2026openpm}.
 
 The SEC's own documentation describes a looser relationship.
 Filings are often on sec.gov within one to three minutes of acceptance. The SEC does not guarantee or predict the lag, and no timestamp records when a filing first appears on the website \citep{sec2026faq}.
@@ -51,24 +52,20 @@ The data API is updated in real time, with a typical delay under a second. The b
 Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
 One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
 
-Macroeconomic data show the same structure with a different twist.
 BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
 For those recipients the data are accessible but not usable for most purposes.
 ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
 
-These distinctions live in prose.
-Getting them right means reading documentation, deciding which statement applies to which route and recipient, and refusing to turn a typical latency into a guarantee.
-We frame this as a semantic compilation problem: map heterogeneous documentation to a typed, executable contract that a deterministic resolver can evaluate.
-
 We built the format around the errors of our own earlier compilers (\S\ref{sec:earlier}). They read a published schedule as a guarantee, took the end of a lock-up for the moment analysts first hold the data, and widened an embargo on publication into a ban on every use.
-The contract format therefore makes the model choose a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified. A verifier then checks each claim against the quote it cites.
+The contract format therefore makes the model choose a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified. Deterministic checks then test each claim against the wording of the quote it cites.
 
-We ask four questions. \emph{RQ1: when does route-blind reasoning fail?} Ignoring route and recipient caps accuracy on our real transfer split at 0.89, and the scalar gate scores 0.48 there with 34\% false-safe answers. \emph{RQ2: does compiling help on controlled documentation?} Compiled formats beat direct answers on pairs that differ in one stated fact (0.96--1.00 against 0.51) and keep timing modalities apart. \emph{RQ3: does it transfer?} On four new providers no compiled contract set makes a false-safe call (the weakest model needs the verifier), while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.85--0.89 strict against 0.76 for its direct answers and are level under practical labels. Purpose-scoped embargoes remain unsolved. \emph{RQ4: do reusable contracts help consistency and efficiency?} A compile pass costs 0.13 of answering directly, and over nine decision times contracts never move backwards while direct answers do on 3 of 14 questions.
+We report four experiments. \emph{Generalisation:} on real documentation from four providers collected after our earlier systems were frozen, no compiled contract set makes a false-safe call (the weakest model needs the verifier), while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.85--0.89 strict against 0.76 for its direct answers and are level under practical labels, far above the scalar gate (0.48). \emph{Mechanism:} timing modalities stay apart across wordings of one stated time, timing explains most remaining error, and purpose-scoped embargoes are unsolved. \emph{Verification:} structural checks protect weak compilers, while lexical scope rules cost strong ones accuracy. \emph{Reuse:} a compile pass costs 0.13 of answering directly, or about a quarter against cached direct answers; contracts never move backwards over nine decision times; and a contract left stale after its document changes makes false-safe calls that recompiling removes.
 
 \paragraph{Contributions.}
-(1) Verified route-conditioned contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and a deterministic verifier with ablation modes (\S\ref{sec:method}).
-(2) RoutePIT, 718 questions in six splits, mostly in minimal pairs, over real and synthetic documentation, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
-(3) An evaluation across three model families against route-blind gates, direct answers and our earlier formats, with oracle and verifier ablations and a cost analysis (\S\ref{sec:experiments}, \S\ref{sec:results}).
+(1) Executable temporal contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and deterministic consistency checks with ablation modes (\S\ref{sec:method}).
+(2) Reusable compilation: contracts compiled once per route and document version, with costs against plain and cached direct answers and the risk of stale contracts (\S\ref{sec:rq4}).
+(3) RoutePIT, 718 questions in six splits, mostly in minimal pairs, over real and synthetic documentation, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
+(4) An evaluation across three model families against route-blind gates and direct answers, with oracle and verifier ablations (\S\ref{sec:experiments}, \S\ref{sec:results}).
 We do not claim that PIT correctness, the distinction between event and availability time, or real-time data vintages are new \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
 
 \section{Related Work}
@@ -155,8 +152,9 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \input{sections_v2/results}
 
-\section{Conclusion}
-When a record could be used depends on route, recipient and purpose, as stated in prose. Compiling that prose into verified contracts with typed timing modalities and scoped policies made no false-safe call on real documentation from four new providers with all three model families (gemma3:12b only after repair), while direct answers made up to 62\%. With deepseek-flash and no verifier it was also more accurate than answering directly under strict labels and level under practical ones, at an eighth of the tokens, and on the tested time grids its answers never moved backwards. The verifier's structural checks protect weak compilers; its lexical scope rules cost strong ones accuracy. Purpose-scoped embargoes remain open. All are development results; the locked test comes next.
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+When a record could be used depends on route, recipient and purpose, as stated in prose. Compiling that prose into verified contracts with typed timing modalities and scoped policies made no false-safe call on real documentation from four new providers with all three model families (gemma3:12b only after repair), while direct answers made up to 62\%. With deepseek-flash and no verifier it was also more accurate than direct answers under strict labels and level under practical ones, at an eighth of the tokens. The verifier's structural checks protect weak compilers; its lexical scope rules cost strong ones accuracy. Downstream, contracts remove most of the timestamp gates' disagreement with the reference contracts at a sixteenth of direct answers' calls, though direct answers agree with them more often. Purpose-scoped embargoes remain open. All are development results.
 
 \section{Limitations}
 \label{sec:limitations}

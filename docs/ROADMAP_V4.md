@@ -63,10 +63,10 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 ## Writing (sections 2, 4, 5, 9)
 - [x] S1 (D-097) Promote reusable contracts / amortisation to a headline contribution alongside strict correctness (2.2, 5)
 - [x] S2 (D-097) Lead with the NLP problem, not financial backtesting; position against nl2spec, ContractNLI, ConditionalQA, Look-Ahead-Freedom (4)
-- [~] S3 Restructure the body around the four experiments of section 9; move v0/v1 history, pilot and secondary development results to the appendix
+- [x] S3 Restructure the body around the four experiments of section 9; move v0/v1 history, pilot and secondary development results to the appendix
   - [x] S3a results section organised as Experiments 1-4 with the review's titles (D-096)
   - [x] S3b 'Earlier formats' subsection and v2 pilot prose moved to Appendix app:legacy (D-096)
-  - [ ] S3c remaining legacy in the body: v1 row in the transfer table and the pilot column in the synthetic-split table (intro v1 numbers removed in D-097)
+  - [x] S3c (D-098) remaining legacy in the body: v1 row in the transfer table and the pilot column in the synthetic-split table (intro v1 numbers removed in D-097)
   - [x] S3d (D-097) Discussion (scope, limitations, downstream implications) and intro aligned to the four experiments
 - [x] S4 (D-095) Retitle: "From Documentation to Executable Temporal Contracts: Route-Conditioned Point-in-Time Reasoning"
 - [x] S5 (D-094; results 'Pairs' paragraph) State that the route-pair 10/10 subset was chosen after the development results (D-052) and needs prospective replication (2.3)

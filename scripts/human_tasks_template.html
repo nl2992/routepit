@@ -80,7 +80,7 @@ const YNV = ['YES','NO','UNKNOWN','NOT_REQUIRED'];
 const EV = ['explicit','assumption','interpretation'];
 const RP2CAT = ['explicit_publication_ban','explicit_internal_restriction','universal_restriction','purpose_silent_restriction','recipient_exception','time_dependent_permission','overlapping_permit_prohibit','unsupported_nested_exception'];
 let S = load();
-let tab = S._tab || 'start', curDoc = null, onlyOpen = false;
+let tab = (S._tab && S._tab!=='dec') ? S._tab : 'start', curDoc = null, onlyOpen = false;
 
 function load(){try{return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return blank()}}
 function blank(){return {annotator:'',second:{},pairs:{},rp2:[],hard:[],decisions:{}}}
@@ -94,7 +94,6 @@ const TABS = [
  ['pairs','2 · Pairs + evidence',()=>`${countPairs()}/${DATA.pairs.length}`],
  ['rp2','3 · Purpose items',()=>S.rp2.length],
  ['hard','4 · Hard cases',()=>S.hard.length],
- ['dec','5 · Decisions',()=>`${Object.values(S.decisions).filter(v=>v).length}/7`],
 ];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,n,c])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${n}${c?`<span class="n">${c()}</span>`:''}</button>`).join('')}
 function go(k){tab=k;save();render();document.getElementById('left').scrollTop=0}
@@ -134,25 +133,18 @@ function render(){renderTabs();const L=document.getElementById('left');
  if(tab==='pairs')L.innerHTML=pairsHTML();
  if(tab==='rp2')L.innerHTML=rp2HTML();
  if(tab==='hard')L.innerHTML=hardHTML();
- if(tab==='dec')L.innerHTML=decHTML();}
+}
 
 function bar(n,d){return `<div class="prog"><i style="width:${d?100*n/d:0}%"></i></div><span style="font-size:12px;color:var(--mute)">${n} of ${d}</span>`}
-function startHTML(){return `<div class="card"><h2>What this page is</h2>
-<p>Every RoutePIT task that has to be done by a person, in one place. Answers save automatically in this browser. When you stop, press <b>Export answers</b> and tell Claude where the file went (normally your Downloads folder). Claude reads it with <code>scripts/import_human_tasks.py</code>, which only copies your answers into the sheets.</p>
-<label>Your initials (stored with every answer)</label><input type="text" value="${esc(S.annotator)}" oninput="S.annotator=this.value;save()" style="max-width:200px">
-<div class="note"><b>Independence.</b> Tabs 1 and 2 are the <i>second</i> annotation. The paper currently says one author checked every label. If you made or checked the existing labels, please give tabs 1 and 2 to someone else (send them this HTML file; it works offline). Their answers are only useful if they have not seen the current labels. This page contains no gold labels.</div>
-<div class="note"><b>RoutePIT-Hard (tab 4)</b> must be written by people, not Claude, and ideally by someone who has not worked on the method. Each case then needs two independent annotators and an adjudicator.</div>
-<h3>Tasks</h3>
-<p><b>1 · Labels</b> (roadmap P0.1). Label 119 existing questions blind. About 2 to 3 hours. ${bar(countSecond(),DATA.second.length)}</p>
-<p><b>2 · Pairs + evidence</b> (P0.1, P0.2b). 52 questions in 26 route or purpose pairs: label strict and practical, access, permission and validity, and say whether each rests on explicit text, a named assumption or your interpretation. About 1.5 hours. ${bar(countPairs(),DATA.pairs.length)}</p>
-<p><b>3 · Purpose items</b> (P1.2). Write new purpose and exception items from documentation of providers not used anywhere yet. Target: 10 per category, half in minimal pairs.</p>
-<p><b>4 · Hard cases</b> (P0.3). Write RoutePIT-Hard questions. Protocol target: 8 to 12 providers, 400 to 600 questions, 100 to 150 contrast pairs.</p>
-<p><b>5 · Decisions</b> (P1.4b, D-072, P2.1/P2.2). Seven choices only you can make. About 5 minutes.</p>
-<p style="color:var(--mute);font-size:12px">P1.5 (non-financial domains) uses tabs 3 and 4 with a non-financial provider. P0.5c and P0.6 are Claude's once tabs 1, 2 and 4 are done.</p></div>`}
+function startHTML(){return `<div class="card"><h2>Instructions</h2>
+<p>Answers save automatically in this browser. Press <b>Export answers</b> when you finish.</p>
+<label>Initials</label><input type="text" value="${esc(S.annotator)}" oninput="S.annotator=this.value;save()" style="max-width:200px">
+<p><b>1 · Labels</b> ${bar(countSecond(),DATA.second.length)}</p>
+<p><b>2 · Pairs + evidence</b> ${bar(countPairs(),DATA.pairs.length)}</p></div>`}
 
 function filt(){return `<div class="tools"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" ${onlyOpen?'checked':''} onchange="onlyOpen=this.checked;render()"> Show only unfinished</label></div>`}
 
-function secondHTML(){let h=`<h2>1 · Blind labels (P0.1)</h2>${CONV}${asmTable('pilot')}${asmTable('transfer')}${asmTable('heldout')}${filt()}`;
+function secondHTML(){let h=`<h2>1 · Labels</h2>${CONV}${asmTable('pilot')}${asmTable('transfer')}${asmTable('heldout')}${filt()}`;
  DATA.second.forEach((r,i)=>{if(onlyOpen&&secondDone(r))return;const a=S.second[r.id]||{};const rec=pj(r.record)||{},q=pj(r.query)||{};
   h+=`<div class="card ${secondDone(r)?'done':''}"><div class="meta"><span>#${i+1}</span><span>split: <b>${esc(r.split)}</b></span><span>${esc(r.regimes)}</span></div>
   <div class="q">${esc(r.question)}</div>
@@ -164,7 +156,7 @@ function secondHTML(){let h=`<h2>1 · Blind labels (P0.1)</h2>${CONV}${asmTable(
   h+=`<div class="wide"><label>Comment (optional: passage relied on, doubts)</label><textarea oninput="sett('second','${esc(r.id)}','comment',this)">${esc(a.comment)}</textarea></div></div></div>`});
  return h}
 
-function pairsHTML(){let h=`<h2>2 · Route and purpose pairs, with evidence (P0.1, P0.2b)</h2>${CONV}${asmTable('transfer')}
+function pairsHTML(){let h=`<h2>2 · Pairs + evidence</h2>${CONV}${asmTable('transfer')}
  <div class="info">Access, permission and validity: YES / NO / UNKNOWN (validity may be NOT_REQUIRED: no validation step is required). For access and permission, say what the answer rests on: <b>explicit</b> (the documentation says it), <b>assumption</b> (one of the named assumptions H6 to H8) or <b>interpretation</b> (a reading the text does not state outright). Paste the passage you relied on.</div>${filt()}`;
  let last=null;DATA.pairs.forEach(r=>{if(onlyOpen&&pairDone(r))return;const id=pk(r),a=S.pairs[id]||{};
   if(r.pair!==last){h+=`<h3>Pair ${esc(r.pair)} · differs by ${esc(r.pair_kind)}</h3>`;last=r.pair}
@@ -185,7 +177,7 @@ function pairsHTML(){let h=`<h2>2 · Route and purpose pairs, with evidence (P0.
 
 // ---- authoring lists (RP2, Hard) ----
 const RP2F=[['item_id','text'],['category','sel',RP2CAT],['pair_id','text','same id for the two members of a minimal pair'],['provider','text'],['question','area'],['route','text'],['recipient','text'],['purpose','text'],['cutoff','text','ISO 8601 with offset, e.g. 2027-03-02T09:10:00+00:00'],['documents','area','URL(s) of the documentation, one per line'],['access','sel',YN],['permission','sel',YN],['validity','sel',YNV],['evidence_kind_permission','sel',['explicit','inferred','assumption']],['evidence_quote_permission','area','verbatim passage'],['ambiguous','sel',['no','yes']],['notes','area']];
-const HARDF=[['base_id','text'],['variant_dim','text','empty for a base question; else route:<id>, purpose:<id>, recipient:<id>, cutoff:<label>, doc:<label>'],['provider','text'],['domain','text','e.g. statistics, filings, energy, weather, health'],['origin','sel',['natural','constructed']],['template_id','text','only for constructed cases'],['phenomena','text','comma-separated, from docs/ROUTEPIT_HARD_PROTOCOL.md'],['question','area'],['record_id','text'],['anchor','text','ISO 8601 with offset: publication or scheduled release time'],['route','text'],['route_desc','text'],['route_recipients','text','comma-separated recipient classes the route serves'],['recipient','text'],['purpose','text'],['cutoff','text','ISO 8601 with offset'],['anchor_desc','text'],['tz','text','e.g. America/New_York'],['calendar','text','e.g. us_federal, uk_england'],['doc_urls','area','documentation URL(s), one per line; Claude snapshots them'],['practical_assumption','area'],['annotator','text','your initials'],['strict','sel',LAB3],['practical','sel',LAB3],['evidence_kind','sel',EV],['evidence_quote','area'],['notes','area']];
+const HARDF=[['base_id','text'],['variant_dim','text','empty for a base question; else route:<id>, purpose:<id>, recipient:<id>, cutoff:<label>, doc:<label>'],['provider','text'],['domain','text','e.g. statistics, filings, energy, weather, health'],['origin','sel',['natural','constructed']],['template_id','text','only for constructed cases'],['phenomena','text','comma-separated'],['question','area'],['record_id','text'],['anchor','text','ISO 8601 with offset: publication or scheduled release time'],['route','text'],['route_desc','text'],['route_recipients','text','comma-separated recipient classes the route serves'],['recipient','text'],['purpose','text'],['cutoff','text','ISO 8601 with offset'],['anchor_desc','text'],['tz','text','e.g. America/New_York'],['calendar','text','e.g. us_federal, uk_england'],['doc_urls','area','documentation URL(s), one per line'],['practical_assumption','area'],['annotator','text','your initials'],['strict','sel',LAB3],['practical','sel',LAB3],['evidence_kind','sel',EV],['evidence_quote','area'],['notes','area']];
 function field(list,i,[k,t,o]){const v=S[list][i][k]??'';const on=`oninput="S.${list}[${i}]['${k}']=this.value;save()"`;
  if(t==='sel')return `<div><label>${k}</label><select onchange="S.${list}[${i}]['${k}']=this.value;save()"><option value=""></option>${o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
  if(t==='area')return `<div class="wide"><label>${k}${o?` · <i>${esc(o)}</i>`:''}</label><textarea ${on}>${esc(v)}</textarea></div>`;
@@ -193,25 +185,13 @@ function field(list,i,[k,t,o]){const v=S[list][i][k]??'';const on=`oninput="S.${
 function listHTML(list,F){return S[list].map((it,i)=>`<div class="card"><span class="del" onclick="if(confirm('Delete this entry?')){S.${list}.splice(${i},1);save();render()}">delete</span><div class="meta">entry ${i+1}</div><div class="grid">${F.map(f=>field(list,i,f)).join('')}</div></div>`).join('')}
 function addItem(list,copy){const it=copy&&S[list].length?Object.assign({},S[list][S[list].length-1]):{};if(list==='hard')it.annotator=it.annotator||S.annotator;S[list].push(it);save();render();document.getElementById('left').scrollTop=1e9}
 function rp2HTML(){const c={};S.rp2.forEach(x=>c[x.category]=(c[x.category]||0)+1);
- return `<h2>3 · Purpose and exception items (P1.2)</h2><div class="info">Write each item from real documentation of a provider that is <b>not</b> in any existing split (not SEC, BLS, BEA, FRED, Census, Treasury, Eurostat, Alpha Vantage, USDA, DBT, ONS, Federal Register, EIA). One category per item. For a minimal pair, give both members the same pair_id and change only purpose or recipient. A, P and V are your labels; the final answer is computed (U = A and P and V).</div>
+ return `<h2>3 · Purpose items</h2><div class="info">One category per item. Members of a minimal pair share a pair_id and differ only in purpose or recipient.</div>
  <div class="kv">${RP2CAT.map(k=>`${k} <code>${c[k]||0}/10</code>`).join(' ')}</div>
  <div class="tools"><button class="btn pri" onclick="addItem('rp2')">Add item</button><button class="btn" onclick="addItem('rp2',true)">Add pair member (copy last)</button></div>${listHTML('rp2',RP2F)}`}
 function hardHTML(){const prov=new Set(S.hard.map(x=>x.provider).filter(Boolean));
- return `<h2>4 · RoutePIT-Hard cases (P0.3)</h2><div class="info">Follow <code>docs/ROUTEPIT_HARD_PROTOCOL.md</code> and <code>benchmarks/routepit_hard/TEMPLATE.md</code>. A variant may differ from its base only in its declared dimension (the validator rejects anything else). Give documentation URLs; Claude snapshots and hashes them. Your labels here are one annotation; each case needs a second, independent annotator and an adjudicator before the split can lock.</div>
- <div class="kv">cases <code>${S.hard.length}</code> providers <code>${prov.size}</code> (target 8 to 12 providers, 400 to 600 questions)</div>
+ return `<h2>4 · Hard cases</h2><div class="info">A variant differs from its base case only in the dimension named in variant_dim.</div>
+ <div class="kv">cases <code>${S.hard.length}</code> providers <code>${prov.size}</code></div>
  <div class="tools"><button class="btn pri" onclick="addItem('hard')">Add case</button><button class="btn" onclick="addItem('hard',true)">Add variant (copy last)</button></div>${listHTML('hard',HARDF)}`}
-
-const DEC=[
- ['p14b','P1.4b · Observed release times. To record when releases actually appear, Claude would check a few public release pages (BLS, BEA, Census, ONS) at each scheduled release, a handful of requests per release, for about four weeks. Allow it?',['Yes, go ahead','No, drop P1.4b','Only for these providers (say below)']],
- ['d072a','D-072 · RoutePIT-Hard may lock only with at least 60 strict AVAILABLE cases.',['Keep','Change (say below)']],
- ['d072b','D-072 · Call caps on the locked test: 400 per compiler arm, 1,250 per direct-answer baseline.',['Keep','Change (say below)']],
- ['d072c','D-072 · Also run decomposed direct QA as an extra baseline on Hard.',['Keep','Drop']],
- ['p21','P2.1 · Policy precedence: if purpose reasoning stays weak on the tab-3 items, add a separately versioned arm with precedence rules?',['Yes, if weak','No']],
- ['p22','P2.2 · Revised records: declare a version-aware contract arm before Hard is collected (needed for validation and revised-record cases)?',['Yes','No, leave revised records out']],
- ['who','Who will do the second annotation (tabs 1 and 2) and author Hard (tab 4)?',['Someone else (I will pass this file on)','Me (paper must then say labels are not independent)','Not decided']],
-];
-function decHTML(){return `<h2>5 · Decisions</h2>`+DEC.map(([k,q,o])=>`<div class="card"><div class="q">${esc(q)}</div><div class="seg">${o.map(x=>`<button class="${S.decisions[k]===x?'on':''}" onclick="S.decisions['${k}']=(S.decisions['${k}']===this.textContent?'':this.textContent);save();render()">${esc(x)}</button>`).join('')}</div>
- <label style="margin-top:8px">Details (optional)</label><input type="text" value="${esc(S.decisions[k+'_note'])}" oninput="S.decisions['${k}_note']=this.value;save()"></div>`).join('')}
 
 function exportAll(){const o=Object.assign({format:'routepit_human_tasks_v1',exported_at:new Date().toISOString()},S);delete o._tab;
  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);

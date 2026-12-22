@@ -1,8 +1,15 @@
 \section{Verified Route-Conditioned Contracts}
 \label{sec:method}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_pipeline.pdf}
+\caption{Each route's documentation is compiled once into a typed contract, and code alone answers every later question from it; the compiler (violet) is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before verification (Appendix~\ref{app:contract}).}
+\label{fig:pipeline}
+\end{figure*}
+
 \paragraph{Contracts.}
-A v2 contract holds the record anchor, the publication clock, one entry per access route, a list of use policies and an optional validation requirement.
+Figure~\ref{fig:pipeline} shows the process. A v2 contract holds the record anchor, the publication clock, one entry per access route, a list of use policies and an optional validation requirement.
 A route entry names the provider, the channel, the recipient classes it serves and a possession claim: when a recipient of that class first holds the record through that route.
 Possession is stated separately from the end of any restriction, because the two are easy to confuse in prose (a lock-up that ends at release says nothing about when analysts inside it first see the data).
 

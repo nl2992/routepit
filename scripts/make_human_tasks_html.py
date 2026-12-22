@@ -37,7 +37,7 @@ def main():
     stores = [DocStore(ROOT / f"data/{n}/manifest.jsonl", ROOT) for n in ("raw_documents", "transfer_documents", "heldout_documents")]
     adj_mode = "--adjudication" in sys.argv
     if adj_mode:
-        second, pairs, adj = [], [], rows("benchmarks/adjudication/sheet.csv")
+        second, pairs, adj = [], [], [r for r in rows("benchmarks/adjudication/sheet.csv") if not r.get("adjudicated_label")]
     else:
         second, pairs, adj = rows("benchmarks/second_annotator/sheet.csv"), rows("benchmarks/pair_adjudication/sheet.csv"), []
     out = OUT_ADJ if adj_mode else OUT

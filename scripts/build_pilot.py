@@ -239,7 +239,9 @@ def build():
         q = {"route": "sec_website", "recipient": "public", "purpose": "research_backtest", "view_mode": "current", "cutoff": cuts["acc+26h"]}
         fd = datetime.combine(datetime.fromisoformat(rec["filing_date"]).date(), time(0), ET).astimezone(UTC)
         items.append(item(base_id, "SEC", "precision:filing_date_scalar", record, q, sec_window(rec, "sec_website"), True, fd,
-                          items[-1]["question"].replace("could", "(scalar stamp = filingDate) could"), note="scalar baseline sees date-only filingDate"))
+                          (f"Using sec website as a public user, (scalar stamp = filingDate) could a researcher have used SEC filing "
+                           f"{rec['accession']} ({rec['form']}) for a backtest decision at {cuts['acc+26h'].astimezone(ET):%Y-%m-%d %H:%M:%S %Z}?"),
+                          note="scalar baseline sees date-only filingDate"))
     # amendment version variant (AAPL 8-K/A vs original 8-K)
     # BLS / BEA
     for base_id, agency, name, sched_s, doc, series, vday in RELEASES:

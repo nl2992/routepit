@@ -32,7 +32,7 @@ Times are resolved in the source time zone; a local time that does not exist bec
 
 \paragraph{Resolver.}
 The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
-It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label through it.
+It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label as it stood before adjudication.
 
 \paragraph{Conventions.}
 Three conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; and a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound.

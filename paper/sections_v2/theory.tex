@@ -12,7 +12,7 @@ and $f$ answers both members of an $X$-pair with different gold answers correctl
 
 \emph{Proof.} An $X$-blind system gives one answer $y_G$ to every question in class $G$, so it is right on at most the largest label count in $G$. Summing over classes gives the bound. Two $X$-equivalent questions with different gold answers receive the same answer, so at most one of them is right. \hfill$\square$
 
-Table~\ref{tab:blind} gives it for the gold labels of every split (\path|experiments/v2/t1_blind_ceiling.py|). Ignoring the route and recipient caps transfer accuracy at 0.89, and ignoring purpose caps it at 0.94; the penalty is concentrated on the 20 and 18 transfer questions whose class has more than one gold answer. Ignoring the documentation caps accuracy at 0.57 on the modality set and 0.78 to 0.80 on the perturbation sets. Ignoring the cutoff costs most on every split except the modality set (0.56 to 0.86), where ignoring the documentation costs more (0.57 against 0.71).
+Table~\ref{tab:blind} gives it for the gold labels of every split (\path|experiments/v2/t1_blind_ceiling.py|). Ignoring the route and recipient caps transfer accuracy at 0.87, and ignoring purpose caps it at 0.94; the penalty is concentrated on the 24 and 18 transfer questions whose class has more than one gold answer. Ignoring the documentation caps accuracy at 0.57 on the modality set and 0.78 to 0.80 on the perturbation sets. Ignoring the cutoff costs most on every split except the modality set (0.56 to 0.79), where ignoring the documentation costs more (0.57 against 0.71).
 
 \begin{table}[t]
 \centering\small
@@ -23,7 +23,7 @@ Split & route+recipient & purpose & documentation \\
 \midrule
 Pilot (strict / practical) & 0.94 / 0.86 & 0.97 / 0.97 & -- \\
 Held-out & 0.93 / 0.88 & 0.98 / 0.98 & -- \\
-Transfer & 0.89 / 0.89 & 0.94 / 0.94 & -- \\
+Transfer & 0.87 / 0.87 & 0.94 / 0.94 & -- \\
 Perturbation set 1 & 1.00 & 0.92 & 0.80 \\
 Perturbation set 2 & 1.00 & 0.91 & 0.78 \\
 Modality set & 1.00 & 1.00 & 0.57 \\

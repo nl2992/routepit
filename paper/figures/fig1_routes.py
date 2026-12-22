@@ -26,7 +26,7 @@ cut = acc + timedelta(seconds=30)
 ROUTES = [  # (route id, recipient, label, window text, segments as (x0, x1, kind))
     ("sec_website", "public", "sec.gov website\n(public)", "typically 1-3 min; not guaranteed;\nno timestamp kept", [(1.0, 2.6, "typ"), (2.6, 6.2, "assume")]),
     ("sec_submissions_api", "public", "data.sec.gov API\n(public)", "typically < 1 s;\nmay be longer at peak", [(1.0, 1.5, "typ"), (1.5, 6.2, "assume")]),
-    ("sec_bulk_zip", "public", "nightly bulk ZIP\n(public)", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "typ")]),
+    ("sec_bulk_zip", "public", "nightly bulk ZIP\n(public)", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "assume"), (7.18, 7.32, "typ")]),
     ("sec_pds", "subscriber", "PDS feed\n(subscriber)", "after the website;\nno timing published", [(1.6, 9.8, "unknown")]),
     ("local_store", "internal_system", "our local store\n(internal)", "exact: when we\nfetched it", [(9.3, 9.3, "exact")]),
 ]

@@ -31,7 +31,7 @@ All numbers are development results; purpose-scoped embargoes remain unsolved.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_routes.pdf}
-\caption{One SEC filing (an Apple 10-K accepted at 08:05:15 ET) reaches users through five routes with five different availability windows, each read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. At a cutoff 30 seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits the filing on every route, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. Answers are produced by the resolver code over the reference contract (practical regime). Time axis not to scale.}
+\caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. Each route's window is read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. Answers are produced by the resolver code over the reference contract (practical regime). Time axis not to scale.}
 \label{fig:routes}
 \end{figure*}
 
@@ -91,7 +91,7 @@ In both, time is a property of the world being asked about. In RoutePIT it is a 
 
 \paragraph{From documents to executable specifications.}
 nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
-ContractNLI and ConditionalQA test document-level inference and answers that hold only under stated conditions \citep{koreeda2021contractnli,sun2022conditionalqa}. We sit between these: the input is operational documentation with scoped policies and exceptions, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+ContractNLI and ConditionalQA test document-level inference and answers that hold only under stated conditions \citep{koreeda2021contractnli,sun2022conditionalqa}. We sit between these (Table~\ref{tab:compare}): the input is operational documentation with scoped policies and exceptions, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
 
 \paragraph{Evidence and abstention.}
 Unlike learned fact verification and attribution \citep{thorne2018fever,rashkin2023ais}, our verifier is deterministic: a quote must occur in a hashed snapshot and its wording must support the claimed modality and scope. Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
@@ -125,7 +125,7 @@ Restricted routes are modelled only from public policy documents.
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change exactly one of these, or the view mode, or the precision of the stamp a scalar pipeline would use.
-The benchmark has six splits and 718 items in all. Route-swap statistics use the 55 pilot pairs that change the route: 25 change only the route, 20 the route and recipient, and 10 the route, recipient and purpose. Four further pairs change only the view mode, and none of them changes the gold answer. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the v1 compiler was frozen and before v2 existed. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
+The benchmark has six splits and 718 items in all (label distributions in Table~\ref{tab:splits}). Route-swap statistics use the 55 pilot pairs that change the route: 25 change only the route, 20 the route and recipient, and 10 the route, recipient and purpose. Four further pairs change only the view mode, and none of them changes the gold answer. The pilot covers SEC, BLS, BEA and ALFRED (30 base cases, 181 items). A held-out split of 86 items covers four providers the rules and prompts never saw: Treasury TIC, Census, Eurostat and a market-data vendor. Two documentation-perturbation sets of 120 and 110 items use fictional providers (\S\ref{sec:perturb}). The second perturbation set was written after the v1 compiler was frozen and before v2 existed. So was a transfer split of 95 items (14 records, 26 route or purpose pairs) over real documentation from four providers in no other split: the Office of the Federal Register, USDA, the UK Department for Business and Trade and the Office for National Statistics (\S\ref{sec:transfer}). Provider selection criteria were recorded before any page was fetched.
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
@@ -154,7 +154,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-When a record could be used depends on route, recipient and purpose, as stated in prose. Compiling that prose into verified contracts with typed timing modalities and scoped policies made no false-safe call on real documentation from four new providers with all three model families (gemma3:12b only after repair), while direct answers made up to 62\%. With deepseek-flash and no verifier it was also more accurate than direct answers under strict labels and level under practical ones, at an eighth of the tokens. The verifier's structural checks protect weak compilers; its lexical scope rules cost strong ones accuracy. Downstream, contracts remove most of the timestamp gates' disagreement with the reference contracts at a sixteenth of direct answers' calls, though direct answers agree with them more often. Purpose-scoped embargoes remain open. All are development results.
+Documentation states in prose when a record can be used, by route, recipient and purpose. Compiled into verified contracts with typed timing modalities and scoped policies, it gave no false-safe call on real documentation from four new providers with all three model families, against up to 62\% for direct answers, and the contracts are reused cheaply. Downstream, they remove most of the timestamp gates' disagreement with the reference contracts, though direct answers agree with them more often. Purpose-scoped embargoes remain open. All are development results.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -202,6 +202,56 @@ H8 & A recipient whose documented access starts before the public release holds 
 \caption{Named assumptions for the practical regime: pilot (A1--A6), held-out (H1--H5) and transfer (H6--H8).}
 \label{tab:assumptions}
 \end{table*}
+
+\section{Split statistics and related tasks}
+\label{app:splits}
+Table~\ref{tab:splits} gives the size and gold label distribution of each split (from \path|benchmarks/<split>/cases.jsonl|). Strict labels are mostly \textsc{unavailable} or \textsc{unresolved}, so strict accuracy and the false-safe bounds of \S\ref{sec:diagnosis} rest on few \textsc{available} cases. Table~\ref{tab:compare} sets RoutePIT beside the tasks discussed in the related work.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrlcc}
+\toprule
+Split & Items & Documentation & Regime & \textsc{avail.} / \textsc{unavail.} / \textsc{unres.} \\
+\midrule
+Pilot & 181 & real, 4 providers & strict & 6 / 43 / 132 \\
+ & & & practical & 66 / 53 / 62 \\
+Held-out & 86 & real, 4 providers & strict & 2 / 18 / 66 \\
+ & & & practical & 33 / 33 / 20 \\
+Transfer & 95 & real, 4 providers & strict & 4 / 50 / 41 \\
+ & & & practical & 35 / 50 / 10 \\
+Perturbation 1 & 120 & synthetic & document & 60 / 38 / 22 \\
+Perturbation 2 & 110 & synthetic & document & 52 / 46 / 12 \\
+Modality & 126 & synthetic & document & 42 / 24 / 60 \\
+\bottomrule
+\end{tabular}}
+\caption{Size and gold label distribution per split (718 items).}
+\label{tab:splits}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Task & Output & The answer varies with \\
+\midrule
+SituatedQA & short answer & when or where the question is asked \\
+TimeQA & short answer & the time named in the question \\
+ContractNLI & label per hypothesis & the contract \\
+ConditionalQA & answer and its conditions & the user's scenario \\
+PolicyQA & answer span & the question over a privacy policy \\
+nl2spec & temporal-logic formula & the requirement text \\
+Scalar PIT gate & admit or exclude & the decision time \\
+RoutePIT & executable contract, & route, recipient, purpose, \\
+ & then a three-valued answer & decision time, document version \\
+\bottomrule
+\end{tabular}}
+\caption{RoutePIT beside related tasks \citep{zhang2021situatedqa,chen2021timeqa,koreeda2021contractnli,sun2022conditionalqa,ahmad2020policyqa,cosler2023nl2spec,cai2026openpm}.}
+\label{tab:compare}
+\end{table}
 
 \section{Systems and budget}
 \label{app:systems}

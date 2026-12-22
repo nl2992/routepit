@@ -75,9 +75,9 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - Tree A after P0.6; Tree B after P0.5/P1.1; Tree C after P0.2b and fresh purpose contrasts; Tree D after P1.3/P1.4.
 
 ## HKUSTDial Supervisor-Skills pass (user 2026-12-21: "continue with other todos for now, and follow hkustdial")
-- [ ] K1 benchmark-paper-template: five-pillar completeness audit (gap, construction pipeline, evaluation framework, findings, companion method) -> docs/reviews/K1_benchmark_pillars.md
-- [ ] K2 tech-paper-template: thinking-template table and four-point self-consistency check (contributions <-> challenges <-> modules <-> sections) -> docs/reviews/K2_self_consistency.md
-- [ ] K3 figure-designer: audit Figure 1 (motivated example) and decide whether a solution-overview figure fits in 8 pages -> docs/reviews/K3_figures.md
-- [ ] K4 pre-submission-reviewer: full five-dimension review with severity tags -> paper/PRE_SUBMISSION_REVIEW_V4.md
-- [ ] K5 fix agent-fixable K1-K4 findings (text and figures only, no new runs, no number changes without raw files; body <= 8 pages; humanizer on new prose)
+- [x] K1 (docs/reviews/K1_benchmark_pillars.md) benchmark-paper-template: five-pillar completeness audit (gap, construction pipeline, evaluation framework, findings, companion method) -> docs/reviews/K1_benchmark_pillars.md
+- [x] K2 (docs/reviews/K2_self_consistency.md: chain holds, 2 minor) tech-paper-template: thinking-template table and four-point self-consistency check (contributions <-> challenges <-> modules <-> sections) -> docs/reviews/K2_self_consistency.md
+- [x] K3 (docs/reviews/K3_figures.md: no overview figure in body; 3 minor) figure-designer: audit Figure 1 (motivated example) and decide whether a solution-overview figure fits in 8 pages -> docs/reviews/K3_figures.md
+- [x] K4 (paper/PRE_SUBMISSION_REVIEW_V4.md: 0 critical, 4 major incl. 1 human-blocked, score 7) pre-submission-reviewer: full five-dimension review with severity tags -> paper/PRE_SUBMISSION_REVIEW_V4.md
+- [x] K5 (D-099: appendix split-statistics and related-task tables with body pointers; Finding 1-4 sentences; Exp. 4 split into paragraphs; appendix overfull table and paths fixed; Fig. 1 bulk-ZIP window drawn as assumption A3 and caption leads with the finding; Discussion shortened to keep the body on 8 pages. Not done: K2 minor 1, costs lines) fix agent-fixable K1-K4 findings (text and figures only, no new runs, no number changes without raw files; body <= 8 pages; humanizer on new prose)
 - [H] K6 human annotation import: RoutePIT_NL.json (2026-12-21) is self-declared ChatGPT output; not imported into human sheets; awaiting a human export or a decision to file it as an AI comparison

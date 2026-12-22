@@ -104,7 +104,7 @@ ax.text(RX + 1.72, QM, "U = A $\\wedge$ P $\\wedge$ V\nstrong Kleene", ha="left"
 
 block_arrow(ax, RX + RW + 0.03, QM, 4.85, QM, tint="blue", width=0.07, head=0.15, head_len=0.08)
 AX, AW = 4.88, 1.37
-for i, (lab, t) in enumerate([("AVAILABLE", "green"), ("UNRESOLVED", "yellow"), ("UNAVAILABLE", "red")]):
+for i, (lab, t) in enumerate([("available", "green"), ("unresolved", "yellow"), ("unavailable", "red")]):
     box(ax, AX, QY + QH - 0.22 - i * 0.25, AW, 0.20, lab, tint=t, fontsize=7, round_=0.04, lw=1.0)
 
 # verified contract feeds every question

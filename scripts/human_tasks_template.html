@@ -73,7 +73,8 @@ details summary{cursor:pointer;color:var(--acc);font-size:12px}
 </main>
 <script>
 const DATA = /*__DATA__*/null;
-const KEY = 'routepit_human_tasks_v1';
+const ADJ = !!(DATA.adj&&DATA.adj.length);
+const KEY = ADJ ? 'routepit_adjudication_v1' : 'routepit_human_tasks_v1';
 const LAB3 = ['AVAILABLE','UNAVAILABLE','UNRESOLVED'];
 const YN = ['YES','NO','UNKNOWN'];
 const YNV = ['YES','NO','UNKNOWN','NOT_REQUIRED'];
@@ -83,12 +84,12 @@ let S = load();
 let tab = (S._tab && S._tab!=='dec') ? S._tab : 'start', curDoc = null, onlyOpen = false;
 
 function load(){try{return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return blank()}}
-function blank(){return {annotator:'',second:{},pairs:{},rp2:[],hard:[],decisions:{}}}
+function blank(){return {annotator:'',second:{},pairs:{},rp2:[],hard:[],decisions:{},adj:{}}}
 function save(){S._tab=tab;localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Saved in this browser '+new Date().toLocaleTimeString();renderTabs()}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function pj(s){try{return JSON.parse(s)}catch(e){return null}}
 
-const TABS = [
+const TABS = ADJ ? [['start','Start'],['adj','5 · Adjudication',()=>`${countAdj()}/${DATA.adj.length}`]] : [
  ['start','Start'],
  ['second','1 · Labels',()=>`${countSecond()}/${DATA.second.length}`],
  ['pairs','2 · Pairs + evidence',()=>`${countPairs()}/${DATA.pairs.length}`],
@@ -107,7 +108,7 @@ function countPairs(){return DATA.pairs.filter(pairDone).length}
 function seg(group,id,field,opts,val){return `<div class="seg">${opts.map(o=>`<button class="${val===o?'on':''}" onclick="setv('${group}','${esc(id)}','${field}','${o}',this)">${o.replace('_',' ').toLowerCase()}</button>`).join('')}</div>`}
 function setv(group,id,field,v,el){const o=(S[group][id]=S[group][id]||{});o[field]=(o[field]===v?'':v);save();
   const card=el.closest('.card');[...el.parentNode.children].forEach(b=>b.classList.toggle('on',b.textContent===v.replace('_',' ').toLowerCase()&&o[field]===v));
-  if(card){const r=group==='second'?DATA.second.find(x=>x.id===id):DATA.pairs.find(x=>pk(x)===id);card.classList.toggle('done',group==='second'?secondDone(r):pairDone(r))}}
+  if(card){if(group==='adj'){card.classList.toggle('done',adjDone(id));return}const r=group==='second'?DATA.second.find(x=>x.id===id):DATA.pairs.find(x=>pk(x)===id);card.classList.toggle('done',group==='second'?secondDone(r):pairDone(r))}}
 function sett(group,id,field,el){const o=(S[group][id]=S[group][id]||{});o[field]=el.value;save()}
 
 function docKey(split,d){return ['perturb','perturb2','modality'].includes(split)?split+'/'+d:d}
@@ -133,14 +134,15 @@ function render(){renderTabs();const L=document.getElementById('left');
  if(tab==='pairs')L.innerHTML=pairsHTML();
  if(tab==='rp2')L.innerHTML=rp2HTML();
  if(tab==='hard')L.innerHTML=hardHTML();
+ if(tab==='adj')L.innerHTML=adjHTML();
 }
 
 function bar(n,d){return `<div class="prog"><i style="width:${d?100*n/d:0}%"></i></div><span style="font-size:12px;color:var(--mute)">${n} of ${d}</span>`}
 function startHTML(){return `<div class="card"><h2>Instructions</h2>
 <p>Answers save automatically in this browser. Press <b>Export answers</b> when you finish.</p>
 <label>Initials</label><input type="text" value="${esc(S.annotator)}" oninput="S.annotator=this.value;save()" style="max-width:200px">
-<p><b>1 · Labels</b> ${bar(countSecond(),DATA.second.length)}</p>
-<p><b>2 · Pairs + evidence</b> ${bar(countPairs(),DATA.pairs.length)}</p></div>`}
+${ADJ?`<p><b>5 · Adjudication</b> ${bar(countAdj(),DATA.adj.length)}</p>`:`<p><b>1 · Labels</b> ${bar(countSecond(),DATA.second.length)}</p>
+<p><b>2 · Pairs + evidence</b> ${bar(countPairs(),DATA.pairs.length)}</p>`}</div>`}
 
 function filt(){return `<div class="tools"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" ${onlyOpen?'checked':''} onchange="onlyOpen=this.checked;render()"> Show only unfinished</label></div>`}
 
@@ -193,6 +195,20 @@ function hardHTML(){const prov=new Set(S.hard.map(x=>x.provider).filter(Boolean)
  <div class="kv">cases <code>${S.hard.length}</code> providers <code>${prov.size}</code></div>
  <div class="tools"><button class="btn pri" onclick="addItem('hard')">Add case</button><button class="btn" onclick="addItem('hard',true)">Add variant (copy last)</button></div>${listHTML('hard',HARDF)}`}
 
+function ak(r){return r.source+'|'+r.id+'|'+r.regime}
+function adjDone(k){const a=S.adj[k]||{};return !!a.adjudicated_label}
+function countAdj(){return (DATA.adj||[]).filter(r=>adjDone(ak(r))).length}
+function adjHTML(){let h=`<h2>5 · Adjudication</h2>${CONV}${asmTable('pilot')}${asmTable('transfer')}${asmTable('heldout')}${filt()}`;
+ DATA.adj.forEach((r,i)=>{const k=ak(r);if(onlyOpen&&adjDone(k))return;const a=S.adj[k]||{};const rec=pj(r.record),q=pj(r.query)||{};
+  h+=`<div class="card ${adjDone(k)?'done':''}"><div class="meta"><span>#${i+1}</span><span>split: <b>${esc(r.split)}</b></span><span>${esc(r.regime)}</span></div>
+  <div class="q">${esc(r.question)}</div>
+  <div class="kv">Record: ${rec?Object.entries(rec).map(([x,v])=>`${esc(x)} <code>${esc(v)}</code>`).join(' '):`<code>${esc(r.record)}</code>`}</div>
+  <div class="kv">Query: ${Object.entries(q).map(([x,v])=>`${esc(x)} <code>${esc(v)}</code>`).join(' ')}</div>
+  <div class="kv">Read: ${chips(r.split,r.documents)}</div>
+  <div class="kv">Original: <code>${esc(r.label_original)}</code> Second annotator: <code>${esc(r.label_second)}</code></div><div class="grid">
+  <div><label>Adjudicated label</label>${seg('adj',k,'adjudicated_label',LAB3,a.adjudicated_label)}</div>
+  <div class="wide"><label>Reason (quote the passage relied on)</label><textarea oninput="sett('adj','${esc(k)}','reason',this)">${esc(a.reason)}</textarea></div></div></div>`});
+ return h}
 function exportAll(){const o=Object.assign({format:'routepit_human_tasks_v1',exported_at:new Date().toISOString()},S);delete o._tab;
  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
  a.download='routepit_human_tasks_'+(S.annotator||'anon')+'_'+new Date().toISOString().slice(0,10)+'.json';a.click()}

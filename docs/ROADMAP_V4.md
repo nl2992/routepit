@@ -17,6 +17,7 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [H] P0.1 Complete independent human annotation and pair adjudication (= ROADMAP_V3 01-04; sheets in benchmarks/second_annotator, benchmarks/pair_adjudication)
   - [x] P0.1a (D-101) Second annotator HYT, blind: 119-item sample (kappa strict 0.65, practical 0.85, doc 1.00) and 52 pair items (strict 0.92, practical 0.87, permission 52/52)
   - [H] P0.1b Adjudicate the 19 sample label disagreements and 6 pair-label disagreements (a third person or both annotators); agent never changes a label
+    - [x] P0.1b-prep (D-104) benchmarks/adjudication/sheet.csv (25 rows: sample 12 strict + 7 practical, pairs 2 strict + 4 practical), scripts/make_adjudication_sheet.py, human_tasks/adjudication.html via make_human_tasks_html.py --adjudication, importer writes adjudicated_label/reason
 - [~] P0.2 Finalise explicit versus inferred purpose labels (B2)
   - [x] P0.2a (scripts/make_purpose_evidence_draft.py; key.csv column evidence_kind_draft, labels unchanged; purpose_ambiguity_subset.json: draft puts all 12 purpose pairs in the ambiguity subset, 12 purpose_silent NO + 12 inferred_permit YES, none explicit) AGENT: pre-classify each transfer purpose item as explicit / inferred / purpose-silent from its cited passage (draft, not gold), add an `evidence_kind_draft` column to the adjudication key, define the ambiguity subset that is reported separately (B2 "preserve contested cases")
   - [H] P0.2b Human adjudication of explicit vs inferred; no label is tuned to the model

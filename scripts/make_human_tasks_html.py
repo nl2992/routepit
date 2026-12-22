@@ -1,6 +1,8 @@
 """Build human_tasks/human_tasks.html: one offline form for the human annotation tasks.
 
 Blind: embeds only the blank sheets and the documentation text, never key.csv or gold labels.
+With --adjudication it writes human_tasks/adjudication.html instead: only the adjudication tab, which shows
+both labels for each disagreement in benchmarks/adjudication/sheet.csv.
 The form autosaves in the browser and exports one JSON file; scripts/import_human_tasks.py writes it back.
 """
 import csv
@@ -13,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from routepit.v2.evidence import DocStore, normalise  # noqa: E402
 
 OUT = ROOT / "human_tasks" / "human_tasks.html"
+OUT_ADJ = ROOT / "human_tasks" / "adjudication.html"
 
 
 def rows(p):
@@ -32,10 +35,14 @@ def doc_text(split, did, stores):
 
 def main():
     stores = [DocStore(ROOT / f"data/{n}/manifest.jsonl", ROOT) for n in ("raw_documents", "transfer_documents", "heldout_documents")]
-    second = rows("benchmarks/second_annotator/sheet.csv")
-    pairs = rows("benchmarks/pair_adjudication/sheet.csv")
+    adj_mode = "--adjudication" in sys.argv
+    if adj_mode:
+        second, pairs, adj = [], [], rows("benchmarks/adjudication/sheet.csv")
+    else:
+        second, pairs, adj = rows("benchmarks/second_annotator/sheet.csv"), rows("benchmarks/pair_adjudication/sheet.csv"), []
+    out = OUT_ADJ if adj_mode else OUT
     docs, missing = {}, []
-    for r in second + pairs:
+    for r in second + pairs + adj:
         split = r.get("split", "transfer")
         for did in r["documents"].replace(";", " ").split():
             key = f"{split}/{did}" if split in ("perturb", "perturb2", "modality") else did
@@ -47,12 +54,12 @@ def main():
             else:
                 docs[key] = normalise(t)
     assumptions = {s: json.loads((ROOT / f"benchmarks/{s}/assumptions.json").read_text(encoding="utf-8")) for s in ("pilot", "transfer", "heldout")}
-    data = {"second": second, "pairs": pairs, "docs": docs, "assumptions": assumptions}
+    data = {"second": second, "pairs": pairs, "adj": adj, "docs": docs, "assumptions": assumptions}
     html = (ROOT / "scripts" / "human_tasks_template.html").read_text(encoding="utf-8")
     html = html.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {OUT} ({OUT.stat().st_size // 1024} KB); {len(second)} + {len(pairs)} rows, {len(docs)} docs; missing: {missing}")
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out} ({out.stat().st_size // 1024} KB); {len(second)} + {len(pairs)} + {len(adj)} rows, {len(docs)} docs; missing: {missing}")
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ Three transfer readings (8 items) go beyond what the text states outright, and 1
 
 ## Annotation
 
-All labels were drafted by the authors and checked item by item by one annotator, with no changes made. The checks were recorded on 2026-12-18 in `docs/decision_log.md`, D-013, D-023 and D-028. No second annotator has labelled the data yet. `second_annotator/sheet.csv` holds a blind 119-item sample, 20% of each split, and `scripts/score_agreement.py` scores it against `key.csv`.
+All labels were drafted by the authors and checked item by item by one annotator, with no changes made. The checks were recorded on 2026-12-18 in `docs/decision_log.md`, D-013, D-023 and D-028. A second annotator labelled a blind 119-item sample (20% of each split) in `second_annotator/sheet.csv`: Cohen's kappa against the released labels is 0.65 strict, 0.85 practical and 1.00 on document-only labels. The same annotator labelled the 52 transfer pair items in `pair_adjudication/sheet.csv` (0.92 strict, 0.87 practical). `scripts/score_agreement.py` and `scripts/score_pair_agreement.py` reproduce these figures. Disagreements are not yet adjudicated.
 
 ## Documentation snapshots
 
@@ -36,7 +36,7 @@ Snapshots were fetched between 2026-12-17 and 2026-12-18. Every page is stored u
 - `data/heldout_documents/`: held-out sources, 14 entries
 - `data/transfer_documents/`: transfer sources, 10 entries, including the failed and excluded fetches named in `data/transfer_sources.yaml`
 
-Redistribution follows each provider's terms. Please re-check those terms before any public release.
+Redistribution follows each provider's terms.
 
 - **Shipped as files.** US federal pages (SEC, BLS, BEA, USGS, Census, Treasury and Fiscal Data, Federal Register, USDA, EIA) are works of the US government. UK DBT and ONS pages are published under the Open Government Licence v3.0, which requires attribution. Eurostat pages allow reuse with acknowledgement of the source.
 - **Shipped as URL and hash only.** FRED/ALFRED pages (Federal Reserve Bank of St. Louis) and Alpha Vantage pages carry their own terms. The anonymous supplement leaves out their files. `scripts/fetch_missing_docs.py` fetches them again and checks the hash; a page that has changed since the snapshot will fail the check.

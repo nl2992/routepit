@@ -1,4 +1,4 @@
-"""RP2 scorer (ROADMAP_V4 P1.2a). Zero model calls; never writes labels.
+"""RP2 scorer. Makes no model calls and never writes labels.
   --check sheet.csv           validate a filled RP2 sheet, compute final = A AND P AND V (strong Kleene) per row
   --score gold.jsonl preds.json   score predictions {id: {"access","permission","validity","final"}} against gold
                               ({"id","category","access","permission","validity",...}); reports final accuracy,

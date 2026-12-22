@@ -1,8 +1,7 @@
-"""Build human_tasks/human_tasks.html: one offline form for every human-only ROADMAP_V4 item.
+"""Build human_tasks/human_tasks.html: one offline form for the human annotation tasks.
 
 Blind: embeds only the blank sheets and the documentation text, never key.csv or gold labels.
 The form autosaves in the browser and exports one JSON file; scripts/import_human_tasks.py writes it back.
-The agent supplies the form; it never drafts a label, a Hard case or an RP2 item.
 """
 import csv
 import json

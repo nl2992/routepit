@@ -61,3 +61,4 @@
 | 2026-12-20 | V3-T3b dense cutoff grid, direct QA, 14 base questions x 9 times + 28 repeats | deepseek-flash API | 160 | 133 | D-065; + 21 cache hits (154 answers); 0 parse errors; 424,099 prompt + 238,207 completion tokens |
 | 2026-12-20 | M4 paper-claim-audit reviewer (after RQ restructure) | gpt-6.1-sol / medium | 1 | 1 | D-069; files inlined; zero-context; verdict FAIL -> fixed (paper/PAPER_CLAIM_AUDIT_M4.md) |
 | 2026-12-20 | V4-P1.3b-ii cache-friendly direct QA (docs first), transfer x 1 | deepseek-flash API | 97 | 95 | D-083/D-086; 0 invalid; 318,141 prompt (77% cache hits) + 127,239 completion tokens |
+| 2026-12-22 | W3 anti-defensive writing reviewer | gpt-6.1-sol / medium | 1 | 1 (failed) | D-102; usage limit hit, no output; REVIEW_UNAVAILABLE |

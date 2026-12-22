@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data" / "raw_documents"
 MANIFEST = RAW / "manifest.jsonl"
-# Generic client name, no personal contact (see AGENTS.md). SEC may require a contact; failures are logged, not retried.
+# Generic client name, no personal contact. SEC may require a contact; failures are logged, not retried.
 UA = "RoutePIT-academic-research/0.1 (documentation snapshot; low volume)"
 
 

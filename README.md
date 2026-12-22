@@ -7,7 +7,7 @@ Most point-in-time pipelines store one availability timestamp per record. RouteP
 Paper: `paper/main.tex`, an ACL/EMNLP long paper, under review. Data card: `benchmarks/DATA_CARD.md`.
 
 ## What is here
-- `benchmarks/`: five splits with 592 items in total (pilot, heldout, perturb, perturb2, transfer), the named assumptions for each split, and the blind second-annotator sheet.
+- `benchmarks/`: five splits with 592 items in total (pilot, heldout, perturb, perturb2, transfer), the named assumptions for each split, and the second annotator's labels on a 119-item sample.
 - `data/`: hashed snapshots of provider documentation, each with a `manifest.jsonl` giving the URL, the retrieval time and the SHA-256.
 - `src/routepit/`:
   - `contract.py`: the contract schema, frozen at v1.
@@ -39,7 +39,7 @@ python scripts/fetch_missing_docs.py
 ```
 
 ## Second annotator
-`benchmarks/second_annotator/README.md` has the instructions. After the sheet is filled in, run `python scripts/score_agreement.py`.
+`benchmarks/second_annotator/sheet.csv` holds the second annotator's labels; `python scripts/score_agreement.py` scores them against `key.csv`.
 
 ## Licence
 Code: MIT (`LICENSE`). Benchmark items and synthetic documents: CC BY 4.0 (`benchmarks/LICENSE`). Third-party documentation snapshots keep their providers' terms (`benchmarks/DATA_CARD.md`).

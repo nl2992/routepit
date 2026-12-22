@@ -1,8 +1,7 @@
-# RP2: purpose and exception reasoning set (ROADMAP_V4 P1.2)
+# RP2: purpose and exception reasoning set
 
-A dedicated evaluation of permission reasoning, kept apart from timing extraction. **Humans write and label every
-item** (AGENTS.md: gold labels need humans). The agent supplies this schema, the blank sheet and the scorer
-(`scripts/score_rp2.py`), and never drafts items or labels here.
+An evaluation of permission reasoning, kept apart from timing extraction. People write and label every item;
+`scripts/score_rp2.py` validates sheets and scores systems.
 
 ## Categories (each item has exactly one)
 

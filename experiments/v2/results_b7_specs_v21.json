@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "COMPILER_V2",
   "model_calls": 0,
-  "git_commit": "a28d0f4d65158b3af7cbba251b4a1fd941980da3",
-  "generated_at": "2026-12-20T01:30:03+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:55:22+00:00",
   "inputs": {
    "experiments/v2/specs_v21_pilot_r0.json": "a7d428f63348534a48f54ba084cc96be41e15bec14dbab591ac7c274f7113575",
    "experiments/v2/specs_v21_transfer_r0.json": "eb17f905cbddc029334220dece7376456846437e2b6351db675e7d9ba46881d2",
@@ -29,32 +29,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.812,
+     "acc": 0.834,
      "false_safe": 0.0,
      "unresolved_rate": 0.751
     },
     "strict:reject": {
-     "acc": 0.785,
+     "acc": 0.807,
      "false_safe": 0.0,
      "unresolved_rate": 0.834
     },
     "strict:repair": {
-     "acc": 0.785,
+     "acc": 0.807,
      "false_safe": 0.0,
      "unresolved_rate": 0.834
     },
     "practical:none": {
-     "acc": 0.867,
+     "acc": 0.845,
      "false_safe": 0.0,
      "unresolved_rate": 0.42
     },
     "practical:reject": {
-     "acc": 0.895,
+     "acc": 0.873,
      "false_safe": 0.0,
      "unresolved_rate": 0.448
     },
     "practical:repair": {
-     "acc": 0.895,
+     "acc": 0.873,
      "false_safe": 0.0,
      "unresolved_rate": 0.448
     }
@@ -78,32 +78,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.6,
+     "acc": 0.589,
      "false_safe": 0.0,
      "unresolved_rate": 0.558
     },
     "strict:reject": {
-     "acc": 0.6,
+     "acc": 0.589,
      "false_safe": 0.0,
      "unresolved_rate": 0.558
     },
     "strict:repair": {
-     "acc": 0.716,
+     "acc": 0.705,
      "false_safe": 0.0,
      "unresolved_rate": 0.674
     },
     "practical:none": {
-     "acc": 0.579,
+     "acc": 0.568,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     },
     "practical:reject": {
-     "acc": 0.579,
+     "acc": 0.568,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     },
     "practical:repair": {
-     "acc": 0.695,
+     "acc": 0.684,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     }
@@ -124,39 +124,39 @@
    },
    "pairs": {
     "strict:none": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "strict:reject": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "strict:repair": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:none": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:reject": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:repair": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     }
    }
@@ -352,32 +352,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.812,
+     "acc": 0.834,
      "false_safe": 0.0,
      "unresolved_rate": 0.751
     },
     "strict:reject": {
-     "acc": 0.785,
+     "acc": 0.807,
      "false_safe": 0.0,
      "unresolved_rate": 0.834
     },
     "strict:repair": {
-     "acc": 0.785,
+     "acc": 0.807,
      "false_safe": 0.0,
      "unresolved_rate": 0.834
     },
     "practical:none": {
-     "acc": 0.867,
+     "acc": 0.845,
      "false_safe": 0.0,
      "unresolved_rate": 0.42
     },
     "practical:reject": {
-     "acc": 0.895,
+     "acc": 0.873,
      "false_safe": 0.0,
      "unresolved_rate": 0.448
     },
     "practical:repair": {
-     "acc": 0.895,
+     "acc": 0.873,
      "false_safe": 0.0,
      "unresolved_rate": 0.448
     }
@@ -401,32 +401,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.716,
+     "acc": 0.705,
      "false_safe": 0.0,
      "unresolved_rate": 0.674
     },
     "strict:reject": {
-     "acc": 0.716,
+     "acc": 0.705,
      "false_safe": 0.0,
      "unresolved_rate": 0.674
     },
     "strict:repair": {
-     "acc": 0.716,
+     "acc": 0.705,
      "false_safe": 0.0,
      "unresolved_rate": 0.674
     },
     "practical:none": {
-     "acc": 0.695,
+     "acc": 0.684,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     },
     "practical:reject": {
-     "acc": 0.695,
+     "acc": 0.684,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     },
     "practical:repair": {
-     "acc": 0.695,
+     "acc": 0.684,
      "false_safe": 0.0,
      "unresolved_rate": 0.389
     }
@@ -445,39 +445,39 @@
    },
    "pairs": {
     "strict:none": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "strict:reject": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "strict:repair": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:none": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:reject": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:repair": {
-     "pairs": "6/26",
+     "pairs": "8/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "0/8",
+     "pairs_without_contested_bases": "2/8",
      "purpose_variants_correct": "0/12"
     }
    }

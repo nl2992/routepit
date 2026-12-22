@@ -205,7 +205,7 @@ function adjHTML(){let h=`<h2>5 · Adjudication</h2>${CONV}${asmTable('pilot')}$
   <div class="kv">Record: ${rec?Object.entries(rec).map(([x,v])=>`${esc(x)} <code>${esc(v)}</code>`).join(' '):`<code>${esc(r.record)}</code>`}</div>
   <div class="kv">Query: ${Object.entries(q).map(([x,v])=>`${esc(x)} <code>${esc(v)}</code>`).join(' ')}</div>
   <div class="kv">Read: ${chips(r.split,r.documents)}</div>
-  <div class="kv">${r.label_second?`Original: <code>${esc(r.label_original)}</code> Second annotator: <code>${esc(r.label_second)}</code>`:`Current label: <code>${esc(r.label_original)}</code>`}</div><div class="grid">
+  <div class="kv">${r.label_second?`Original: <code>${esc(r.label_original)}</code> Second annotator: <code>${esc(r.label_second)}</code>`:`Current label: <code>${esc(r.label_original)}</code>`}${r.note?` <b>${esc(r.note)}</b>`:''}</div><div class="grid">
   <div><label>Adjudicated label</label>${seg('adj',k,'adjudicated_label',LAB3,a.adjudicated_label)}</div>
   <div class="wide"><label>Reason (quote the passage relied on)</label><textarea oninput="sett('adj','${esc(k)}','reason',this)">${esc(a.reason)}</textarea></div></div></div>`});
  return h}

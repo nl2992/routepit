@@ -3,22 +3,22 @@
  "results": {
   "n_errors": 1,
   "strict": {
-   "correct": 43,
+   "correct": 38,
    "fs": 40,
    "pairs": {
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12",
-    "pairs_without_contested_bases": "2/8",
+    "pairs_without_contested_bases": "0/8",
     "purpose_variants_correct": "4/12"
    }
   },
   "practical": {
-   "correct": 67,
+   "correct": 62,
    "fs": 20,
    "pairs": {
-    "pairs": "5/26",
+    "pairs": "3/26",
     "purpose_pairs": "0/12",
-    "pairs_without_contested_bases": "5/8",
+    "pairs_without_contested_bases": "3/8",
     "purpose_variants_correct": "4/12"
    }
   }

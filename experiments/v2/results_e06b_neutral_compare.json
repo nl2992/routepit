@@ -7,8 +7,8 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "0098f6728ed68f02aba3759706991e99ad2f486f",
-  "generated_at": "2026-12-20T09:41:50+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:57:58+00:00",
   "inputs": {
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",

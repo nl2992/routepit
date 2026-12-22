@@ -3,42 +3,42 @@
  "n_pairs": 26,
  "systems": {
   "null_contract": {
-   "strict_acc": 0.442,
-   "strict_acc_excl_contested8": 0.46,
+   "strict_acc": 0.432,
+   "strict_acc_excl_contested8": 0.448,
    "strict_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.375,
     "UK_DBT": 0.375,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.449,
+   "strict_provider_macro": 0.436,
    "strict_leave_one_provider_out_range": [
     0.4,
-    0.465
+    0.451
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.441,
-    "without_USDA": 0.465,
-    "without_UK_DBT": 0.465,
+    "without_FEDREG": 0.426,
+    "without_USDA": 0.451,
+    "without_UK_DBT": 0.451,
     "without_UK_ONS": 0.4
    },
-   "practical_acc": 0.484,
-   "practical_acc_excl_contested8": 0.529,
+   "practical_acc": 0.474,
+   "practical_acc_excl_contested8": 0.517,
    "practical_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.625,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.15
    },
-   "practical_provider_macro": 0.474,
+   "practical_provider_macro": 0.461,
    "practical_leave_one_provider_out_range": [
-    0.437,
+    0.423,
     0.56
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.5,
-    "without_USDA": 0.437,
-    "without_UK_DBT": 0.437,
+    "without_FEDREG": 0.485,
+    "without_USDA": 0.423,
+    "without_UK_DBT": 0.423,
     "without_UK_ONS": 0.56
    },
    "practical_pairs_by_provider_kind": {
@@ -77,42 +77,42 @@
    }
   },
   "route_agnostic": {
-   "strict_acc": 0.611,
-   "strict_acc_excl_contested8": 0.575,
+   "strict_acc": 0.6,
+   "strict_acc_excl_contested8": 0.563,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.625,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.611,
+   "strict_provider_macro": 0.598,
    "strict_leave_one_provider_out_range": [
-    0.606,
-    0.618
+    0.592,
+    0.613
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.618,
-    "without_USDA": 0.606,
-    "without_UK_DBT": 0.606,
+    "without_FEDREG": 0.603,
+    "without_USDA": 0.592,
+    "without_UK_DBT": 0.592,
     "without_UK_ONS": 0.613
    },
-   "practical_acc": 0.653,
-   "practical_acc_excl_contested8": 0.644,
+   "practical_acc": 0.642,
+   "practical_acc_excl_contested8": 0.632,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.15
    },
-   "practical_provider_macro": 0.636,
+   "practical_provider_macro": 0.623,
    "practical_leave_one_provider_out_range": [
-    0.577,
+    0.563,
     0.773
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.676,
-    "without_USDA": 0.577,
-    "without_UK_DBT": 0.577,
+    "without_FEDREG": 0.662,
+    "without_USDA": 0.563,
+    "without_UK_DBT": 0.563,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -151,42 +151,42 @@
    }
   },
   "rule_compiler": {
-   "strict_acc": 0.442,
-   "strict_acc_excl_contested8": 0.46,
+   "strict_acc": 0.432,
+   "strict_acc_excl_contested8": 0.448,
    "strict_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.375,
     "UK_DBT": 0.375,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.449,
+   "strict_provider_macro": 0.436,
    "strict_leave_one_provider_out_range": [
     0.4,
-    0.465
+    0.451
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.441,
-    "without_USDA": 0.465,
-    "without_UK_DBT": 0.465,
+    "without_FEDREG": 0.426,
+    "without_USDA": 0.451,
+    "without_UK_DBT": 0.451,
     "without_UK_ONS": 0.4
    },
-   "practical_acc": 0.484,
-   "practical_acc_excl_contested8": 0.529,
+   "practical_acc": 0.474,
+   "practical_acc_excl_contested8": 0.517,
    "practical_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.625,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.15
    },
-   "practical_provider_macro": 0.474,
+   "practical_provider_macro": 0.461,
    "practical_leave_one_provider_out_range": [
-    0.437,
+    0.423,
     0.56
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.5,
-    "without_USDA": 0.437,
-    "without_UK_DBT": 0.437,
+    "without_FEDREG": 0.485,
+    "without_USDA": 0.423,
+    "without_UK_DBT": 0.423,
     "without_UK_ONS": 0.56
    },
    "practical_pairs_by_provider_kind": {
@@ -225,42 +225,42 @@
    }
   },
   "luna_qa": {
-   "strict_acc": 0.537,
-   "strict_acc_excl_contested8": 0.529,
+   "strict_acc": 0.589,
+   "strict_acc_excl_contested8": 0.586,
    "strict_per_provider": {
     "FEDREG": 0.481,
     "USDA": 0.625,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.4
+    "UK_ONS": 0.65
    },
-   "strict_provider_macro": 0.533,
+   "strict_provider_macro": 0.595,
    "strict_leave_one_provider_out_range": [
-    0.507,
-    0.573
+    0.573,
+    0.632
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.559,
-    "without_USDA": 0.507,
-    "without_UK_DBT": 0.507,
+    "without_FEDREG": 0.632,
+    "without_USDA": 0.577,
+    "without_UK_DBT": 0.577,
     "without_UK_ONS": 0.573
    },
-   "practical_acc": 0.495,
-   "practical_acc_excl_contested8": 0.494,
+   "practical_acc": 0.547,
+   "practical_acc_excl_contested8": 0.552,
    "practical_per_provider": {
     "FEDREG": 0.519,
     "USDA": 0.625,
     "UK_DBT": 0.667,
-    "UK_ONS": 0.1
+    "UK_ONS": 0.35
    },
-   "practical_provider_macro": 0.478,
+   "practical_provider_macro": 0.54,
    "practical_leave_one_provider_out_range": [
-    0.437,
+    0.507,
     0.6
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.485,
-    "without_USDA": 0.451,
-    "without_UK_DBT": 0.437,
+    "without_FEDREG": 0.559,
+    "without_USDA": 0.521,
+    "without_UK_DBT": 0.507,
     "without_UK_ONS": 0.6
    },
    "practical_pairs_by_provider_kind": {
@@ -299,42 +299,42 @@
    }
   },
   "luna_v0_r0": {
-   "strict_acc": 0.568,
-   "strict_acc_excl_contested8": 0.529,
+   "strict_acc": 0.558,
+   "strict_acc_excl_contested8": 0.517,
    "strict_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.75,
     "UK_DBT": 0.5,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.574,
+   "strict_provider_macro": 0.561,
    "strict_leave_one_provider_out_range": [
-    0.507,
-    0.618
+    0.493,
+    0.603
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.618,
-    "without_USDA": 0.507,
-    "without_UK_DBT": 0.592,
+    "without_FEDREG": 0.603,
+    "without_USDA": 0.493,
+    "without_UK_DBT": 0.577,
     "without_UK_ONS": 0.56
    },
-   "practical_acc": 0.611,
-   "practical_acc_excl_contested8": 0.598,
+   "practical_acc": 0.6,
+   "practical_acc_excl_contested8": 0.586,
    "practical_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.15
    },
-   "practical_provider_macro": 0.599,
+   "practical_provider_macro": 0.586,
    "practical_leave_one_provider_out_range": [
-    0.521,
+    0.507,
     0.72
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.676,
-    "without_USDA": 0.521,
-    "without_UK_DBT": 0.521,
+    "without_FEDREG": 0.662,
+    "without_USDA": 0.507,
+    "without_UK_DBT": 0.507,
     "without_UK_ONS": 0.72
    },
    "practical_pairs_by_provider_kind": {
@@ -373,42 +373,42 @@
    }
   },
   "luna_v0_r1": {
-   "strict_acc": 0.6,
-   "strict_acc_excl_contested8": 0.563,
+   "strict_acc": 0.589,
+   "strict_acc_excl_contested8": 0.552,
    "strict_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.75,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.605,
+   "strict_provider_macro": 0.592,
    "strict_leave_one_provider_out_range": [
-    0.549,
-    0.662
+    0.535,
+    0.647
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.662,
-    "without_USDA": 0.549,
-    "without_UK_DBT": 0.592,
+    "without_FEDREG": 0.647,
+    "without_USDA": 0.535,
+    "without_UK_DBT": 0.577,
     "without_UK_ONS": 0.6
    },
-   "practical_acc": 0.663,
-   "practical_acc_excl_contested8": 0.655,
+   "practical_acc": 0.653,
+   "practical_acc_excl_contested8": 0.644,
    "practical_per_provider": {
     "FEDREG": 0.63,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.15
    },
-   "practical_provider_macro": 0.645,
+   "practical_provider_macro": 0.632,
    "practical_leave_one_provider_out_range": [
-    0.592,
+    0.577,
     0.787
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.676,
-    "without_USDA": 0.592,
-    "without_UK_DBT": 0.592,
+    "without_FEDREG": 0.662,
+    "without_USDA": 0.577,
+    "without_UK_DBT": 0.577,
     "without_UK_ONS": 0.787
    },
    "practical_pairs_by_provider_kind": {
@@ -447,42 +447,42 @@
    }
   },
   "luna_v1_r0": {
-   "strict_acc": 0.589,
-   "strict_acc_excl_contested8": 0.552,
+   "strict_acc": 0.579,
+   "strict_acc_excl_contested8": 0.54,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.625,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.5
+    "UK_ONS": 0.45
    },
-   "strict_provider_macro": 0.586,
+   "strict_provider_macro": 0.573,
    "strict_leave_one_provider_out_range": [
-    0.577,
+    0.563,
     0.613
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.588,
-    "without_USDA": 0.577,
-    "without_UK_DBT": 0.577,
+    "without_FEDREG": 0.574,
+    "without_USDA": 0.563,
+    "without_UK_DBT": 0.563,
     "without_UK_ONS": 0.613
    },
-   "practical_acc": 0.758,
-   "practical_acc_excl_contested8": 0.759,
+   "practical_acc": 0.747,
+   "practical_acc_excl_contested8": 0.747,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.7
+    "UK_ONS": 0.65
    },
-   "practical_provider_macro": 0.761,
+   "practical_provider_macro": 0.748,
    "practical_leave_one_provider_out_range": [
-    0.718,
-    0.824
+    0.704,
+    0.809
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.824,
-    "without_USDA": 0.718,
-    "without_UK_DBT": 0.718,
+    "without_FEDREG": 0.809,
+    "without_USDA": 0.704,
+    "without_UK_DBT": 0.704,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -521,42 +521,42 @@
    }
   },
   "luna_v1_r1": {
-   "strict_acc": 0.579,
-   "strict_acc_excl_contested8": 0.575,
+   "strict_acc": 0.568,
+   "strict_acc_excl_contested8": 0.563,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.5,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.579,
+   "strict_provider_macro": 0.567,
    "strict_leave_one_provider_out_range": [
-    0.563,
-    0.606
+    0.549,
+    0.592
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.574,
-    "without_USDA": 0.606,
-    "without_UK_DBT": 0.563,
+    "without_FEDREG": 0.559,
+    "without_USDA": 0.592,
+    "without_UK_DBT": 0.549,
     "without_UK_ONS": 0.573
    },
-   "practical_acc": 0.768,
-   "practical_acc_excl_contested8": 0.805,
+   "practical_acc": 0.758,
+   "practical_acc_excl_contested8": 0.793,
    "practical_per_provider": {
     "FEDREG": 0.852,
     "USDA": 0.625,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.7
+    "UK_ONS": 0.65
    },
-   "practical_provider_macro": 0.763,
+   "practical_provider_macro": 0.75,
    "practical_leave_one_provider_out_range": [
-    0.732,
-    0.817
+    0.718,
+    0.803
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.735,
-    "without_USDA": 0.817,
-    "without_UK_DBT": 0.732,
+    "without_FEDREG": 0.721,
+    "without_USDA": 0.803,
+    "without_UK_DBT": 0.718,
     "without_UK_ONS": 0.787
    },
    "practical_pairs_by_provider_kind": {
@@ -577,7 +577,7 @@
      3
     ],
     "UK_ONS:route": [
-     0,
+     2,
      4
     ],
     "USDA:purpose:publication": [
@@ -595,42 +595,42 @@
    }
   },
   "qwen_qa": {
-   "strict_acc": 0.432,
-   "strict_acc_excl_contested8": 0.448,
+   "strict_acc": 0.484,
+   "strict_acc_excl_contested8": 0.506,
    "strict_per_provider": {
     "FEDREG": 0.556,
     "USDA": 0.375,
     "UK_DBT": 0.375,
-    "UK_ONS": 0.4
+    "UK_ONS": 0.65
    },
-   "strict_provider_macro": 0.426,
+   "strict_provider_macro": 0.489,
    "strict_leave_one_provider_out_range": [
-    0.382,
-    0.451
+    0.44,
+    0.521
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.382,
-    "without_USDA": 0.451,
-    "without_UK_DBT": 0.451,
+    "without_FEDREG": 0.456,
+    "without_USDA": 0.521,
+    "without_UK_DBT": 0.521,
     "without_UK_ONS": 0.44
    },
-   "practical_acc": 0.484,
-   "practical_acc_excl_contested8": 0.471,
+   "practical_acc": 0.463,
+   "practical_acc_excl_contested8": 0.448,
    "practical_per_provider": {
     "FEDREG": 0.37,
     "USDA": 0.583,
     "UK_DBT": 0.542,
-    "UK_ONS": 0.45
+    "UK_ONS": 0.35
    },
-   "practical_provider_macro": 0.486,
+   "practical_provider_macro": 0.461,
    "practical_leave_one_provider_out_range": [
-    0.451,
-    0.529
+    0.423,
+    0.5
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.529,
-    "without_USDA": 0.451,
-    "without_UK_DBT": 0.465,
+    "without_FEDREG": 0.5,
+    "without_USDA": 0.423,
+    "without_UK_DBT": 0.437,
     "without_UK_ONS": 0.493
    },
    "practical_pairs_by_provider_kind": {
@@ -669,42 +669,42 @@
    }
   },
   "qwen_v0_r0": {
-   "strict_acc": 0.579,
-   "strict_acc_excl_contested8": 0.54,
+   "strict_acc": 0.568,
+   "strict_acc_excl_contested8": 0.529,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.75,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.3
+    "UK_ONS": 0.25
    },
-   "strict_provider_macro": 0.567,
+   "strict_provider_macro": 0.554,
    "strict_leave_one_provider_out_range": [
-    0.521,
+    0.507,
     0.653
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.574,
-    "without_USDA": 0.521,
-    "without_UK_DBT": 0.563,
+    "without_FEDREG": 0.559,
+    "without_USDA": 0.507,
+    "without_UK_DBT": 0.549,
     "without_UK_ONS": 0.653
    },
-   "practical_acc": 0.716,
-   "practical_acc_excl_contested8": 0.713,
+   "practical_acc": 0.705,
+   "practical_acc_excl_contested8": 0.701,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.5
+    "UK_ONS": 0.45
    },
-   "practical_provider_macro": 0.711,
+   "practical_provider_macro": 0.698,
    "practical_leave_one_provider_out_range": [
-    0.662,
+    0.648,
     0.773
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.765,
-    "without_USDA": 0.662,
-    "without_UK_DBT": 0.662,
+    "without_FEDREG": 0.75,
+    "without_USDA": 0.648,
+    "without_UK_DBT": 0.648,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -743,42 +743,42 @@
    }
   },
   "qwen_v0_r1": {
-   "strict_acc": 0.558,
-   "strict_acc_excl_contested8": 0.54,
+   "strict_acc": 0.526,
+   "strict_acc_excl_contested8": 0.506,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.75,
     "UK_DBT": 0.625,
-    "UK_ONS": 0.2
+    "UK_ONS": 0.05
    },
-   "strict_provider_macro": 0.542,
+   "strict_provider_macro": 0.504,
    "strict_leave_one_provider_out_range": [
-    0.493,
+    0.451,
     0.653
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.544,
-    "without_USDA": 0.493,
-    "without_UK_DBT": 0.535,
+    "without_FEDREG": 0.5,
+    "without_USDA": 0.451,
+    "without_UK_DBT": 0.493,
     "without_UK_ONS": 0.653
    },
-   "practical_acc": 0.737,
-   "practical_acc_excl_contested8": 0.713,
+   "practical_acc": 0.705,
+   "practical_acc_excl_contested8": 0.678,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.6
+    "UK_ONS": 0.45
    },
-   "practical_provider_macro": 0.736,
+   "practical_provider_macro": 0.698,
    "practical_leave_one_provider_out_range": [
-    0.69,
-    0.794
+    0.648,
+    0.773
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.794,
-    "without_USDA": 0.69,
-    "without_UK_DBT": 0.69,
+    "without_FEDREG": 0.75,
+    "without_USDA": 0.648,
+    "without_UK_DBT": 0.648,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -817,42 +817,42 @@
    }
   },
   "qwen_v1_r0": {
-   "strict_acc": 0.747,
-   "strict_acc_excl_contested8": 0.747,
+   "strict_acc": 0.695,
+   "strict_acc_excl_contested8": 0.69,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.75,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.8
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.754,
+   "strict_provider_macro": 0.692,
    "strict_leave_one_provider_out_range": [
-    0.704,
-    0.809
+    0.634,
+    0.735
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.809,
-    "without_USDA": 0.746,
-    "without_UK_DBT": 0.704,
+    "without_FEDREG": 0.735,
+    "without_USDA": 0.676,
+    "without_UK_DBT": 0.634,
     "without_UK_ONS": 0.733
    },
-   "practical_acc": 0.779,
-   "practical_acc_excl_contested8": 0.782,
+   "practical_acc": 0.726,
+   "practical_acc_excl_contested8": 0.724,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.8
+    "UK_ONS": 0.55
    },
-   "practical_provider_macro": 0.786,
+   "practical_provider_macro": 0.723,
    "practical_leave_one_provider_out_range": [
-    0.746,
-    0.853
+    0.676,
+    0.779
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.853,
-    "without_USDA": 0.746,
-    "without_UK_DBT": 0.746,
+    "without_FEDREG": 0.779,
+    "without_USDA": 0.676,
+    "without_UK_DBT": 0.676,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -873,7 +873,7 @@
      3
     ],
     "UK_ONS:route": [
-     2,
+     0,
      4
     ],
     "USDA:purpose:publication": [
@@ -891,42 +891,42 @@
    }
   },
   "qwen_v1_r1": {
-   "strict_acc": 0.747,
-   "strict_acc_excl_contested8": 0.747,
+   "strict_acc": 0.695,
+   "strict_acc_excl_contested8": 0.69,
    "strict_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.75,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.8
+    "UK_ONS": 0.55
    },
-   "strict_provider_macro": 0.754,
+   "strict_provider_macro": 0.692,
    "strict_leave_one_provider_out_range": [
-    0.704,
-    0.809
+    0.634,
+    0.735
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.809,
-    "without_USDA": 0.746,
-    "without_UK_DBT": 0.704,
+    "without_FEDREG": 0.735,
+    "without_USDA": 0.676,
+    "without_UK_DBT": 0.634,
     "without_UK_ONS": 0.733
    },
-   "practical_acc": 0.779,
-   "practical_acc_excl_contested8": 0.782,
+   "practical_acc": 0.726,
+   "practical_acc_excl_contested8": 0.724,
    "practical_per_provider": {
     "FEDREG": 0.593,
     "USDA": 0.875,
     "UK_DBT": 0.875,
-    "UK_ONS": 0.8
+    "UK_ONS": 0.55
    },
-   "practical_provider_macro": 0.786,
+   "practical_provider_macro": 0.723,
    "practical_leave_one_provider_out_range": [
-    0.746,
-    0.853
+    0.676,
+    0.779
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.853,
-    "without_USDA": 0.746,
-    "without_UK_DBT": 0.746,
+    "without_FEDREG": 0.779,
+    "without_USDA": 0.676,
+    "without_UK_DBT": 0.676,
     "without_UK_ONS": 0.773
    },
    "practical_pairs_by_provider_kind": {
@@ -947,7 +947,7 @@
      3
     ],
     "UK_ONS:route": [
-     2,
+     0,
      4
     ],
     "USDA:purpose:publication": [
@@ -965,42 +965,42 @@
    }
   },
   "luna_qa_decomposed": {
-   "strict_acc": 0.663,
-   "strict_acc_excl_contested8": 0.632,
+   "strict_acc": 0.632,
+   "strict_acc_excl_contested8": 0.598,
    "strict_per_provider": {
     "FEDREG": 0.444,
     "USDA": 0.833,
     "UK_DBT": 0.667,
-    "UK_ONS": 0.75
+    "UK_ONS": 0.6
    },
-   "strict_provider_macro": 0.674,
+   "strict_provider_macro": 0.636,
    "strict_leave_one_provider_out_range": [
-    0.606,
-    0.75
+    0.563,
+    0.706
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.75,
-    "without_USDA": 0.606,
-    "without_UK_DBT": 0.662,
+    "without_FEDREG": 0.706,
+    "without_USDA": 0.563,
+    "without_UK_DBT": 0.62,
     "without_UK_ONS": 0.64
    },
-   "practical_acc": 0.484,
-   "practical_acc_excl_contested8": 0.46,
+   "practical_acc": 0.474,
+   "practical_acc_excl_contested8": 0.448,
    "practical_per_provider": {
     "FEDREG": 0.407,
     "USDA": 0.75,
     "UK_DBT": 0.458,
-    "UK_ONS": 0.3
+    "UK_ONS": 0.25
    },
-   "practical_provider_macro": 0.479,
+   "practical_provider_macro": 0.466,
    "practical_leave_one_provider_out_range": [
-    0.394,
+    0.38,
     0.533
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.515,
-    "without_USDA": 0.394,
-    "without_UK_DBT": 0.493,
+    "without_FEDREG": 0.5,
+    "without_USDA": 0.38,
+    "without_UK_DBT": 0.479,
     "without_UK_ONS": 0.533
    },
    "practical_pairs_by_provider_kind": {
@@ -1021,7 +1021,7 @@
      3
     ],
     "UK_ONS:route": [
-     0,
+     1,
      4
     ],
     "USDA:purpose:publication": [
@@ -1039,42 +1039,42 @@
    }
   },
   "luna_qa_decomposed_v2": {
-   "strict_acc": 0.526,
-   "strict_acc_excl_contested8": 0.494,
+   "strict_acc": 0.579,
+   "strict_acc_excl_contested8": 0.552,
    "strict_per_provider": {
     "FEDREG": 0.407,
     "USDA": 0.833,
     "UK_DBT": 0.5,
-    "UK_ONS": 0.35
+    "UK_ONS": 0.6
    },
-   "strict_provider_macro": 0.523,
+   "strict_provider_macro": 0.585,
    "strict_leave_one_provider_out_range": [
-    0.423,
-    0.574
+    0.493,
+    0.647
    ],
    "strict_leave_one_provider_out": {
-    "without_FEDREG": 0.574,
-    "without_USDA": 0.423,
-    "without_UK_DBT": 0.535,
+    "without_FEDREG": 0.647,
+    "without_USDA": 0.493,
+    "without_UK_DBT": 0.606,
     "without_UK_ONS": 0.573
    },
-   "practical_acc": 0.474,
-   "practical_acc_excl_contested8": 0.437,
+   "practical_acc": 0.505,
+   "practical_acc_excl_contested8": 0.471,
    "practical_per_provider": {
     "FEDREG": 0.37,
     "USDA": 0.75,
     "UK_DBT": 0.458,
-    "UK_ONS": 0.3
+    "UK_ONS": 0.45
    },
-   "practical_provider_macro": 0.47,
+   "practical_provider_macro": 0.507,
    "practical_leave_one_provider_out_range": [
-    0.38,
-    0.52
+    0.423,
+    0.559
    ],
    "practical_leave_one_provider_out": {
-    "without_FEDREG": 0.515,
-    "without_USDA": 0.38,
-    "without_UK_DBT": 0.479,
+    "without_FEDREG": 0.559,
+    "without_USDA": 0.423,
+    "without_UK_DBT": 0.521,
     "without_UK_ONS": 0.52
    },
    "practical_pairs_by_provider_kind": {

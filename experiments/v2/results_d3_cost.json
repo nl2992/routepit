@@ -7,25 +7,18 @@
   "model": "gpt-6-luna",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "a681d29fd363d6c84052baba3e502a77deab59fa",
-  "generated_at": "2026-12-20T01:33:54+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:57:35+00:00",
   "inputs": {
    "experiments/v2/cost_V2.jsonl": "f32127444567f20e9d0396468f034424c45e732b626d673454b76eba4c99bff1",
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
-   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012"
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e"
   }
  },
  "note": "characters as token proxy; QA latency not logged by the cache",
  "splits": {
   "pilot": {
    "routes": {
-    "SEC|sec_website": {
-     "compile_chars": 33424,
-     "compile_wall_s": 5.9,
-     "qa_chars_per_question": 15736,
-     "qa_calls_logged": 100,
-     "break_even_questions": 2.12
-    },
     "BEA|prerelease": {
      "compile_chars": 12492,
      "compile_wall_s": 7.6,
@@ -33,33 +26,19 @@
      "qa_calls_logged": 40,
      "break_even_questions": 2.61
     },
-    "SEC|sec_bulk_zip": {
-     "compile_chars": 15102,
-     "compile_wall_s": 4.9,
-     "qa_chars_per_question": 6634,
+    "SEC|sec_pds": {
+     "compile_chars": 12630,
+     "compile_wall_s": 5.1,
+     "qa_chars_per_question": 5360,
      "qa_calls_logged": 20,
-     "break_even_questions": 2.28
+     "break_even_questions": 2.36
     },
-    "FRED|fred_api": {
-     "compile_chars": 15032,
-     "compile_wall_s": 4.9,
-     "qa_chars_per_question": 6531,
-     "qa_calls_logged": 52,
-     "break_even_questions": 2.3
-    },
-    "SEC|sec_submissions_api": {
-     "compile_chars": 15166,
-     "compile_wall_s": 4.8,
-     "qa_chars_per_question": 6652,
-     "qa_calls_logged": 20,
-     "break_even_questions": 2.28
-    },
-    "BEA|website": {
-     "compile_chars": 14336,
-     "compile_wall_s": 5.4,
-     "qa_chars_per_question": 6127,
-     "qa_calls_logged": 40,
-     "break_even_questions": 2.34
+    "SEC|sec_website": {
+     "compile_chars": 33424,
+     "compile_wall_s": 5.9,
+     "qa_chars_per_question": 15729,
+     "qa_calls_logged": 80,
+     "break_even_questions": 2.13
     },
     "BLS|api": {
      "compile_chars": 20386,
@@ -68,22 +47,43 @@
      "qa_calls_logged": 10,
      "break_even_questions": 2.23
     },
+    "BEA|website": {
+     "compile_chars": 14336,
+     "compile_wall_s": 5.4,
+     "qa_chars_per_question": 6127,
+     "qa_calls_logged": 40,
+     "break_even_questions": 2.34
+    },
+    "FRED|fred_api": {
+     "compile_chars": 15032,
+     "compile_wall_s": 4.9,
+     "qa_chars_per_question": 6531,
+     "qa_calls_logged": 52,
+     "break_even_questions": 2.3
+    },
+    "SEC|sec_bulk_zip": {
+     "compile_chars": 15102,
+     "compile_wall_s": 4.9,
+     "qa_chars_per_question": 6634,
+     "qa_calls_logged": 20,
+     "break_even_questions": 2.28
+    },
+    "SEC|sec_submissions_api": {
+     "compile_chars": 15166,
+     "compile_wall_s": 4.8,
+     "qa_chars_per_question": 6652,
+     "qa_calls_logged": 20,
+     "break_even_questions": 2.28
+    },
     "BLS|website": {
      "compile_chars": 13704,
      "compile_wall_s": 4.9,
      "qa_chars_per_question": 5821,
      "qa_calls_logged": 40,
      "break_even_questions": 2.35
-    },
-    "SEC|sec_pds": {
-     "compile_chars": 12630,
-     "compile_wall_s": 5.1,
-     "qa_chars_per_question": 5360,
-     "qa_calls_logged": 20,
-     "break_even_questions": 2.36
     }
    },
-   "deterministic_ms_per_question (convert+verify x2 arms+resolve)": 0.59,
+   "deterministic_ms_per_question (convert+verify x2 arms+resolve)": 0.69,
    "questions_per_route": {
     "SEC|sec_website": 50,
     "SEC|sec_submissions_api": 10,
@@ -96,70 +96,70 @@
     "FRED|fred_api": 26
    },
    "total_compile_chars": 152272,
-   "total_qa_chars_for_benchmark": 1523306,
+   "total_qa_chars_for_benchmark": 1522956,
    "compile_over_qa_ratio": 0.1,
    "median_break_even": 2.3
   },
   "transfer": {
    "routes": {
-    "ons_website": {
-     "compile_chars": 14026,
-     "compile_wall_s": 5.2,
-     "qa_chars_per_question": 11490,
-     "qa_calls_logged": 36,
-     "break_even_questions": 1.22
-    },
-    "fr_official_edition": {
-     "compile_chars": 13919,
-     "compile_wall_s": 5.0,
-     "qa_chars_per_question": 11344,
-     "qa_calls_logged": 36,
-     "break_even_questions": 1.23
-    },
-    "dbt_prerelease": {
-     "compile_chars": 20137,
-     "compile_wall_s": 8.6,
-     "qa_chars_per_question": 16602,
-     "qa_calls_logged": 45,
-     "break_even_questions": 1.21
+    "fr_public_inspection_desk": {
+     "compile_chars": 14016,
+     "compile_wall_s": 6.1,
+     "qa_chars_per_question": 11650,
+     "qa_calls_logged": 60,
+     "break_even_questions": 1.2
     },
     "dbt_website": {
      "compile_chars": 19014,
      "compile_wall_s": 5.0,
-     "qa_chars_per_question": 16436,
-     "qa_calls_logged": 27,
-     "break_even_questions": 1.16
+     "qa_chars_per_question": 16760,
+     "qa_calls_logged": 36,
+     "break_even_questions": 1.13
     },
-    "usda_wasde_lockup": {
-     "compile_chars": 40122,
-     "compile_wall_s": 4.9,
-     "qa_chars_per_question": 37391,
-     "qa_calls_logged": 45,
-     "break_even_questions": 1.07
-    },
-    "fr_public_inspection_desk": {
-     "compile_chars": 14016,
-     "compile_wall_s": 6.1,
-     "qa_chars_per_question": 11364,
-     "qa_calls_logged": 45,
-     "break_even_questions": 1.23
-    },
-    "ons_prerelease": {
-     "compile_chars": 14264,
-     "compile_wall_s": 5.6,
-     "qa_chars_per_question": 11577,
-     "qa_calls_logged": 24,
-     "break_even_questions": 1.23
+    "dbt_prerelease": {
+     "compile_chars": 20137,
+     "compile_wall_s": 8.6,
+     "qa_chars_per_question": 16939,
+     "qa_calls_logged": 60,
+     "break_even_questions": 1.19
     },
     "usda_wasde_website": {
      "compile_chars": 40112,
      "compile_wall_s": 6.2,
-     "qa_chars_per_question": 37284,
-     "qa_calls_logged": 27,
-     "break_even_questions": 1.08
+     "qa_chars_per_question": 37583,
+     "qa_calls_logged": 36,
+     "break_even_questions": 1.07
+    },
+    "ons_prerelease": {
+     "compile_chars": 14264,
+     "compile_wall_s": 5.6,
+     "qa_chars_per_question": 11895,
+     "qa_calls_logged": 32,
+     "break_even_questions": 1.2
+    },
+    "fr_official_edition": {
+     "compile_chars": 13919,
+     "compile_wall_s": 5.0,
+     "qa_chars_per_question": 11637,
+     "qa_calls_logged": 48,
+     "break_even_questions": 1.2
+    },
+    "ons_website": {
+     "compile_chars": 14026,
+     "compile_wall_s": 5.2,
+     "qa_chars_per_question": 11790,
+     "qa_calls_logged": 48,
+     "break_even_questions": 1.19
+    },
+    "usda_wasde_lockup": {
+     "compile_chars": 40122,
+     "compile_wall_s": 4.9,
+     "qa_chars_per_question": 37702,
+     "qa_calls_logged": 60,
+     "break_even_questions": 1.06
     }
    },
-   "deterministic_ms_per_question (convert+verify x2 arms+resolve)": 1.77,
+   "deterministic_ms_per_question (convert+verify x2 arms+resolve)": 2.49,
    "questions_per_route": {
     "fr_public_inspection_desk": 15,
     "fr_official_edition": 12,
@@ -171,9 +171,9 @@
     "ons_prerelease": 8
    },
    "total_compile_chars": 175610,
-   "total_qa_chars_for_benchmark": 1830459,
-   "compile_over_qa_ratio": 0.096,
-   "median_break_even": 1.2149999999999999
+   "total_qa_chars_for_benchmark": 1859736,
+   "compile_over_qa_ratio": 0.094,
+   "median_break_even": 1.19
   }
  }
 }

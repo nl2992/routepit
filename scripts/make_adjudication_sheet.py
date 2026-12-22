@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks" / "adjudication" / "sheet.csv"
 FIELDS = ["source", "id", "split", "regime", "question", "record", "query", "documents",
-          "label_original", "label_second", "second_annotator", "adjudicator", "adjudicated_label", "reason"]
+          "label_original", "label_second", "second_annotator", "adjudicator", "adjudicated_label", "reason", "note"]
 
 
 # D-109: unsampled items that fall under the same documented rules as the adjudicated ones
@@ -29,6 +29,16 @@ CONSISTENCY = {
                                          *(f"tic_0{n}__cutoff:{r}:rel-10m" for n in (2, 3, 4)
                                            for r in ("tic_press_release", "tic_data_files")))},
 }
+# Second round (D-109): the same scheduled-release rule on BLS unemployment and Census website cutoffs.
+CONSISTENCY2 = {
+    "pilot": {i: ("strict",) for i in ("bls_ur_2026_10__cutoff:website:rel-45m:research_backtest",
+                                       "bls_ur_2026_10__cutoff:website:rel-10m:research_backtest")},
+    "heldout": {f"census_0{n}__cutoff:census_website:rel-10m": ("strict",) for n in (1, 2, 3, 4)},
+}
+# Re-check: two adjudicated items whose record, route, purpose and documents are identical apart from the dates.
+RECHECK = {("transfer", "ons_01__pre:prev1600:internal", reg): "The same question for the release of 2026-12-16 "
+           "(ons_02, cutoff 2026-12-15 16:00) was adjudicated UNRESOLVED; this one UNAVAILABLE. Only the dates differ."
+           for reg in ("strict", "practical")}
 
 
 def rows(p):
@@ -66,6 +76,22 @@ def build():
                 out.append(dict(source="consistency", id=cid, split=split, regime=reg, question=i["question"],
                                 record=json.dumps(i["record"], ensure_ascii=False), query=json.dumps(i["query"]),
                                 documents=docs, label_original=i["labels"][reg], label_second="", second_annotator=""))
+    for split, want in CONSISTENCY2.items():
+        items = {i["id"]: i for i in map(json.loads, (ROOT / f"benchmarks/{split}/cases.jsonl").read_text(encoding="utf-8").splitlines())}
+        for cid, regs in want.items():
+            i = items[cid]
+            docs = i.get("doc_id") or ";".join(d["doc_id"] for d in i.get("evidence_docs", []))
+            for reg in regs:
+                out.append(dict(source="consistency2", id=cid, split=split, regime=reg, question=i["question"],
+                                record=json.dumps(i["record"], ensure_ascii=False), query=json.dumps(i["query"]),
+                                documents=docs, label_original=i["labels"][reg], label_second="", second_annotator=""))
+    for (split, cid, reg), note in RECHECK.items():
+        items = {i["id"]: i for i in map(json.loads, (ROOT / f"benchmarks/{split}/cases.jsonl").read_text(encoding="utf-8").splitlines())}
+        i = items[cid]
+        docs = i.get("doc_id") or ";".join(d["doc_id"] for d in i.get("evidence_docs", []))
+        out.append(dict(source="recheck", id=cid, split=split, regime=reg, question=i["question"],
+                        record=json.dumps(i["record"], ensure_ascii=False), query=json.dumps(i["query"]),
+                        documents=docs, label_original=i["labels"][reg], label_second="", second_annotator="", note=note))
     return out
 
 
@@ -75,6 +101,7 @@ def main():
     for r in out:
         o = old.get((r["source"], r["id"], r["regime"]), {})
         r["adjudicator"], r["adjudicated_label"], r["reason"] = o.get("adjudicator", ""), o.get("adjudicated_label", ""), o.get("reason", "")
+        r.setdefault("note", "")
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

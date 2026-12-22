@@ -7,8 +7,8 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "456568f1fa5dc30872d5a8e34cba7144a581e172",
-  "generated_at": "2026-12-20T06:39:04+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:58:15+00:00",
   "inputs": {}
  },
  "note": "zero calls, DEVELOPMENT; D-043 pair metrics, original labels",
@@ -35,11 +35,11 @@
   },
   "v1 compiler r1": {
    "strict": {
-    "pairs": "3/26",
+    "pairs": "5/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "5/26",
+    "pairs": "7/26",
     "purpose_pairs": "0/12"
    }
   },
@@ -55,7 +55,7 @@
   },
   "direct QA [deepseek]": {
    "strict": {
-    "pairs": "15/26",
+    "pairs": "16/26",
     "purpose_pairs": "7/12"
    },
    "practical": {
@@ -65,7 +65,7 @@
   },
   "direct QA [gemma]": {
    "strict": {
-    "pairs": "1/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
@@ -75,41 +75,41 @@
   },
   "luna v2.1 none r0": {
    "strict": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    }
   },
   "luna v2.1 none r1": {
    "strict": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    }
   },
   "luna v2.1 full r0": {
    "strict": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    }
   },
   "luna v2.1 full r1": {
    "strict": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "6/26",
+    "pairs": "8/26",
     "purpose_pairs": "0/12"
    }
   },
@@ -125,11 +125,11 @@
   },
   "deepseek v2.1 none r1": {
    "strict": {
-    "pairs": "16/26",
+    "pairs": "18/26",
     "purpose_pairs": "6/12"
    },
    "practical": {
-    "pairs": "16/26",
+    "pairs": "18/26",
     "purpose_pairs": "6/12"
    }
   },
@@ -145,11 +145,11 @@
   },
   "deepseek v2.1 full r1": {
    "strict": {
-    "pairs": "10/26",
+    "pairs": "12/26",
     "purpose_pairs": "0/12"
    },
    "practical": {
-    "pairs": "10/26",
+    "pairs": "12/26",
     "purpose_pairs": "0/12"
    }
   },

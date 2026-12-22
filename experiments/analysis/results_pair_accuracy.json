@@ -66,10 +66,10 @@
    }
   },
   "always_unavailable": {
-   "strict": 2,
+   "strict": 0,
    "strict_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -81,10 +81,10 @@
      6
     ]
    },
-   "practical": 2,
+   "practical": 0,
    "practical_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -194,10 +194,10 @@
    }
   },
   "llm_qa_decomposed": {
-   "strict": 7,
+   "strict": 6,
    "strict_by_kind": {
     "route": [
-     4,
+     3,
      14
     ],
     "trading_decision": [
@@ -209,10 +209,10 @@
      6
     ]
    },
-   "practical": 3,
+   "practical": 4,
    "practical_by_kind": {
     "route": [
-     1,
+     2,
      14
     ],
     "trading_decision": [
@@ -354,10 +354,10 @@
    }
   },
   "llm_compiler_v1_r1": {
-   "strict": 3,
+   "strict": 5,
    "strict_by_kind": {
     "route": [
-     3,
+     5,
      14
     ],
     "trading_decision": [
@@ -369,10 +369,10 @@
      6
     ]
    },
-   "practical": 5,
+   "practical": 7,
    "practical_by_kind": {
     "route": [
-     5,
+     7,
      14
     ],
     "trading_decision": [
@@ -482,10 +482,10 @@
    }
   },
   "llm_compiler_v1_qwen3-8b_r0": {
-   "strict": 2,
+   "strict": 0,
    "strict_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -497,10 +497,10 @@
      6
     ]
    },
-   "practical": 2,
+   "practical": 0,
    "practical_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -514,10 +514,10 @@
    }
   },
   "llm_compiler_v1_qwen3-8b_r1": {
-   "strict": 2,
+   "strict": 0,
    "strict_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -529,10 +529,10 @@
      6
     ]
    },
-   "practical": 2,
+   "practical": 0,
    "practical_by_kind": {
     "route": [
-     2,
+     0,
      14
     ],
     "trading_decision": [
@@ -553,10 +553,10 @@
     "practical:YES": 95
    },
    "strict_final_disagrees_with_parts": 7,
-   "strict_parts_combined_correct": 50,
+   "strict_parts_combined_correct": 55,
    "strict_parts_combined_false_safe": 6,
    "practical_final_disagrees_with_parts": 11,
-   "practical_parts_combined_correct": 36,
+   "practical_parts_combined_correct": 39,
    "practical_parts_combined_false_safe": 29
   },
   "perturb2_no_weekly": {

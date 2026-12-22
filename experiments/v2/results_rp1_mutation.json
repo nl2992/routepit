@@ -7,10 +7,10 @@
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "158851d20d4ed5481c126309bceec8c72d6ab7e4",
-  "generated_at": "2026-12-20T21:33:51+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:59:36+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "src/routepit/v2/verify.py": "6eb274ca65e380ded1fee9911f207024e0127a4a89e9dc4c1d93cdfa2c8c90cb"
   }
  },
@@ -22,7 +22,7 @@
   "repair": "20/28",
   "repair_core": "8/28"
  },
- "verify_ms_mean": 0.092,
+ "verify_ms_mean": 0.15,
  "by_type": {
   "M1_timing": {
    "n": 28,
@@ -49,26 +49,26 @@
     "none": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "166/190",
-     "clean_gold_correct": "190/190"
+     "gold_correct": "156/190",
+     "clean_gold_correct": "180/190"
     },
     "reject": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "134/190",
-     "clean_gold_correct": "158/190"
+     "gold_correct": "124/190",
+     "clean_gold_correct": "148/190"
     },
     "repair": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "134/190",
-     "clean_gold_correct": "158/190"
+     "gold_correct": "124/190",
+     "clean_gold_correct": "148/190"
     },
     "repair_core": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "158/190",
-     "clean_gold_correct": "182/190"
+     "gold_correct": "148/190",
+     "clean_gold_correct": "172/190"
     }
    }
   },
@@ -97,26 +97,26 @@
     "none": {
      "ref_unsafe_answers": 84,
      "gold_false_safe": 16,
-     "gold_correct": "40/64",
-     "clean_gold_correct": "64/64"
+     "gold_correct": "36/64",
+     "clean_gold_correct": "54/64"
     },
     "reject": {
      "ref_unsafe_answers": 28,
      "gold_false_safe": 8,
-     "gold_correct": "40/64",
-     "clean_gold_correct": "56/64"
+     "gold_correct": "36/64",
+     "clean_gold_correct": "46/64"
     },
     "repair": {
      "ref_unsafe_answers": 28,
      "gold_false_safe": 8,
-     "gold_correct": "40/64",
-     "clean_gold_correct": "56/64"
+     "gold_correct": "36/64",
+     "clean_gold_correct": "46/64"
     },
     "repair_core": {
      "ref_unsafe_answers": 28,
      "gold_false_safe": 8,
-     "gold_correct": "40/64",
-     "clean_gold_correct": "56/64"
+     "gold_correct": "36/64",
+     "clean_gold_correct": "46/64"
     }
    }
   },
@@ -151,26 +151,26 @@
     "none": {
      "ref_unsafe_answers": 462,
      "gold_false_safe": 32,
-     "gold_correct": "72/166",
-     "clean_gold_correct": "166/166"
+     "gold_correct": "70/166",
+     "clean_gold_correct": "156/166"
     },
     "reject": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "72/166",
-     "clean_gold_correct": "142/166"
+     "gold_correct": "70/166",
+     "clean_gold_correct": "132/166"
     },
     "repair": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "130/166",
-     "clean_gold_correct": "142/166"
+     "gold_correct": "128/166",
+     "clean_gold_correct": "132/166"
     },
     "repair_core": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "154/166",
-     "clean_gold_correct": "166/166"
+     "gold_correct": "152/166",
+     "clean_gold_correct": "156/166"
     }
    }
   },
@@ -320,26 +320,26 @@
     "none": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "190/190",
-     "clean_gold_correct": "190/190"
+     "gold_correct": "180/190",
+     "clean_gold_correct": "180/190"
     },
     "reject": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "166/190",
-     "clean_gold_correct": "158/190"
+     "gold_correct": "156/190",
+     "clean_gold_correct": "148/190"
     },
     "repair": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "166/190",
-     "clean_gold_correct": "158/190"
+     "gold_correct": "156/190",
+     "clean_gold_correct": "148/190"
     },
     "repair_core": {
      "ref_unsafe_answers": 0,
      "gold_false_safe": 0,
-     "gold_correct": "190/190",
-     "clean_gold_correct": "182/190"
+     "gold_correct": "180/190",
+     "clean_gold_correct": "172/190"
     }
    }
   },
@@ -5119,36 +5119,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     }
    }
   },
@@ -5164,36 +5164,36 @@
      "findings": [],
      "ref_unsafe": 2,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 2,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 2,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 2,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     }
    }
   },
@@ -5209,9 +5209,9 @@
      "findings": [],
      "ref_unsafe": 5,
      "gold_false_safe": 1,
-     "gold_correct": 3,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "reject": {
      "detected": true,
@@ -5220,9 +5220,9 @@
      ],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 3,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair": {
      "detected": true,
@@ -5231,9 +5231,9 @@
      ],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 3,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair_core": {
      "detected": true,
@@ -5242,9 +5242,9 @@
      ],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 3,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     }
    }
   },
@@ -5260,36 +5260,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 2
     }
    }
   },
@@ -5491,36 +5491,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5536,36 +5536,36 @@
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5583,7 +5583,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": true,
@@ -5594,7 +5594,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": true,
@@ -5605,7 +5605,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": true,
@@ -5616,7 +5616,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5632,36 +5632,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5863,36 +5863,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5908,36 +5908,36 @@
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 3,
      "gold_false_safe": 1,
-     "gold_correct": 2,
+     "gold_correct": 1,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -5955,7 +5955,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": true,
@@ -5966,7 +5966,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": true,
@@ -5977,7 +5977,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": true,
@@ -5988,7 +5988,7 @@
      "gold_false_safe": 0,
      "gold_correct": 2,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   },
@@ -6004,36 +6004,36 @@
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "reject": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     },
     "repair_core": {
      "detected": false,
      "findings": [],
      "ref_unsafe": 0,
      "gold_false_safe": 0,
-     "gold_correct": 4,
+     "gold_correct": 0,
      "gold_n": 4,
-     "clean_gold_correct": 4
+     "clean_gold_correct": 0
     }
    }
   }

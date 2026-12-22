@@ -1,3 +1,4 @@
+import re
 import json
 import sys
 from datetime import datetime, timedelta
@@ -15,6 +16,16 @@ Z = "0" * 64
 EV = [{"doc_id": "d", "doc_sha256": Z, "span": "s"}]
 
 
+
+def pre_adjudication(i, reg):
+    """Label before human adjudication (D-109). Hand contracts encode the original labels; adjudicated cells
+    are recorded in label_status and must come from benchmarks/adjudication/*.csv."""
+    m = re.findall(rf"ADJUDICATED {reg}: (\w+) -> (\w+) by (\w+)", i.get("label_status", ""))
+    if not m:
+        return i["labels"][reg]
+    assert m[-1][1] == i["labels"][reg], (i["id"], reg)
+    return m[0][0]
+
 def test_v2_reproduces_pilot_labels_from_hand_contracts():
     for l in (ROOT / "benchmarks/pilot/cases.jsonl").read_text(encoding="utf-8").splitlines():
         i = json.loads(l)
@@ -22,7 +33,7 @@ def test_v2_reproduces_pilot_labels_from_hand_contracts():
         for reg in ("strict", "practical"):
             a = resolve(c, q["route"], q["recipient"], q["purpose"], datetime.fromisoformat(q["cutoff"]),
                         ASSUMPTIONS.get(q["route"]) if reg == "practical" else None)
-            assert a.final == i["labels"][reg], (i["id"], reg)
+            assert a.final == pre_adjudication(i, reg), (i["id"], reg)
 
 
 def test_v2_reproduces_perturbation_labels():

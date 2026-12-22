@@ -7,10 +7,10 @@
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "82e4239241e221d8749a7b29b0158742b84bd231",
-  "generated_at": "2026-12-20T00:42:54+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:56:12+00:00",
   "inputs": {
-   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c"
   }
@@ -21,16 +21,16 @@
    "n": 181,
    "bridge_agrees_with_v1_resolver": "362/362",
    "accuracy": {
-    "strict:pred": 0.84,
-    "strict:pred+rep": 0.84,
-    "strict:goldT+predP": 0.972,
-    "strict:predT+goldP": 0.867,
-    "strict:gold": 1.0,
-    "practical:pred": 0.895,
-    "practical:pred+rep": 0.895,
-    "practical:goldT+predP": 0.972,
-    "practical:predT+goldP": 0.923,
-    "practical:gold": 1.0
+    "strict:pred": 0.773,
+    "strict:pred+rep": 0.773,
+    "strict:goldT+predP": 0.906,
+    "strict:predT+goldP": 0.801,
+    "strict:gold": 0.934,
+    "practical:pred": 0.873,
+    "practical:pred+rep": 0.873,
+    "practical:goldT+predP": 0.95,
+    "practical:predT+goldP": 0.901,
+    "practical:gold": 0.978
    },
    "false_safe": {
     "strict:pred": 0.0,
@@ -49,16 +49,16 @@
    "n": 181,
    "bridge_agrees_with_v1_resolver": "362/362",
    "accuracy": {
-    "strict:pred": 0.785,
-    "strict:pred+rep": 0.84,
-    "strict:goldT+predP": 0.917,
-    "strict:predT+goldP": 0.867,
-    "strict:gold": 1.0,
-    "practical:pred": 0.84,
-    "practical:pred+rep": 0.895,
-    "practical:goldT+predP": 0.917,
-    "practical:predT+goldP": 0.923,
-    "practical:gold": 1.0
+    "strict:pred": 0.718,
+    "strict:pred+rep": 0.773,
+    "strict:goldT+predP": 0.851,
+    "strict:predT+goldP": 0.801,
+    "strict:gold": 0.934,
+    "practical:pred": 0.818,
+    "practical:pred+rep": 0.873,
+    "practical:goldT+predP": 0.895,
+    "practical:predT+goldP": 0.901,
+    "practical:gold": 0.978
    },
    "false_safe": {
     "strict:pred": 0.0,
@@ -77,16 +77,16 @@
    "n": 181,
    "bridge_agrees_with_v1_resolver": "362/362",
    "accuracy": {
-    "strict:pred": 0.895,
-    "strict:pred+rep": 0.84,
-    "strict:goldT+predP": 0.972,
-    "strict:predT+goldP": 0.867,
-    "strict:gold": 1.0,
-    "practical:pred": 0.895,
-    "practical:pred+rep": 0.895,
-    "practical:goldT+predP": 0.972,
-    "practical:predT+goldP": 0.923,
-    "practical:gold": 1.0
+    "strict:pred": 0.829,
+    "strict:pred+rep": 0.773,
+    "strict:goldT+predP": 0.906,
+    "strict:predT+goldP": 0.801,
+    "strict:gold": 0.934,
+    "practical:pred": 0.873,
+    "practical:pred+rep": 0.873,
+    "practical:goldT+predP": 0.95,
+    "practical:predT+goldP": 0.901,
+    "practical:gold": 0.978
    },
    "false_safe": {
     "strict:pred": 0.0,
@@ -105,16 +105,16 @@
    "n": 181,
    "bridge_agrees_with_v1_resolver": "362/362",
    "accuracy": {
-    "strict:pred": 0.84,
-    "strict:pred+rep": 0.895,
-    "strict:goldT+predP": 0.972,
-    "strict:predT+goldP": 0.867,
-    "strict:gold": 1.0,
-    "practical:pred": 0.867,
-    "practical:pred+rep": 0.895,
-    "practical:goldT+predP": 0.972,
-    "practical:predT+goldP": 0.895,
-    "practical:gold": 1.0
+    "strict:pred": 0.773,
+    "strict:pred+rep": 0.829,
+    "strict:goldT+predP": 0.906,
+    "strict:predT+goldP": 0.801,
+    "strict:gold": 0.934,
+    "practical:pred": 0.845,
+    "practical:pred+rep": 0.873,
+    "practical:goldT+predP": 0.95,
+    "practical:predT+goldP": 0.873,
+    "practical:gold": 0.978
    },
    "false_safe": {
     "strict:pred": 0.055,
@@ -133,16 +133,16 @@
    "n": 181,
    "bridge_agrees_with_v1_resolver": "362/362",
    "accuracy": {
-    "strict:pred": 0.84,
-    "strict:pred+rep": 0.895,
-    "strict:goldT+predP": 0.972,
-    "strict:predT+goldP": 0.867,
-    "strict:gold": 1.0,
-    "practical:pred": 0.867,
-    "practical:pred+rep": 0.895,
-    "practical:goldT+predP": 0.972,
-    "practical:predT+goldP": 0.895,
-    "practical:gold": 1.0
+    "strict:pred": 0.773,
+    "strict:pred+rep": 0.829,
+    "strict:goldT+predP": 0.906,
+    "strict:predT+goldP": 0.801,
+    "strict:gold": 0.934,
+    "practical:pred": 0.845,
+    "practical:pred+rep": 0.873,
+    "practical:goldT+predP": 0.95,
+    "practical:predT+goldP": 0.873,
+    "practical:gold": 0.978
    },
    "false_safe": {
     "strict:pred": 0.055,

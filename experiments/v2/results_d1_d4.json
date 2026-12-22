@@ -7,8 +7,8 @@
   "model": "gpt-6-luna",
   "prompt_id": "mixed",
   "model_calls": 0,
-  "git_commit": "6af6b9f58d050ad9bd0915b1c10c82d57eb6d5ec",
-  "generated_at": "2026-12-20T03:23:45+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:56:54+00:00",
   "inputs": {
    "experiments/transfer/preds_transfer_null_contract.json": "a9bd78f62750e51c0417bfe606b0e43372564e9b2cb65a47a1722a904796950b",
    "experiments/transfer/preds_transfer_always_unavailable.json": "df39898c8ede202c3c395a00c8840871935e3859d5fd81b1787aec64bd7f174f",
@@ -50,568 +50,568 @@
    "systems": {
     "null contract (all unknown)": {
      "strict": {
-      "acc": 0.442,
+      "acc": 0.432,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.375,
-       0.536
+       0.5
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.441,
-       "UK_DBT": 0.465,
+       "FEDREG": 0.426,
+       "UK_DBT": 0.451,
        "UK_ONS": 0.4,
-       "USDA": 0.465
+       "USDA": 0.451
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.375,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.375
       }
      },
      "practical": {
-      "acc": 0.484,
+      "acc": 0.474,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.321,
+       0.286,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.5,
-       "UK_DBT": 0.437,
+       "FEDREG": 0.485,
+       "UK_DBT": 0.423,
        "UK_ONS": 0.56,
-       "USDA": 0.437
+       "USDA": 0.423
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.625
       }
      }
     },
     "always UNAVAILABLE": {
      "strict": {
-      "acc": 0.526,
+      "acc": 0.474,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.371,
+       0.319,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.493,
+       "FEDREG": 0.544,
+       "UK_DBT": 0.423,
        "UK_ONS": 0.507,
-       "USDA": 0.493
+       "USDA": 0.423
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.526,
+      "acc": 0.474,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.371,
+       0.319,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.493,
+       "FEDREG": 0.544,
+       "UK_DBT": 0.423,
        "UK_ONS": 0.507,
-       "USDA": 0.493
+       "USDA": 0.423
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      }
     },
     "scalar timestamp": {
      "strict": {
-      "acc": 0.484,
+      "acc": 0.453,
       "false_safe": 0.337,
       "provider_bootstrap_95": [
-       0.321,
+       0.214,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.5,
-       "UK_DBT": 0.437,
+       "FEDREG": 0.456,
+       "UK_DBT": 0.394,
        "UK_ONS": 0.56,
-       "USDA": 0.437
+       "USDA": 0.394
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.05,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.695,
+      "acc": 0.663,
       "false_safe": 0.126,
       "provider_bootstrap_95": [
-       0.511,
+       0.447,
        0.875
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.794,
-       "UK_DBT": 0.634,
+       "FEDREG": 0.75,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.72,
-       "USDA": 0.634
+       "USDA": 0.592
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.45,
        "USDA": 0.875
       }
      }
     },
     "route-agnostic": {
      "strict": {
-      "acc": 0.611,
+      "acc": 0.6,
       "false_safe": 0.126,
       "provider_bootstrap_95": [
-       0.596,
+       0.571,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.606,
+       "FEDREG": 0.603,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.613,
-       "USDA": 0.606
+       "USDA": 0.592
       },
       "by_provider": {
        "FEDREG": 0.593,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.653,
+      "acc": 0.642,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.393,
+       0.357,
        0.875
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.577,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.563,
        "UK_ONS": 0.773,
-       "USDA": 0.577
+       "USDA": 0.563
       },
       "by_provider": {
        "FEDREG": 0.593,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.875
       }
      }
     },
     "direct QA + docs": {
      "strict": {
-      "acc": 0.537,
+      "acc": 0.589,
       "false_safe": 0.021,
       "provider_bootstrap_95": [
-       0.447,
-       0.625
+       0.514,
+       0.643
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.559,
-       "UK_DBT": 0.507,
+       "FEDREG": 0.632,
+       "UK_DBT": 0.577,
        "UK_ONS": 0.573,
-       "USDA": 0.507
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.481,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.4,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.495,
+      "acc": 0.547,
       "false_safe": 0.105,
       "provider_bootstrap_95": [
-       0.25,
+       0.429,
        0.646
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.485,
-       "UK_DBT": 0.437,
+       "FEDREG": 0.559,
+       "UK_DBT": 0.507,
        "UK_ONS": 0.6,
-       "USDA": 0.451
+       "USDA": 0.521
       },
       "by_provider": {
        "FEDREG": 0.519,
        "UK_DBT": 0.667,
-       "UK_ONS": 0.1,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      }
     },
     "factorised QA (decomposed v1)": {
      "strict": {
-      "acc": 0.663,
+      "acc": 0.632,
       "false_safe": 0.021,
       "provider_bootstrap_95": [
-       0.505,
-       0.795
+       0.495,
+       0.783
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.75,
-       "UK_DBT": 0.662,
+       "FEDREG": 0.706,
+       "UK_DBT": 0.62,
        "UK_ONS": 0.64,
-       "USDA": 0.606
+       "USDA": 0.563
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.667,
-       "UK_ONS": 0.75,
+       "UK_ONS": 0.6,
        "USDA": 0.833
       }
      },
      "practical": {
-      "acc": 0.484,
+      "acc": 0.474,
       "false_safe": 0.021,
       "provider_bootstrap_95": [
-       0.345,
+       0.31,
        0.657
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.515,
-       "UK_DBT": 0.493,
+       "FEDREG": 0.5,
+       "UK_DBT": 0.479,
        "UK_ONS": 0.533,
-       "USDA": 0.394
+       "USDA": 0.38
       },
       "by_provider": {
        "FEDREG": 0.407,
        "UK_DBT": 0.458,
-       "UK_ONS": 0.3,
+       "UK_ONS": 0.25,
        "USDA": 0.75
       }
      }
     },
     "factorised QA + deterministic combination (decomposed v2)": {
      "strict": {
-      "acc": 0.526,
+      "acc": 0.579,
       "false_safe": 0.021,
       "provider_bootstrap_95": [
-       0.383,
-       0.728
+       0.446,
+       0.75
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.574,
-       "UK_DBT": 0.535,
+       "FEDREG": 0.647,
+       "UK_DBT": 0.606,
        "UK_ONS": 0.573,
-       "USDA": 0.423
+       "USDA": 0.493
       },
       "by_provider": {
        "FEDREG": 0.407,
        "UK_DBT": 0.5,
-       "UK_ONS": 0.35,
+       "UK_ONS": 0.6,
        "USDA": 0.833
       }
      },
      "practical": {
-      "acc": 0.474,
+      "acc": 0.505,
       "false_safe": 0.211,
       "provider_bootstrap_95": [
-       0.34,
-       0.652
+       0.39,
+       0.677
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.515,
-       "UK_DBT": 0.479,
+       "FEDREG": 0.559,
+       "UK_DBT": 0.521,
        "UK_ONS": 0.52,
-       "USDA": 0.38
+       "USDA": 0.423
       },
       "by_provider": {
        "FEDREG": 0.37,
        "UK_DBT": 0.458,
-       "UK_ONS": 0.3,
+       "UK_ONS": 0.45,
        "USDA": 0.75
       }
      }
     },
     "v0 compiler r0": {
      "strict": {
-      "acc": 0.568,
+      "acc": 0.558,
       "false_safe": 0.063,
       "provider_bootstrap_95": [
-       0.471,
+       0.465,
        0.688
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.592,
+       "FEDREG": 0.603,
+       "UK_DBT": 0.577,
        "UK_ONS": 0.56,
-       "USDA": 0.507
+       "USDA": 0.493
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.5,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.75
       }
      },
      "practical": {
-      "acc": 0.611,
+      "acc": 0.6,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.34,
+       0.319,
        0.875
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.521,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.507,
        "UK_ONS": 0.72,
-       "USDA": 0.521
+       "USDA": 0.507
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.875
       }
      }
     },
     "v0 compiler r1": {
      "strict": {
-      "acc": 0.6,
+      "acc": 0.589,
       "false_safe": 0.084,
       "provider_bootstrap_95": [
        0.486,
-       0.717
+       0.707
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.662,
-       "UK_DBT": 0.592,
+       "FEDREG": 0.647,
+       "UK_DBT": 0.577,
        "UK_ONS": 0.6,
-       "USDA": 0.549
+       "USDA": 0.535
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.75
       }
      },
      "practical": {
-      "acc": 0.663,
+      "acc": 0.653,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.393,
+       0.357,
        0.875
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.592,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.577,
        "UK_ONS": 0.787,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.63,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.875
       }
      }
     },
     "v1 compiler r0": {
      "strict": {
-      "acc": 0.589,
+      "acc": 0.579,
       "false_safe": 0.147,
       "provider_bootstrap_95": [
-       0.536,
+       0.5,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.588,
-       "UK_DBT": 0.577,
+       "FEDREG": 0.574,
+       "UK_DBT": 0.563,
        "UK_ONS": 0.613,
-       "USDA": 0.577
+       "USDA": 0.563
       },
       "by_provider": {
        "FEDREG": 0.593,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.5,
+       "UK_ONS": 0.45,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.758,
+      "acc": 0.747,
       "false_safe": 0.021,
       "provider_bootstrap_95": [
-       0.638,
+       0.617,
        0.875
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.824,
-       "UK_DBT": 0.718,
+       "FEDREG": 0.809,
+       "UK_DBT": 0.704,
        "UK_ONS": 0.773,
-       "USDA": 0.718
+       "USDA": 0.704
       },
       "by_provider": {
        "FEDREG": 0.593,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v1 compiler r1": {
      "strict": {
-      "acc": 0.579,
+      "acc": 0.568,
       "false_safe": 0.147,
       "provider_bootstrap_95": [
-       0.525,
-       0.616
+       0.523,
+       0.609
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.574,
-       "UK_DBT": 0.563,
+       "FEDREG": 0.559,
+       "UK_DBT": 0.549,
        "UK_ONS": 0.573,
-       "USDA": 0.606
+       "USDA": 0.592
       },
       "by_provider": {
        "FEDREG": 0.593,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.5
       }
      },
      "practical": {
-      "acc": 0.768,
+      "acc": 0.758,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.659,
+       0.636,
        0.863
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.735,
-       "UK_DBT": 0.732,
+       "FEDREG": 0.721,
+       "UK_DBT": 0.718,
        "UK_ONS": 0.787,
-       "USDA": 0.817
+       "USDA": 0.803
       },
       "by_provider": {
        "FEDREG": 0.852,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      }
     },
     "direct QA + docs [qwen3-8b]": {
      "strict": {
-      "acc": 0.432,
+      "acc": 0.484,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.375,
-       0.514
+       0.596
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.382,
-       "UK_DBT": 0.451,
+       "FEDREG": 0.456,
+       "UK_DBT": 0.521,
        "UK_ONS": 0.44,
-       "USDA": 0.451
+       "USDA": 0.521
       },
       "by_provider": {
        "FEDREG": 0.556,
        "UK_DBT": 0.375,
-       "UK_ONS": 0.4,
+       "UK_ONS": 0.65,
        "USDA": 0.375
       }
      },
      "practical": {
-      "acc": 0.484,
+      "acc": 0.463,
       "false_safe": 0.221,
       "provider_bootstrap_95": [
-       0.404,
+       0.362,
        0.562
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.529,
-       "UK_DBT": 0.465,
+       "FEDREG": 0.5,
+       "UK_DBT": 0.437,
        "UK_ONS": 0.493,
-       "USDA": 0.451
+       "USDA": 0.423
       },
       "by_provider": {
        "FEDREG": 0.37,
        "UK_DBT": 0.542,
-       "UK_ONS": 0.45,
+       "UK_ONS": 0.35,
        "USDA": 0.583
       }
      }
     },
     "direct QA + docs [deepseek-flash]": {
      "strict": {
-      "acc": 0.758,
+      "acc": 0.8,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.659,
-       0.879
+       0.707,
+       0.902
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.75,
-       "UK_DBT": 0.789,
+       "FEDREG": 0.809,
+       "UK_DBT": 0.845,
        "UK_ONS": 0.787,
-       "USDA": 0.704
+       "USDA": 0.761
       },
       "by_provider": {
        "FEDREG": 0.778,
        "UK_DBT": 0.667,
-       "UK_ONS": 0.65,
+       "UK_ONS": 0.85,
        "USDA": 0.917
       }
      },
      "practical": {
-      "acc": 0.832,
+      "acc": 0.853,
       "false_safe": 0.042,
       "provider_bootstrap_95": [
-       0.774,
-       0.889
+       0.822,
+       0.896
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.838,
-       "UK_DBT": 0.831,
+       "FEDREG": 0.868,
+       "UK_DBT": 0.859,
        "UK_ONS": 0.853,
-       "USDA": 0.803
+       "USDA": 0.831
       },
       "by_provider": {
        "FEDREG": 0.815,
        "UK_DBT": 0.833,
-       "UK_ONS": 0.75,
+       "UK_ONS": 0.85,
        "USDA": 0.917
       }
      }
     },
     "direct QA + docs [gemma3-12b]": {
      "strict": {
-      "acc": 0.537,
+      "acc": 0.484,
       "false_safe": 0.053,
       "provider_bootstrap_95": [
-       0.4,
+       0.34,
        0.625
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.507,
+       "FEDREG": 0.544,
+       "UK_DBT": 0.437,
        "UK_ONS": 0.52,
-       "USDA": 0.507
+       "USDA": 0.437
       },
       "by_provider": {
        "FEDREG": 0.333,
        "UK_DBT": 0.625,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      },
@@ -638,672 +638,672 @@
     },
     "v2 V1 r0, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.663,
+      "acc": 0.653,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
        0.844
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.809,
-       "UK_DBT": 0.634,
+       "FEDREG": 0.794,
+       "UK_DBT": 0.62,
        "UK_ONS": 0.627,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.642,
+      "acc": 0.632,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
-       0.837
+       0.826
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.779,
-       "UK_DBT": 0.606,
+       "FEDREG": 0.765,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.627,
-       "USDA": 0.563
+       "USDA": 0.549
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v2 V1 r0, verify+repair": {
      "strict": {
-      "acc": 0.663,
+      "acc": 0.653,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
        0.844
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.809,
-       "UK_DBT": 0.634,
+       "FEDREG": 0.794,
+       "UK_DBT": 0.62,
        "UK_ONS": 0.627,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.642,
+      "acc": 0.632,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
-       0.837
+       0.826
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.779,
-       "UK_DBT": 0.606,
+       "FEDREG": 0.765,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.627,
-       "USDA": 0.563
+       "USDA": 0.549
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v2 V1 r1, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.663,
+      "acc": 0.653,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
        0.844
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.809,
-       "UK_DBT": 0.634,
+       "FEDREG": 0.794,
+       "UK_DBT": 0.62,
        "UK_ONS": 0.627,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.642,
+      "acc": 0.632,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
-       0.837
+       0.826
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.779,
-       "UK_DBT": 0.606,
+       "FEDREG": 0.765,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.627,
-       "USDA": 0.563
+       "USDA": 0.549
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v2 V1 r1, verify+repair": {
      "strict": {
-      "acc": 0.663,
+      "acc": 0.653,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
        0.844
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.809,
-       "UK_DBT": 0.634,
+       "FEDREG": 0.794,
+       "UK_DBT": 0.62,
        "UK_ONS": 0.627,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.642,
+      "acc": 0.632,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.4,
-       0.837
+       0.826
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.779,
-       "UK_DBT": 0.606,
+       "FEDREG": 0.765,
+       "UK_DBT": 0.592,
        "UK_ONS": 0.627,
-       "USDA": 0.563
+       "USDA": 0.549
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v2.1 frozen r0, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.6,
+      "acc": 0.589,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.396,
-       0.773
+       0.386,
+       0.75
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.721,
-       "UK_DBT": 0.549,
+       "FEDREG": 0.706,
+       "UK_DBT": 0.535,
        "UK_ONS": 0.547,
-       "USDA": 0.592
+       "USDA": 0.577
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.579,
+      "acc": 0.568,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.376,
-       0.727
+       0.371,
+       0.719
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.691,
-       "UK_DBT": 0.521,
+       "FEDREG": 0.676,
+       "UK_DBT": 0.507,
        "UK_ONS": 0.547,
-       "USDA": 0.563
+       "USDA": 0.549
       },
       "by_provider": {
        "FEDREG": 0.296,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      }
     },
     "v2.1 frozen r0, verify+repair": {
      "strict": {
-      "acc": 0.716,
+      "acc": 0.705,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.656,
-       0.773
+       0.652,
+       0.75
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.721,
-       "UK_DBT": 0.704,
+       "FEDREG": 0.706,
+       "UK_DBT": 0.69,
        "UK_ONS": 0.693,
-       "USDA": 0.746
+       "USDA": 0.732
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.695,
+      "acc": 0.684,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.646,
-       0.737
+       0.636,
+       0.728
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.691,
-       "UK_DBT": 0.676,
+       "FEDREG": 0.676,
+       "UK_DBT": 0.662,
        "UK_ONS": 0.693,
-       "USDA": 0.718
+       "USDA": 0.704
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      }
     },
     "v2.1 frozen r1, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.716,
+      "acc": 0.705,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.656,
-       0.773
+       0.652,
+       0.75
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.721,
-       "UK_DBT": 0.704,
+       "FEDREG": 0.706,
+       "UK_DBT": 0.69,
        "UK_ONS": 0.693,
-       "USDA": 0.746
+       "USDA": 0.732
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.695,
+      "acc": 0.684,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.646,
-       0.737
+       0.636,
+       0.728
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.691,
-       "UK_DBT": 0.676,
+       "FEDREG": 0.676,
+       "UK_DBT": 0.662,
        "UK_ONS": 0.693,
-       "USDA": 0.718
+       "USDA": 0.704
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      }
     },
     "v2.1 frozen r1, verify+repair": {
      "strict": {
-      "acc": 0.716,
+      "acc": 0.705,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.656,
-       0.773
+       0.652,
+       0.75
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.721,
-       "UK_DBT": 0.704,
+       "FEDREG": 0.706,
+       "UK_DBT": 0.69,
        "UK_ONS": 0.693,
-       "USDA": 0.746
+       "USDA": 0.732
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.625
       }
      },
      "practical": {
-      "acc": 0.695,
+      "acc": 0.684,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.656,
-       0.737
+       0.636,
+       0.728
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.691,
-       "UK_DBT": 0.676,
+       "FEDREG": 0.676,
+       "UK_DBT": 0.662,
        "UK_ONS": 0.693,
-       "USDA": 0.718
+       "USDA": 0.704
       },
       "by_provider": {
        "FEDREG": 0.704,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.625
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r0, no verifier": {
      "strict": {
-      "acc": 0.853,
+      "acc": 0.842,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.679,
+       0.643,
        0.971
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.794,
-       "UK_DBT": 0.845,
+       "FEDREG": 0.779,
+       "UK_DBT": 0.831,
        "UK_ONS": 0.92,
-       "USDA": 0.845
+       "USDA": 0.831
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.768,
+      "acc": 0.758,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.393,
+       0.357,
        0.971
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.732,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.718,
        "UK_ONS": 0.92,
-       "USDA": 0.732
+       "USDA": 0.718
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.875
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r0, verify+repair": {
      "strict": {
-      "acc": 0.789,
+      "acc": 0.779,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.643,
+       0.607,
        0.943
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.706,
-       "UK_DBT": 0.803,
+       "FEDREG": 0.691,
+       "UK_DBT": 0.789,
        "UK_ONS": 0.84,
-       "USDA": 0.803
+       "USDA": 0.789
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.75
       }
      },
      "practical": {
-      "acc": 0.705,
+      "acc": 0.695,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.357,
+       0.321,
        0.943
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.588,
-       "UK_DBT": 0.69,
+       "FEDREG": 0.574,
+       "UK_DBT": 0.676,
        "UK_ONS": 0.84,
-       "USDA": 0.69
+       "USDA": 0.676
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.75
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r1, no verifier": {
      "strict": {
-      "acc": 0.895,
+      "acc": 0.884,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.821,
+       0.786,
        0.971
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.853,
-       "UK_DBT": 0.901,
+       "FEDREG": 0.838,
+       "UK_DBT": 0.887,
        "UK_ONS": 0.92,
-       "USDA": 0.901
+       "USDA": 0.887
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.875
       }
      },
      "practical": {
-      "acc": 0.874,
+      "acc": 0.863,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.75,
+       0.714,
        0.971
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.824,
-       "UK_DBT": 0.873,
+       "FEDREG": 0.809,
+       "UK_DBT": 0.859,
        "UK_ONS": 0.92,
-       "USDA": 0.873
+       "USDA": 0.859
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.875
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r1, verify+repair": {
      "strict": {
-      "acc": 0.832,
+      "acc": 0.821,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.75,
        0.943
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.765,
-       "UK_DBT": 0.859,
+       "FEDREG": 0.75,
+       "UK_DBT": 0.845,
        "UK_ONS": 0.84,
-       "USDA": 0.859
+       "USDA": 0.845
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.75
       }
      },
      "practical": {
-      "acc": 0.811,
+      "acc": 0.8,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.714,
+       0.679,
        0.943
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.735,
-       "UK_DBT": 0.831,
+       "FEDREG": 0.721,
+       "UK_DBT": 0.817,
        "UK_ONS": 0.84,
-       "USDA": 0.831
+       "USDA": 0.817
       },
       "by_provider": {
        "FEDREG": 1.0,
        "UK_DBT": 0.75,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.65,
        "USDA": 0.75
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r0, no verifier": {
      "strict": {
-      "acc": 0.632,
+      "acc": 0.621,
       "false_safe": 0.042,
       "provider_bootstrap_95": [
        0.486,
-       0.812
-      ],
-      "leave_one_provider_out": {
-       "FEDREG": 0.706,
-       "UK_DBT": 0.549,
-       "UK_ONS": 0.64,
-       "USDA": 0.634
-      },
-      "by_provider": {
-       "FEDREG": 0.444,
-       "UK_DBT": 0.875,
-       "UK_ONS": 0.6,
-       "USDA": 0.625
-      }
-     },
-     "practical": {
-      "acc": 0.621,
-      "false_safe": 0.021,
-      "provider_bootstrap_95": [
-       0.471,
-       0.795
+       0.804
       ],
       "leave_one_provider_out": {
        "FEDREG": 0.691,
        "UK_DBT": 0.535,
-       "UK_ONS": 0.6,
-       "USDA": 0.662
+       "UK_ONS": 0.64,
+       "USDA": 0.62
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.7,
+       "UK_ONS": 0.55,
+       "USDA": 0.625
+      }
+     },
+     "practical": {
+      "acc": 0.611,
+      "false_safe": 0.021,
+      "provider_bootstrap_95": [
+       0.471,
+       0.781
+      ],
+      "leave_one_provider_out": {
+       "FEDREG": 0.676,
+       "UK_DBT": 0.521,
+       "UK_ONS": 0.6,
+       "USDA": 0.648
+      },
+      "by_provider": {
+       "FEDREG": 0.444,
+       "UK_DBT": 0.875,
+       "UK_ONS": 0.65,
        "USDA": 0.5
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r0, verify+repair": {
      "strict": {
-      "acc": 0.568,
+      "acc": 0.558,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.412,
        0.758
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.618,
-       "UK_DBT": 0.465,
+       "FEDREG": 0.603,
+       "UK_DBT": 0.451,
        "UK_ONS": 0.56,
-       "USDA": 0.634
+       "USDA": 0.62
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.6,
+       "UK_ONS": 0.55,
        "USDA": 0.375
       }
      },
      "practical": {
-      "acc": 0.516,
+      "acc": 0.505,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.286,
+       0.25,
        0.758
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.544,
-       "UK_DBT": 0.394,
+       "FEDREG": 0.529,
+       "UK_DBT": 0.38,
        "UK_ONS": 0.6,
-       "USDA": 0.521
+       "USDA": 0.507
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.2,
+       "UK_ONS": 0.15,
        "USDA": 0.5
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r1, no verifier": {
      "strict": {
-      "acc": 0.611,
+      "acc": 0.6,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.412,
-       0.841
+       0.818
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.521,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.507,
        "UK_ONS": 0.56,
-       "USDA": 0.69
+       "USDA": 0.676
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.375
       }
      },
      "practical": {
-      "acc": 0.589,
+      "acc": 0.579,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.426,
-       0.772
+       0.404,
+       0.761
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.647,
-       "UK_DBT": 0.493,
+       "FEDREG": 0.632,
+       "UK_DBT": 0.479,
        "UK_ONS": 0.64,
-       "USDA": 0.577
+       "USDA": 0.563
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.4,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r1, verify+repair": {
      "strict": {
-      "acc": 0.611,
+      "acc": 0.6,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
        0.412,
-       0.841
+       0.818
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.676,
-       "UK_DBT": 0.521,
+       "FEDREG": 0.662,
+       "UK_DBT": 0.507,
        "UK_ONS": 0.56,
-       "USDA": 0.69
+       "USDA": 0.676
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.8,
+       "UK_ONS": 0.75,
        "USDA": 0.375
       }
      },
      "practical": {
-      "acc": 0.589,
+      "acc": 0.579,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.426,
-       0.772
+       0.404,
+       0.761
       ],
       "leave_one_provider_out": {
-       "FEDREG": 0.647,
-       "UK_DBT": 0.493,
+       "FEDREG": 0.632,
+       "UK_DBT": 0.479,
        "UK_ONS": 0.64,
-       "USDA": 0.577
+       "USDA": 0.563
       },
       "by_provider": {
        "FEDREG": 0.444,
        "UK_DBT": 0.875,
-       "UK_ONS": 0.4,
+       "UK_ONS": 0.35,
        "USDA": 0.625
       }
      }
@@ -1321,21 +1321,21 @@
    "systems": {
     "scalar timestamp": {
      "strict": {
-      "acc": 0.193,
+      "acc": 0.238,
       "false_safe": 0.724,
       "provider_bootstrap_95": [
-       0.087,
+       0.129,
        0.379
       ],
       "leave_one_provider_out": {
-       "BEA": 0.142,
+       "BEA": 0.199,
        "BLS": 0.224,
-       "FRED": 0.161,
-       "SEC": 0.275
+       "FRED": 0.213,
+       "SEC": 0.363
       },
       "by_provider": {
        "BEA": 0.375,
-       "BLS": 0.0,
+       "BLS": 0.32,
        "FRED": 0.385,
        "SEC": 0.111
       }
@@ -1363,966 +1363,966 @@
     },
     "route-agnostic": {
      "strict": {
-      "acc": 0.282,
+      "acc": 0.304,
       "false_safe": 0.635,
       "provider_bootstrap_95": [
-       0.087,
-       0.757
+       0.145,
+       0.686
       ],
       "leave_one_provider_out": {
-       "BEA": 0.255,
-       "BLS": 0.327,
-       "FRED": 0.161,
-       "SEC": 0.451
+       "BEA": 0.284,
+       "BLS": 0.301,
+       "FRED": 0.213,
+       "SEC": 0.495
       },
       "by_provider": {
        "BEA": 0.375,
-       "BLS": 0.0,
-       "FRED": 1.0,
+       "BLS": 0.32,
+       "FRED": 0.846,
        "SEC": 0.111
       }
      },
      "practical": {
-      "acc": 0.669,
+      "acc": 0.646,
       "false_safe": 0.304,
       "provider_bootstrap_95": [
        0.538,
-       0.903
+       0.786
       ],
       "leave_one_provider_out": {
-       "BEA": 0.716,
-       "BLS": 0.679,
+       "BEA": 0.688,
+       "BLS": 0.654,
        "FRED": 0.613,
-       "SEC": 0.67
+       "SEC": 0.626
       },
       "by_provider": {
        "BEA": 0.5,
        "BLS": 0.6,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 0.667
       }
      }
     },
     "rule compiler": {
      "strict": {
-      "acc": 0.945,
+      "acc": 0.878,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.795,
-       1.0
+       0.723,
+       0.973
       ],
       "leave_one_provider_out": {
-       "BEA": 1.0,
-       "BLS": 0.936,
-       "FRED": 0.935,
-       "SEC": 0.89
+       "BEA": 0.915,
+       "BLS": 0.91,
+       "FRED": 0.884,
+       "SEC": 0.758
       },
       "by_provider": {
        "BEA": 0.75,
-       "BLS": 1.0,
-       "FRED": 1.0,
+       "BLS": 0.68,
+       "FRED": 0.846,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.972,
+      "acc": 0.95,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.897,
+       0.856,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 1.0,
-       "BLS": 0.968,
+       "BEA": 0.972,
+       "BLS": 0.942,
        "FRED": 0.968,
-       "SEC": 0.945
+       "SEC": 0.901
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 1.0
       }
      }
     },
     "direct QA closed-book": {
      "strict": {
-      "acc": 0.746,
+      "acc": 0.68,
       "false_safe": 0.033,
       "provider_bootstrap_95": [
-       0.636,
-       0.87
+       0.544,
+       0.739
       ],
       "leave_one_provider_out": {
-       "BEA": 0.78,
-       "BLS": 0.705,
-       "FRED": 0.761,
-       "SEC": 0.736
+       "BEA": 0.695,
+       "BLS": 0.679,
+       "FRED": 0.71,
+       "SEC": 0.604
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 1.0,
-       "FRED": 0.654,
+       "BLS": 0.68,
+       "FRED": 0.5,
        "SEC": 0.756
       }
      },
      "practical": {
-      "acc": 0.514,
+      "acc": 0.497,
       "false_safe": 0.376,
       "provider_bootstrap_95": [
-       0.347,
-       0.595
+       0.339,
+       0.584
       ],
       "leave_one_provider_out": {
-       "BEA": 0.532,
-       "BLS": 0.551,
+       "BEA": 0.511,
+       "BLS": 0.532,
        "FRED": 0.51,
-       "SEC": 0.429
+       "SEC": 0.396
       },
       "by_provider": {
        "BEA": 0.45,
        "BLS": 0.28,
-       "FRED": 0.538,
+       "FRED": 0.423,
        "SEC": 0.6
       }
      }
     },
     "direct QA + docs": {
      "strict": {
-      "acc": 0.729,
+      "acc": 0.663,
       "false_safe": 0.006,
       "provider_bootstrap_95": [
-       0.561,
-       0.879
+       0.5,
+       0.757
       ],
       "leave_one_provider_out": {
-       "BEA": 0.794,
-       "BLS": 0.686,
-       "FRED": 0.742,
-       "SEC": 0.681
+       "BEA": 0.709,
+       "BLS": 0.66,
+       "FRED": 0.69,
+       "SEC": 0.549
       },
       "by_provider": {
        "BEA": 0.5,
-       "BLS": 1.0,
-       "FRED": 0.654,
+       "BLS": 0.68,
+       "FRED": 0.5,
        "SEC": 0.778
       }
      },
      "practical": {
-      "acc": 0.514,
+      "acc": 0.508,
       "false_safe": 0.265,
       "provider_bootstrap_95": [
-       0.292,
-       0.638
+       0.287,
+       0.629
       ],
       "leave_one_provider_out": {
-       "BEA": 0.56,
-       "BLS": 0.564,
+       "BEA": 0.553,
+       "BLS": 0.558,
        "FRED": 0.503,
-       "SEC": 0.374
+       "SEC": 0.363
       },
       "by_provider": {
        "BEA": 0.35,
        "BLS": 0.2,
-       "FRED": 0.577,
+       "FRED": 0.538,
        "SEC": 0.656
       }
      }
     },
     "v0 compiler r0": {
      "strict": {
-      "acc": 0.84,
+      "acc": 0.773,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.561,
-       1.0
+       0.415,
+       0.952
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.814,
-       "FRED": 0.903,
-       "SEC": 0.681
+       "BEA": 0.816,
+       "BLS": 0.788,
+       "FRED": 0.852,
+       "SEC": 0.549
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 1.0,
-       "FRED": 0.462,
+       "BLS": 0.68,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.895,
+      "acc": 0.873,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.878,
+       "BEA": 0.872,
+       "BLS": 0.853,
        "FRED": 0.968,
-       "SEC": 0.791
+       "SEC": 0.747
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v1 compiler r0": {
      "strict": {
-      "acc": 0.84,
+      "acc": 0.773,
       "false_safe": 0.055,
       "provider_bootstrap_95": [
-       0.561,
-       1.0
+       0.415,
+       0.952
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.814,
-       "FRED": 0.903,
-       "SEC": 0.681
+       "BEA": 0.816,
+       "BLS": 0.788,
+       "FRED": 0.852,
+       "SEC": 0.549
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 1.0,
-       "FRED": 0.462,
+       "BLS": 0.68,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.867,
+      "acc": 0.845,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.592,
+       0.476,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.846,
+       "BEA": 0.872,
+       "BLS": 0.821,
        "FRED": 0.935,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v1 compiler r1": {
      "strict": {
-      "acc": 0.84,
+      "acc": 0.773,
       "false_safe": 0.055,
       "provider_bootstrap_95": [
-       0.561,
-       1.0
+       0.415,
+       0.952
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.814,
-       "FRED": 0.903,
-       "SEC": 0.681
+       "BEA": 0.816,
+       "BLS": 0.788,
+       "FRED": 0.852,
+       "SEC": 0.549
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 1.0,
-       "FRED": 0.462,
+       "BLS": 0.68,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.867,
+      "acc": 0.845,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.592,
+       0.476,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.846,
+       "BEA": 0.872,
+       "BLS": 0.821,
        "FRED": 0.935,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v2 V1 r0, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.757,
+      "acc": 0.779,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.529,
-       0.864
+       0.458,
+       0.896
       ],
       "leave_one_provider_out": {
-       "BEA": 0.759,
-       "BLS": 0.782,
-       "FRED": 0.806,
-       "SEC": 0.626
+       "BEA": 0.787,
+       "BLS": 0.756,
+       "FRED": 0.858,
+       "SEC": 0.67
       },
       "by_provider": {
        "BEA": 0.75,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.812,
+      "acc": 0.79,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.592,
+       0.476,
        0.913
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.782,
+       "BEA": 0.801,
+       "BLS": 0.756,
        "FRED": 0.871,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      }
     },
     "v2 V1 r0, verify+repair": {
      "strict": {
-      "acc": 0.729,
+      "acc": 0.751,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.517,
-       0.855
+       0.456,
+       0.896
       ],
       "leave_one_provider_out": {
-       "BEA": 0.759,
-       "BLS": 0.75,
-       "FRED": 0.774,
-       "SEC": 0.571
+       "BEA": 0.787,
+       "BLS": 0.724,
+       "FRED": 0.826,
+       "SEC": 0.615
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.84,
+      "acc": 0.818,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        0.939
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.814,
+       "BEA": 0.801,
+       "BLS": 0.788,
        "FRED": 0.903,
-       "SEC": 0.791
+       "SEC": 0.747
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      }
     },
     "v2 V1 r1, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.729,
+      "acc": 0.751,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.431,
-       0.851
+       0.458,
+       0.871
       ],
       "leave_one_provider_out": {
-       "BEA": 0.723,
-       "BLS": 0.782,
-       "FRED": 0.774,
-       "SEC": 0.571
+       "BEA": 0.752,
+       "BLS": 0.756,
+       "FRED": 0.826,
+       "SEC": 0.615
       },
       "by_provider": {
        "BEA": 0.75,
-       "BLS": 0.4,
-       "FRED": 0.462,
+       "BLS": 0.72,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.785,
+      "acc": 0.762,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.559,
+       0.458,
        0.871
       ],
       "leave_one_provider_out": {
-       "BEA": 0.794,
-       "BLS": 0.782,
+       "BEA": 0.766,
+       "BLS": 0.756,
        "FRED": 0.839,
-       "SEC": 0.681
+       "SEC": 0.637
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      }
     },
     "v2 V1 r1, verify+repair": {
      "strict": {
-      "acc": 0.702,
+      "acc": 0.724,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.431,
-       0.851
+       0.415,
+       0.855
       ],
       "leave_one_provider_out": {
-       "BEA": 0.723,
-       "BLS": 0.75,
-       "FRED": 0.742,
-       "SEC": 0.516
+       "BEA": 0.752,
+       "BLS": 0.724,
+       "FRED": 0.794,
+       "SEC": 0.56
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 0.4,
-       "FRED": 0.462,
+       "BLS": 0.72,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.812,
+      "acc": 0.79,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        0.885
       ],
       "leave_one_provider_out": {
-       "BEA": 0.794,
-       "BLS": 0.814,
+       "BEA": 0.766,
+       "BLS": 0.788,
        "FRED": 0.871,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      }
     },
     "v2.1 frozen r0, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.812,
+      "acc": 0.834,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.529,
-       0.966
+       0.458,
+       0.983
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.846,
-       "FRED": 0.871,
-       "SEC": 0.626
+       "BEA": 0.858,
+       "BLS": 0.821,
+       "FRED": 0.923,
+       "SEC": 0.67
       },
       "by_provider": {
        "BEA": 0.75,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.867,
+      "acc": 0.845,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.592,
+       0.476,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.846,
+       "BEA": 0.872,
+       "BLS": 0.821,
        "FRED": 0.935,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v2.1 frozen r0, verify+repair": {
      "strict": {
-      "acc": 0.785,
+      "acc": 0.807,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.517,
-       0.953
+       0.456,
+       0.983
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.814,
-       "FRED": 0.839,
-       "SEC": 0.571
+       "BEA": 0.858,
+       "BLS": 0.788,
+       "FRED": 0.89,
+       "SEC": 0.615
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.895,
+      "acc": 0.873,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.878,
+       "BEA": 0.872,
+       "BLS": 0.853,
        "FRED": 0.968,
-       "SEC": 0.791
+       "SEC": 0.747
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v2.1 frozen r1, no verifier (structured extraction)": {
      "strict": {
-      "acc": 0.812,
+      "acc": 0.834,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.529,
-       0.966
+       0.458,
+       0.983
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.846,
-       "FRED": 0.871,
-       "SEC": 0.626
+       "BEA": 0.858,
+       "BLS": 0.821,
+       "FRED": 0.923,
+       "SEC": 0.67
       },
       "by_provider": {
        "BEA": 0.75,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.867,
+      "acc": 0.845,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.592,
+       0.476,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.846,
+       "BEA": 0.872,
+       "BLS": 0.821,
        "FRED": 0.935,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.75,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v2.1 frozen r1, verify+repair": {
      "strict": {
-      "acc": 0.785,
+      "acc": 0.807,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.517,
-       0.953
+       0.456,
+       0.983
       ],
       "leave_one_provider_out": {
-       "BEA": 0.83,
-       "BLS": 0.814,
-       "FRED": 0.839,
-       "SEC": 0.571
+       "BEA": 0.858,
+       "BLS": 0.788,
+       "FRED": 0.89,
+       "SEC": 0.615
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 0.6,
-       "FRED": 0.462,
+       "BLS": 0.92,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.895,
+      "acc": 0.873,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        1.0
       ],
       "leave_one_provider_out": {
-       "BEA": 0.901,
-       "BLS": 0.878,
+       "BEA": 0.872,
+       "BLS": 0.853,
        "FRED": 0.968,
-       "SEC": 0.791
+       "SEC": 0.747
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r0, no verifier": {
      "strict": {
-      "acc": 0.862,
+      "acc": 0.884,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.703,
-       0.94
+       0.864,
+       0.903
       ],
       "leave_one_provider_out": {
-       "BEA": 0.858,
-       "BLS": 0.904,
-       "FRED": 0.839,
-       "SEC": 0.835
+       "BEA": 0.887,
+       "BLS": 0.878,
+       "FRED": 0.89,
+       "SEC": 0.879
       },
       "by_provider": {
        "BEA": 0.875,
-       "BLS": 0.6,
-       "FRED": 1.0,
+       "BLS": 0.92,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.917,
+      "acc": 0.895,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.885,
-       1.0
+       0.864,
+       0.957
       ],
       "leave_one_provider_out": {
-       "BEA": 0.929,
-       "BLS": 0.904,
+       "BEA": 0.901,
+       "BLS": 0.878,
        "FRED": 0.903,
-       "SEC": 0.945
+       "SEC": 0.901
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r0, verify+repair": {
      "strict": {
-      "acc": 0.862,
+      "acc": 0.884,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.703,
-       0.94
+       0.864,
+       0.903
       ],
       "leave_one_provider_out": {
-       "BEA": 0.858,
-       "BLS": 0.904,
-       "FRED": 0.839,
-       "SEC": 0.835
+       "BEA": 0.887,
+       "BLS": 0.878,
+       "FRED": 0.89,
+       "SEC": 0.879
       },
       "by_provider": {
        "BEA": 0.875,
-       "BLS": 0.6,
-       "FRED": 1.0,
+       "BLS": 0.92,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.917,
+      "acc": 0.895,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.885,
-       1.0
+       0.864,
+       0.957
       ],
       "leave_one_provider_out": {
-       "BEA": 0.929,
-       "BLS": 0.904,
+       "BEA": 0.901,
+       "BLS": 0.878,
        "FRED": 0.903,
-       "SEC": 0.945
+       "SEC": 0.901
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r1, no verifier": {
      "strict": {
-      "acc": 0.862,
+      "acc": 0.884,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.696,
-       0.94
+       0.864,
+       0.904
       ],
       "leave_one_provider_out": {
-       "BEA": 0.858,
-       "BLS": 0.904,
-       "FRED": 0.839,
-       "SEC": 0.835
+       "BEA": 0.887,
+       "BLS": 0.878,
+       "FRED": 0.89,
+       "SEC": 0.879
       },
       "by_provider": {
        "BEA": 0.875,
-       "BLS": 0.6,
-       "FRED": 1.0,
+       "BLS": 0.92,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.917,
+      "acc": 0.895,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.885,
-       1.0
+       0.864,
+       0.957
       ],
       "leave_one_provider_out": {
-       "BEA": 0.929,
-       "BLS": 0.904,
+       "BEA": 0.901,
+       "BLS": 0.878,
        "FRED": 0.903,
-       "SEC": 0.945
+       "SEC": 0.901
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      }
     },
     "v2.1 frozen [deepseek-flash] r1, verify+repair": {
      "strict": {
-      "acc": 0.862,
+      "acc": 0.884,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.703,
-       0.94
+       0.864,
+       0.903
       ],
       "leave_one_provider_out": {
-       "BEA": 0.858,
-       "BLS": 0.904,
-       "FRED": 0.839,
-       "SEC": 0.835
+       "BEA": 0.887,
+       "BLS": 0.878,
+       "FRED": 0.89,
+       "SEC": 0.879
       },
       "by_provider": {
        "BEA": 0.875,
-       "BLS": 0.6,
-       "FRED": 1.0,
+       "BLS": 0.92,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.917,
+      "acc": 0.895,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.885,
-       1.0
+       0.864,
+       0.957
       ],
       "leave_one_provider_out": {
-       "BEA": 0.929,
-       "BLS": 0.904,
+       "BEA": 0.901,
+       "BLS": 0.878,
        "FRED": 0.903,
-       "SEC": 0.945
+       "SEC": 0.901
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 1.0,
+       "FRED": 0.846,
        "SEC": 0.889
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r0, no verifier": {
      "strict": {
-      "acc": 0.757,
+      "acc": 0.735,
       "false_safe": 0.11,
       "provider_bootstrap_95": [
-       0.431,
+       0.353,
        0.885
       ],
       "leave_one_provider_out": {
-       "BEA": 0.723,
-       "BLS": 0.814,
+       "BEA": 0.695,
+       "BLS": 0.788,
        "FRED": 0.806,
-       "SEC": 0.626
+       "SEC": 0.582
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.4,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.889
       }
      },
      "practical": {
-      "acc": 0.646,
+      "acc": 0.624,
       "false_safe": 0.028,
       "provider_bootstrap_95": [
-       0.534,
+       0.427,
        0.846
       ],
       "leave_one_provider_out": {
-       "BEA": 0.582,
-       "BLS": 0.622,
+       "BEA": 0.553,
+       "BLS": 0.596,
        "FRED": 0.677,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.556
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r0, verify+repair": {
      "strict": {
-      "acc": 0.867,
+      "acc": 0.845,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.602,
+       0.5,
        0.983
       ],
       "leave_one_provider_out": {
-       "BEA": 0.865,
-       "BLS": 0.878,
+       "BEA": 0.837,
+       "BLS": 0.853,
        "FRED": 0.935,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.674,
+      "acc": 0.652,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.534,
+       0.476,
        0.923
       ],
       "leave_one_provider_out": {
-       "BEA": 0.617,
-       "BLS": 0.622,
+       "BEA": 0.589,
+       "BLS": 0.596,
        "FRED": 0.71,
-       "SEC": 0.791
+       "SEC": 0.747
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 1.0,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.556
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r1, no verifier": {
      "strict": {
-      "acc": 0.812,
+      "acc": 0.834,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.431,
-       0.962
+       0.5,
+       0.976
       ],
       "leave_one_provider_out": {
-       "BEA": 0.794,
-       "BLS": 0.878,
-       "FRED": 0.871,
-       "SEC": 0.626
+       "BEA": 0.823,
+       "BLS": 0.853,
+       "FRED": 0.923,
+       "SEC": 0.67
       },
       "by_provider": {
        "BEA": 0.875,
-       "BLS": 0.4,
-       "FRED": 0.462,
+       "BLS": 0.72,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.702,
+      "acc": 0.68,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.571,
+       0.5,
        0.862
       ],
       "leave_one_provider_out": {
-       "BEA": 0.652,
-       "BLS": 0.686,
+       "BEA": 0.624,
+       "BLS": 0.66,
        "FRED": 0.742,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.667
       }
      }
     },
     "v2.1 frozen [gemma3-12b] r1, verify+repair": {
      "strict": {
-      "acc": 0.757,
+      "acc": 0.779,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.431,
+       0.415,
        0.952
       ],
       "leave_one_provider_out": {
-       "BEA": 0.794,
-       "BLS": 0.814,
-       "FRED": 0.806,
-       "SEC": 0.516
+       "BEA": 0.823,
+       "BLS": 0.788,
+       "FRED": 0.858,
+       "SEC": 0.56
       },
       "by_provider": {
        "BEA": 0.625,
-       "BLS": 0.4,
-       "FRED": 0.462,
+       "BLS": 0.72,
+       "FRED": 0.308,
        "SEC": 1.0
       }
      },
      "practical": {
-      "acc": 0.702,
+      "acc": 0.68,
       "false_safe": 0.0,
       "provider_bootstrap_95": [
-       0.571,
+       0.5,
        0.846
       ],
       "leave_one_provider_out": {
-       "BEA": 0.652,
-       "BLS": 0.686,
+       "BEA": 0.624,
+       "BLS": 0.66,
        "FRED": 0.742,
-       "SEC": 0.736
+       "SEC": 0.692
       },
       "by_provider": {
        "BEA": 0.875,
        "BLS": 0.8,
-       "FRED": 0.462,
+       "FRED": 0.308,
        "SEC": 0.667
       }
      }

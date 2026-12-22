@@ -7,13 +7,13 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "c7b6d96541bc3f9e3dade3b67fa8d9b8a4d0a873",
-  "generated_at": "2026-12-20T08:03:17+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:57:43+00:00",
   "inputs": {
-   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
   }
  },
@@ -39,15 +39,15 @@
   "pilot | luna v2.1 | no verifier | r0": {
    "strict": {
     "n": 181,
-    "base_ok": 147,
-    "gate_ok": 147,
+    "base_ok": 151,
+    "gate_ok": 151,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 157,
-    "gate_ok": 157,
+    "base_ok": 153,
+    "gate_ok": 153,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -55,15 +55,15 @@
   "pilot | luna v2.1 | no verifier | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 147,
-    "gate_ok": 147,
+    "base_ok": 151,
+    "gate_ok": 151,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 157,
-    "gate_ok": 157,
+    "base_ok": 153,
+    "gate_ok": 153,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -71,15 +71,15 @@
   "pilot | luna v2.1 | repair | r0": {
    "strict": {
     "n": 181,
-    "base_ok": 142,
-    "gate_ok": 142,
+    "base_ok": 146,
+    "gate_ok": 146,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 162,
-    "gate_ok": 162,
+    "base_ok": 158,
+    "gate_ok": 158,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -87,8 +87,24 @@
   "pilot | luna v2.1 | repair | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 142,
-    "gate_ok": 142,
+    "base_ok": 146,
+    "gate_ok": 146,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 181,
+    "base_ok": 158,
+    "gate_ok": 158,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "pilot | deepseek v2.1 | no verifier | r0": {
+   "strict": {
+    "n": 181,
+    "base_ok": 160,
+    "gate_ok": 160,
     "base_fs": 0,
     "gate_fs": 0
    },
@@ -100,34 +116,18 @@
     "gate_fs": 0
    }
   },
-  "pilot | deepseek v2.1 | no verifier | r0": {
-   "strict": {
-    "n": 181,
-    "base_ok": 156,
-    "gate_ok": 156,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 181,
-    "base_ok": 166,
-    "gate_ok": 166,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
   "pilot | deepseek v2.1 | no verifier | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 156,
-    "gate_ok": 156,
+    "base_ok": 160,
+    "gate_ok": 160,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 166,
-    "gate_ok": 166,
+    "base_ok": 162,
+    "gate_ok": 162,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -135,15 +135,15 @@
   "pilot | deepseek v2.1 | repair | r0": {
    "strict": {
     "n": 181,
-    "base_ok": 156,
-    "gate_ok": 156,
+    "base_ok": 160,
+    "gate_ok": 160,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 166,
-    "gate_ok": 166,
+    "base_ok": 162,
+    "gate_ok": 162,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -151,15 +151,15 @@
   "pilot | deepseek v2.1 | repair | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 156,
-    "gate_ok": 156,
+    "base_ok": 160,
+    "gate_ok": 160,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 166,
-    "gate_ok": 166,
+    "base_ok": 162,
+    "gate_ok": 162,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -167,15 +167,15 @@
   "pilot | gemma v2.1 | no verifier | r0": {
    "strict": {
     "n": 181,
-    "base_ok": 137,
-    "gate_ok": 137,
+    "base_ok": 133,
+    "gate_ok": 133,
     "base_fs": 20,
     "gate_fs": 20
    },
    "practical": {
     "n": 181,
-    "base_ok": 117,
-    "gate_ok": 117,
+    "base_ok": 113,
+    "gate_ok": 113,
     "base_fs": 5,
     "gate_fs": 5
    }
@@ -183,15 +183,15 @@
   "pilot | gemma v2.1 | no verifier | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 147,
-    "gate_ok": 147,
+    "base_ok": 151,
+    "gate_ok": 151,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 127,
-    "gate_ok": 127,
+    "base_ok": 123,
+    "gate_ok": 123,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -199,15 +199,15 @@
   "pilot | gemma v2.1 | repair | r0": {
    "strict": {
     "n": 181,
-    "base_ok": 157,
-    "gate_ok": 157,
+    "base_ok": 153,
+    "gate_ok": 153,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 122,
-    "gate_ok": 122,
+    "base_ok": 118,
+    "gate_ok": 118,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -215,15 +215,15 @@
   "pilot | gemma v2.1 | repair | r1": {
    "strict": {
     "n": 181,
-    "base_ok": 137,
-    "gate_ok": 137,
+    "base_ok": 141,
+    "gate_ok": 141,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 181,
-    "base_ok": 127,
-    "gate_ok": 127,
+    "base_ok": 123,
+    "gate_ok": 123,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -451,6 +451,154 @@
   "transfer | luna v2.1 | no verifier | r0": {
    "strict": {
     "n": 95,
+    "base_ok": 56,
+    "gate_ok": 56,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 54,
+    "gate_ok": 54,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | luna v2.1 | no verifier | r1": {
+   "strict": {
+    "n": 95,
+    "base_ok": 67,
+    "gate_ok": 67,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 65,
+    "gate_ok": 65,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | luna v2.1 | repair | r0": {
+   "strict": {
+    "n": 95,
+    "base_ok": 67,
+    "gate_ok": 67,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 65,
+    "gate_ok": 65,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | luna v2.1 | repair | r1": {
+   "strict": {
+    "n": 95,
+    "base_ok": 67,
+    "gate_ok": 67,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 65,
+    "gate_ok": 65,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | deepseek v2.1 | no verifier | r0": {
+   "strict": {
+    "n": 95,
+    "base_ok": 80,
+    "gate_ok": 80,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 72,
+    "gate_ok": 72,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | deepseek v2.1 | no verifier | r1": {
+   "strict": {
+    "n": 95,
+    "base_ok": 84,
+    "gate_ok": 84,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 82,
+    "gate_ok": 82,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | deepseek v2.1 | repair | r0": {
+   "strict": {
+    "n": 95,
+    "base_ok": 74,
+    "gate_ok": 74,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 66,
+    "gate_ok": 66,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | deepseek v2.1 | repair | r1": {
+   "strict": {
+    "n": 95,
+    "base_ok": 78,
+    "gate_ok": 78,
+    "base_fs": 0,
+    "gate_fs": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 76,
+    "gate_ok": 76,
+    "base_fs": 0,
+    "gate_fs": 0
+   }
+  },
+  "transfer | gemma v2.1 | no verifier | r0": {
+   "strict": {
+    "n": 95,
+    "base_ok": 59,
+    "gate_ok": 63,
+    "base_fs": 4,
+    "gate_fs": 0,
+    "downgraded": 4,
+    "downgraded_were_correct": 0
+   },
+   "practical": {
+    "n": 95,
+    "base_ok": 58,
+    "gate_ok": 54,
+    "base_fs": 2,
+    "gate_fs": 2,
+    "downgraded": 4,
+    "downgraded_were_correct": 4
+   }
+  },
+  "transfer | gemma v2.1 | no verifier | r1": {
+   "strict": {
+    "n": 95,
     "base_ok": 57,
     "gate_ok": 57,
     "base_fs": 0,
@@ -464,166 +612,18 @@
     "gate_fs": 0
    }
   },
-  "transfer | luna v2.1 | no verifier | r1": {
-   "strict": {
-    "n": 95,
-    "base_ok": 68,
-    "gate_ok": 68,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 66,
-    "gate_ok": 66,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | luna v2.1 | repair | r0": {
-   "strict": {
-    "n": 95,
-    "base_ok": 68,
-    "gate_ok": 68,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 66,
-    "gate_ok": 66,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | luna v2.1 | repair | r1": {
-   "strict": {
-    "n": 95,
-    "base_ok": 68,
-    "gate_ok": 68,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 66,
-    "gate_ok": 66,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | deepseek v2.1 | no verifier | r0": {
-   "strict": {
-    "n": 95,
-    "base_ok": 81,
-    "gate_ok": 81,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 73,
-    "gate_ok": 73,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | deepseek v2.1 | no verifier | r1": {
-   "strict": {
-    "n": 95,
-    "base_ok": 85,
-    "gate_ok": 85,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 83,
-    "gate_ok": 83,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | deepseek v2.1 | repair | r0": {
-   "strict": {
-    "n": 95,
-    "base_ok": 75,
-    "gate_ok": 75,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 67,
-    "gate_ok": 67,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | deepseek v2.1 | repair | r1": {
-   "strict": {
-    "n": 95,
-    "base_ok": 79,
-    "gate_ok": 79,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 77,
-    "gate_ok": 77,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
-  "transfer | gemma v2.1 | no verifier | r0": {
-   "strict": {
-    "n": 95,
-    "base_ok": 60,
-    "gate_ok": 64,
-    "base_fs": 4,
-    "gate_fs": 0,
-    "downgraded": 4,
-    "downgraded_were_correct": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 59,
-    "gate_ok": 55,
-    "base_fs": 2,
-    "gate_fs": 2,
-    "downgraded": 4,
-    "downgraded_were_correct": 4
-   }
-  },
-  "transfer | gemma v2.1 | no verifier | r1": {
-   "strict": {
-    "n": 95,
-    "base_ok": 58,
-    "gate_ok": 58,
-    "base_fs": 0,
-    "gate_fs": 0
-   },
-   "practical": {
-    "n": 95,
-    "base_ok": 56,
-    "gate_ok": 56,
-    "base_fs": 0,
-    "gate_fs": 0
-   }
-  },
   "transfer | gemma v2.1 | repair | r0": {
    "strict": {
     "n": 95,
-    "base_ok": 54,
-    "gate_ok": 54,
+    "base_ok": 53,
+    "gate_ok": 53,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 95,
-    "base_ok": 49,
-    "gate_ok": 49,
+    "base_ok": 48,
+    "gate_ok": 48,
     "base_fs": 0,
     "gate_fs": 0
    }
@@ -631,15 +631,15 @@
   "transfer | gemma v2.1 | repair | r1": {
    "strict": {
     "n": 95,
-    "base_ok": 58,
-    "gate_ok": 58,
+    "base_ok": 57,
+    "gate_ok": 57,
     "base_fs": 0,
     "gate_fs": 0
    },
    "practical": {
     "n": 95,
-    "base_ok": 56,
-    "gate_ok": 56,
+    "base_ok": 55,
+    "gate_ok": 55,
     "base_fs": 0,
     "gate_fs": 0
    }

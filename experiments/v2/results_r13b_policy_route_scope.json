@@ -7,13 +7,13 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "b57296bb09895646324265aa86b9a935d31f287f",
-  "generated_at": "2026-12-20T08:12:30+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:59:15+00:00",
   "inputs": {
-   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
   }
  },
@@ -25,384 +25,384 @@
  "cells": {
   "pilot | luna v2.1 | none | r0": {
    "strict:None": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | luna v2.1 | none | r1": {
    "strict:None": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | luna v2.1 | full | r0": {
    "strict:None": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | luna v2.1 | full | r1": {
    "strict:None": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 142,
+    "correct": 146,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 162,
+    "correct": 158,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | deepseek v2.1 | none | r0": {
    "strict:None": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | deepseek v2.1 | none | r1": {
    "strict:None": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | deepseek v2.1 | full | r0": {
    "strict:None": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | deepseek v2.1 | full | r1": {
    "strict:None": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 156,
+    "correct": 160,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 166,
+    "correct": 162,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | gemma v2.1 | none | r0": {
    "strict:None": {
-    "correct": 137,
+    "correct": 133,
     "fs": 20,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 137,
+    "correct": 133,
     "fs": 20,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 137,
+    "correct": 133,
     "fs": 20,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 117,
+    "correct": 113,
     "fs": 5,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 117,
+    "correct": 113,
     "fs": 5,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 117,
+    "correct": 113,
     "fs": 5,
     "changed_vs_default": 0
    }
   },
   "pilot | gemma v2.1 | none | r1": {
    "strict:None": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 147,
+    "correct": 151,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | gemma v2.1 | full | r0": {
    "strict:None": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 157,
+    "correct": 153,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 122,
+    "correct": 118,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 122,
+    "correct": 118,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 122,
+    "correct": 118,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "pilot | gemma v2.1 | full | r1": {
    "strict:None": {
-    "correct": 137,
+    "correct": 141,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 137,
+    "correct": 141,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 137,
+    "correct": 141,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 127,
+    "correct": 123,
     "fs": 0,
     "changed_vs_default": 0
    }
@@ -817,384 +817,384 @@
   },
   "transfer | luna v2.1 | none | r0": {
    "strict:None": {
-    "correct": 57,
+    "correct": 56,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 57,
+    "correct": 56,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 57,
+    "correct": 56,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 55,
+    "correct": 54,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 55,
+    "correct": 54,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 55,
+    "correct": 54,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | luna v2.1 | none | r1": {
    "strict:None": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | luna v2.1 | full | r0": {
    "strict:None": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | luna v2.1 | full | r1": {
    "strict:None": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 68,
+    "correct": 67,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 66,
+    "correct": 65,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | deepseek v2.1 | none | r0": {
    "strict:None": {
-    "correct": 81,
+    "correct": 80,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 81,
+    "correct": 80,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 75,
+    "correct": 74,
     "fs": 0,
     "changed_vs_default": 6
    },
    "practical:None": {
-    "correct": 73,
+    "correct": 72,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 73,
+    "correct": 72,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 67,
+    "correct": 66,
     "fs": 0,
     "changed_vs_default": 6
    }
   },
   "transfer | deepseek v2.1 | none | r1": {
    "strict:None": {
-    "correct": 85,
+    "correct": 84,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 85,
+    "correct": 84,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 79,
+    "correct": 78,
     "fs": 0,
     "changed_vs_default": 6
    },
    "practical:None": {
-    "correct": 83,
+    "correct": 82,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 83,
+    "correct": 82,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 77,
+    "correct": 76,
     "fs": 0,
     "changed_vs_default": 6
    }
   },
   "transfer | deepseek v2.1 | full | r0": {
    "strict:None": {
-    "correct": 75,
+    "correct": 74,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 75,
+    "correct": 74,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 75,
+    "correct": 74,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 67,
+    "correct": 66,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 67,
+    "correct": 66,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 67,
+    "correct": 66,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | deepseek v2.1 | full | r1": {
    "strict:None": {
-    "correct": 79,
+    "correct": 78,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 79,
+    "correct": 78,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 79,
+    "correct": 78,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 77,
+    "correct": 76,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 77,
+    "correct": 76,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 77,
+    "correct": 76,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | gemma v2.1 | none | r0": {
    "strict:None": {
-    "correct": 60,
+    "correct": 59,
     "fs": 4,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 60,
+    "correct": 59,
     "fs": 4,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 60,
+    "correct": 59,
     "fs": 4,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 59,
+    "correct": 58,
     "fs": 2,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 59,
+    "correct": 58,
     "fs": 2,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 59,
+    "correct": 58,
     "fs": 2,
     "changed_vs_default": 0
    }
   },
   "transfer | gemma v2.1 | none | r1": {
    "strict:None": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | gemma v2.1 | full | r0": {
    "strict:None": {
-    "correct": 54,
+    "correct": 53,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 54,
+    "correct": 53,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 54,
+    "correct": 53,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 49,
+    "correct": 48,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 49,
+    "correct": 48,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 49,
+    "correct": 48,
     "fs": 0,
     "changed_vs_default": 0
    }
   },
   "transfer | gemma v2.1 | full | r1": {
    "strict:None": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:own": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "strict:unspecified": {
-    "correct": 58,
+    "correct": 57,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:None": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:own": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    },
    "practical:unspecified": {
-    "correct": 56,
+    "correct": 55,
     "fs": 0,
     "changed_vs_default": 0
    }

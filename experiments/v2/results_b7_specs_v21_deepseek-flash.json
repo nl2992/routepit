@@ -7,8 +7,8 @@
   "model": "deepseek-flash",
   "prompt_id": "COMPILER_V2",
   "model_calls": 0,
-  "git_commit": "d91685d62b5a5d1ebe188023c8d7746c29ce5ab6",
-  "generated_at": "2026-12-20T02:14:18+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:55:24+00:00",
   "inputs": {
    "experiments/v2/specs_v21_pilot_deepseek-flash_r0.json": "fa260718c95729e71fe51347a2007c989c9275bb49ea3a842a7ba6b7b16684b5",
    "experiments/v2/specs_v21_transfer_deepseek-flash_r0.json": "f3fb297ec42b0d9ae40c9e978f5a96f78b3f6f1a8f4d5a9aed30bea929ce71e4",
@@ -29,32 +29,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "strict:reject": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "strict:repair": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "practical:none": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     },
     "practical:reject": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     },
     "practical:repair": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     }
@@ -77,32 +77,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.853,
+     "acc": 0.842,
      "false_safe": 0.0,
      "unresolved_rate": 0.579
     },
     "strict:reject": {
-     "acc": 0.789,
+     "acc": 0.779,
      "false_safe": 0.0,
      "unresolved_rate": 0.642
     },
     "strict:repair": {
-     "acc": 0.789,
+     "acc": 0.779,
      "false_safe": 0.0,
      "unresolved_rate": 0.642
     },
     "practical:none": {
-     "acc": 0.768,
+     "acc": 0.758,
      "false_safe": 0.0,
      "unresolved_rate": 0.337
     },
     "practical:reject": {
-     "acc": 0.705,
+     "acc": 0.695,
      "false_safe": 0.0,
      "unresolved_rate": 0.4
     },
     "practical:repair": {
-     "acc": 0.705,
+     "acc": 0.695,
      "false_safe": 0.0,
      "unresolved_rate": 0.4
     }
@@ -350,32 +350,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "strict:reject": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "strict:repair": {
-     "acc": 0.862,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.646
     },
     "practical:none": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     },
     "practical:reject": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     },
     "practical:repair": {
-     "acc": 0.917,
+     "acc": 0.895,
      "false_safe": 0.0,
      "unresolved_rate": 0.315
     }
@@ -399,32 +399,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.895,
+     "acc": 0.884,
      "false_safe": 0.0,
      "unresolved_rate": 0.495
     },
     "strict:reject": {
-     "acc": 0.832,
+     "acc": 0.821,
      "false_safe": 0.0,
      "unresolved_rate": 0.558
     },
     "strict:repair": {
-     "acc": 0.832,
+     "acc": 0.821,
      "false_safe": 0.0,
      "unresolved_rate": 0.558
     },
     "practical:none": {
-     "acc": 0.874,
+     "acc": 0.863,
      "false_safe": 0.0,
      "unresolved_rate": 0.211
     },
     "practical:reject": {
-     "acc": 0.811,
+     "acc": 0.8,
      "false_safe": 0.0,
      "unresolved_rate": 0.274
     },
     "practical:repair": {
-     "acc": 0.811,
+     "acc": 0.8,
      "false_safe": 0.0,
      "unresolved_rate": 0.274
     }
@@ -443,39 +443,39 @@
    },
    "pairs": {
     "strict:none": {
-     "pairs": "16/26",
+     "pairs": "18/26",
      "purpose_pairs": "6/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "6/12"
     },
     "strict:reject": {
-     "pairs": "10/26",
+     "pairs": "12/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "0/12"
     },
     "strict:repair": {
-     "pairs": "10/26",
+     "pairs": "12/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:none": {
-     "pairs": "16/26",
+     "pairs": "18/26",
      "purpose_pairs": "6/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "6/12"
     },
     "practical:reject": {
-     "pairs": "10/26",
+     "pairs": "12/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "0/12"
     },
     "practical:repair": {
-     "pairs": "10/26",
+     "pairs": "12/26",
      "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "4/8",
+     "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "0/12"
     }
    }

@@ -7,10 +7,10 @@
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "82e4239241e221d8749a7b29b0158742b84bd231",
-  "generated_at": "2026-12-20T00:43:18+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:56:16+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "data/transfer_documents/manifest.jsonl": "d9702204bef64050bcfbc2b5d548769b05a534dadbaa8d8807fc83b74a26d1e3"
   }
  },
@@ -19,497 +19,497 @@
  "runs": {
   "r0": {
    "strict:pred": {
-    "acc": 0.568,
+    "acc": 0.558,
     "false_safe": 0.063,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.6,
+    "acc": 0.589,
     "false_safe": 0.0,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.6,
+    "acc": 0.589,
     "false_safe": 0.063,
     "pairs": "8/26",
     "purpose_pairs": "6/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.611,
+    "acc": 0.6,
     "false_safe": 0.0,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.579,
+    "acc": 0.568,
     "false_safe": 0.0,
     "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.642,
+    "acc": 0.632,
     "false_safe": 0.0,
     "pairs": "9/26",
     "purpose_pairs": "6/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "r1": {
    "strict:pred": {
-    "acc": 0.6,
+    "acc": 0.589,
     "false_safe": 0.084,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.589,
+    "acc": 0.579,
     "false_safe": 0.0,
     "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.632,
+    "acc": 0.621,
     "false_safe": 0.084,
     "pairs": "17/26",
     "purpose_pairs": "12/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.663,
+    "acc": 0.653,
     "false_safe": 0.0,
     "pairs": "1/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.568,
+    "acc": 0.558,
     "false_safe": 0.0,
     "pairs": "7/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.695,
+    "acc": 0.684,
     "false_safe": 0.0,
     "pairs": "19/26",
     "purpose_pairs": "12/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "v1_r0": {
    "strict:pred": {
-    "acc": 0.589,
+    "acc": 0.579,
     "false_safe": 0.147,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.579,
+    "acc": 0.568,
     "false_safe": 0.0,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.905,
+    "acc": 0.853,
     "false_safe": 0.0,
-    "pairs": "11/26",
+    "pairs": "9/26",
     "purpose_pairs": "0/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.621,
+    "acc": 0.611,
     "false_safe": 0.147,
     "pairs": "6/26",
     "purpose_pairs": "6/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.758,
+    "acc": 0.747,
     "false_safe": 0.021,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.684,
+    "acc": 0.674,
     "false_safe": 0.021,
     "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.905,
+    "acc": 0.853,
     "false_safe": 0.0,
-    "pairs": "11/26",
+    "pairs": "9/26",
     "purpose_pairs": "0/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.789,
+    "acc": 0.779,
     "false_safe": 0.021,
     "pairs": "9/26",
     "purpose_pairs": "6/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "v1_r1": {
    "strict:pred": {
-    "acc": 0.579,
+    "acc": 0.568,
     "false_safe": 0.147,
-    "pairs": "3/26",
+    "pairs": "5/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.653,
+    "acc": 0.642,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "7/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.905,
+    "acc": 0.853,
     "false_safe": 0.0,
-    "pairs": "11/26",
+    "pairs": "9/26",
     "purpose_pairs": "0/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.674,
+    "acc": 0.663,
     "false_safe": 0.147,
-    "pairs": "15/26",
+    "pairs": "17/26",
     "purpose_pairs": "12/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.768,
+    "acc": 0.758,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "7/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.695,
+    "acc": 0.684,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "10/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.905,
+    "acc": 0.853,
     "false_safe": 0.0,
-    "pairs": "11/26",
+    "pairs": "9/26",
     "purpose_pairs": "0/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.863,
+    "acc": 0.853,
     "false_safe": 0.0,
-    "pairs": "20/26",
+    "pairs": "22/26",
     "purpose_pairs": "12/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "qwen3-8b_r0": {
    "strict:pred": {
-    "acc": 0.579,
+    "acc": 0.568,
     "false_safe": 0.221,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.695,
+    "acc": 0.684,
     "false_safe": 0.0,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.579,
+    "acc": 0.568,
     "false_safe": 0.221,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.716,
+    "acc": 0.705,
     "false_safe": 0.063,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.674,
+    "acc": 0.663,
     "false_safe": 0.063,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.716,
+    "acc": 0.705,
     "false_safe": 0.063,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "qwen3-8b_r1": {
    "strict:pred": {
-    "acc": 0.558,
+    "acc": 0.526,
     "false_safe": 0.263,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.695,
+    "acc": 0.684,
     "false_safe": 0.0,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.558,
+    "acc": 0.526,
     "false_safe": 0.263,
     "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.737,
+    "acc": 0.705,
     "false_safe": 0.084,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.695,
+    "acc": 0.663,
     "false_safe": 0.084,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.737,
+    "acc": 0.705,
     "false_safe": 0.084,
     "pairs": "2/26",
     "purpose_pairs": "0/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "v1_qwen3-8b_r0": {
    "strict:pred": {
-    "acc": 0.747,
+    "acc": 0.695,
     "false_safe": 0.032,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.674,
+    "acc": 0.621,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.747,
+    "acc": 0.695,
     "false_safe": 0.032,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.779,
+    "acc": 0.726,
     "false_safe": 0.0,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.674,
+    "acc": 0.621,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.937,
+    "acc": 0.884,
     "false_safe": 0.0,
-    "pairs": "8/26",
+    "pairs": "6/26",
     "purpose_pairs": "0/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.779,
+    "acc": 0.726,
     "false_safe": 0.0,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   },
   "v1_qwen3-8b_r1": {
    "strict:pred": {
-    "acc": 0.747,
+    "acc": 0.695,
     "false_safe": 0.032,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:pred+rep": {
-    "acc": 0.674,
+    "acc": 0.621,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "strict:goldT+predP": {
-    "acc": 0.968,
+    "acc": 0.916,
     "false_safe": 0.0,
-    "pairs": "17/26",
+    "pairs": "15/26",
     "purpose_pairs": "6/12"
    },
    "strict:predT+goldP": {
-    "acc": 0.747,
+    "acc": 0.695,
     "false_safe": 0.032,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "strict:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    },
    "practical:pred": {
-    "acc": 0.779,
+    "acc": 0.726,
     "false_safe": 0.0,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:pred+rep": {
-    "acc": 0.674,
+    "acc": 0.621,
     "false_safe": 0.0,
-    "pairs": "5/26",
+    "pairs": "3/26",
     "purpose_pairs": "0/12"
    },
    "practical:goldT+predP": {
-    "acc": 0.968,
+    "acc": 0.916,
     "false_safe": 0.0,
-    "pairs": "17/26",
+    "pairs": "15/26",
     "purpose_pairs": "6/12"
    },
    "practical:predT+goldP": {
-    "acc": 0.779,
+    "acc": 0.726,
     "false_safe": 0.0,
-    "pairs": "2/26",
+    "pairs": "0/26",
     "purpose_pairs": "0/12"
    },
    "practical:gold": {
-    "acc": 1.0,
+    "acc": 0.947,
     "false_safe": 0.0,
-    "pairs": "26/26",
+    "pairs": "24/26",
     "purpose_pairs": "12/12"
    }
   }

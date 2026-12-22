@@ -7,10 +7,10 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "ad8811dbd660e317218a614e1c8a8da6ba9da62a",
-  "generated_at": "2026-12-20T21:55:38+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:58:50+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "src/routepit/v2/value_ground.py": "6f428c87211fe61b937a68b96b0dfec109445c068c7da94976f38f7bc8e902c5"
   }
  },
@@ -117,18 +117,18 @@
  "stored_contracts": {
   "gpt-6-luna r0": {
    "correct_of_95 / false_safe": {
-    "strict:none": "57 / 0",
-    "practical:none": "55 / 0",
-    "strict:none+vg1": "51 / 0",
-    "practical:none+vg1": "55 / 0",
-    "strict:repair": "68 / 0",
-    "practical:repair": "66 / 0",
-    "strict:repair+vg1": "62 / 0",
-    "practical:repair+vg1": "66 / 0",
-    "strict:repair_core": "68 / 0",
-    "practical:repair_core": "66 / 0",
-    "strict:repair_core+vg1": "62 / 0",
-    "practical:repair_core+vg1": "66 / 0"
+    "strict:none": "56 / 0",
+    "practical:none": "54 / 0",
+    "strict:none+vg1": "50 / 0",
+    "practical:none+vg1": "54 / 0",
+    "strict:repair": "67 / 0",
+    "practical:repair": "65 / 0",
+    "strict:repair+vg1": "61 / 0",
+    "practical:repair+vg1": "65 / 0",
+    "strict:repair_core": "67 / 0",
+    "practical:repair_core": "65 / 0",
+    "strict:repair_core+vg1": "61 / 0",
+    "practical:repair_core+vg1": "65 / 0"
    },
    "items_with_vg1_findings": {
     "none": 9,
@@ -138,69 +138,69 @@
   },
   "gpt-6-luna r1": {
    "correct_of_95 / false_safe": {
-    "strict:none": "68 / 0",
-    "practical:none": "66 / 0",
-    "strict:none+vg1": "68 / 0",
-    "practical:none+vg1": "66 / 0",
-    "strict:repair": "68 / 0",
-    "practical:repair": "66 / 0",
-    "strict:repair+vg1": "68 / 0",
-    "practical:repair+vg1": "66 / 0",
-    "strict:repair_core": "68 / 0",
-    "practical:repair_core": "66 / 0",
-    "strict:repair_core+vg1": "68 / 0",
-    "practical:repair_core+vg1": "66 / 0"
+    "strict:none": "67 / 0",
+    "practical:none": "65 / 0",
+    "strict:none+vg1": "67 / 0",
+    "practical:none+vg1": "65 / 0",
+    "strict:repair": "67 / 0",
+    "practical:repair": "65 / 0",
+    "strict:repair+vg1": "67 / 0",
+    "practical:repair+vg1": "65 / 0",
+    "strict:repair_core": "67 / 0",
+    "practical:repair_core": "65 / 0",
+    "strict:repair_core+vg1": "67 / 0",
+    "practical:repair_core+vg1": "65 / 0"
    },
    "items_with_vg1_findings": {}
   },
   "deepseek-flash r0": {
    "correct_of_95 / false_safe": {
-    "strict:none": "81 / 0",
-    "practical:none": "73 / 0",
-    "strict:none+vg1": "81 / 0",
-    "practical:none+vg1": "73 / 0",
-    "strict:repair": "75 / 0",
-    "practical:repair": "67 / 0",
-    "strict:repair+vg1": "75 / 0",
-    "practical:repair+vg1": "67 / 0",
-    "strict:repair_core": "81 / 0",
-    "practical:repair_core": "73 / 0",
-    "strict:repair_core+vg1": "81 / 0",
-    "practical:repair_core+vg1": "73 / 0"
+    "strict:none": "80 / 0",
+    "practical:none": "72 / 0",
+    "strict:none+vg1": "80 / 0",
+    "practical:none+vg1": "72 / 0",
+    "strict:repair": "74 / 0",
+    "practical:repair": "66 / 0",
+    "strict:repair+vg1": "74 / 0",
+    "practical:repair+vg1": "66 / 0",
+    "strict:repair_core": "80 / 0",
+    "practical:repair_core": "72 / 0",
+    "strict:repair_core+vg1": "80 / 0",
+    "practical:repair_core+vg1": "72 / 0"
    },
    "items_with_vg1_findings": {}
   },
   "deepseek-flash r1": {
    "correct_of_95 / false_safe": {
-    "strict:none": "85 / 0",
-    "practical:none": "83 / 0",
-    "strict:none+vg1": "85 / 0",
-    "practical:none+vg1": "83 / 0",
-    "strict:repair": "79 / 0",
-    "practical:repair": "77 / 0",
-    "strict:repair+vg1": "79 / 0",
-    "practical:repair+vg1": "77 / 0",
-    "strict:repair_core": "85 / 0",
-    "practical:repair_core": "83 / 0",
-    "strict:repair_core+vg1": "85 / 0",
-    "practical:repair_core+vg1": "83 / 0"
+    "strict:none": "84 / 0",
+    "practical:none": "82 / 0",
+    "strict:none+vg1": "84 / 0",
+    "practical:none+vg1": "82 / 0",
+    "strict:repair": "78 / 0",
+    "practical:repair": "76 / 0",
+    "strict:repair+vg1": "78 / 0",
+    "practical:repair+vg1": "76 / 0",
+    "strict:repair_core": "84 / 0",
+    "practical:repair_core": "82 / 0",
+    "strict:repair_core+vg1": "84 / 0",
+    "practical:repair_core+vg1": "82 / 0"
    },
    "items_with_vg1_findings": {}
   },
   "gemma3-12b r0": {
    "correct_of_95 / false_safe": {
-    "strict:none": "60 / 4",
-    "practical:none": "59 / 2",
-    "strict:none+vg1": "48 / 4",
-    "practical:none+vg1": "53 / 2",
-    "strict:repair": "54 / 0",
-    "practical:repair": "49 / 0",
-    "strict:repair+vg1": "42 / 0",
-    "practical:repair+vg1": "43 / 0",
-    "strict:repair_core": "54 / 0",
-    "practical:repair_core": "49 / 0",
-    "strict:repair_core+vg1": "42 / 0",
-    "practical:repair_core+vg1": "43 / 0"
+    "strict:none": "59 / 4",
+    "practical:none": "58 / 2",
+    "strict:none+vg1": "47 / 4",
+    "practical:none+vg1": "52 / 2",
+    "strict:repair": "53 / 0",
+    "practical:repair": "48 / 0",
+    "strict:repair+vg1": "41 / 0",
+    "practical:repair+vg1": "42 / 0",
+    "strict:repair_core": "53 / 0",
+    "practical:repair_core": "48 / 0",
+    "strict:repair_core+vg1": "41 / 0",
+    "practical:repair_core+vg1": "42 / 0"
    },
    "items_with_vg1_findings": {
     "none": 24,
@@ -210,18 +210,18 @@
   },
   "gemma3-12b r1": {
    "correct_of_95 / false_safe": {
-    "strict:none": "58 / 0",
-    "practical:none": "56 / 0",
-    "strict:none+vg1": "46 / 0",
-    "practical:none+vg1": "50 / 0",
-    "strict:repair": "58 / 0",
-    "practical:repair": "56 / 0",
-    "strict:repair+vg1": "46 / 0",
-    "practical:repair+vg1": "50 / 0",
-    "strict:repair_core": "58 / 0",
-    "practical:repair_core": "56 / 0",
-    "strict:repair_core+vg1": "46 / 0",
-    "practical:repair_core+vg1": "50 / 0"
+    "strict:none": "57 / 0",
+    "practical:none": "55 / 0",
+    "strict:none+vg1": "45 / 0",
+    "practical:none+vg1": "49 / 0",
+    "strict:repair": "57 / 0",
+    "practical:repair": "55 / 0",
+    "strict:repair+vg1": "45 / 0",
+    "practical:repair+vg1": "49 / 0",
+    "strict:repair_core": "57 / 0",
+    "practical:repair_core": "55 / 0",
+    "strict:repair_core+vg1": "45 / 0",
+    "practical:repair_core+vg1": "49 / 0"
    },
    "items_with_vg1_findings": {
     "none": 24,

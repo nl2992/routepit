@@ -3,14 +3,14 @@
   "tracker_item": "A3a",
   "split": "pilot",
   "number_status": "DEVELOPMENT (D-040)",
-  "schema_version": "v1",
+  "schema_version": "v2.0",
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "adbee5ef0aa31ea363c7d902d0543a063aa62301",
-  "generated_at": "2026-12-19T23:37:58+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T21:05:06+00:00",
   "inputs": {
-   "benchmarks/pilot/cases.jsonl": "12d0c8b2ad14deee476042838aaf03feef87ef2d7c03ffc2296eb212c3581012",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
    "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c"
   }

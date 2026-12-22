@@ -7,10 +7,10 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "4bf01f763a9546b1db288f91822b79e8554a4419",
-  "generated_at": "2026-12-20T08:42:08+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:58:27+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc"
   }
  },
  "note": "zero calls, DEVELOPMENT; transfer providers: FEDREG, UK_DBT, UK_ONS, USDA",
@@ -31,7 +31,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -57,7 +57,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -85,7 +85,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -111,7 +111,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -139,7 +139,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -165,7 +165,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -193,7 +193,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -219,7 +219,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -247,7 +247,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 12,
+     "correct": 11,
      "fs": 0,
      "unresolved": 16
     },
@@ -273,7 +273,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 4,
+     "correct": 3,
      "fs": 0,
      "unresolved": 16
     },
@@ -301,7 +301,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -327,7 +327,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -355,7 +355,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 12,
+     "correct": 11,
      "fs": 0,
      "unresolved": 16
     },
@@ -381,7 +381,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 4,
+     "correct": 3,
      "fs": 0,
      "unresolved": 16
     },
@@ -409,7 +409,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 8
     },
@@ -435,7 +435,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 0,
      "unresolved": 4
     },
@@ -463,7 +463,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 12,
+     "correct": 11,
      "fs": 4,
      "unresolved": 8
     },
@@ -489,7 +489,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 14,
+     "correct": 13,
      "fs": 2,
      "unresolved": 4
     },
@@ -517,7 +517,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 12
     },
@@ -543,7 +543,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 8,
+     "correct": 7,
      "fs": 0,
      "unresolved": 12
     },
@@ -571,7 +571,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 12,
+     "correct": 11,
      "fs": 0,
      "unresolved": 16
     },
@@ -597,7 +597,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 4,
+     "correct": 3,
      "fs": 0,
      "unresolved": 16
     },
@@ -625,7 +625,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 16,
+     "correct": 15,
      "fs": 0,
      "unresolved": 12
     },
@@ -651,7 +651,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 8,
+     "correct": 7,
      "fs": 0,
      "unresolved": 12
     },
@@ -679,7 +679,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 8,
+     "correct": 13,
      "fs": 0,
      "unresolved": 20
     },
@@ -705,7 +705,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 2,
+     "correct": 7,
      "fs": 0,
      "unresolved": 18
     },
@@ -733,7 +733,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 13,
+     "correct": 17,
      "fs": 0,
      "unresolved": 14
     },
@@ -759,7 +759,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 15,
+     "correct": 17,
      "fs": 0,
      "unresolved": 4
     },
@@ -787,7 +787,7 @@
     },
     "UK_ONS": {
      "n": 20,
-     "correct": 12,
+     "correct": 7,
      "fs": 0,
      "unresolved": 2
     },
@@ -832,36 +832,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.208,
-     "UK_ONS": -0.05,
+     "UK_ONS": -0.3,
      "USDA": -0.042
     },
-    "provider_macro_gain": 0.085,
+    "provider_macro_gain": 0.022,
     "providers_positive": 2,
     "providers_negative": 2,
-    "pooled_gain": 0.095,
+    "pooled_gain": 0.042,
     "leave_one_provider_out": {
-     "FEDREG": 0.044,
-     "UK_DBT": 0.056,
+     "FEDREG": -0.029,
+     "UK_DBT": -0.014,
      "UK_ONS": 0.133,
-     "USDA": 0.141
+     "USDA": 0.07
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": 0.042,
-     "UK_ONS": -0.55,
+     "UK_ONS": -0.7,
      "USDA": -0.042
     },
-    "provider_macro_gain": -0.091,
+    "provider_macro_gain": -0.129,
     "providers_positive": 2,
     "providers_negative": 2,
-    "pooled_gain": -0.063,
+    "pooled_gain": -0.095,
     "leave_one_provider_out": {
-     "FEDREG": -0.162,
-     "UK_DBT": -0.099,
+     "FEDREG": -0.206,
+     "UK_DBT": -0.141,
      "UK_ONS": 0.067,
-     "USDA": -0.07
+     "USDA": -0.113
     }
    }
   },
@@ -870,36 +870,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.208,
-     "UK_ONS": 0.15,
+     "UK_ONS": -0.1,
      "USDA": -0.042
     },
-    "provider_macro_gain": 0.135,
-    "providers_positive": 3,
-    "providers_negative": 1,
-    "pooled_gain": 0.137,
+    "provider_macro_gain": 0.072,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.084,
     "leave_one_provider_out": {
-     "FEDREG": 0.103,
-     "UK_DBT": 0.113,
+     "FEDREG": 0.029,
+     "UK_DBT": 0.042,
      "UK_ONS": 0.133,
-     "USDA": 0.197
+     "USDA": 0.127
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": 0.042,
-     "UK_ONS": -0.05,
+     "UK_ONS": -0.2,
      "USDA": -0.042
     },
-    "provider_macro_gain": 0.034,
+    "provider_macro_gain": -0.004,
     "providers_positive": 2,
     "providers_negative": 2,
-    "pooled_gain": 0.042,
+    "pooled_gain": 0.011,
     "leave_one_provider_out": {
-     "FEDREG": -0.015,
-     "UK_DBT": 0.042,
+     "FEDREG": -0.059,
+     "UK_DBT": 0.0,
      "UK_ONS": 0.067,
-     "USDA": 0.07
+     "USDA": 0.028
     }
    }
   },
@@ -908,36 +908,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.083,
-     "UK_ONS": -0.05,
+     "UK_ONS": -0.3,
      "USDA": -0.167
     },
-    "provider_macro_gain": 0.022,
+    "provider_macro_gain": -0.04,
     "providers_positive": 2,
     "providers_negative": 2,
-    "pooled_gain": 0.032,
+    "pooled_gain": -0.021,
     "leave_one_provider_out": {
-     "FEDREG": -0.044,
-     "UK_DBT": 0.014,
+     "FEDREG": -0.118,
+     "UK_DBT": -0.056,
      "UK_ONS": 0.053,
-     "USDA": 0.099
+     "USDA": 0.028
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": -0.083,
-     "UK_ONS": -0.55,
+     "UK_ONS": -0.7,
      "USDA": -0.167
     },
-    "provider_macro_gain": -0.154,
+    "provider_macro_gain": -0.191,
     "providers_positive": 1,
     "providers_negative": 3,
-    "pooled_gain": -0.126,
+    "pooled_gain": -0.158,
     "leave_one_provider_out": {
-     "FEDREG": -0.25,
-     "UK_DBT": -0.141,
+     "FEDREG": -0.294,
+     "UK_DBT": -0.183,
      "UK_ONS": -0.013,
-     "USDA": -0.113
+     "USDA": -0.155
     }
    }
   },
@@ -946,36 +946,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.083,
-     "UK_ONS": 0.15,
+     "UK_ONS": -0.1,
      "USDA": -0.167
     },
-    "provider_macro_gain": 0.072,
-    "providers_positive": 3,
-    "providers_negative": 1,
-    "pooled_gain": 0.074,
+    "provider_macro_gain": 0.01,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.021,
     "leave_one_provider_out": {
-     "FEDREG": 0.015,
-     "UK_DBT": 0.07,
+     "FEDREG": -0.059,
+     "UK_DBT": 0.0,
      "UK_ONS": 0.053,
-     "USDA": 0.155
+     "USDA": 0.085
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": -0.083,
-     "UK_ONS": -0.05,
+     "UK_ONS": -0.2,
      "USDA": -0.167
     },
-    "provider_macro_gain": -0.029,
+    "provider_macro_gain": -0.066,
     "providers_positive": 1,
     "providers_negative": 3,
-    "pooled_gain": -0.021,
+    "pooled_gain": -0.053,
     "leave_one_provider_out": {
-     "FEDREG": -0.103,
-     "UK_DBT": 0.0,
+     "FEDREG": -0.147,
+     "UK_DBT": -0.042,
      "UK_ONS": -0.013,
-     "USDA": 0.028
+     "USDA": -0.014
     }
    }
   },
@@ -984,36 +984,36 @@
     "per_provider_gain": {
      "FEDREG": -0.185,
      "UK_DBT": 0.125,
-     "UK_ONS": 0.4,
+     "UK_ONS": 0.1,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.085,
+    "provider_macro_gain": 0.01,
     "providers_positive": 2,
     "providers_negative": 1,
-    "pooled_gain": 0.063,
+    "pooled_gain": 0.0,
     "leave_one_provider_out": {
-     "FEDREG": 0.162,
-     "UK_DBT": 0.042,
+     "FEDREG": 0.074,
+     "UK_DBT": -0.042,
      "UK_ONS": -0.027,
-     "USDA": 0.085
+     "USDA": 0.0
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": -0.222,
      "UK_DBT": 0.083,
-     "UK_ONS": 0.6,
+     "UK_ONS": 0.3,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.115,
+    "provider_macro_gain": 0.04,
     "providers_positive": 2,
     "providers_negative": 1,
-    "pooled_gain": 0.084,
+    "pooled_gain": 0.021,
     "leave_one_provider_out": {
-     "FEDREG": 0.206,
-     "UK_DBT": 0.085,
+     "FEDREG": 0.118,
+     "UK_DBT": 0.0,
      "UK_ONS": -0.053,
-     "USDA": 0.113
+     "USDA": 0.028
     }
    }
   },
@@ -1022,36 +1022,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.125,
-     "UK_ONS": 0.4,
+     "UK_ONS": 0.1,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.187,
+    "provider_macro_gain": 0.112,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.179,
+    "pooled_gain": 0.116,
     "leave_one_provider_out": {
-     "FEDREG": 0.162,
-     "UK_DBT": 0.197,
+     "FEDREG": 0.074,
+     "UK_DBT": 0.113,
      "UK_ONS": 0.12,
-     "USDA": 0.239
+     "USDA": 0.155
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": 0.083,
-     "UK_ONS": 0.6,
+     "UK_ONS": 0.3,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.217,
+    "provider_macro_gain": 0.142,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.2,
+    "pooled_gain": 0.137,
     "leave_one_provider_out": {
-     "FEDREG": 0.206,
-     "UK_DBT": 0.239,
+     "FEDREG": 0.118,
+     "UK_DBT": 0.155,
      "UK_ONS": 0.093,
-     "USDA": 0.268
+     "USDA": 0.183
     }
    }
   },
@@ -1060,36 +1060,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.125,
-     "UK_ONS": 0.4,
+     "UK_ONS": 0.1,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.187,
+    "provider_macro_gain": 0.112,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.179,
+    "pooled_gain": 0.116,
     "leave_one_provider_out": {
-     "FEDREG": 0.162,
-     "UK_DBT": 0.197,
+     "FEDREG": 0.074,
+     "UK_DBT": 0.113,
      "UK_ONS": 0.12,
-     "USDA": 0.239
+     "USDA": 0.155
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": 0.083,
-     "UK_ONS": 0.6,
+     "UK_ONS": 0.3,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.217,
+    "provider_macro_gain": 0.142,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.2,
+    "pooled_gain": 0.137,
     "leave_one_provider_out": {
-     "FEDREG": 0.206,
-     "UK_DBT": 0.239,
+     "FEDREG": 0.118,
+     "UK_DBT": 0.155,
      "UK_ONS": 0.093,
-     "USDA": 0.268
+     "USDA": 0.183
     }
    }
   },
@@ -1098,36 +1098,36 @@
     "per_provider_gain": {
      "FEDREG": 0.222,
      "UK_DBT": 0.125,
-     "UK_ONS": 0.4,
+     "UK_ONS": 0.1,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.187,
+    "provider_macro_gain": 0.112,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.179,
+    "pooled_gain": 0.116,
     "leave_one_provider_out": {
-     "FEDREG": 0.162,
-     "UK_DBT": 0.197,
+     "FEDREG": 0.074,
+     "UK_DBT": 0.113,
      "UK_ONS": 0.12,
-     "USDA": 0.239
+     "USDA": 0.155
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": 0.185,
      "UK_DBT": 0.083,
-     "UK_ONS": 0.6,
+     "UK_ONS": 0.3,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.217,
+    "provider_macro_gain": 0.142,
     "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.2,
+    "pooled_gain": 0.137,
     "leave_one_provider_out": {
-     "FEDREG": 0.206,
-     "UK_DBT": 0.239,
+     "FEDREG": 0.118,
+     "UK_DBT": 0.155,
      "UK_ONS": 0.093,
-     "USDA": 0.268
+     "USDA": 0.183
     }
    }
   },
@@ -1136,36 +1136,36 @@
     "per_provider_gain": {
      "FEDREG": 0.111,
      "UK_DBT": 0.25,
-     "UK_ONS": 0.0,
+     "UK_ONS": 0.2,
      "USDA": 0.0
     },
-    "provider_macro_gain": 0.09,
-    "providers_positive": 2,
+    "provider_macro_gain": 0.14,
+    "providers_positive": 3,
     "providers_negative": 0,
-    "pooled_gain": 0.095,
+    "pooled_gain": 0.137,
     "leave_one_provider_out": {
-     "FEDREG": 0.088,
-     "UK_DBT": 0.042,
+     "FEDREG": 0.147,
+     "UK_DBT": 0.099,
      "UK_ONS": 0.12,
-     "USDA": 0.127
+     "USDA": 0.183
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": -0.111,
      "UK_DBT": 0.625,
-     "UK_ONS": 0.3,
+     "UK_ONS": 0.25,
      "USDA": 0.25
     },
-    "provider_macro_gain": 0.266,
+    "provider_macro_gain": 0.253,
     "providers_positive": 3,
     "providers_negative": 1,
-    "pooled_gain": 0.253,
+    "pooled_gain": 0.242,
     "leave_one_provider_out": {
-     "FEDREG": 0.397,
-     "UK_DBT": 0.127,
+     "FEDREG": 0.382,
+     "UK_DBT": 0.113,
      "UK_ONS": 0.24,
-     "USDA": 0.254
+     "USDA": 0.239
     }
    }
   },
@@ -1174,36 +1174,36 @@
     "per_provider_gain": {
      "FEDREG": 0.111,
      "UK_DBT": 0.25,
-     "UK_ONS": 0.2,
+     "UK_ONS": 0.4,
      "USDA": -0.25
     },
-    "provider_macro_gain": 0.078,
+    "provider_macro_gain": 0.128,
     "providers_positive": 3,
     "providers_negative": 1,
-    "pooled_gain": 0.074,
+    "pooled_gain": 0.116,
     "leave_one_provider_out": {
-     "FEDREG": 0.059,
-     "UK_DBT": 0.014,
+     "FEDREG": 0.118,
+     "UK_DBT": 0.07,
      "UK_ONS": 0.04,
-     "USDA": 0.183
+     "USDA": 0.239
     }
    },
    "practical": {
     "per_provider_gain": {
      "FEDREG": -0.111,
      "UK_DBT": 0.625,
-     "UK_ONS": 0.0,
+     "UK_ONS": -0.05,
      "USDA": 0.375
     },
-    "provider_macro_gain": 0.222,
+    "provider_macro_gain": 0.21,
     "providers_positive": 2,
-    "providers_negative": 1,
-    "pooled_gain": 0.221,
+    "providers_negative": 2,
+    "pooled_gain": 0.211,
     "leave_one_provider_out": {
-     "FEDREG": 0.353,
-     "UK_DBT": 0.085,
+     "FEDREG": 0.338,
+     "UK_DBT": 0.07,
      "UK_ONS": 0.28,
-     "USDA": 0.169
+     "USDA": 0.155
     }
    }
   },
@@ -1212,44 +1212,6 @@
     "per_provider_gain": {
      "FEDREG": 0.111,
      "UK_DBT": 0.25,
-     "UK_ONS": 0.0,
-     "USDA": -0.25
-    },
-    "provider_macro_gain": 0.028,
-    "providers_positive": 2,
-    "providers_negative": 1,
-    "pooled_gain": 0.032,
-    "leave_one_provider_out": {
-     "FEDREG": 0.0,
-     "UK_DBT": -0.042,
-     "UK_ONS": 0.04,
-     "USDA": 0.127
-    }
-   },
-   "practical": {
-    "per_provider_gain": {
-     "FEDREG": -0.111,
-     "UK_DBT": 0.625,
-     "UK_ONS": -0.2,
-     "USDA": 0.25
-    },
-    "provider_macro_gain": 0.141,
-    "providers_positive": 2,
-    "providers_negative": 2,
-    "pooled_gain": 0.147,
-    "leave_one_provider_out": {
-     "FEDREG": 0.25,
-     "UK_DBT": -0.014,
-     "UK_ONS": 0.24,
-     "USDA": 0.113
-    }
-   }
-  },
-  "gemma v2.1 repair r1 - direct QA gemma3:12b": {
-   "strict": {
-    "per_provider_gain": {
-     "FEDREG": 0.111,
-     "UK_DBT": 0.25,
      "UK_ONS": 0.2,
      "USDA": -0.25
     },
@@ -1268,18 +1230,56 @@
     "per_provider_gain": {
      "FEDREG": -0.111,
      "UK_DBT": 0.625,
-     "UK_ONS": 0.0,
+     "UK_ONS": -0.25,
+     "USDA": 0.25
+    },
+    "provider_macro_gain": 0.128,
+    "providers_positive": 2,
+    "providers_negative": 2,
+    "pooled_gain": 0.137,
+    "leave_one_provider_out": {
+     "FEDREG": 0.235,
+     "UK_DBT": -0.028,
+     "UK_ONS": 0.24,
+     "USDA": 0.099
+    }
+   }
+  },
+  "gemma v2.1 repair r1 - direct QA gemma3:12b": {
+   "strict": {
+    "per_provider_gain": {
+     "FEDREG": 0.111,
+     "UK_DBT": 0.25,
+     "UK_ONS": 0.4,
+     "USDA": -0.25
+    },
+    "provider_macro_gain": 0.128,
+    "providers_positive": 3,
+    "providers_negative": 1,
+    "pooled_gain": 0.116,
+    "leave_one_provider_out": {
+     "FEDREG": 0.118,
+     "UK_DBT": 0.07,
+     "UK_ONS": 0.04,
+     "USDA": 0.239
+    }
+   },
+   "practical": {
+    "per_provider_gain": {
+     "FEDREG": -0.111,
+     "UK_DBT": 0.625,
+     "UK_ONS": -0.05,
      "USDA": 0.375
     },
-    "provider_macro_gain": 0.222,
+    "provider_macro_gain": 0.21,
     "providers_positive": 2,
-    "providers_negative": 1,
-    "pooled_gain": 0.221,
+    "providers_negative": 2,
+    "pooled_gain": 0.211,
     "leave_one_provider_out": {
-     "FEDREG": 0.353,
-     "UK_DBT": 0.085,
+     "FEDREG": 0.338,
+     "UK_DBT": 0.07,
      "UK_ONS": 0.28,
-     "USDA": 0.169
+     "USDA": 0.155
     }
    }
   }

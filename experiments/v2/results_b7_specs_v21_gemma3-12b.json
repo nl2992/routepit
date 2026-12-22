@@ -7,8 +7,8 @@
   "model": "gemma3-12b",
   "prompt_id": "COMPILER_V2",
   "model_calls": 0,
-  "git_commit": "93d7f7eb950e5501198580754189a8622daefb25",
-  "generated_at": "2026-12-20T03:02:53+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:55:31+00:00",
   "inputs": {
    "experiments/v2/specs_v21_pilot_gemma3-12b_r0.json": "5b144fe5e4ab20a440f61f938e75cfef8f4ceecdfa1b66b9c4359ca58a700d6e",
    "experiments/v2/specs_v21_transfer_gemma3-12b_r0.json": "fe21f2dc53e501cdc77fad70264c54d446bd4275f9a8631e40f9cb9eb000ee83",
@@ -29,32 +29,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.757,
+     "acc": 0.735,
      "false_safe": 0.11,
      "unresolved_rate": 0.696
     },
     "strict:reject": {
-     "acc": 0.895,
+     "acc": 0.829,
      "false_safe": 0.0,
      "unresolved_rate": 0.834
     },
     "strict:repair": {
-     "acc": 0.867,
+     "acc": 0.845,
      "false_safe": 0.0,
      "unresolved_rate": 0.807
     },
     "practical:none": {
-     "acc": 0.646,
+     "acc": 0.624,
      "false_safe": 0.028,
      "unresolved_rate": 0.641
     },
     "practical:reject": {
-     "acc": 0.674,
+     "acc": 0.652,
      "false_safe": 0.0,
      "unresolved_rate": 0.669
     },
     "practical:repair": {
-     "acc": 0.674,
+     "acc": 0.652,
      "false_safe": 0.0,
      "unresolved_rate": 0.669
     }
@@ -80,32 +80,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.632,
+     "acc": 0.621,
      "false_safe": 0.042,
      "unresolved_rate": 0.421
     },
     "strict:reject": {
-     "acc": 0.568,
+     "acc": 0.558,
      "false_safe": 0.0,
      "unresolved_rate": 0.568
     },
     "strict:repair": {
-     "acc": 0.568,
+     "acc": 0.558,
      "false_safe": 0.0,
      "unresolved_rate": 0.568
     },
     "practical:none": {
-     "acc": 0.621,
+     "acc": 0.611,
      "false_safe": 0.021,
      "unresolved_rate": 0.284
     },
     "practical:reject": {
-     "acc": 0.516,
+     "acc": 0.505,
      "false_safe": 0.0,
      "unresolved_rate": 0.411
     },
     "practical:repair": {
-     "acc": 0.516,
+     "acc": 0.505,
      "false_safe": 0.0,
      "unresolved_rate": 0.411
     }
@@ -363,32 +363,32 @@
    "units": 9,
    "score": {
     "strict:none": {
-     "acc": 0.812,
+     "acc": 0.834,
      "false_safe": 0.0,
      "unresolved_rate": 0.751
     },
     "strict:reject": {
-     "acc": 0.757,
+     "acc": 0.779,
      "false_safe": 0.0,
      "unresolved_rate": 0.807
     },
     "strict:repair": {
-     "acc": 0.757,
+     "acc": 0.779,
      "false_safe": 0.0,
      "unresolved_rate": 0.807
     },
     "practical:none": {
-     "acc": 0.702,
+     "acc": 0.68,
      "false_safe": 0.0,
      "unresolved_rate": 0.586
     },
     "practical:reject": {
-     "acc": 0.702,
+     "acc": 0.68,
      "false_safe": 0.0,
      "unresolved_rate": 0.586
     },
     "practical:repair": {
-     "acc": 0.702,
+     "acc": 0.68,
      "false_safe": 0.0,
      "unresolved_rate": 0.586
     }
@@ -412,32 +412,32 @@
    "units": 8,
    "score": {
     "strict:none": {
-     "acc": 0.611,
+     "acc": 0.6,
      "false_safe": 0.0,
      "unresolved_rate": 0.526
     },
     "strict:reject": {
-     "acc": 0.611,
+     "acc": 0.6,
      "false_safe": 0.0,
      "unresolved_rate": 0.526
     },
     "strict:repair": {
-     "acc": 0.611,
+     "acc": 0.6,
      "false_safe": 0.0,
      "unresolved_rate": 0.526
     },
     "practical:none": {
-     "acc": 0.589,
+     "acc": 0.579,
      "false_safe": 0.0,
      "unresolved_rate": 0.337
     },
     "practical:reject": {
-     "acc": 0.589,
+     "acc": 0.579,
      "false_safe": 0.0,
      "unresolved_rate": 0.337
     },
     "practical:repair": {
-     "acc": 0.589,
+     "acc": 0.579,
      "false_safe": 0.0,
      "unresolved_rate": 0.337
     }

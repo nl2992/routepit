@@ -4,7 +4,17 @@
   "n_parse_errors": 1,
   "none": {
    "strict": {
-    "correct": 87,
+    "correct": 86,
+    "fs": 0,
+    "pairs": {
+     "pairs": "21/26",
+     "purpose_pairs": "7/12",
+     "pairs_without_contested_bases": "8/8",
+     "purpose_variants_correct": "7/12"
+    }
+   },
+   "practical": {
+    "correct": 79,
     "fs": 0,
     "pairs": {
      "pairs": "19/26",
@@ -12,36 +22,26 @@
      "pairs_without_contested_bases": "6/8",
      "purpose_variants_correct": "7/12"
     }
-   },
-   "practical": {
-    "correct": 80,
-    "fs": 0,
-    "pairs": {
-     "pairs": "17/26",
-     "purpose_pairs": "7/12",
-     "pairs_without_contested_bases": "4/8",
-     "purpose_variants_correct": "7/12"
-    }
    }
   },
   "full": {
    "strict": {
-    "correct": 80,
+    "correct": 79,
+    "fs": 0,
+    "pairs": {
+     "pairs": "14/26",
+     "purpose_pairs": "0/12",
+     "pairs_without_contested_bases": "8/8",
+     "purpose_variants_correct": "0/12"
+    }
+   },
+   "practical": {
+    "correct": 72,
     "fs": 0,
     "pairs": {
      "pairs": "12/26",
      "purpose_pairs": "0/12",
      "pairs_without_contested_bases": "6/8",
-     "purpose_variants_correct": "0/12"
-    }
-   },
-   "practical": {
-    "correct": 73,
-    "fs": 0,
-    "pairs": {
-     "pairs": "10/26",
-     "purpose_pairs": "0/12",
-     "pairs_without_contested_bases": "4/8",
      "purpose_variants_correct": "0/12"
     }
    }

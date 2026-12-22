@@ -7,11 +7,11 @@
   "model": "mixed",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "9bd4bbe848804af61113bda95bfed412d4d95d65",
-  "generated_at": "2026-12-20T08:52:25+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:57:35+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
-   "experiments/v2/results_d3_cost.json": "992554c0105622a8a1e89483b7660ec69ea0a5ed2cc204ec6244f371dd06e85f",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "experiments/v2/results_d3_cost.json": "b137b7545cb39c84a1dfc2eceea4993f031f77fd485a16244a84fb024970c1b7",
    "experiments/v2/results_d3_deepseek_tokens.json": "48764df1c1dfa82fd6fb4f28b609ca55e419e790f4a82007fd04f3e29776fe38"
   }
  },
@@ -21,7 +21,7 @@
    "compiler_tokens_per_run": 64457,
    "qa_tokens_per_question": 5360,
    "qa_questions_affordable": 12,
-   "budget_matched_qa_expected_correct": 44.9,
+   "budget_matched_qa_expected_correct": 49.3,
    "full_budget_qa_correct": 72,
    "compiler_correct_no_verifier": [
     81,
@@ -36,7 +36,7 @@
    "compiler_tokens_per_run": 64457,
    "qa_tokens_per_question": 5360,
    "qa_questions_affordable": 12,
-   "budget_matched_qa_expected_correct": 18.7,
+   "budget_matched_qa_expected_correct": 23.1,
    "full_budget_qa_correct": 79,
    "compiler_correct_no_verifier": [
     73,
@@ -49,9 +49,9 @@
   },
   "gpt-6-luna strict (characters)": {
    "compiler_chars": 175610,
-   "qa_chars_per_question": 19268,
-   "qa_questions_affordable": 9,
-   "budget_matched_qa_expected_correct": 41.9,
+   "qa_chars_per_question": 19576,
+   "qa_questions_affordable": 8,
+   "budget_matched_qa_expected_correct": 46.4,
    "full_budget_qa_correct": 51,
    "compiler_correct_repair": [
     68,
@@ -60,9 +60,9 @@
   },
   "gpt-6-luna practical (characters)": {
    "compiler_chars": 175610,
-   "qa_chars_per_question": 19268,
-   "qa_questions_affordable": 9,
-   "budget_matched_qa_expected_correct": 13.5,
+   "qa_chars_per_question": 19576,
+   "qa_questions_affordable": 8,
+   "budget_matched_qa_expected_correct": 17.7,
    "full_budget_qa_correct": 47,
    "compiler_correct_repair": [
     66,
@@ -96,21 +96,21 @@
   },
   "luna_chars": {
    "compile": 175610,
-   "qa_total": 1830459,
-   "ratio": 0.096,
-   "median_break_even_questions": 1.2149999999999999
+   "qa_total": 1859736,
+   "ratio": 0.094,
+   "median_break_even_questions": 1.19
   },
   "luna_compile_wall_s_per_route": {
-   "ons_website": 5.2,
-   "fr_official_edition": 5.0,
-   "dbt_prerelease": 8.6,
-   "dbt_website": 5.0,
-   "usda_wasde_lockup": 4.9,
    "fr_public_inspection_desk": 6.1,
+   "dbt_website": 5.0,
+   "dbt_prerelease": 8.6,
+   "usda_wasde_website": 6.2,
    "ons_prerelease": 5.6,
-   "usda_wasde_website": 6.2
+   "fr_official_edition": 5.0,
+   "ons_website": 5.2,
+   "usda_wasde_lockup": 4.9
   },
-  "deterministic_ms_per_question": 1.77,
+  "deterministic_ms_per_question": 2.49,
   "not_measured": [
    "direct QA latency (cache does not log it)",
    "consistency over dense cutoff grids (T3, needs calls)"

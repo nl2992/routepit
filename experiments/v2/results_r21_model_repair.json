@@ -7,8 +7,8 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1+REPAIR",
   "model_calls": 0,
-  "git_commit": "69c61d3d4301f4652ebf5aa4a171789b08c937d7",
-  "generated_at": "2026-12-20T10:25:32+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:59:28+00:00",
   "inputs": {}
  },
  "note": "DEVELOPMENT; D-059; post-freeze arm",
@@ -18,24 +18,24 @@
    "flags_after": 1,
    "det_repair": {
     "strict": {
-     "correct": 142,
+     "correct": 146,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 162,
+     "correct": 158,
      "n": 181,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 142,
+     "correct": 146,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 162,
+     "correct": 158,
      "n": 181,
      "fs": 0
     }
@@ -47,24 +47,24 @@
    "flags_after": 0,
    "det_repair": {
     "strict": {
-     "correct": 142,
+     "correct": 146,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 162,
+     "correct": 158,
      "n": 181,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 147,
+     "correct": 151,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 157,
+     "correct": 153,
      "n": 181,
      "fs": 0
     }
@@ -76,24 +76,24 @@
    "flags_after": 0,
    "det_repair": {
     "strict": {
-     "correct": 68,
+     "correct": 67,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 66,
+     "correct": 65,
      "n": 95,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 68,
+     "correct": 67,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 66,
+     "correct": 65,
      "n": 95,
      "fs": 0
     }
@@ -105,24 +105,24 @@
    "flags_after": 0,
    "det_repair": {
     "strict": {
-     "correct": 68,
+     "correct": 67,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 66,
+     "correct": 65,
      "n": 95,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 68,
+     "correct": 67,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 66,
+     "correct": 65,
      "n": 95,
      "fs": 0
     }
@@ -248,24 +248,24 @@
    "flags_after": 0,
    "det_repair": {
     "strict": {
-     "correct": 157,
+     "correct": 153,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 122,
+     "correct": 118,
      "n": 181,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 157,
+     "correct": 153,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 122,
+     "correct": 118,
      "n": 181,
      "fs": 0
     }
@@ -277,24 +277,24 @@
    "flags_after": 0,
    "det_repair": {
     "strict": {
-     "correct": 137,
+     "correct": 141,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 127,
+     "correct": 123,
      "n": 181,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 147,
+     "correct": 151,
      "n": 181,
      "fs": 0
     },
     "practical": {
-     "correct": 127,
+     "correct": 123,
      "n": 181,
      "fs": 0
     }
@@ -306,24 +306,24 @@
    "flags_after": 4,
    "det_repair": {
     "strict": {
-     "correct": 54,
+     "correct": 53,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 49,
+     "correct": 48,
      "n": 95,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 58,
+     "correct": 57,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 59,
+     "correct": 58,
      "n": 95,
      "fs": 2
     }
@@ -335,24 +335,24 @@
    "flags_after": 6,
    "det_repair": {
     "strict": {
-     "correct": 58,
+     "correct": 57,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 56,
+     "correct": 55,
      "n": 95,
      "fs": 0
     }
    },
    "model_plus_det_repair": {
     "strict": {
-     "correct": 58,
+     "correct": 57,
      "n": 95,
      "fs": 0
     },
     "practical": {
-     "correct": 56,
+     "correct": 55,
      "n": 95,
      "fs": 0
     }

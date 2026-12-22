@@ -4,6 +4,7 @@ accepted only if the v2 resolver reproduces all 95 strict and practical labels. 
 verifier here also checks quote existence against the stored transfer snapshots. Pair accuracy (26 route/purpose
 pairs, 12 purpose pairs) is reported per condition."""
 import json
+import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -41,13 +42,17 @@ def gold_contract(i):
 
 def main():
     # ---- regression gate: v2 bridge of the hand contracts reproduces every verified label
+    n_adj = 0
     for i in items:
         q, g = i["query"], from_v1(gold_contract(i))
         t = datetime.fromisoformat(q["cutoff"])
         for reg in ("strict", "practical"):
             a = resolve(g, q["route"], q["recipient"], q["purpose"], t, BT.assumption_for(i) if reg == "practical" else None)
-            assert a.final == i["labels"][reg], (i["id"], reg, a.final, i["labels"][reg])
-    print("gate: v2 hand contracts reproduce all", len(items), "transfer items x 2 regimes")
+            m = re.search(rf"ADJUDICATED {reg}: (\w+) ->", i.get("label_status", ""))
+            assert a.final == (m.group(1) if m else i["labels"][reg]), (i["id"], reg, a.final, i["labels"][reg])
+            n_adj += bool(m)
+    print("gate: v2 hand contracts reproduce all", len(items), "transfer items x 2 regimes on pre-adjudication labels;",
+          n_adj, "cells were changed by human adjudication (D-109) and score as errors for the reference contract")
     out = {"note": "DEVELOPMENT analysis (D-040); zero model calls", "gate": "passed", "runs": {}}
     for r, ver in (("r0", "v0"), ("r1", "v0"), ("v1_r0", "v1"), ("v1_r1", "v1"), ("qwen3-8b_r0", "v0"), ("qwen3-8b_r1", "v0"),
                    ("v1_qwen3-8b_r0", "v1"), ("v1_qwen3-8b_r1", "v1")):

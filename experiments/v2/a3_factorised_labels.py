@@ -23,6 +23,13 @@ YN = {"T": "YES", "F": "NO", "U": "UNKNOWN"}
 DRAFT = "DRAFT - needs human verification (derived from hand contract, A3a)"
 
 
+
+def pre_adjudication(i, reg):
+    """Hand contracts encode the labels before human adjudication (D-109); adjudicated cells are noted in label_status."""
+    import re
+    m = re.search(rf"ADJUDICATED {reg}: (\w+) ->", i.get("label_status", ""))
+    return m.group(1) if m else i["labels"][reg]
+
 def modality(tv) -> str:
     if tv is None:
         return "none"
@@ -61,7 +68,7 @@ def pilot_rows():
         row = {"id": i["id"], "label_status": DRAFT}
         for reg in ("strict", "practical"):
             f = factorise(c, q, ASSUMPTIONS.get(q["route"]) if reg == "practical" else None)
-            assert f["final"] == i["labels"][reg], (i["id"], reg, f["final"], i["labels"][reg])
+            assert f["final"] == pre_adjudication(i, reg), (i["id"], reg, f["final"], i["labels"][reg])  # D-109
             row[reg] = f
         yield row
 

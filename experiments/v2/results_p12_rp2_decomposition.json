@@ -7,10 +7,10 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "18c1dbd2583455e36877a29dd61cb065e4aabb14",
-  "generated_at": "2026-12-20T22:05:54+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:58:36+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
    "benchmarks/factorised/transfer.jsonl": "feec2acddfb77e7324d4e726857da84880cfeb4bc9d0ec5a0cd72776a50466af"
   }
  },
@@ -19,21 +19,23 @@
   "gpt-6-luna r0 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 57,
+    "final_correct": 56,
     "correct": 0,
     "access_correct": 69,
     "permission_correct": 83,
-    "access_only": 26,
-    "permission_only": 12
+    "access_only": 24,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 57,
+     "final_correct": 56,
      "correct": 0,
      "access_correct": 57,
      "permission_correct": 83,
-     "access_only": 26
+     "access_only": 24,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -47,21 +49,23 @@
   "gpt-6-luna r0 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 55,
+    "final_correct": 54,
     "correct": 0,
     "access_correct": 67,
     "permission_correct": 83,
-    "access_only": 28,
-    "permission_only": 12
+    "access_only": 26,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 55,
+     "final_correct": 54,
      "correct": 0,
      "access_correct": 55,
      "permission_correct": 83,
-     "access_only": 28
+     "access_only": 26,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -75,21 +79,23 @@
   "gpt-6-luna r0 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 68,
+    "final_correct": 67,
     "correct": 0,
     "access_correct": 80,
     "permission_correct": 83,
-    "access_only": 15,
-    "permission_only": 12
+    "access_only": 13,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 68,
+     "final_correct": 67,
      "correct": 0,
      "access_correct": 68,
      "permission_correct": 83,
-     "access_only": 15
+     "access_only": 13,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -103,21 +109,23 @@
   "gpt-6-luna r0 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 66,
+    "final_correct": 65,
     "correct": 0,
     "access_correct": 78,
     "permission_correct": 83,
-    "access_only": 17,
-    "permission_only": 12
+    "access_only": 15,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 66,
+     "final_correct": 65,
      "correct": 0,
      "access_correct": 66,
      "permission_correct": 83,
-     "access_only": 17
+     "access_only": 15,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -131,21 +139,23 @@
   "gpt-6-luna r1 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 68,
+    "final_correct": 67,
     "correct": 0,
     "access_correct": 80,
     "permission_correct": 83,
-    "access_only": 15,
-    "permission_only": 12
+    "access_only": 13,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 68,
+     "final_correct": 67,
      "correct": 0,
      "access_correct": 68,
      "permission_correct": 83,
-     "access_only": 15
+     "access_only": 13,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -159,21 +169,23 @@
   "gpt-6-luna r1 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 66,
+    "final_correct": 65,
     "correct": 0,
     "access_correct": 78,
     "permission_correct": 83,
-    "access_only": 17,
-    "permission_only": 12
+    "access_only": 15,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 66,
+     "final_correct": 65,
      "correct": 0,
      "access_correct": 66,
      "permission_correct": 83,
-     "access_only": 17
+     "access_only": 15,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -187,21 +199,23 @@
   "gpt-6-luna r1 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 68,
+    "final_correct": 67,
     "correct": 0,
     "access_correct": 80,
     "permission_correct": 83,
-    "access_only": 15,
-    "permission_only": 12
+    "access_only": 13,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 68,
+     "final_correct": 67,
      "correct": 0,
      "access_correct": 68,
      "permission_correct": 83,
-     "access_only": 15
+     "access_only": 13,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -215,21 +229,23 @@
   "gpt-6-luna r1 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 66,
+    "final_correct": 65,
     "correct": 0,
     "access_correct": 78,
     "permission_correct": 83,
-    "access_only": 17,
-    "permission_only": 12
+    "access_only": 15,
+    "permission_only": 12,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 66,
+     "final_correct": 65,
      "correct": 0,
      "access_correct": 66,
      "permission_correct": 83,
-     "access_only": 17
+     "access_only": 15,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -243,23 +259,23 @@
   "deepseek-flash r0 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 81,
+    "final_correct": 80,
     "correct": 0,
     "access_correct": 87,
     "permission_correct": 83,
     "permission_only": 6,
     "multiple": 6,
-    "access_only": 2
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 75,
+     "final_correct": 74,
      "correct": 0,
      "access_correct": 75,
      "permission_correct": 77,
      "multiple": 6,
-     "access_only": 2
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -274,23 +290,25 @@
   "deepseek-flash r0 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 73,
+    "final_correct": 72,
     "correct": 0,
     "access_correct": 79,
     "permission_correct": 83,
     "permission_only": 6,
     "multiple": 12,
-    "access_only": 4
+    "access_only": 2,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 67,
+     "final_correct": 66,
      "correct": 0,
      "access_correct": 67,
      "permission_correct": 77,
      "multiple": 12,
-     "access_only": 4
+     "access_only": 2,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -305,23 +323,23 @@
   "deepseek-flash r0 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 81,
+    "final_correct": 80,
     "correct": 0,
     "access_correct": 87,
     "permission_correct": 83,
     "permission_only": 6,
     "multiple": 6,
-    "access_only": 2
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 75,
+     "final_correct": 74,
      "correct": 0,
      "access_correct": 75,
      "permission_correct": 77,
      "multiple": 6,
-     "access_only": 2
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -336,23 +354,25 @@
   "deepseek-flash r0 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 73,
+    "final_correct": 72,
     "correct": 0,
     "access_correct": 79,
     "permission_correct": 83,
     "permission_only": 6,
     "multiple": 12,
-    "access_only": 4
+    "access_only": 2,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 67,
+     "final_correct": 66,
      "correct": 0,
      "access_correct": 67,
      "permission_correct": 77,
      "multiple": 12,
-     "access_only": 4
+     "access_only": 2,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -367,21 +387,23 @@
   "deepseek-flash r1 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 85,
+    "final_correct": 84,
     "correct": 0,
     "access_correct": 91,
     "permission_correct": 83,
     "permission_only": 6,
-    "access_only": 4
+    "access_only": 2,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 79,
+     "final_correct": 78,
      "correct": 0,
      "access_correct": 79,
      "permission_correct": 77,
-     "access_only": 4
+     "access_only": 2,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -396,21 +418,23 @@
   "deepseek-flash r1 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 83,
+    "final_correct": 82,
     "correct": 0,
     "access_correct": 89,
     "permission_correct": 83,
     "permission_only": 6,
-    "access_only": 6
+    "access_only": 4,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 77,
+     "final_correct": 76,
      "correct": 0,
      "access_correct": 77,
      "permission_correct": 77,
-     "access_only": 6
+     "access_only": 4,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -425,21 +449,23 @@
   "deepseek-flash r1 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 85,
+    "final_correct": 84,
     "correct": 0,
     "access_correct": 91,
     "permission_correct": 83,
     "permission_only": 6,
-    "access_only": 4
+    "access_only": 2,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 79,
+     "final_correct": 78,
      "correct": 0,
      "access_correct": 79,
      "permission_correct": 77,
-     "access_only": 4
+     "access_only": 2,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -454,21 +480,23 @@
   "deepseek-flash r1 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 83,
+    "final_correct": 82,
     "correct": 0,
     "access_correct": 89,
     "permission_correct": 83,
     "permission_only": 6,
-    "access_only": 6
+    "access_only": 4,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 77,
+     "final_correct": 76,
      "correct": 0,
      "access_correct": 77,
      "permission_correct": 77,
-     "access_only": 6
+     "access_only": 4,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -483,23 +511,25 @@
   "gemma3-12b r0 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 60,
+    "final_correct": 59,
     "correct": 0,
     "access_correct": 60,
     "permission_correct": 56,
-    "access_only": 23,
+    "access_only": 21,
     "permission_only": 6,
-    "multiple": 6
+    "multiple": 6,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 54,
+     "final_correct": 53,
      "correct": 0,
      "access_correct": 54,
      "permission_correct": 56,
-     "access_only": 23,
-     "multiple": 6
+     "access_only": 21,
+     "multiple": 6,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -514,24 +544,26 @@
   "gemma3-12b r0 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 59,
+    "final_correct": 58,
     "correct": 0,
     "access_correct": 62,
     "permission_correct": 56,
-    "access_only": 21,
+    "access_only": 19,
     "permission_only": 9,
-    "multiple": 6
+    "multiple": 6,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 53,
+     "final_correct": 52,
      "correct": 0,
      "access_correct": 56,
      "permission_correct": 56,
-     "access_only": 21,
+     "access_only": 19,
      "permission_only": 3,
-     "multiple": 6
+     "multiple": 6,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -546,23 +578,25 @@
   "gemma3-12b r0 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 54,
+    "final_correct": 53,
     "correct": 0,
     "access_correct": 54,
     "permission_correct": 56,
-    "access_only": 23,
+    "access_only": 21,
     "multiple": 12,
-    "permission_only": 6
+    "permission_only": 6,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 48,
+     "final_correct": 47,
      "correct": 0,
      "access_correct": 48,
      "permission_correct": 56,
-     "access_only": 23,
-     "multiple": 12
+     "access_only": 21,
+     "multiple": 12,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -577,24 +611,26 @@
   "gemma3-12b r0 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 49,
+    "final_correct": 48,
     "correct": 0,
     "access_correct": 52,
     "permission_correct": 56,
-    "access_only": 31,
+    "access_only": 29,
     "permission_only": 9,
-    "multiple": 6
+    "multiple": 6,
+    "final_only": 3
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 43,
+     "final_correct": 42,
      "correct": 0,
      "access_correct": 46,
      "permission_correct": 56,
-     "access_only": 31,
+     "access_only": 29,
      "permission_only": 3,
-     "multiple": 6
+     "multiple": 6,
+     "final_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -609,23 +645,24 @@
   "gemma3-12b r1 none strict": {
    "overall": {
     "n": 95,
-    "final_correct": 58,
+    "final_correct": 57,
     "correct": 0,
     "access_correct": 58,
     "permission_correct": 49,
-    "access_only": 20,
+    "access_only": 18,
     "multiple": 11,
-    "permission_only": 6
+    "permission_only": 9
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 52,
+     "final_correct": 51,
      "correct": 0,
      "access_correct": 52,
      "permission_correct": 49,
-     "access_only": 20,
-     "multiple": 11
+     "access_only": 18,
+     "multiple": 11,
+     "permission_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -640,24 +677,24 @@
   "gemma3-12b r1 none practical": {
    "overall": {
     "n": 95,
-    "final_correct": 56,
+    "final_correct": 55,
     "correct": 0,
     "access_correct": 62,
     "permission_correct": 49,
-    "access_only": 22,
-    "permission_only": 12,
+    "access_only": 20,
+    "permission_only": 15,
     "multiple": 5
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 50,
+     "final_correct": 49,
      "correct": 0,
      "access_correct": 56,
      "permission_correct": 49,
-     "access_only": 22,
+     "access_only": 20,
      "multiple": 5,
-     "permission_only": 6
+     "permission_only": 9
     },
     "purpose_variant": {
      "n": 12,
@@ -672,23 +709,24 @@
   "gemma3-12b r1 repair_core strict": {
    "overall": {
     "n": 95,
-    "final_correct": 58,
+    "final_correct": 57,
     "correct": 0,
     "access_correct": 58,
     "permission_correct": 49,
-    "access_only": 20,
+    "access_only": 18,
     "multiple": 11,
-    "permission_only": 6
+    "permission_only": 9
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 52,
+     "final_correct": 51,
      "correct": 0,
      "access_correct": 52,
      "permission_correct": 49,
-     "access_only": 20,
-     "multiple": 11
+     "access_only": 18,
+     "multiple": 11,
+     "permission_only": 3
     },
     "purpose_variant": {
      "n": 12,
@@ -703,24 +741,24 @@
   "gemma3-12b r1 repair_core practical": {
    "overall": {
     "n": 95,
-    "final_correct": 56,
+    "final_correct": 55,
     "correct": 0,
     "access_correct": 62,
     "permission_correct": 49,
-    "access_only": 22,
-    "permission_only": 12,
+    "access_only": 20,
+    "permission_only": 15,
     "multiple": 5
    },
    "by_category": {
     "other": {
      "n": 83,
-     "final_correct": 50,
+     "final_correct": 49,
      "correct": 0,
      "access_correct": 56,
      "permission_correct": 49,
-     "access_only": 22,
+     "access_only": 20,
      "multiple": 5,
-     "permission_only": 6
+     "permission_only": 9
     },
     "purpose_variant": {
      "n": 12,

@@ -7,15 +7,537 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "bf38b43f7097938bad6e1876b3366f0d9bb90564",
-  "generated_at": "2026-12-20T07:52:22+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:58:21+00:00",
   "inputs": {
-   "benchmarks/transfer/cases.jsonl": "dd8b5d8682dfcc7a1c4d0b26267a83810d24f4d393136d50841786483917ef0b"
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc"
   }
  },
  "note": "zero calls, DEVELOPMENT; transfer split, 95 items",
  "systems": {
   "luna v2.1 no verifier r0": {
+   "strict": {
+    "n": 95,
+    "correct": 56,
+    "acc": 0.59,
+    "AVAILABLE": {
+     "pred": 0,
+     "gold": 4,
+     "precision": null,
+     "recall": 0.0
+    },
+    "UNAVAILABLE": {
+     "pred": 42,
+     "gold": 45,
+     "precision": 0.619,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 53,
+     "gold": 46,
+     "precision": 0.566,
+     "recall": 0.652
+    },
+    "available_precision": null,
+    "unresolved_rate": 0.558,
+    "coverage": 0.442,
+    "selective_acc": 0.619,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 54,
+    "acc": 0.57,
+    "AVAILABLE": {
+     "pred": 16,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.457
+    },
+    "UNAVAILABLE": {
+     "pred": 42,
+     "gold": 45,
+     "precision": 0.619,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 37,
+     "gold": 15,
+     "precision": 0.324,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.389,
+    "coverage": 0.611,
+    "selective_acc": 0.724,
+    "invalid": 0
+   }
+  },
+  "luna v2.1 no verifier r1": {
+   "strict": {
+    "n": 95,
+    "correct": 67,
+    "acc": 0.71,
+    "AVAILABLE": {
+     "pred": 0,
+     "gold": 4,
+     "precision": null,
+     "recall": 0.0
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 64,
+     "gold": 46,
+     "precision": 0.641,
+     "recall": 0.891
+    },
+    "available_precision": null,
+    "unresolved_rate": 0.674,
+    "coverage": 0.326,
+    "selective_acc": 0.839,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 65,
+    "acc": 0.68,
+    "AVAILABLE": {
+     "pred": 27,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.771
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 37,
+     "gold": 15,
+     "precision": 0.324,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.389,
+    "coverage": 0.611,
+    "selective_acc": 0.914,
+    "invalid": 0
+   }
+  },
+  "luna v2.1 repair r0": {
+   "strict": {
+    "n": 95,
+    "correct": 67,
+    "acc": 0.71,
+    "AVAILABLE": {
+     "pred": 0,
+     "gold": 4,
+     "precision": null,
+     "recall": 0.0
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 64,
+     "gold": 46,
+     "precision": 0.641,
+     "recall": 0.891
+    },
+    "available_precision": null,
+    "unresolved_rate": 0.674,
+    "coverage": 0.326,
+    "selective_acc": 0.839,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 65,
+    "acc": 0.68,
+    "AVAILABLE": {
+     "pred": 27,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.771
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 37,
+     "gold": 15,
+     "precision": 0.324,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.389,
+    "coverage": 0.611,
+    "selective_acc": 0.914,
+    "invalid": 0
+   }
+  },
+  "luna v2.1 repair r1": {
+   "strict": {
+    "n": 95,
+    "correct": 67,
+    "acc": 0.71,
+    "AVAILABLE": {
+     "pred": 0,
+     "gold": 4,
+     "precision": null,
+     "recall": 0.0
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 64,
+     "gold": 46,
+     "precision": 0.641,
+     "recall": 0.891
+    },
+    "available_precision": null,
+    "unresolved_rate": 0.674,
+    "coverage": 0.326,
+    "selective_acc": 0.839,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 65,
+    "acc": 0.68,
+    "AVAILABLE": {
+     "pred": 27,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.771
+    },
+    "UNAVAILABLE": {
+     "pred": 31,
+     "gold": 45,
+     "precision": 0.839,
+     "recall": 0.578
+    },
+    "UNRESOLVED": {
+     "pred": 37,
+     "gold": 15,
+     "precision": 0.324,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.389,
+    "coverage": 0.611,
+    "selective_acc": 0.914,
+    "invalid": 0
+   }
+  },
+  "deepseek v2.1 no verifier r0": {
+   "strict": {
+    "n": 95,
+    "correct": 80,
+    "acc": 0.84,
+    "AVAILABLE": {
+     "pred": 4,
+     "gold": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "UNAVAILABLE": {
+     "pred": 36,
+     "gold": 45,
+     "precision": 0.917,
+     "recall": 0.733
+    },
+    "UNRESOLVED": {
+     "pred": 55,
+     "gold": 46,
+     "precision": 0.782,
+     "recall": 0.935
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.579,
+    "coverage": 0.421,
+    "selective_acc": 0.925,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 72,
+    "acc": 0.76,
+    "AVAILABLE": {
+     "pred": 27,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.771
+    },
+    "UNAVAILABLE": {
+     "pred": 36,
+     "gold": 45,
+     "precision": 0.917,
+     "recall": 0.733
+    },
+    "UNRESOLVED": {
+     "pred": 32,
+     "gold": 15,
+     "precision": 0.375,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.337,
+    "coverage": 0.663,
+    "selective_acc": 0.952,
+    "invalid": 0
+   }
+  },
+  "deepseek v2.1 no verifier r1": {
+   "strict": {
+    "n": 95,
+    "correct": 84,
+    "acc": 0.88,
+    "AVAILABLE": {
+     "pred": 4,
+     "gold": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "UNAVAILABLE": {
+     "pred": 44,
+     "gold": 45,
+     "precision": 0.886,
+     "recall": 0.867
+    },
+    "UNRESOLVED": {
+     "pred": 47,
+     "gold": 46,
+     "precision": 0.872,
+     "recall": 0.891
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.495,
+    "coverage": 0.505,
+    "selective_acc": 0.896,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 82,
+    "acc": 0.86,
+    "AVAILABLE": {
+     "pred": 31,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.886
+    },
+    "UNAVAILABLE": {
+     "pred": 44,
+     "gold": 45,
+     "precision": 0.886,
+     "recall": 0.867
+    },
+    "UNRESOLVED": {
+     "pred": 20,
+     "gold": 15,
+     "precision": 0.6,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.211,
+    "coverage": 0.789,
+    "selective_acc": 0.933,
+    "invalid": 0
+   }
+  },
+  "deepseek v2.1 repair r0": {
+   "strict": {
+    "n": 95,
+    "correct": 74,
+    "acc": 0.78,
+    "AVAILABLE": {
+     "pred": 4,
+     "gold": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "UNAVAILABLE": {
+     "pred": 30,
+     "gold": 45,
+     "precision": 0.9,
+     "recall": 0.6
+    },
+    "UNRESOLVED": {
+     "pred": 61,
+     "gold": 46,
+     "precision": 0.705,
+     "recall": 0.935
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.642,
+    "coverage": 0.358,
+    "selective_acc": 0.912,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 66,
+    "acc": 0.69,
+    "AVAILABLE": {
+     "pred": 27,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.771
+    },
+    "UNAVAILABLE": {
+     "pred": 30,
+     "gold": 45,
+     "precision": 0.9,
+     "recall": 0.6
+    },
+    "UNRESOLVED": {
+     "pred": 38,
+     "gold": 15,
+     "precision": 0.316,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.4,
+    "coverage": 0.6,
+    "selective_acc": 0.947,
+    "invalid": 0
+   }
+  },
+  "deepseek v2.1 repair r1": {
+   "strict": {
+    "n": 95,
+    "correct": 78,
+    "acc": 0.82,
+    "AVAILABLE": {
+     "pred": 4,
+     "gold": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "UNAVAILABLE": {
+     "pred": 38,
+     "gold": 45,
+     "precision": 0.868,
+     "recall": 0.733
+    },
+    "UNRESOLVED": {
+     "pred": 53,
+     "gold": 46,
+     "precision": 0.774,
+     "recall": 0.891
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.558,
+    "coverage": 0.442,
+    "selective_acc": 0.881,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 76,
+    "acc": 0.8,
+    "AVAILABLE": {
+     "pred": 31,
+     "gold": 35,
+     "precision": 1.0,
+     "recall": 0.886
+    },
+    "UNAVAILABLE": {
+     "pred": 38,
+     "gold": 45,
+     "precision": 0.868,
+     "recall": 0.733
+    },
+    "UNRESOLVED": {
+     "pred": 26,
+     "gold": 15,
+     "precision": 0.462,
+     "recall": 0.8
+    },
+    "available_precision": 1.0,
+    "unresolved_rate": 0.274,
+    "coverage": 0.726,
+    "selective_acc": 0.928,
+    "invalid": 0
+   }
+  },
+  "gemma v2.1 no verifier r0": {
+   "strict": {
+    "n": 95,
+    "correct": 59,
+    "acc": 0.62,
+    "AVAILABLE": {
+     "pred": 4,
+     "gold": 4,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "UNAVAILABLE": {
+     "pred": 51,
+     "gold": 45,
+     "precision": 0.667,
+     "recall": 0.756
+    },
+    "UNRESOLVED": {
+     "pred": 40,
+     "gold": 46,
+     "precision": 0.625,
+     "recall": 0.543
+    },
+    "available_precision": 0.0,
+    "unresolved_rate": 0.421,
+    "coverage": 0.579,
+    "selective_acc": 0.618,
+    "invalid": 0
+   },
+   "practical": {
+    "n": 95,
+    "correct": 58,
+    "acc": 0.61,
+    "AVAILABLE": {
+     "pred": 17,
+     "gold": 35,
+     "precision": 0.882,
+     "recall": 0.429
+    },
+    "UNAVAILABLE": {
+     "pred": 51,
+     "gold": 45,
+     "precision": 0.667,
+     "recall": 0.756
+    },
+    "UNRESOLVED": {
+     "pred": 27,
+     "gold": 15,
+     "precision": 0.333,
+     "recall": 0.6
+    },
+    "available_precision": 0.882,
+    "unresolved_rate": 0.284,
+    "coverage": 0.716,
+    "selective_acc": 0.721,
+    "invalid": 0
+   }
+  },
+  "gemma v2.1 no verifier r1": {
    "strict": {
     "n": 95,
     "correct": 57,
@@ -27,549 +549,27 @@
      "recall": 0.0
     },
     "UNAVAILABLE": {
-     "pred": 42,
-     "gold": 50,
-     "precision": 0.69,
-     "recall": 0.58
+     "pred": 45,
+     "gold": 45,
+     "precision": 0.622,
+     "recall": 0.622
     },
     "UNRESOLVED": {
-     "pred": 53,
-     "gold": 41,
-     "precision": 0.528,
-     "recall": 0.683
+     "pred": 50,
+     "gold": 46,
+     "precision": 0.58,
+     "recall": 0.63
     },
     "available_precision": null,
-    "unresolved_rate": 0.558,
-    "coverage": 0.442,
-    "selective_acc": 0.69,
+    "unresolved_rate": 0.526,
+    "coverage": 0.474,
+    "selective_acc": 0.622,
     "invalid": 0
    },
    "practical": {
     "n": 95,
     "correct": 55,
     "acc": 0.58,
-    "AVAILABLE": {
-     "pred": 16,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.457
-    },
-    "UNAVAILABLE": {
-     "pred": 42,
-     "gold": 50,
-     "precision": 0.69,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 37,
-     "gold": 10,
-     "precision": 0.27,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.389,
-    "coverage": 0.611,
-    "selective_acc": 0.776,
-    "invalid": 0
-   }
-  },
-  "luna v2.1 no verifier r1": {
-   "strict": {
-    "n": 95,
-    "correct": 68,
-    "acc": 0.72,
-    "AVAILABLE": {
-     "pred": 0,
-     "gold": 4,
-     "precision": null,
-     "recall": 0.0
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 64,
-     "gold": 41,
-     "precision": 0.609,
-     "recall": 0.951
-    },
-    "available_precision": null,
-    "unresolved_rate": 0.674,
-    "coverage": 0.326,
-    "selective_acc": 0.935,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 66,
-    "acc": 0.69,
-    "AVAILABLE": {
-     "pred": 27,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.771
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 37,
-     "gold": 10,
-     "precision": 0.27,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.389,
-    "coverage": 0.611,
-    "selective_acc": 0.966,
-    "invalid": 0
-   }
-  },
-  "luna v2.1 repair r0": {
-   "strict": {
-    "n": 95,
-    "correct": 68,
-    "acc": 0.72,
-    "AVAILABLE": {
-     "pred": 0,
-     "gold": 4,
-     "precision": null,
-     "recall": 0.0
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 64,
-     "gold": 41,
-     "precision": 0.609,
-     "recall": 0.951
-    },
-    "available_precision": null,
-    "unresolved_rate": 0.674,
-    "coverage": 0.326,
-    "selective_acc": 0.935,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 66,
-    "acc": 0.69,
-    "AVAILABLE": {
-     "pred": 27,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.771
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 37,
-     "gold": 10,
-     "precision": 0.27,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.389,
-    "coverage": 0.611,
-    "selective_acc": 0.966,
-    "invalid": 0
-   }
-  },
-  "luna v2.1 repair r1": {
-   "strict": {
-    "n": 95,
-    "correct": 68,
-    "acc": 0.72,
-    "AVAILABLE": {
-     "pred": 0,
-     "gold": 4,
-     "precision": null,
-     "recall": 0.0
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 64,
-     "gold": 41,
-     "precision": 0.609,
-     "recall": 0.951
-    },
-    "available_precision": null,
-    "unresolved_rate": 0.674,
-    "coverage": 0.326,
-    "selective_acc": 0.935,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 66,
-    "acc": 0.69,
-    "AVAILABLE": {
-     "pred": 27,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.771
-    },
-    "UNAVAILABLE": {
-     "pred": 31,
-     "gold": 50,
-     "precision": 0.935,
-     "recall": 0.58
-    },
-    "UNRESOLVED": {
-     "pred": 37,
-     "gold": 10,
-     "precision": 0.27,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.389,
-    "coverage": 0.611,
-    "selective_acc": 0.966,
-    "invalid": 0
-   }
-  },
-  "deepseek v2.1 no verifier r0": {
-   "strict": {
-    "n": 95,
-    "correct": 81,
-    "acc": 0.85,
-    "AVAILABLE": {
-     "pred": 4,
-     "gold": 4,
-     "precision": 1.0,
-     "recall": 1.0
-    },
-    "UNAVAILABLE": {
-     "pred": 36,
-     "gold": 50,
-     "precision": 1.0,
-     "recall": 0.72
-    },
-    "UNRESOLVED": {
-     "pred": 55,
-     "gold": 41,
-     "precision": 0.745,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.579,
-    "coverage": 0.421,
-    "selective_acc": 1.0,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 73,
-    "acc": 0.77,
-    "AVAILABLE": {
-     "pred": 27,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.771
-    },
-    "UNAVAILABLE": {
-     "pred": 36,
-     "gold": 50,
-     "precision": 1.0,
-     "recall": 0.72
-    },
-    "UNRESOLVED": {
-     "pred": 32,
-     "gold": 10,
-     "precision": 0.312,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.337,
-    "coverage": 0.663,
-    "selective_acc": 1.0,
-    "invalid": 0
-   }
-  },
-  "deepseek v2.1 no verifier r1": {
-   "strict": {
-    "n": 95,
-    "correct": 85,
-    "acc": 0.89,
-    "AVAILABLE": {
-     "pred": 4,
-     "gold": 4,
-     "precision": 1.0,
-     "recall": 1.0
-    },
-    "UNAVAILABLE": {
-     "pred": 44,
-     "gold": 50,
-     "precision": 0.955,
-     "recall": 0.84
-    },
-    "UNRESOLVED": {
-     "pred": 47,
-     "gold": 41,
-     "precision": 0.83,
-     "recall": 0.951
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.495,
-    "coverage": 0.505,
-    "selective_acc": 0.958,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 83,
-    "acc": 0.87,
-    "AVAILABLE": {
-     "pred": 31,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.886
-    },
-    "UNAVAILABLE": {
-     "pred": 44,
-     "gold": 50,
-     "precision": 0.955,
-     "recall": 0.84
-    },
-    "UNRESOLVED": {
-     "pred": 20,
-     "gold": 10,
-     "precision": 0.5,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.211,
-    "coverage": 0.789,
-    "selective_acc": 0.973,
-    "invalid": 0
-   }
-  },
-  "deepseek v2.1 repair r0": {
-   "strict": {
-    "n": 95,
-    "correct": 75,
-    "acc": 0.79,
-    "AVAILABLE": {
-     "pred": 4,
-     "gold": 4,
-     "precision": 1.0,
-     "recall": 1.0
-    },
-    "UNAVAILABLE": {
-     "pred": 30,
-     "gold": 50,
-     "precision": 1.0,
-     "recall": 0.6
-    },
-    "UNRESOLVED": {
-     "pred": 61,
-     "gold": 41,
-     "precision": 0.672,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.642,
-    "coverage": 0.358,
-    "selective_acc": 1.0,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 67,
-    "acc": 0.71,
-    "AVAILABLE": {
-     "pred": 27,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.771
-    },
-    "UNAVAILABLE": {
-     "pred": 30,
-     "gold": 50,
-     "precision": 1.0,
-     "recall": 0.6
-    },
-    "UNRESOLVED": {
-     "pred": 38,
-     "gold": 10,
-     "precision": 0.263,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.4,
-    "coverage": 0.6,
-    "selective_acc": 1.0,
-    "invalid": 0
-   }
-  },
-  "deepseek v2.1 repair r1": {
-   "strict": {
-    "n": 95,
-    "correct": 79,
-    "acc": 0.83,
-    "AVAILABLE": {
-     "pred": 4,
-     "gold": 4,
-     "precision": 1.0,
-     "recall": 1.0
-    },
-    "UNAVAILABLE": {
-     "pred": 38,
-     "gold": 50,
-     "precision": 0.947,
-     "recall": 0.72
-    },
-    "UNRESOLVED": {
-     "pred": 53,
-     "gold": 41,
-     "precision": 0.736,
-     "recall": 0.951
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.558,
-    "coverage": 0.442,
-    "selective_acc": 0.952,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 77,
-    "acc": 0.81,
-    "AVAILABLE": {
-     "pred": 31,
-     "gold": 35,
-     "precision": 1.0,
-     "recall": 0.886
-    },
-    "UNAVAILABLE": {
-     "pred": 38,
-     "gold": 50,
-     "precision": 0.947,
-     "recall": 0.72
-    },
-    "UNRESOLVED": {
-     "pred": 26,
-     "gold": 10,
-     "precision": 0.385,
-     "recall": 1.0
-    },
-    "available_precision": 1.0,
-    "unresolved_rate": 0.274,
-    "coverage": 0.726,
-    "selective_acc": 0.971,
-    "invalid": 0
-   }
-  },
-  "gemma v2.1 no verifier r0": {
-   "strict": {
-    "n": 95,
-    "correct": 60,
-    "acc": 0.63,
-    "AVAILABLE": {
-     "pred": 4,
-     "gold": 4,
-     "precision": 0.0,
-     "recall": 0.0
-    },
-    "UNAVAILABLE": {
-     "pred": 51,
-     "gold": 50,
-     "precision": 0.725,
-     "recall": 0.74
-    },
-    "UNRESOLVED": {
-     "pred": 40,
-     "gold": 41,
-     "precision": 0.575,
-     "recall": 0.561
-    },
-    "available_precision": 0.0,
-    "unresolved_rate": 0.421,
-    "coverage": 0.579,
-    "selective_acc": 0.673,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 59,
-    "acc": 0.62,
-    "AVAILABLE": {
-     "pred": 17,
-     "gold": 35,
-     "precision": 0.882,
-     "recall": 0.429
-    },
-    "UNAVAILABLE": {
-     "pred": 51,
-     "gold": 50,
-     "precision": 0.725,
-     "recall": 0.74
-    },
-    "UNRESOLVED": {
-     "pred": 27,
-     "gold": 10,
-     "precision": 0.259,
-     "recall": 0.7
-    },
-    "available_precision": 0.882,
-    "unresolved_rate": 0.284,
-    "coverage": 0.716,
-    "selective_acc": 0.765,
-    "invalid": 0
-   }
-  },
-  "gemma v2.1 no verifier r1": {
-   "strict": {
-    "n": 95,
-    "correct": 58,
-    "acc": 0.61,
-    "AVAILABLE": {
-     "pred": 0,
-     "gold": 4,
-     "precision": null,
-     "recall": 0.0
-    },
-    "UNAVAILABLE": {
-     "pred": 45,
-     "gold": 50,
-     "precision": 0.689,
-     "recall": 0.62
-    },
-    "UNRESOLVED": {
-     "pred": 50,
-     "gold": 41,
-     "precision": 0.54,
-     "recall": 0.659
-    },
-    "available_precision": null,
-    "unresolved_rate": 0.526,
-    "coverage": 0.474,
-    "selective_acc": 0.689,
-    "invalid": 0
-   },
-   "practical": {
-    "n": 95,
-    "correct": 56,
-    "acc": 0.59,
     "AVAILABLE": {
      "pred": 12,
      "gold": 35,
@@ -578,28 +578,28 @@
     },
     "UNAVAILABLE": {
      "pred": 51,
-     "gold": 50,
-     "precision": 0.725,
-     "recall": 0.74
+     "gold": 45,
+     "precision": 0.667,
+     "recall": 0.756
     },
     "UNRESOLVED": {
      "pred": 32,
-     "gold": 10,
-     "precision": 0.219,
-     "recall": 0.7
+     "gold": 15,
+     "precision": 0.281,
+     "recall": 0.6
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.337,
     "coverage": 0.663,
-    "selective_acc": 0.778,
+    "selective_acc": 0.73,
     "invalid": 0
    }
   },
   "gemma v2.1 repair r0": {
    "strict": {
     "n": 95,
-    "correct": 54,
-    "acc": 0.57,
+    "correct": 53,
+    "acc": 0.56,
     "AVAILABLE": {
      "pred": 0,
      "gold": 4,
@@ -608,26 +608,26 @@
     },
     "UNAVAILABLE": {
      "pred": 41,
-     "gold": 50,
-     "precision": 0.659,
-     "recall": 0.54
+     "gold": 45,
+     "precision": 0.585,
+     "recall": 0.533
     },
     "UNRESOLVED": {
      "pred": 54,
-     "gold": 41,
-     "precision": 0.5,
-     "recall": 0.659
+     "gold": 46,
+     "precision": 0.537,
+     "recall": 0.63
     },
     "available_precision": null,
     "unresolved_rate": 0.568,
     "coverage": 0.432,
-    "selective_acc": 0.659,
+    "selective_acc": 0.585,
     "invalid": 0
    },
    "practical": {
     "n": 95,
-    "correct": 49,
-    "acc": 0.52,
+    "correct": 48,
+    "acc": 0.51,
     "AVAILABLE": {
      "pred": 9,
      "gold": 35,
@@ -636,28 +636,28 @@
     },
     "UNAVAILABLE": {
      "pred": 47,
-     "gold": 50,
-     "precision": 0.702,
-     "recall": 0.66
+     "gold": 45,
+     "precision": 0.638,
+     "recall": 0.667
     },
     "UNRESOLVED": {
      "pred": 39,
-     "gold": 10,
-     "precision": 0.179,
-     "recall": 0.7
+     "gold": 15,
+     "precision": 0.231,
+     "recall": 0.6
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.411,
     "coverage": 0.589,
-    "selective_acc": 0.75,
+    "selective_acc": 0.696,
     "invalid": 0
    }
   },
   "gemma v2.1 repair r1": {
    "strict": {
     "n": 95,
-    "correct": 58,
-    "acc": 0.61,
+    "correct": 57,
+    "acc": 0.6,
     "AVAILABLE": {
      "pred": 0,
      "gold": 4,
@@ -666,26 +666,26 @@
     },
     "UNAVAILABLE": {
      "pred": 45,
-     "gold": 50,
-     "precision": 0.689,
-     "recall": 0.62
+     "gold": 45,
+     "precision": 0.622,
+     "recall": 0.622
     },
     "UNRESOLVED": {
      "pred": 50,
-     "gold": 41,
-     "precision": 0.54,
-     "recall": 0.659
+     "gold": 46,
+     "precision": 0.58,
+     "recall": 0.63
     },
     "available_precision": null,
     "unresolved_rate": 0.526,
     "coverage": 0.474,
-    "selective_acc": 0.689,
+    "selective_acc": 0.622,
     "invalid": 0
    },
    "practical": {
     "n": 95,
-    "correct": 56,
-    "acc": 0.59,
+    "correct": 55,
+    "acc": 0.58,
     "AVAILABLE": {
      "pred": 12,
      "gold": 35,
@@ -694,28 +694,28 @@
     },
     "UNAVAILABLE": {
      "pred": 51,
-     "gold": 50,
-     "precision": 0.725,
-     "recall": 0.74
+     "gold": 45,
+     "precision": 0.667,
+     "recall": 0.756
     },
     "UNRESOLVED": {
      "pred": 32,
-     "gold": 10,
-     "precision": 0.219,
-     "recall": 0.7
+     "gold": 15,
+     "precision": 0.281,
+     "recall": 0.6
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.337,
     "coverage": 0.663,
-    "selective_acc": 0.778,
+    "selective_acc": 0.73,
     "invalid": 0
    }
   },
   "direct QA luna": {
    "strict": {
     "n": 95,
-    "correct": 51,
-    "acc": 0.54,
+    "correct": 56,
+    "acc": 0.59,
     "AVAILABLE": {
      "pred": 2,
      "gold": 4,
@@ -724,15 +724,15 @@
     },
     "UNAVAILABLE": {
      "pred": 30,
-     "gold": 50,
+     "gold": 45,
      "precision": 0.7,
-     "recall": 0.42
+     "recall": 0.467
     },
     "UNRESOLVED": {
      "pred": 63,
-     "gold": 41,
-     "precision": 0.476,
-     "recall": 0.732
+     "gold": 46,
+     "precision": 0.556,
+     "recall": 0.761
     },
     "available_precision": 0.0,
     "unresolved_rate": 0.663,
@@ -742,8 +742,8 @@
    },
    "practical": {
     "n": 95,
-    "correct": 47,
-    "acc": 0.49,
+    "correct": 52,
+    "acc": 0.55,
     "AVAILABLE": {
      "pred": 32,
      "gold": 35,
@@ -752,15 +752,15 @@
     },
     "UNAVAILABLE": {
      "pred": 29,
-     "gold": 50,
+     "gold": 45,
      "precision": 0.724,
-     "recall": 0.42
+     "recall": 0.467
     },
     "UNRESOLVED": {
      "pred": 34,
-     "gold": 10,
-     "precision": 0.118,
-     "recall": 0.4
+     "gold": 15,
+     "precision": 0.265,
+     "recall": 0.6
     },
     "available_precision": 0.688,
     "unresolved_rate": 0.358,
@@ -772,8 +772,8 @@
   "direct QA deepseek-flash": {
    "strict": {
     "n": 95,
-    "correct": 72,
-    "acc": 0.76,
+    "correct": 76,
+    "acc": 0.8,
     "AVAILABLE": {
      "pred": 1,
      "gold": 4,
@@ -782,15 +782,15 @@
     },
     "UNAVAILABLE": {
      "pred": 30,
-     "gold": 50,
+     "gold": 45,
      "precision": 1.0,
-     "recall": 0.6
+     "recall": 0.667
     },
     "UNRESOLVED": {
      "pred": 63,
-     "gold": 41,
-     "precision": 0.651,
-     "recall": 1.0
+     "gold": 46,
+     "precision": 0.714,
+     "recall": 0.978
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.663,
@@ -800,8 +800,8 @@
    },
    "practical": {
     "n": 95,
-    "correct": 79,
-    "acc": 0.83,
+    "correct": 81,
+    "acc": 0.85,
     "AVAILABLE": {
      "pred": 38,
      "gold": 35,
@@ -810,28 +810,28 @@
     },
     "UNAVAILABLE": {
      "pred": 36,
-     "gold": 50,
-     "precision": 1.0,
-     "recall": 0.72
+     "gold": 45,
+     "precision": 0.972,
+     "recall": 0.778
     },
     "UNRESOLVED": {
      "pred": 20,
-     "gold": 10,
-     "precision": 0.45,
-     "recall": 0.9
+     "gold": 15,
+     "precision": 0.6,
+     "recall": 0.8
     },
     "available_precision": 0.895,
     "unresolved_rate": 0.211,
     "coverage": 0.789,
-    "selective_acc": 0.946,
+    "selective_acc": 0.932,
     "invalid": 1
    }
   },
   "direct QA gemma3:12b": {
    "strict": {
     "n": 95,
-    "correct": 51,
-    "acc": 0.54,
+    "correct": 46,
+    "acc": 0.48,
     "AVAILABLE": {
      "pred": 6,
      "gold": 4,
@@ -840,20 +840,20 @@
     },
     "UNAVAILABLE": {
      "pred": 87,
-     "gold": 50,
-     "precision": 0.563,
-     "recall": 0.98
+     "gold": 45,
+     "precision": 0.506,
+     "recall": 0.978
     },
     "UNRESOLVED": {
      "pred": 2,
-     "gold": 41,
+     "gold": 46,
      "precision": 0.5,
-     "recall": 0.024
+     "recall": 0.022
     },
     "available_precision": 0.167,
     "unresolved_rate": 0.021,
     "coverage": 0.979,
-    "selective_acc": 0.538,
+    "selective_acc": 0.484,
     "invalid": 0
    },
    "practical": {
@@ -868,13 +868,13 @@
     },
     "UNAVAILABLE": {
      "pred": 2,
-     "gold": 50,
+     "gold": 45,
      "precision": 0.5,
-     "recall": 0.02
+     "recall": 0.022
     },
     "UNRESOLVED": {
      "pred": 0,
-     "gold": 10,
+     "gold": 15,
      "precision": null,
      "recall": 0.0
     },
@@ -888,8 +888,8 @@
   "decomposed QA luna v2": {
    "strict": {
     "n": 95,
-    "correct": 50,
-    "acc": 0.53,
+    "correct": 55,
+    "acc": 0.58,
     "AVAILABLE": {
      "pred": 2,
      "gold": 4,
@@ -898,15 +898,15 @@
     },
     "UNAVAILABLE": {
      "pred": 40,
-     "gold": 50,
+     "gold": 45,
      "precision": 0.625,
-     "recall": 0.5
+     "recall": 0.556
     },
     "UNRESOLVED": {
      "pred": 53,
-     "gold": 41,
-     "precision": 0.472,
-     "recall": 0.61
+     "gold": 46,
+     "precision": 0.566,
+     "recall": 0.652
     },
     "available_precision": 0.0,
     "unresolved_rate": 0.558,
@@ -916,8 +916,8 @@
    },
    "practical": {
     "n": 95,
-    "correct": 45,
-    "acc": 0.47,
+    "correct": 48,
+    "acc": 0.51,
     "AVAILABLE": {
      "pred": 37,
      "gold": 35,
@@ -926,28 +926,28 @@
     },
     "UNAVAILABLE": {
      "pred": 42,
-     "gold": 50,
-     "precision": 0.643,
-     "recall": 0.54
+     "gold": 45,
+     "precision": 0.619,
+     "recall": 0.578
     },
     "UNRESOLVED": {
      "pred": 16,
-     "gold": 10,
-     "precision": 0.062,
-     "recall": 0.1
+     "gold": 15,
+     "precision": 0.312,
+     "recall": 0.333
     },
     "available_precision": 0.459,
     "unresolved_rate": 0.168,
     "coverage": 0.832,
-    "selective_acc": 0.557,
+    "selective_acc": 0.544,
     "invalid": 0
    }
   },
   "null contract": {
    "strict": {
     "n": 95,
-    "correct": 42,
-    "acc": 0.44,
+    "correct": 41,
+    "acc": 0.43,
     "AVAILABLE": {
      "pred": 0,
      "gold": 4,
@@ -956,26 +956,26 @@
     },
     "UNAVAILABLE": {
      "pred": 23,
-     "gold": 50,
-     "precision": 0.522,
-     "recall": 0.24
+     "gold": 45,
+     "precision": 0.391,
+     "recall": 0.2
     },
     "UNRESOLVED": {
      "pred": 72,
-     "gold": 41,
-     "precision": 0.417,
-     "recall": 0.732
+     "gold": 46,
+     "precision": 0.444,
+     "recall": 0.696
     },
     "available_precision": null,
     "unresolved_rate": 0.758,
     "coverage": 0.242,
-    "selective_acc": 0.522,
+    "selective_acc": 0.391,
     "invalid": 0
    },
    "practical": {
     "n": 95,
-    "correct": 46,
-    "acc": 0.48,
+    "correct": 45,
+    "acc": 0.47,
     "AVAILABLE": {
      "pred": 12,
      "gold": 35,
@@ -984,28 +984,28 @@
     },
     "UNAVAILABLE": {
      "pred": 35,
-     "gold": 50,
-     "precision": 0.686,
-     "recall": 0.48
+     "gold": 45,
+     "precision": 0.6,
+     "recall": 0.467
     },
     "UNRESOLVED": {
      "pred": 48,
-     "gold": 10,
-     "precision": 0.208,
-     "recall": 1.0
+     "gold": 15,
+     "precision": 0.25,
+     "recall": 0.8
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.505,
     "coverage": 0.495,
-    "selective_acc": 0.766,
+    "selective_acc": 0.702,
     "invalid": 0
    }
   },
   "route-agnostic": {
    "strict": {
     "n": 95,
-    "correct": 58,
-    "acc": 0.61,
+    "correct": 57,
+    "acc": 0.6,
     "AVAILABLE": {
      "pred": 16,
      "gold": 4,
@@ -1014,26 +1014,26 @@
     },
     "UNAVAILABLE": {
      "pred": 59,
-     "gold": 50,
-     "precision": 0.712,
-     "recall": 0.84
+     "gold": 45,
+     "precision": 0.661,
+     "recall": 0.867
     },
     "UNRESOLVED": {
      "pred": 20,
-     "gold": 41,
-     "precision": 0.6,
-     "recall": 0.293
+     "gold": 46,
+     "precision": 0.7,
+     "recall": 0.304
     },
     "available_precision": 0.25,
     "unresolved_rate": 0.211,
     "coverage": 0.789,
-    "selective_acc": 0.613,
+    "selective_acc": 0.573,
     "invalid": 0
    },
    "practical": {
     "n": 95,
-    "correct": 62,
-    "acc": 0.65,
+    "correct": 61,
+    "acc": 0.64,
     "AVAILABLE": {
      "pred": 16,
      "gold": 35,
@@ -1042,28 +1042,28 @@
     },
     "UNAVAILABLE": {
      "pred": 59,
-     "gold": 50,
-     "precision": 0.712,
-     "recall": 0.84
+     "gold": 45,
+     "precision": 0.661,
+     "recall": 0.867
     },
     "UNRESOLVED": {
      "pred": 20,
-     "gold": 10,
-     "precision": 0.2,
+     "gold": 15,
+     "precision": 0.3,
      "recall": 0.4
     },
     "available_precision": 1.0,
     "unresolved_rate": 0.211,
     "coverage": 0.789,
-    "selective_acc": 0.773,
+    "selective_acc": 0.733,
     "invalid": 0
    }
   },
   "always UNAVAILABLE": {
    "strict": {
     "n": 95,
-    "correct": 50,
-    "acc": 0.53,
+    "correct": 45,
+    "acc": 0.47,
     "AVAILABLE": {
      "pred": 0,
      "gold": 4,
@@ -1072,26 +1072,26 @@
     },
     "UNAVAILABLE": {
      "pred": 95,
-     "gold": 50,
-     "precision": 0.526,
+     "gold": 45,
+     "precision": 0.474,
      "recall": 1.0
     },
     "UNRESOLVED": {
      "pred": 0,
-     "gold": 41,
+     "gold": 46,
      "precision": null,
      "recall": 0.0
     },
     "available_precision": null,
     "unresolved_rate": 0.0,
     "coverage": 1.0,
-    "selective_acc": 0.526,
+    "selective_acc": 0.474,
     "invalid": 0
    },
    "practical": {
     "n": 95,
-    "correct": 50,
-    "acc": 0.53,
+    "correct": 45,
+    "acc": 0.47,
     "AVAILABLE": {
      "pred": 0,
      "gold": 35,
@@ -1100,20 +1100,20 @@
     },
     "UNAVAILABLE": {
      "pred": 95,
-     "gold": 50,
-     "precision": 0.526,
+     "gold": 45,
+     "precision": 0.474,
      "recall": 1.0
     },
     "UNRESOLVED": {
      "pred": 0,
-     "gold": 10,
+     "gold": 15,
      "precision": null,
      "recall": 0.0
     },
     "available_precision": null,
     "unresolved_rate": 0.0,
     "coverage": 1.0,
-    "selective_acc": 0.526,
+    "selective_acc": 0.474,
     "invalid": 0
    }
   }

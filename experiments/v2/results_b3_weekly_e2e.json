@@ -3,12 +3,12 @@
   "tracker_item": "B3",
   "split": "perturb2",
   "number_status": "DEVELOPMENT (D-040)",
-  "schema_version": "v1",
+  "schema_version": "v2.0",
   "model": "none",
   "prompt_id": "none",
   "model_calls": 0,
-  "git_commit": "064d10644db9aa36dcc6eb533a8f9d2ac0e66e52",
-  "generated_at": "2026-12-19T23:54:01+00:00",
+  "git_commit": "5fb879bca66dbdefeac287a4c7ea61c110e1ce3a",
+  "generated_at": "2026-12-22T20:56:03+00:00",
   "inputs": {
    "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c"
   }

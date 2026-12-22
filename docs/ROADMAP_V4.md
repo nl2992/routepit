@@ -73,3 +73,11 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## Decision trees (section 8): applied when their inputs exist
 - Tree A after P0.6; Tree B after P0.5/P1.1; Tree C after P0.2b and fresh purpose contrasts; Tree D after P1.3/P1.4.
+
+## HKUSTDial Supervisor-Skills pass (user 2026-12-21: "continue with other todos for now, and follow hkustdial")
+- [ ] K1 benchmark-paper-template: five-pillar completeness audit (gap, construction pipeline, evaluation framework, findings, companion method) -> docs/reviews/K1_benchmark_pillars.md
+- [ ] K2 tech-paper-template: thinking-template table and four-point self-consistency check (contributions <-> challenges <-> modules <-> sections) -> docs/reviews/K2_self_consistency.md
+- [ ] K3 figure-designer: audit Figure 1 (motivated example) and decide whether a solution-overview figure fits in 8 pages -> docs/reviews/K3_figures.md
+- [ ] K4 pre-submission-reviewer: full five-dimension review with severity tags -> paper/PRE_SUBMISSION_REVIEW_V4.md
+- [ ] K5 fix agent-fixable K1-K4 findings (text and figures only, no new runs, no number changes without raw files; body <= 8 pages; humanizer on new prose)
+- [H] K6 human annotation import: RoutePIT_NL.json (2026-12-21) is self-declared ChatGPT output; not imported into human sheets; awaiting a human export or a decision to file it as an AI comparison

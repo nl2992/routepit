@@ -21,8 +21,8 @@
 \maketitle
 
 \begin{abstract}
-Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose; whether a backtest or AI agent saw only available data depends on reading it.
-We frame this as semantic compilation: a model maps documentation to a typed, executable contract in which each route's possession claim has a timing modality (guaranteed, scheduled, typical and others), each use policy has a scope that may be left unspecified, and every claim quotes a hashed snapshot. Deterministic checks test each claim against its quote, and a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved} at any decision time. Each contract is compiled once per document version and reused.
+Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose. Point-in-time pipelines for backtests and AI agents reduce this to one timestamp, which cannot express a typical latency, access without permission to use, or an embargo on one purpose.
+We frame reading documentation as semantic compilation: a model maps it to a typed, executable contract in which each route's possession claim has a timing modality (guaranteed, scheduled, typical and others), each use policy has a scope that may be left unspecified, and every claim quotes a hashed snapshot. Deterministic checks test each claim against its quote, and a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved} at any decision time; each contract is compiled once per document version.
 On RoutePIT's real documentation from four providers collected after freezing our earlier systems, contracts from three model families make no false-safe call (the weakest only after verification), while the same models' direct answers do on up to 62\% of questions.
 With deepseek-flash, contracts reach 0.85--0.89 strict accuracy against 0.76 for direct answers at an eighth of the tokens, or about a quarter of the cost when direct answers use prompt caching; under practical labels the two are level.
 All numbers are development results; purpose-scoped embargoes remain unsolved.
@@ -39,10 +39,6 @@ All numbers are development results; purpose-scoped embargoes remain unsolved.
 \label{sec:intro}
 
 Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose.
-These statements are hedged in ways a single timestamp cannot hold: a typical latency is not a guarantee, a lock-up gives access without permission to act, and an embargo may cover one purpose and not another.
-We frame reading them as semantic compilation: a model maps heterogeneous documentation to a typed, executable contract that a deterministic resolver evaluates for any later question.
-Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}.
-
 Point-in-time (PIT) pipelines usually reduce this to one timestamp.
 A researcher backtesting on company filings stamps each filing with its EDGAR acceptance time and admits it once the clock passes that stamp; recent PIT systems for LLM agents use exactly this gate, $ts_{\text{available}} \le T$ \citep{cai2026openpm}.
 
@@ -51,13 +47,17 @@ Filings are often on sec.gov within one to three minutes of acceptance. The SEC 
 The data API is updated in real time, with a typical delay under a second. The bulk archive of the same data is republished nightly at about 3:00 a.m.\ ET \citep{sec2026apis}.
 Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
 One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
-
-BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}.
-For those recipients the data are accessible but not usable for most purposes.
+BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}; for them the data are accessible but not usable for most purposes.
 ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
 
-We built the format around the errors of our own earlier compilers (\S\ref{sec:earlier}). They read a published schedule as a guarantee, took the end of a lock-up for the moment analysts first hold the data, and widened an embargo on publication into a ban on every use.
-The contract format therefore makes the model choose a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified. Deterministic checks then test each claim against the wording of the quote it cites.
+Reading such documentation is hard in three ways, and our own earlier compilers failed on each (\S\ref{sec:earlier}).
+Timing statements differ in strength: a typical latency or a published schedule is not a guarantee, yet the compilers read a schedule as one.
+Possession and permission separate: a lock-up gives access without permission to act, yet the compilers took the end of a lock-up for the moment analysts first hold the data.
+Policies have scope: an embargo may cover publication and not other uses, yet the compilers widened it into a ban on every use.
+
+We frame reading documentation as semantic compilation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
+The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; deterministic checks then test each claim against the wording of the quote it cites.
+Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}. The work builds on PIT correctness, event versus availability time and real-time data vintages \citep{croushore2001realtime,snodgrass1999developing}.
 
 On real documentation from four providers collected after our earlier systems were frozen, no compiled contract set makes a false-safe call (the weakest model needs the verifier), while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.85--0.89 strict against 0.76 for its direct answers and 0.48 for the scalar gate. A compile pass costs 0.13 of answering directly, and purpose-scoped embargoes remain unsolved.
 
@@ -66,7 +66,6 @@ On real documentation from four providers collected after our earlier systems we
 (2) Reusable compilation: contracts compiled once per route and document version, with costs against plain and cached direct answers and the risk of stale contracts (\S\ref{sec:rq4}).
 (3) RoutePIT, 718 questions in six splits, mostly in minimal pairs, over real and synthetic documentation, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
 (4) An evaluation across three model families against route-blind gates and direct answers, with oracle and verifier ablations (\S\ref{sec:experiments}, \S\ref{sec:results}).
-These build on established work on PIT correctness, event versus availability time and real-time data vintages \citep{croushore2001realtime,snodgrass1999developing,fonseca2026laf}.
 
 \section{Related Work}
 
@@ -154,7 +153,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Documentation states in prose when a record can be used, by route, recipient and purpose. Compiled into verified contracts with typed timing modalities and scoped policies, it gave no false-safe call on real documentation from four new providers with all three model families, against up to 62\% for direct answers. Downstream, they remove most of the timestamp gates' disagreement with the reference contracts. Purpose-scoped embargoes remain open.
+We have shown that route documentation compiled once into verified contracts gave no false-safe call on four new providers with three model families, against up to 62\% for direct answers. A PIT pipeline can therefore keep one contract per route and document version in place of one timestamp per record. Purpose-scoped embargoes are the open problem.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -319,8 +318,11 @@ The direct-answer baseline receives the question, the record, the same assumptio
 \section{Results for the earlier formats}
 \label{app:legacy}
 This appendix keeps the full evaluation of the v0 and v1 formats, the decomposed direct prompts and Qwen3-8B, as run before v2. Its numbers are those of the earlier systems.
+
 \paragraph{Earlier formats.}\label{sec:earlier} Before v2 we built two simpler formats, evaluated in full below: v0 states bounds as offsets from the record's anchor clock, and v1 adds wall-clock times, whole days and purpose-scoped embargoes. Three results shaped v2. On documentation pairs that differ in one stated fact, compiling beat direct answers (set 2: v0 0.79--0.83, v1 0.96--1.00, direct 0.51), but on a weekly batch v1 could not express, cutoffs added afterwards showed it calling records available on 10--12 of 20 questions where they were not. On the transfer split, v1 had the best practical accuracy of any system then (0.76--0.77) but called 15\% of items available under strict labels and got no purpose pair right; Qwen3-8B, a second family, repeated the pair failure with fewer false-safe calls. The v2 modality and scope types were designed for these errors.
+
 \paragraph{The pilot with v2.} With the v2 format, on the pilot no compiler is clearly above a null contract that reads no documentation (0.84 strict, 0.90 practical): deepseek-flash reaches 0.86/0.92 and gpt-6-luna 0.78--0.81/0.87--0.90. The pilot therefore says little about reading, and gemma3:12b's contracts fall well below the null contract under practical labels. Strict/practical accuracy of v2 on the pilot (181 items; ranges span two runs): gpt-6-luna 0.81/0.87, with repair 0.78/0.90; deepseek-flash 0.86/0.92 with or without repair; gemma3:12b 0.76--0.81/0.65--0.70, with repair 0.76--0.87/0.67--0.70. gemma3:12b's first run without the verifier makes 20 strict and 5 practical false-safe calls; no other v2 run does, while direct answers and v1 on the pilot do.
+
 Table~\ref{tab:pilot} reports the pilot under the practical regime; the assumptions are listed in Appendix~\ref{app:assumptions} and system details in Appendix~\ref{app:systems}. With 30 base cases, we read these numbers for direction only.
 
 \begin{table}[h]
@@ -346,10 +348,15 @@ Reference contracts & 1.00 & 0.00 & 0.00 \\
 \end{table}
 
 Systems that ignore the route answer every gold-differing pair the same way, by construction. Their errors are mostly false-safe: they call data usable before the route delivers it.
+
 A control changes how the rest of the table reads. A \emph{null contract}, which keeps only the record's anchor clock and the route's named assumptions, scores 0.90. The LLM compiler does no better, so on the pilot its score mostly reflects the resolver and the assumptions rather than its reading of the documentation.
+
 What the pilot does show is that applying stated bounds is itself hard for a model answering directly. Given the same assumptions and documents, it reaches 0.51 with a false-safe rate of 0.27, often treating a stated upper bound as proof that the record is already out.
+
 Under the strict regime the direct answers look safer, but only because they say \emph{unresolved} on 166 of 181 items. Always answering \emph{unresolved} scores the same 0.73.
+
 The 19 pilot items the null contract gets wrong are no cleaner a test of reading: the LLM compiler gets 5 right in every run, direct answers with documents get 14, and a route-agnostic contract gets all 19.
+
 Whether a system reads documentation is tested in \S\ref{sec:perturb} by documentation pairs that differ in one stated fact.
 \subsection{Documentation perturbations}
 \label{sec:perturb}
@@ -388,8 +395,11 @@ On four held-out providers (86 items), no system beats the null contract under p
 
 \subsection{A revised format and a fresh test set}
 We then revised the contract format to allow wall-clock times, whole-day intervals and purpose-scoped embargoes (v1) and froze it. Only afterwards did we write a second set of 110 items for five new fictional providers. The same authors wrote both, knowing what v1 can express; one of the five templates (a weekly batch window) is deliberately outside v1's format.
+
 On this fresh set (Table~\ref{tab:perturb}; per template in Appendix~\ref{app:templates}) the null contract and the rules score 0.11, direct answers 0.51, v0 0.79--0.83 and v1 0.96--1.00. Neither compiler makes a false-safe call. Both beat direct answers on all five templates, and per document v0 is better on 13 and 12 of 17 (worse on 1 and 2) and v1 on 16 of 17 in both runs (worse on none), with mean per-document gains of 0.29--0.49 (Appendix~\ref{app:systems}). On the four templates v1 can express, both v1 runs are correct on every item. A post-freeze decomposed direct prompt that judges access, permission and validity separately under the stated conventions reaches 0.71 on those 92 items with no false-safe call, against 1.00 for v1 and 0.88--0.92 for v0; v1 is better on 9 of their 14 documents and worse on none.
+
 The fifth template's v1 score is not evidence of correct compilation. Its document says a registration appears in the first Friday batch (18:00--20:00 ET) that starts after it was registered. For a record registered on Wednesday 15 April 2026 at 10:20, the intended window is Friday 17 April, 18:00--20:00; one v1 run compiles 18:00--20:00 on the registration day itself, and the other a window from the previous working day to the next day. Our cutoffs (one and three hours after registration, and the following Saturday at 09:00) give the same answers under the intended and the first compiled window, so the frozen weekly-window accuracy (1.00 and 0.78 for the two v1 runs, 0.33 for v0) says nothing about correct compilation. After the fact we added five diagnostic cutoffs per record and batch document (19:00 on the registration day, noon the next day, and 17:00, 19:00 and 20:30 on the intended Friday; 20 questions, gold from the same hand contract) and resolved the cached contracts, with no new model calls. Every compiler run gets 4 of the 20 right. v0's week-long window abstains on all of them; v1 calls the record available on 12 and 10 questions, 8 and 6 of them before the batch window opens and 4 inside it, where the gold is \textsc{unresolved}. The zero false-safe count of Table~\ref{tab:perturb} therefore holds only at the frozen cutoffs (Appendix~\ref{app:systems}).
+
 On real release calendars v1 is not better. It treats a scheduled time as a guaranteed one, which the task counts as an error. On the pilot its false-safe rate is 0.03 (practical; v0 0.00), and on held-out items under strict labels it scores 0.60 with false-safe rate 0.16 in both runs, against 0.81 and 0.00 for the null contract (v0 runs: 0.60--0.84, false-safe 0.02--0.17). Telling a schedule from a guarantee is the open problem our results point to.
 
 \subsection{Real documentation collected after freezing}
@@ -440,6 +450,8 @@ Three of our labelling choices go beyond what the text states outright: reading 
 
 \section{Per-template perturbation results}
 \label{app:templates}
+Table~\ref{tab:templates} gives the documentation-perturbation results of Table~\ref{tab:perturb} for each template.
+
 \begin{table}[h]
 \centering\small
 \setlength{\tabcolsep}{3pt}

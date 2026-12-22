@@ -4,7 +4,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_pipeline.pdf}
-\caption{Each route's documentation is compiled once into a typed contract, and code alone answers every later question from it; the compiler (violet) is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before verification (Appendix~\ref{app:contract}).}
+\caption{Each route's documentation is compiled once into a typed contract (top), and code alone answers every later question from the verified contract (bottom); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before verification (Appendix~\ref{app:contract}).}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -30,7 +30,7 @@ Times are small expressions evaluated against the record anchor: an offset in mi
 Business days use rule-based calendars (US federal and England holidays) plus listed extra dates.
 Times are resolved in the source time zone; a local time that does not exist because of a daylight-saving change, an unsupported operator or an ambiguous expression evaluates to unresolved, never to a guess.
 
-\paragraph{Resolution.}
+\paragraph{Resolver.}
 The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
 It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label through it.
 
@@ -39,7 +39,7 @@ Three conventions are modelling choices rather than documented facts: a route wi
 Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API, and the contract for a question is built for its view mode and record version.
 Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
 
-\paragraph{Evidence and verification.}
+\paragraph{Verifier.}
 Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
 A deterministic verifier then checks each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.

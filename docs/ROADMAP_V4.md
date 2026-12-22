@@ -15,6 +15,8 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 
 ## P0 mandatory before a convincing submission
 - [H] P0.1 Complete independent human annotation and pair adjudication (= ROADMAP_V3 01-04; sheets in benchmarks/second_annotator, benchmarks/pair_adjudication)
+  - [x] P0.1a (D-101) Second annotator HYT, blind: 119-item sample (kappa strict 0.65, practical 0.85, doc 1.00) and 52 pair items (strict 0.92, practical 0.87, permission 52/52)
+  - [H] P0.1b Adjudicate the 19 sample label disagreements and 6 pair-label disagreements (a third person or both annotators); agent never changes a label
 - [~] P0.2 Finalise explicit versus inferred purpose labels (B2)
   - [x] P0.2a (scripts/make_purpose_evidence_draft.py; key.csv column evidence_kind_draft, labels unchanged; purpose_ambiguity_subset.json: draft puts all 12 purpose pairs in the ambiguity subset, 12 purpose_silent NO + 12 inferred_permit YES, none explicit) AGENT: pre-classify each transfer purpose item as explicit / inferred / purpose-silent from its cited passage (draft, not gold), add an `evidence_kind_draft` column to the adjudication key, define the ambiguity subset that is reported separately (B2 "preserve contested cases")
   - [H] P0.2b Human adjudication of explicit vs inferred; no label is tuned to the model
@@ -81,4 +83,4 @@ Legend: [x] done (pointer) · [ ] AGENT open · [H] BLOCKED-ON-HUMAN · [D] need
 - [x] K4 (paper/PRE_SUBMISSION_REVIEW_V4.md: 0 critical, 4 major incl. 1 human-blocked, score 7) pre-submission-reviewer: full five-dimension review with severity tags -> paper/PRE_SUBMISSION_REVIEW_V4.md
 - [x] K5 (D-099: appendix split-statistics and related-task tables with body pointers; Finding 1-4 sentences; Exp. 4 split into paragraphs; appendix overfull table and paths fixed; Fig. 1 bulk-ZIP window drawn as assumption A3 and caption leads with the finding; Discussion shortened to keep the body on 8 pages. Not done: K2 minor 1, costs lines) fix agent-fixable K1-K4 findings (text and figures only, no new runs, no number changes without raw files; body <= 8 pages; humanizer on new prose)
 - [x] K7 (D-100; Appendix app:contract) K3 action 3: appendix excerpt of one compiled contract (deepseek-flash r0, USDA WASDE lock-up), verbatim from stored compiler output
-- [H] K6 human annotation import: RoutePIT_NL.json (2026-12-21) is self-declared ChatGPT output; not imported into human sheets; awaiting a human export or a decision to file it as an AI comparison
+- [x] K6 human annotation import (D-101): routepit_human_tasks_HYT_2026-12-22.json imported; RoutePIT_NL.json (ChatGPT) stays out

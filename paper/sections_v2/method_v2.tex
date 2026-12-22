@@ -52,4 +52,4 @@ The compiler is one prompt per route and document set.
 It asks the model, in order, for the possession modality and its bounds, then the scoped policies, then any validation step, each with a quote, and returns JSON.
 Fields that come from record metadata (route identity, recipient class, anchor, publication clock) are not asked of the model.
 A missing or malformed field becomes the safe default (modality none, scope unspecified); the conversion step repairs nothing.
-We wrote the prompt once, evaluated it, allowed ourselves one declared revision designed from its errors, and froze the revision whatever it scored; both versions are reported.
+The prompt was revised once using development errors and then frozen; both versions are reported.

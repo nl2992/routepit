@@ -26,7 +26,7 @@ Three transfer readings (8 items) go beyond what the text states outright, and 1
 
 ## Annotation
 
-All labels were drafted by the authors and checked item by item by one annotator, with no changes made. The checks were recorded on 2026-12-18 in `docs/decision_log.md`, D-013, D-023 and D-028. A second annotator labelled a blind 119-item sample (20% of each split) in `second_annotator/sheet.csv`: Cohen's kappa against the released labels is 0.65 strict, 0.85 practical and 1.00 on document-only labels. The same annotator labelled the 52 transfer pair items in `pair_adjudication/sheet.csv` (0.92 strict, 0.87 practical). `scripts/score_agreement.py` and `scripts/score_pair_agreement.py` reproduce these figures. Disagreements are not yet adjudicated.
+All labels were drafted by the authors and checked item by item by one annotator, with no changes made. The checks were recorded on 2026-12-18. A second annotator labelled a blind 119-item sample (20% of each split) in `second_annotator/sheet.csv`: Cohen's kappa against the released labels is 0.65 strict, 0.85 practical and 1.00 on document-only labels. The same annotator labelled the 52 transfer pair items in `pair_adjudication/sheet.csv` (0.92 strict, 0.87 practical). `scripts/score_agreement.py` and `scripts/score_pair_agreement.py` reproduce these figures. Disagreements are not yet adjudicated.
 
 ## Documentation snapshots
 

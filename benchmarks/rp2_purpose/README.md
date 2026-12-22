@@ -1,4 +1,4 @@
-# RP2: purpose and exception reasoning set
+# Purpose and exception reasoning set
 
 An evaluation of permission reasoning, kept apart from timing extraction. People write and label every item;
 `scripts/score_rp2.py` validates sheets and scores systems.
@@ -32,5 +32,4 @@ Documents come from providers outside every development split.
 ## Main endpoint
 
 Permission accuracy (P correct) is reported separately from access accuracy (A correct). Every wrong final answer is assigned to
-one class: `permission_only`, `access_only`, `validity_only`, or `multiple`. A system that improves overall accuracy while its
-`permission_only` errors stay flat has not improved purpose reasoning.
+one class: `permission_only`, `access_only`, `validity_only`, or `multiple`.

@@ -487,3 +487,6 @@ The v1 row left the transfer table (its numbers stay in Appendix Table tab:trans
 
 ## D-099 (2026-12-21) HKUSTDial Supervisor-Skills pass, text-level fixes (K1-K5)
 User: "Continue with other todos for now, and follow hkustdial". Ran benchmark-paper-template, tech-paper-template, figure-designer and pre-submission-reviewer on the paper (reports in docs/reviews/K1-K3, paper/PRE_SUBMISSION_REVIEW_V4.md). Zero LLM calls. Fixes: split-statistics table (counts from benchmarks/<split>/cases.jsonl) and related-task table in a new appendix (app:splits), pointers from the benchmark and related-work sections; one Finding sentence per experiment, reusing reported claims; Experiment 4 split into cost / change detection / monotonicity; appendix table resized and result paths set with \path; Figure 1 nightly-bulk window drawn as named assumption A3 with a typical mark at ~03:00 (answers unchanged) and caption led by the finding; Discussion shortened so it ends on page 8. No reported number changed. Open: second annotation (human), K2 minor 1.
+
+## D-100 (2026-12-21) Appendix contract excerpt (K7)
+Appendix app:contract shows deepseek-flash's first-run raw compiler output for usda_wasde_lockup (experiments/v2/specs_v21_transfer_deepseek-flash_r0.json), quotes shortened with [...] and mis-decoded curly quotes normalised; no other change. Zero LLM calls.

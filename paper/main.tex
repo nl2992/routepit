@@ -253,6 +253,33 @@ RoutePIT & executable contract, & route, recipient, purpose, \\
 \label{tab:compare}
 \end{table}
 
+\section{A compiled contract}
+\label{app:contract}
+Below is deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any verifier rule runs (\path|experiments/v2/specs_v21_transfer_deepseek-flash_r0.json|; quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
+
+{\scriptsize
+\begin{verbatim}
+possession:
+  modality: date_only
+  at: {op: date_only, day: anchor_day}
+  evidence_quote: "morning of release, doors in
+    the "lockup" area are secured, [...] they
+    enter the secured area to finalize the
+    WASDE report."
+policies:
+  - effect: prohibit
+    rule: "No premature release"
+    purposes: {kind: listed,
+               values: [publication]}
+    recipients: {kind: all_with_evidence}
+    active_until: release
+    evidence_quote: "To ensure that the WASDE
+      market-sensitive projections are released
+      simultaneously to all end-users, and not
+      prematurely to any one,"
+validation: {required: false}
+\end{verbatim}}
+
 \section{Systems and budget}
 \label{app:systems}
 The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text. Every stage had a hard call cap declared before its first call; the experiments used 1{,}305 calls against 1{,}394 declared, and no cap was exceeded (the three decomposed direct runs, one call per item, used exactly their caps). The second-family runs use Qwen3-8B (4-bit, through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling; they used 271 calls against 307 declared, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.

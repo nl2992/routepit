@@ -1,0 +1,154 @@
+{
+ "none r0": [
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  }
+ ],
+ "none r1": [
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  }
+ ],
+ "repair_core r0": [
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  }
+ ],
+ "repair_core r1": [
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_01",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_02",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 24,
+   "reference": "UNRESOLVED"
+  },
+  {
+   "item": "usda_03",
+   "route": "usda_wasde_lockup",
+   "offset_h": 48,
+   "reference": "UNRESOLVED"
+  }
+ ]
+}

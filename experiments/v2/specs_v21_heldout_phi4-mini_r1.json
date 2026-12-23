@@ -1,0 +1,206 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "15 minutes before release",
+   "upper": "16 minutes before release",
+   "at": "4:00 PM Washington, D.C. time",
+   "unknown_reason": null,
+   "evidence_quote": "Data releases occur at 4 p.m. Washington, D.C. time"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "may not publish the figures"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "04:00",
+   "upper": "04:05",
+   "at": "04:00",
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release. For quarterly data on U.S. gross external debt there is no accompanying press release. REVISIONS and RELEASE DATES: Monthly Press Release of monthly data on Securities & Banking. Monthly data (a) on transactions in, and holdings of, long-term securities, and (b) on banking & all other financial company claims and liabilities, are updated each month on the 11th business day plus 0 to 3 days. Beginning with the release on 3-15-2021, there is a 1.5 month lag between the release date and the as-of date for the data."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Secure .gov websites use HTTPS A lock ( Lock Locked padlock icon ) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 9 column 4 (char 257)",
+  "raw": "{\n  \"possession\": {\n    \"modality\": \"scheduled\",\n    \"lower\": null,\n    \"upper\": \"10:00 AM\",\n    \"at\": \"7:00 AM\",\n    \"unknown_reason\": null,\n    \"evidence_quote\": \"Full Report - Manufacturers' Shipments, Inventories and Orders January 7, 2026 10:00 AM\"\n  },\n  \"policies\": [\n    {\n      \"effect\": \"prohibit\",\n      \"rule\": \"publication\",\n      \"purposes\": \"unspecified\",\n      \"recipients\": \"unspecified\",\n      \"active_until\": \"release\",\n      \"evidence_quote\": \"You are here: Census.gov › U.S. Census Bureau Economic Indicators › 2026 Economic Indicator Calendar Economic Indicators Briefing Room 2026 Economic Indicator Calendar 2025 Economic Indicator Calendar Census Bureau Economic Programs US Census Bureau: 2026 Economic Indicator Release Schedule: List View Select: Quick View | Print Indica"
+ },
+ "eurostat_website": {
+  "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 1425)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"00:00\", \"upper\": \"10:05\", \"at\": \"00:00\", \"unknown_reason\": null, \"evidence_quote\": \"Release calendar --All themes-- --All themes-- --All categories-- --All categories-- Want to subscribe? This calendar uses Europe/Luxembourg time zone (CET/CEST). Sign-up-below-calendar Sign up to receive our weekly release calendar by email into your inbox. Subscribe now Hidden Rate this page Select the number of stars that correspond to your rating 1 star 2 stars 3 stars 4 stars 5 stars Your rating has been submitted. Give us more feedback Click this radio box. Help us improve your experience - tell us any problems you had. Do not include any personal information. 300 /300 characters remaining I accept the terms & conditions. Submit my feedback Cl"
+ },
+ "eurostat_prerelease_ecb": {
+  "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 2653)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"never before 10:00\", \"upper\": \"always online by 10:05\", \"unknown_reason\": null, \"evidence_quote\": \"Release calendar - Eurostat Skip to Main Content Log in EN Select your language Close bg български es español cs čeština da dansk de Deutsch et eesti el ελληνικά fr français ga Gaeilge hr hrvatski it italiano lv latviešu lt lietuvių hu magyar mt Malti nl Nederlands pl polski pt português ru pусский ro română sk slovenčina sl slovenščina fi suomi sv svenska uk Українська Search Search by keyword Search Search How many women work in science? How many young people are unemployed? How many hours do people work in the EU? In which EU countries did poverty decrease? How much have fuel prices increased? When do young people move out from hom"
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:55",
+   "upper": "10:00",
+   "at": "10:00",
+   "unknown_reason": null,
+   "evidence_quote": "Eurostat's first releases (euro indicators and others) are given to the following persons after 4 pm CET on the working day before publication, with the exception of the flash estimates of HICP and GDP, for which access is provided at 10 am CET on the day of publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "unspecified",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Eurostat, together with its partners – the national statistical authorities of the EU Member States and EFTA countries – develops, produces and disseminates European statistics in an objective, professionally independent and transparent manner in which all users are treated equitably."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "upper": "18:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "If you only have 30 seconds for this article, please read the following: Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you. Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data. Based on our internal benchmarks, we also provide one of the most affordable exchange-licensed data offerings in the industry. If you find other data sources that offer “free” realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "free_redistribution",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you. Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data."
+   },
+   {
+    "effect": "permit",
+    "rule": "licensed_distribution",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "If you find other data sources that offer “free” realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies."
+   },
+   {
+    "effect": "permit",
+    "rule": "licensed_use",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans."
+   },
+   {
+    "effect": "permit",
+    "rule": "business_onboarding",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us and we will walk you through the data onboarding process."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "upper": "18:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "If you only have 30 seconds for this article, please read the following: Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you. Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data. Based on our internal benchmarks, we also provide one of the most affordable exchange-licensed data offerings in the industry. If you find other data sources that offer “free” realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies. By sourcing data from Alpha Vantage, you will enjoy our industry-leading data quality, affordability, and legal compliance all in one. For personal, non-commercial use → subscribe here For business/commercial use → please contact us and we will walk you through the data onboarding process Please read on for more detailed FAQs."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "release",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you. Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data. Based on our internal benchmarks, we also provide one of the most affordable exchange-licensed data offerings in the industry. If you find other data sources that offer “free” realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies. By sourcing data from Alpha Vantage, you will enjoy our industry-leading data quality, affordability, and legal compliance all in one."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans. Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal. If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us and we will walk you through the data onboarding process."
+  }
+ }
+}

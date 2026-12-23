@@ -1,0 +1,152 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "available at most two days ahead of release",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "Data are posted with or soon after the press release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "12:00 AM",
+   "upper": "11:59 AM",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "A lock ( Lock Locked padlock icon ) or https:// means you've safely connected to the .gov website."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "published on the date shown in the calendar",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Share sensitive information only on official, secure websites."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Daily Treasury Statement"
+  }
+ },
+ "census_website": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 214 (char 213)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"07:00\", \"upper\": \"18:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"not released before 07:00; available at most two days ahead of release\"}},\n \"policies\": [\n  {\n   \"effect\": \"permit\",\n   \"rule\": \"published\",\n   \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": []},\n   \"recipients\": {\"kind\": \"public\", \"values\": [\"public\"]},\n   \"active_until\": \"release\",\n   \"evidence_quote\": \"published on the date shown in the calendar\"\n  }\n ],\n \"validation\": {\"required\": true, \"complete\": null, \"evidence_quote\": \"goes live at 11:00\"}}"
+ },
+ "eurostat_website": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 3 column 315 (char 860)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"between 01:00 and 03:00\", \"upper\": \"between 03:00 and 05:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"A data release is available at the specified time slot every day.\"}, \n \"policies\": [{\"effect\": \"permit\", \"rule\": \"Publication\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": [\"publication\"]}, \"recipients\": {\"kind\": \"public\", \"values\": [\"public\"]}, \"active_until\": \"release\", \"evidence_quote\": \"A data release is available at the specified time slot every day.\"}, \n {\"effect\": \"permit\", \"rule\": \"Research\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": [\"research_backtest\"]}, \"recipients\": {\"kind\": \"unspecified\", \"values\": [\"registered_api_user\", \"subscriber\"]}, \"active_until\": null, \"evidence_quote\": \"A data "
+ },
+ "eurostat_prerelease_ecb": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 213 (char 212)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"-02:00:00\", \"upper\": \"+02:00:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"Guaranteed window: never before 10:00, always online by 10:05\"}},\n \"policies\": [\n  {\n   \"effect\": \"permit\",\n   \"rule\": \"internal_review\",\n   \"purposes\": {\"kind\": \"unspecified\", \"values\": [\"research_backtest\", \"trading_decision\", \"internal_review\", \"publication\"]},\n   \"recipients\": {\"kind\": \"unspecified\", \"values\": [\"authorised_prerelease\", \"internal_system\"]},\n   \"active_until\": \"release\",\n   \"evidence_quote\": \"Handled as restricted\"\n  }\n ],\n \"validation\": {\n  \"required\": true,\n  \"complete\": null,\n  \"evidence_quote\": \"Data are released according to an annual release calendar that ensures impartial access and timely updates.\"\n}}"
+ },
+ "eurostat_prerelease_nsi": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 210 (char 209)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"10:00\", \"upper\": \"10:05\", \"at\": \"10:00\", \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 20 minutes before release, always online by 10:05\"}},\n \"policies\": [{\"effect\": \"permit\", \"rule\": \"access to data\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": [\"research_backtest\", \"trading_decision\", \"publication\", \"internal_review\"]}, \"recipients\": {\"kind\": \"all_with_evidence\", \"values\": [\"authorised_prerelease\"]}, \"active_until\": \"release\", \"evidence_quote\": \"allowed to access the first release of data\"}},\n {\"effect\": \"permit\", \"rule\": \"use of data\", \"purposes\": {\"kind\": \"unspecified\", \"values\": [\"research_backtest\", \"trading_decision\", \"publication\", \"internal_review\"]}, \"recipients\": {\"kind\": \"unspecified\", \"values\": [\"aut"
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "at": "opens exactly 45 minutes before release",
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 45 minutes before release."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "business/commercial use",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Please contact us and we will walk you through the data onboarding process."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal use",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": ""
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "-45 minutes",
+   "upper": "10:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 45 minutes before release"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "personal non-commercial use",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "public"
+    },
+    "active_until": "release",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Please read on for more detailed FAQs."
+  }
+ }
+}

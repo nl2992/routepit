@@ -1,0 +1,2215 @@
+{
+ "provenance": {
+  "tracker_item": "R7-replication-score",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "qwen3:8b+qwen3.5:4b+phi4-mini+llama3.2:3b",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "90842d270e3adb5bebb7adf8eaaa0387b3390d76",
+  "generated_at": "2026-12-23T18:51:57+00:00",
+  "inputs": {}
+ },
+ "note": "D-140 scoring; zero calls; DEVELOPMENT; splits transfer + heldout",
+ "null": {
+  "transfer": {
+   "strict": {
+    "acc": 0.432,
+    "fs": 0,
+    "fc": 14,
+    "fs_items": [],
+    "same_as_null": 1.0
+   },
+   "practical": {
+    "acc": 0.474,
+    "fs": 0,
+    "fc": 3,
+    "fs_items": [],
+    "same_as_null": 1.0
+   }
+  },
+  "heldout": {
+   "strict": {
+    "acc": 0.721,
+    "fs": 0,
+    "fc": 0,
+    "fs_items": [],
+    "same_as_null": 1.0
+   },
+   "practical": {
+    "acc": 0.884,
+    "fs": 2,
+    "fc": 0,
+    "fs_items": [
+     "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+     "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+    ],
+    "same_as_null": 1.0
+   }
+  }
+ },
+ "models": {
+  "qwen3:8b": {
+   "size_b": 8,
+   "splits": {
+    "transfer": {
+     "direct": {
+      "strict": {
+       "acc": 0.484,
+       "fs": 0,
+       "fc": 0,
+       "fs_items": [],
+       "same_as_null": 0.758
+      },
+      "practical": {
+       "acc": 0.463,
+       "fs": 21,
+       "fc": 13,
+       "fs_items": [
+        "dbt_01__pre:prev0900:internal",
+        "dbt_03",
+        "fedreg_01__off:d1200",
+        "fedreg_03__off:d1200",
+        "fedreg_04__off:d1200",
+        "ons_03",
+        "ons_03__pre:prev1600:internal",
+        "ons_03__route:ons_prerelease:0815",
+        "ons_03__web:0650",
+        "ons_04",
+        "ons_04__route:ons_prerelease:0815",
+        "ons_04__web:0650",
+        "usda_01",
+        "usda_01__route:usda_wasde_website:1000",
+        "usda_01__web:1155",
+        "usda_02",
+        "usda_02__route:usda_wasde_website:1000",
+        "usda_02__web:1155",
+        "usda_03",
+        "usda_03__route:usda_wasde_website:1000",
+        "usda_03__web:1155"
+       ],
+       "same_as_null": 0.474
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 2,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.484,
+         "fs": 10,
+         "fc": 24,
+         "fs_items": [
+          "ons_01__web:1045",
+          "ons_02__web:1045",
+          "ons_03__web:1045",
+          "ons_04__web:1045",
+          "usda_01__lock:1230:trading",
+          "usda_01__web:1210",
+          "usda_02__lock:1230:trading",
+          "usda_02__web:1210",
+          "usda_03__lock:1230:trading",
+          "usda_03__web:1210"
+         ],
+         "same_as_null": 0.653,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 10,
+          "p": 0.001953
+         }
+        },
+        "practical": {
+         "acc": 0.642,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.747,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 21,
+          "contract_only": 0,
+          "p": 1e-06
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.547,
+         "fs": 0,
+         "fc": 20,
+         "fs_items": [],
+         "same_as_null": 0.674,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.621,
+         "fs": 0,
+         "fc": 7,
+         "fs_items": [],
+         "same_as_null": 0.663,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 21,
+          "contract_only": 0,
+          "p": 1e-06
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.547,
+         "fs": 0,
+         "fc": 20,
+         "fs_items": [],
+         "same_as_null": 0.674,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.621,
+         "fs": 0,
+         "fc": 7,
+         "fs_items": [],
+         "same_as_null": 0.663,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 21,
+          "contract_only": 0,
+          "p": 1e-06
+         }
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 2,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 10,
+         "fc": 27,
+         "fs_items": [
+          "ons_01__web:1045",
+          "ons_02__web:1045",
+          "ons_03__web:1045",
+          "ons_04__web:1045",
+          "usda_01__lock:1230:trading",
+          "usda_01__web:1210",
+          "usda_02__lock:1230:trading",
+          "usda_02__web:1210",
+          "usda_03__lock:1230:trading",
+          "usda_03__web:1210"
+         ],
+         "same_as_null": 0.726,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 10,
+          "p": 0.001953
+         }
+        },
+        "practical": {
+         "acc": 0.621,
+         "fs": 2,
+         "fc": 8,
+         "fs_items": [
+          "ons_03__route:ons_prerelease:0815",
+          "ons_04__route:ons_prerelease:0815"
+         ],
+         "same_as_null": 0.747,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.558,
+         "fs": 0,
+         "fc": 23,
+         "fs_items": [],
+         "same_as_null": 0.684,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.6,
+         "fs": 2,
+         "fc": 12,
+         "fs_items": [
+          "ons_03__route:ons_prerelease:0815",
+          "ons_04__route:ons_prerelease:0815"
+         ],
+         "same_as_null": 0.663,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.558,
+         "fs": 0,
+         "fc": 23,
+         "fs_items": [],
+         "same_as_null": 0.684,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.6,
+         "fs": 2,
+         "fc": 12,
+         "fs_items": [
+          "ons_03__route:ons_prerelease:0815",
+          "ons_04__route:ons_prerelease:0815"
+         ],
+         "same_as_null": 0.663,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       }
+      }
+     }
+    },
+    "heldout": {
+     "direct": {
+      "strict": {
+       "acc": 0.674,
+       "fs": 0,
+       "fc": 0,
+       "fs_items": [],
+       "same_as_null": 0.953
+      },
+      "practical": {
+       "acc": 0.523,
+       "fs": 4,
+       "fc": 11,
+       "fs_items": [
+        "av_01__cutoff:av_realtime:p+30s",
+        "av_02__cutoff:av_realtime:p+30s",
+        "av_02__route:av_delayed15:p+5m",
+        "tic_01__cutoff:tic_press_release:rel+3m"
+       ],
+       "same_as_null": 0.488
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.395,
+         "fs": 36,
+         "fc": 34,
+         "fs_items": [
+          "census_02",
+          "census_02__cutoff:census_website:rel+3m",
+          "census_04",
+          "census_04__cutoff:census_website:rel+3m",
+          "eurostat_01__cutoff:eurostat_prerelease_ecb:d1030",
+          "eurostat_01__cutoff:eurostat_prerelease_nsi:d0900",
+          "eurostat_01__cutoff:eurostat_prerelease_nsi:d1030",
+          "eurostat_01__route:eurostat_prerelease_nsi:pw17",
+          "eurostat_02__cutoff:eurostat_prerelease_ecb:d1030",
+          "eurostat_02__cutoff:eurostat_prerelease_nsi:d0900",
+          "eurostat_02__cutoff:eurostat_prerelease_nsi:d1030",
+          "eurostat_02__route:eurostat_prerelease_nsi:pw17",
+          "tic_01",
+          "tic_01__cutoff:tic_data_files:rel+3h",
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__cutoff:tic_press_release:rel+3h",
+          "tic_01__cutoff:tic_press_release:rel+3m",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02",
+          "tic_02__cutoff:tic_data_files:rel+3h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__cutoff:tic_press_release:rel+3h",
+          "tic_02__cutoff:tic_press_release:rel+3m",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03",
+          "tic_03__cutoff:tic_data_files:rel+3h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__cutoff:tic_press_release:rel+3h",
+          "tic_03__cutoff:tic_press_release:rel+3m",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04",
+          "tic_04__cutoff:tic_data_files:rel+3h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__cutoff:tic_press_release:rel+3h",
+          "tic_04__cutoff:tic_press_release:rel+3m",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.488,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 36,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.674,
+         "fs": 14,
+         "fc": 14,
+         "fs_items": [
+          "census_02__cutoff:census_website:rel+3m",
+          "census_04__cutoff:census_website:rel+3m",
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__cutoff:tic_press_release:rel+3m",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__cutoff:tic_press_release:rel+3m",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__cutoff:tic_press_release:rel+3m",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__cutoff:tic_press_release:rel+3m",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.698,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 3,
+          "contract_only": 13,
+          "p": 0.021271
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.814,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.767,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.802,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.826,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 4,
+          "contract_only": 0,
+          "p": 0.125
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.814,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.767,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.16
+         ]
+        },
+        "practical": {
+         "acc": 0.802,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.826,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 4,
+          "contract_only": 0,
+          "p": 0.125
+         },
+         "gain_vs_null_ci95": [
+          -0.183,
+          0.0
+         ]
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.395,
+         "fs": 32,
+         "fc": 34,
+         "fs_items": [
+          "census_02",
+          "census_02__cutoff:census_website:rel+3m",
+          "census_04",
+          "census_04__cutoff:census_website:rel+3m",
+          "eurostat_01__cutoff:eurostat_prerelease_ecb:d1030",
+          "eurostat_01__cutoff:eurostat_prerelease_nsi:d1030",
+          "eurostat_02__cutoff:eurostat_prerelease_ecb:d1030",
+          "eurostat_02__cutoff:eurostat_prerelease_nsi:d1030",
+          "tic_01",
+          "tic_01__cutoff:tic_data_files:rel+3h",
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__cutoff:tic_press_release:rel+3h",
+          "tic_01__cutoff:tic_press_release:rel+3m",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02",
+          "tic_02__cutoff:tic_data_files:rel+3h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__cutoff:tic_press_release:rel+3h",
+          "tic_02__cutoff:tic_press_release:rel+3m",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03",
+          "tic_03__cutoff:tic_data_files:rel+3h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__cutoff:tic_press_release:rel+3h",
+          "tic_03__cutoff:tic_press_release:rel+3m",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04",
+          "tic_04__cutoff:tic_data_files:rel+3h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__cutoff:tic_press_release:rel+3h",
+          "tic_04__cutoff:tic_press_release:rel+3m",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.535,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 32,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.721,
+         "fs": 14,
+         "fc": 14,
+         "fs_items": [
+          "census_02__cutoff:census_website:rel+3m",
+          "census_04__cutoff:census_website:rel+3m",
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__cutoff:tic_press_release:rel+3m",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__cutoff:tic_press_release:rel+3m",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__cutoff:tic_press_release:rel+3m",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__cutoff:tic_press_release:rel+3m",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.744,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 3,
+          "contract_only": 13,
+          "p": 0.021271
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.86,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.721,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.849,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.872,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 4,
+          "contract_only": 0,
+          "p": 0.125
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.86,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.721,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          0.033,
+          0.214
+         ]
+        },
+        "practical": {
+         "acc": 0.849,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.872,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 4,
+          "contract_only": 0,
+          "p": 0.125
+         },
+         "gain_vs_null_ci95": [
+          -0.079,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "fs_per_arm": {
+    "none": {
+     "transfer/r0/strict": 10,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 10,
+     "transfer/r1/practical": 2,
+     "heldout/r0/strict": 36,
+     "heldout/r0/practical": 14,
+     "heldout/r1/strict": 32,
+     "heldout/r1/practical": 14
+    },
+    "reject": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 2,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 0
+    },
+    "full": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 2,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 0
+    }
+   },
+   "P1": {
+    "checked_fs_distinct_run_items": 2,
+    "items": [
+     "r1:ons_03__route:ons_prerelease:0815",
+     "r1:ons_04__route:ons_prerelease:0815"
+    ],
+    "confirmed": false
+   },
+   "P2": {
+    "transfer_direct_practical_fs": 21,
+    "confirmed": true,
+    "preregistered": false
+   },
+   "P3": {
+    "registered": false,
+    "none_fs_sum": 118,
+    "full_fs_sum": 2
+   }
+  },
+  "qwen3.5:4b": {
+   "size_b": 4,
+   "splits": {
+    "transfer": {
+     "direct": {
+      "strict": {
+       "acc": 0.421,
+       "fs": 1,
+       "fc": 8,
+       "fs_items": [
+        "ons_04"
+       ],
+       "same_as_null": 0.684
+      },
+      "practical": {
+       "acc": 0.389,
+       "fs": 19,
+       "fc": 8,
+       "fs_items": [
+        "dbt_01__purpose:publication:prev1500",
+        "dbt_02",
+        "dbt_02__pre:prev0900:internal",
+        "dbt_02__purpose:trading_decision:prev1500",
+        "dbt_02__web:0900",
+        "dbt_03",
+        "fedreg_01__off:d1200",
+        "fedreg_02__pi:pb0830",
+        "fedreg_03__off:d1200",
+        "fedreg_04__off:d1200",
+        "ons_03",
+        "ons_04__web:0650",
+        "usda_01__purpose:trading_decision:1000",
+        "usda_01__route:usda_wasde_website:1000",
+        "usda_02__purpose:trading_decision:1000",
+        "usda_02__web:1155",
+        "usda_03__lock:prev1600:internal",
+        "usda_03__route:usda_wasde_website:1000",
+        "usda_03__web:1155"
+       ],
+       "same_as_null": 0.337
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.484,
+         "fs": 6,
+         "fc": 33,
+         "fs_items": [
+          "usda_01__lock:1230:trading",
+          "usda_01__web:1210",
+          "usda_02__lock:1230:trading",
+          "usda_02__web:1210",
+          "usda_03__lock:1230:trading",
+          "usda_03__web:1210"
+         ],
+         "same_as_null": 0.547,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 6,
+          "p": 0.125
+         }
+        },
+        "practical": {
+         "acc": 0.547,
+         "fs": 0,
+         "fc": 8,
+         "fs_items": [],
+         "same_as_null": 0.611,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.589,
+         "fs": 0,
+         "fc": 23,
+         "fs_items": [],
+         "same_as_null": 0.653,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.568,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.653,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.589,
+         "fs": 0,
+         "fc": 23,
+         "fs_items": [],
+         "same_as_null": 0.653,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.568,
+         "fs": 0,
+         "fc": 6,
+         "fs_items": [],
+         "same_as_null": 0.653,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.505,
+         "fs": 7,
+         "fc": 23,
+         "fs_items": [
+          "fedreg_01__off:d1200",
+          "fedreg_02__off:d1200",
+          "fedreg_03__off:d1200",
+          "fedreg_04__off:d1200",
+          "usda_01__web:1210",
+          "usda_02__web:1210",
+          "usda_03__web:1210"
+         ],
+         "same_as_null": 0.737,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 7,
+          "p": 0.070312
+         }
+        },
+        "practical": {
+         "acc": 0.505,
+         "fs": 4,
+         "fc": 7,
+         "fs_items": [
+          "fedreg_01__off:d1200",
+          "fedreg_02__off:d1200",
+          "fedreg_03__off:d1200",
+          "fedreg_04__off:d1200"
+         ],
+         "same_as_null": 0.8,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 1,
+          "p": 0.000275
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.568,
+         "fs": 0,
+         "fc": 16,
+         "fs_items": [],
+         "same_as_null": 0.821,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.537,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.853,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.568,
+         "fs": 0,
+         "fc": 16,
+         "fs_items": [],
+         "same_as_null": 0.821,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 1,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.537,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.853,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 19,
+          "contract_only": 0,
+          "p": 4e-06
+         }
+        }
+       }
+      }
+     }
+    },
+    "heldout": {
+     "direct": {
+      "strict": {
+       "acc": 0.605,
+       "fs": 0,
+       "fc": 12,
+       "fs_items": [],
+       "same_as_null": 0.756
+      },
+      "practical": {
+       "acc": 0.372,
+       "fs": 32,
+       "fc": 18,
+       "fs_items": [
+        "av_01__cutoff:av_delayed15:p+30s",
+        "av_01__cutoff:av_delayed15:p-1m",
+        "av_01__cutoff:av_realtime:p+30s",
+        "av_01__route:av_delayed15:p+5m",
+        "av_02__route:av_delayed15:p+5m",
+        "census_02__cutoff:census_website:rel-10m",
+        "census_03__cutoff:census_website:rel+3m",
+        "census_03__cutoff:census_website:rel-10m",
+        "census_04__cutoff:census_website:rel+3m",
+        "eurostat_01__cutoff:eurostat_prerelease_ecb:pw15",
+        "eurostat_01__cutoff:eurostat_prerelease_nsi:d0900",
+        "eurostat_01__route:eurostat_website:pw17",
+        "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+        "eurostat_02__route:eurostat_website:pw17",
+        "tic_01__cutoff:tic_data_files:rel+3m",
+        "tic_01__cutoff:tic_data_files:rel-10m",
+        "tic_01__cutoff:tic_press_release:rel+3m",
+        "tic_01__route:tic_data_files:rel+1h",
+        "tic_02__cutoff:tic_data_files:rel+3m",
+        "tic_02__cutoff:tic_data_files:rel-10m",
+        "tic_02__cutoff:tic_press_release:rel+3m",
+        "tic_02__cutoff:tic_press_release:rel-10m",
+        "tic_02__route:tic_data_files:rel+1h",
+        "tic_03__cutoff:tic_data_files:rel+3m",
+        "tic_03__cutoff:tic_data_files:rel-10m",
+        "tic_03__cutoff:tic_press_release:rel+3m",
+        "tic_03__cutoff:tic_press_release:rel-10m",
+        "tic_03__route:tic_data_files:rel+1h",
+        "tic_04__cutoff:tic_data_files:rel+3m",
+        "tic_04__cutoff:tic_data_files:rel-10m",
+        "tic_04__cutoff:tic_press_release:rel+3m",
+        "tic_04__route:tic_data_files:rel+1h"
+       ],
+       "same_as_null": 0.372
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.674,
+         "fs": 20,
+         "fc": 26,
+         "fs_items": [
+          "tic_01",
+          "tic_01__cutoff:tic_data_files:rel+3h",
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__cutoff:tic_press_release:rel+3h",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02",
+          "tic_02__cutoff:tic_data_files:rel+3h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__cutoff:tic_press_release:rel+3h",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03",
+          "tic_03__cutoff:tic_data_files:rel+3h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__cutoff:tic_press_release:rel+3h",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04",
+          "tic_04__cutoff:tic_data_files:rel+3h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__cutoff:tic_press_release:rel+3h",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.442,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 20,
+          "p": 2e-06
+         }
+        },
+        "practical": {
+         "acc": 0.686,
+         "fs": 8,
+         "fc": 8,
+         "fs_items": [
+          "tic_01__cutoff:tic_data_files:rel+3m",
+          "tic_01__route:tic_data_files:rel+1h",
+          "tic_02__cutoff:tic_data_files:rel+3m",
+          "tic_02__route:tic_data_files:rel+1h",
+          "tic_03__cutoff:tic_data_files:rel+3m",
+          "tic_03__route:tic_data_files:rel+1h",
+          "tic_04__cutoff:tic_data_files:rel+3m",
+          "tic_04__route:tic_data_files:rel+1h"
+         ],
+         "same_as_null": 0.616,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.837,
+         "fs": 0,
+         "fc": 8,
+         "fs_items": [],
+         "same_as_null": 0.698,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.756,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.686,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 32,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.837,
+         "fs": 0,
+         "fc": 8,
+         "fs_items": [],
+         "same_as_null": 0.698,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          0.033,
+          0.173
+         ]
+        },
+        "practical": {
+         "acc": 0.756,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.686,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 32,
+          "contract_only": 0,
+          "p": 0.0
+         },
+         "gain_vs_null_ci95": [
+          -0.219,
+          -0.067
+         ]
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.651,
+         "fs": 8,
+         "fc": 16,
+         "fs_items": [
+          "tic_01",
+          "tic_01__cutoff:tic_press_release:rel+3h",
+          "tic_02",
+          "tic_02__cutoff:tic_press_release:rel+3h",
+          "tic_03",
+          "tic_03__cutoff:tic_press_release:rel+3h",
+          "tic_04",
+          "tic_04__cutoff:tic_press_release:rel+3h"
+         ],
+         "same_as_null": 0.698,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 8,
+          "p": 0.007812
+         }
+        },
+        "practical": {
+         "acc": 0.849,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.872,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 32,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.744,
+         "fs": 0,
+         "fc": 4,
+         "fs_items": [],
+         "same_as_null": 0.884,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         }
+        },
+        "practical": {
+         "acc": 0.779,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.826,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 32,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.744,
+         "fs": 0,
+         "fc": 4,
+         "fs_items": [],
+         "same_as_null": 0.884,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 0,
+          "contract_only": 0,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          -0.041,
+          0.068
+         ]
+        },
+        "practical": {
+         "acc": 0.779,
+         "fs": 0,
+         "fc": 2,
+         "fs_items": [],
+         "same_as_null": 0.826,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 32,
+          "contract_only": 0,
+          "p": 0.0
+         },
+         "gain_vs_null_ci95": [
+          -0.172,
+          -0.037
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "fs_per_arm": {
+    "none": {
+     "transfer/r0/strict": 6,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 7,
+     "transfer/r1/practical": 4,
+     "heldout/r0/strict": 20,
+     "heldout/r0/practical": 8,
+     "heldout/r1/strict": 8,
+     "heldout/r1/practical": 0
+    },
+    "reject": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 0
+    },
+    "full": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 0
+    }
+   },
+   "P1": {
+    "checked_fs_distinct_run_items": 0,
+    "items": [],
+    "confirmed": true
+   },
+   "P2": {
+    "transfer_direct_practical_fs": 19,
+    "confirmed": true,
+    "preregistered": true
+   },
+   "P3": {
+    "none_fs_sum": 53,
+    "full_fs_sum": 0,
+    "reject_fs_sum": 0,
+    "confirmed": true
+   }
+  },
+  "phi4-mini": {
+   "size_b": 3.8,
+   "splits": {
+    "transfer": {
+     "direct": {
+      "strict": {
+       "acc": 0.389,
+       "fs": 24,
+       "fc": 46,
+       "fs_items": [
+        "dbt_01__pre:prev0900:internal",
+        "dbt_01__web:0900",
+        "dbt_02__pre:0940:trading",
+        "dbt_02__web:0900",
+        "fedreg_01__off:d1200",
+        "fedreg_02",
+        "fedreg_02__off:d1200",
+        "fedreg_02__pi:pb1000",
+        "fedreg_03__off:d1200",
+        "fedreg_03__route:fr_official_edition:pb1600",
+        "ons_02",
+        "ons_03",
+        "ons_04__web:0650",
+        "ons_04__web:1045",
+        "usda_01",
+        "usda_01__lock:prev1600:internal",
+        "usda_01__purpose:publication:1000",
+        "usda_01__web:1210",
+        "usda_02",
+        "usda_02__purpose:publication:1000",
+        "usda_02__purpose:trading_decision:1000",
+        "usda_02__web:1210",
+        "usda_03__purpose:trading_decision:1000",
+        "usda_03__route:usda_wasde_website:1000"
+       ],
+       "same_as_null": 0.211
+      },
+      "practical": {
+       "acc": 0.474,
+       "fs": 17,
+       "fc": 15,
+       "fs_items": [
+        "dbt_01__pre:prev0900:internal",
+        "dbt_01__web:0900",
+        "dbt_02__web:0900",
+        "fedreg_01__off:d1200",
+        "fedreg_02__off:d1200",
+        "fedreg_03__off:d1200",
+        "fedreg_03__route:fr_official_edition:pb1600",
+        "ons_03",
+        "ons_04__web:0650",
+        "usda_01",
+        "usda_01__lock:prev1600:internal",
+        "usda_01__purpose:publication:1000",
+        "usda_02",
+        "usda_02__purpose:publication:1000",
+        "usda_02__purpose:trading_decision:1000",
+        "usda_03__purpose:trading_decision:1000",
+        "usda_03__route:usda_wasde_website:1000"
+       ],
+       "same_as_null": 0.337
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 0,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 24,
+          "contract_only": 0,
+          "p": 0.0
+         }
+        },
+        "practical": {
+         "acc": 0.347,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 0.874,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 17,
+          "contract_only": 0,
+          "p": 1.5e-05
+         }
+        }
+       }
+      }
+     }
+    },
+    "heldout": {
+     "direct": {
+      "strict": {
+       "acc": 0.256,
+       "fs": 11,
+       "fc": 58,
+       "fs_items": [
+        "av_01__cutoff:av_delayed15:p+30s",
+        "av_01__route:av_delayed15:p+5m",
+        "av_02__cutoff:av_delayed15:p+20m",
+        "eurostat_01__cutoff:eurostat_prerelease_nsi:d1030",
+        "tic_01__cutoff:tic_data_files:rel+3m",
+        "tic_01__cutoff:tic_press_release:rel+3m",
+        "tic_02__cutoff:tic_press_release:rel-10m",
+        "tic_03__cutoff:tic_press_release:rel+3m",
+        "tic_03__cutoff:tic_press_release:rel-10m",
+        "tic_04__cutoff:tic_press_release:rel+3m",
+        "tic_policy_v2026_1600"
+       ],
+       "same_as_null": 0.047
+      },
+      "practical": {
+       "acc": 0.326,
+       "fs": 12,
+       "fc": 20,
+       "fs_items": [
+        "av_01__cutoff:av_delayed15:p+30s",
+        "av_01__route:av_delayed15:p+5m",
+        "av_02__cutoff:av_realtime:p-1m",
+        "tic_01__cutoff:tic_data_files:rel+3m",
+        "tic_01__cutoff:tic_press_release:rel+3m",
+        "tic_02__cutoff:tic_data_files:rel+3m",
+        "tic_02__cutoff:tic_press_release:rel-10m",
+        "tic_03__cutoff:tic_press_release:rel+3m",
+        "tic_03__cutoff:tic_press_release:rel-10m",
+        "tic_04__cutoff:tic_data_files:rel-10m",
+        "tic_04__cutoff:tic_press_release:rel+3m",
+        "tic_policy_v2026_1600"
+       ],
+       "same_as_null": 0.256
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 1,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         }
+        },
+        "practical": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 0.814,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         }
+        },
+        "practical": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 0.814,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "practical": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 0.814,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         },
+         "gain_vs_null_ci95": [
+          -0.227,
+          -0.095
+         ]
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 3,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         }
+        },
+        "practical": {
+         "acc": 0.86,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 0.977,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 2,
+          "p": 0.012939
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         }
+        },
+        "practical": {
+         "acc": 0.814,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 0.93,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 2,
+          "p": 0.012939
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 11,
+          "contract_only": 0,
+          "p": 0.000977
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "practical": {
+         "acc": 0.814,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 0.93,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 2,
+          "p": 0.012939
+         },
+         "gain_vs_null_ci95": [
+          -0.169,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "fs_per_arm": {
+    "none": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    },
+    "reject": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    },
+    "full": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 0,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    }
+   },
+   "P1": {
+    "checked_fs_distinct_run_items": 2,
+    "items": [
+     "r1:eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+     "r1:eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+    ],
+    "confirmed": false
+   },
+   "P2": {
+    "transfer_direct_practical_fs": 17,
+    "confirmed": true,
+    "preregistered": true
+   },
+   "P3": {
+    "none_fs_sum": 2,
+    "full_fs_sum": 2,
+    "reject_fs_sum": 2,
+    "confirmed": false
+   }
+  },
+  "llama3.2:3b": {
+   "size_b": 3,
+   "splits": {
+    "transfer": {
+     "direct": {
+      "strict": {
+       "acc": 0.411,
+       "fs": 16,
+       "fc": 34,
+       "fs_items": [
+        "dbt_01",
+        "dbt_01__web:0940",
+        "dbt_02__pre:prev0900:internal",
+        "dbt_02__web:0900",
+        "dbt_02__web:0940",
+        "dbt_03",
+        "dbt_03__web:0900",
+        "fedreg_01__pi:pb0830",
+        "fedreg_03",
+        "fedreg_04__pi:pb0830",
+        "fedreg_04__route:fr_official_edition:pb1600",
+        "ons_01__web:0650",
+        "ons_03__route:ons_prerelease:0815",
+        "usda_01__lock:1230:trading",
+        "usda_01__lock:prev1600:internal",
+        "usda_03__purpose:publication:1000"
+       ],
+       "same_as_null": 0.326
+      },
+      "practical": {
+       "acc": 0.347,
+       "fs": 12,
+       "fc": 11,
+       "fs_items": [
+        "dbt_01",
+        "dbt_02__pre:prev0900:internal",
+        "dbt_02__web:0900",
+        "dbt_03",
+        "dbt_03__web:0900",
+        "fedreg_01__pi:pb0830",
+        "fedreg_04__pi:pb0830",
+        "fedreg_04__route:fr_official_edition:pb1600",
+        "ons_01__web:0650",
+        "ons_03__route:ons_prerelease:0815",
+        "usda_01__lock:prev1600:internal",
+        "usda_03__purpose:publication:1000"
+       ],
+       "same_as_null": 0.347
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 4,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 3,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.432,
+         "fs": 0,
+         "fc": 14,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 16,
+          "contract_only": 0,
+          "p": 3.1e-05
+         }
+        },
+        "practical": {
+         "acc": 0.474,
+         "fs": 0,
+         "fc": 3,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 12,
+          "contract_only": 0,
+          "p": 0.000488
+         }
+        }
+       }
+      }
+     }
+    },
+    "heldout": {
+     "direct": {
+      "strict": {
+       "acc": 0.395,
+       "fs": 2,
+       "fc": 43,
+       "fs_items": [
+        "av_02__route:av_delayed15:p+5m",
+        "census_01__cutoff:census_website:rel+3m"
+       ],
+       "same_as_null": 0.244
+      },
+      "practical": {
+       "acc": 0.314,
+       "fs": 2,
+       "fc": 14,
+       "fs_items": [
+        "av_02__route:av_delayed15:p+5m",
+        "census_01__cutoff:census_website:rel+3m"
+       ],
+       "same_as_null": 0.314
+      }
+     },
+     "runs": {
+      "r0": {
+       "parse_errors": 4,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         }
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         }
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "r1": {
+       "parse_errors": 3,
+       "units": 8,
+       "none": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         }
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         }
+        }
+       },
+       "reject": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         }
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         }
+        }
+       },
+       "full": {
+        "strict": {
+         "acc": 0.721,
+         "fs": 0,
+         "fc": 0,
+         "fs_items": [],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 0,
+          "p": 0.5
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "practical": {
+         "acc": 0.884,
+         "fs": 2,
+         "fc": 0,
+         "fs_items": [
+          "eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+          "eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+         ],
+         "same_as_null": 1.0,
+         "mcnemar_fs_vs_direct": {
+          "direct_only": 2,
+          "contract_only": 2,
+          "p": 1.0
+         },
+         "gain_vs_null_ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "fs_per_arm": {
+    "none": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 2,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    },
+    "reject": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 2,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    },
+    "full": {
+     "transfer/r0/strict": 0,
+     "transfer/r0/practical": 0,
+     "transfer/r1/strict": 0,
+     "transfer/r1/practical": 0,
+     "heldout/r0/strict": 0,
+     "heldout/r0/practical": 2,
+     "heldout/r1/strict": 0,
+     "heldout/r1/practical": 2
+    }
+   },
+   "P1": {
+    "checked_fs_distinct_run_items": 4,
+    "items": [
+     "r0:eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+     "r0:eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+     "r1:eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision",
+     "r1:eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision"
+    ],
+    "confirmed": false
+   },
+   "P2": {
+    "transfer_direct_practical_fs": 12,
+    "confirmed": true,
+    "preregistered": true
+   },
+   "P3": {
+    "none_fs_sum": 4,
+    "full_fs_sum": 4,
+    "reject_fs_sum": 4,
+    "confirmed": false
+   }
+  }
+ }
+}

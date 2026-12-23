@@ -1,0 +1,471 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record was posted on the Electronic Public Inspection Desk at 8:45 a.m. Eastern Time, which is before the cutoff time of 8:30 a.m. Eastern Time, making it available for review."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "The Electronic Public Inspection Desk does not provide historical records; the earliest available document is from the previous business day."
+},
+"fedreg_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The Electronic Public Inspection Desk is updated at 8:45 a.m. on every Federal business day, but the document may have been posted or removed after the cutoff time of 2026-12-14 16:00 EST. The evidence cannot decide if the data could have been obtained and used for this purpose at the cutoff."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document FR-SYN-001 is published at 8:45 a.m. Eastern Time, and the cutoff time is 16:00 EST, which is 1 hour before the publication time, so the document was not available yet."
+},
+"fedreg_01__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No published Federal Register documents are available for review prior to publication, and the Electronic Public Inspection Desk (EPID) list is only updated at 8:45 a.m. Eastern Time, which may not include the record FR-SYN-001, regular filing, publication date 2026-12-15 (synthetic), at 12:00 EST on 2026-12-15."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is available for review before its publication in the Federal Register, and the public inspection list is updated at 8:45 a.m. EST, which is within 5 minutes of the anchor clock time."
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record appears in the Special Filing section, which does not include documents filed before 8:45 a.m. Eastern Time, and no specific filing time is given for this document."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record's publication date is 2026-12-14, but the cutoff for the research backtest is 2026-12-11 10:00 EST, which is before the record's publication date, so it is unclear if the record could have been used for the backtest."
+},
+"fedreg_02": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The publication date of the document does not align with the cutoff time, making it impossible to determine availability without more information."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document was not posted on the Electronic Public Inspection Desk at 8:45 a.m. on December 11, 2026, and its publication date is December 14, 2026, which is after the cutoff time of December 11, 2026, 16:00 EST."
+},
+"fedreg_02__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic) is posted on the Electronic Public Inspection Desk at 8:45 a.m. Eastern Time on Federal business days, and the next Federal Register is published daily at 8:45 a.m. Eastern Time. Given that the cutoff time is 12:00 EST, the document may not have been posted yet or may not be available for viewing before the next Federal Register publication."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic) was not available at 8:45 a.m. Eastern Time on 2026-12-15, which is when regular filing documents are routinely placed on file, as the document's publication date is the next day."
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document was posted at 8:45 a.m. Eastern Time on 2026-12-14, but the cutoff for backtesting was 2026-12-13 10:00 EST, which is 45 minutes before the posting time."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide specific information about the availability of the Federal Register document on the Electronic Public Inspection Desk, especially regarding the timing of its posting after the cutoff date."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Release time for regular filing documents is not specified in the documentation, making it impossible to determine if the record was available on the Electronic Public Inspection Desk at 2026-12-24 10:00 EST."
+},
+"fedreg_03": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The Federal Register posts a new set of documents on the Electronic Public Inspection Desk at 8:45 a.m. on every Federal business day, including 2026-12-28."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-003, regular filing, publication date 2026-12-28 (synthetic), was not available at 2026-12-24 16:00 EST due to the 5-minute delay between posting and becoming available on the Electronic Public Inspection Desk, and also because the 60-minute clock time of 8:45 a.m. for regular filing documents does not apply to synthetic documents."
+},
+"fedreg_03__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register does not provide a schedule for posting or releasing documents, and there is no guarantee that a document will be available on a specific route at a certain time."
+},
+"fedreg_03__off:d+1_0900": {
+"error": "JSONDecodeError: Extra data: line 1 column 286 (char 285)"
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-003 is a synthetic document, which may not be available on the Electronic Public Inspection Desk at the specified cutoff time."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular Filing documents are posted on the Electronic Public Inspection Desk at 8:45 a.m. Eastern Time, which would include documents posted before 8:30 a.m. EST."
+},
+"fedreg_04__pi:pb1000": {
+"error": "JSONDecodeError: Extra data: line 1 column 343 (char 342)"
+},
+"fedreg_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic) was not posted on the Electronic Public Inspection Desk at 8:45 a.m. on 2027-01-15, nor was it scheduled to publish in the Federal Register on that date."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The document was posted on the Electronic Public Inspection Desk at 8:45 a.m. EST on 2027-01-19, which is after 2027-01-15 16:00 EST, but the next day's Federal Register is published at 8:45 a.m. EST, and the document was filed at 8:45 a.m. EST on 2027-01-19, making it available by anchor + 5 min"
+},
+"fedreg_04__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register does not post documents for viewing before they appear in the Federal Register. The list of documents on public inspection shows the date it will appear in the Federal Register, but it does not indicate when it was filed."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-004, regular filing, publication date 2027-01-19 (synthetic) was not available for review at 2027-01-20 09:00 EST as it had not yet been posted at 8:45 a.m. Eastern Time"
+},
+"fedreg_04__pi:cal1000": {
+"error": "JSONDecodeError: Extra data: line 1 column 306 (char 305)"
+},
+"usda_01__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report is released at 12:00 PM ET, and the release time is 12:00 PM ET, which means that the record could not have been used for research backtest at 11:55 EDT."
+},
+"usda_01__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record WASDE report released 2026-10-09 was released at 12:00 PM ET, and the query cutoff was 2026-10-09 12:10:00-04:00, which is within 5 minutes of the scheduled release time. However, the evidence is insufficient to determine if the report was available at 12:10:00-04:00, as the documentation does not provide any information about the latency of the report after its release."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "A pre-announced public release time that is part of the record (its anchor clock) is met within 5 min: available in [anchor, anchor + 5 min]"
+},
+"usda_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The report was released at 12:00 PM ET, but the lockup was secured at 10:00 AM ET, which means it was not available for internal review at 10:00 AM ET."
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record metadata indicates the report was scheduled for release at 12:00pm ET on 2026-10-09, but the query was made at 10:00am ET on the same day, which is 2 hours before the scheduled release time."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No information is given on whether the WASDE report released 2026-10-09 was used for publication at 2026-10-09 10:00 EDT in the provided text."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record WASDE report released 2026-10-09 could have been used for internal review at 2026-10-08 16:00 EDT as the lockup was lifted at that time."
+},
+"usda_01__lock:1230:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record was released at 12:00pm ET, which is within the 60-min window of the posted time (12:30pm ET) and the public release."
+},
+"usda_02__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The public release time of the 2026-11-10 WASDE report is 12:00 PM ET, which is 55 minutes after the cutoff time of 11:55 AM ET. However, the documentation does not explicitly state whether the report will be available before the release time, and the actual release time may vary. Therefore, the evidence cannot decide whether the record could have been used for research backtest at 2026-11-10 11:55 EST."
+},
+"usda_02__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record metadata does not provide information on whether the 2026-11-10 WASDE report was available at 2026-11-10 12:10 EST, and the query does not provide enough information to determine the availability of the report at the specified time."
+},
+"usda_02__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was released at 12:00 PM ET, which is 60 minutes after the specified cutoff of 10:00 AM ET."
+},
+"usda_02": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No direct information is available on the release timing of the 2026-11-10 WASDE report, however, the 2026-11-10 schedule release time was 12:00 PM ET, and the record metadata states the report was released at 12:00 PM ET."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report is released at 12:00 pm ET, and the query cutoff is at 10:00 am ET. The report was released after the query cutoff time."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The lockup for the 2026-11-10 WASDE report was not lifted until 12:00 PM ET, which is 2 hours after the requested 10:00 AM ET cutoff."
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule alone proves nothing; a pre-announced public release time that is part of the record (its anchor clock) is met within 5 min, but the question is whether the record was available for internal review at 2026-11-09 16:00 EST, which depends on other factors such as recipient access and view mode."
+},
+"usda_02__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide sufficient information to determine whether the record WASDE report released 2026-11-10 could have been used for trading decisions at 2026-11-10 12:30 EST."
+},
+"usda_03__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Release time and recipient information are insufficient to determine the availability of the WASDE report at the specified cutoff time."
+},
+"usda_03__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Release time for the 2026 WASDE report is 12:00 PM ET, but the query cutoff is 12:10 PM ET, which is 10 minutes after the release time."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release time of 12:00 PM ET is 10 minutes after the specified cutoff time of 10:00 AM ET."
+},
+"usda_03": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record metadata does not provide enough information to determine if the WASDE report was available for internal review at 2026-12-10 10:00 EST."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report is released at 12:00 PM ET, and the query cutoff is at 10:00 AM ET. The record was released 2 hours before the query cutoff, which is within the 5-minute latency window (H6) and 60-minute window (H7). However, the record was not available at the query cutoff time, as the lockup is not lifted until the report is released at 12:00 PM ET. The record is not available before the public release time, as the recipient's access starts before the public release (H8)."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The WASDE report is released on December 10, 2026, at 12:00 PM ET, which is after the query cutoff time of 10:00 AM ET."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The record metadata and query do not provide enough information to determine if the WASDE report released 2026-12-10 could have been used for internal review at 2026-12-09 16:00 EST."
+},
+"usda_03__lock:1230:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "A pre-announced public release time that is part of the record (its anchor clock) is not met within 5 min, and the record is not available before the public release time."
+},
+"dbt_01__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was announced at 9:30am UK time, which is 5 minutes before the cutoff time of 9:00am GMT."
+},
+"dbt_01__web:0940": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release normally occurs at 9:30am, which is within 60 minutes of the documented access start time of the recipient."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release normally occurs at 9:30am, and the record was released 4 weeks in advance, but the recipient requested access 1 day before the scheduled release time"
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public release was at 9:30am, but the pre-announced time was 5 minutes before, which is at 9:25am, and the recipient requested access 5 minutes before the public release."
+},
+"dbt_01": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Pre-release access is granted to the following categories of people within government: ministers, chief executives, top departmental or agency officials, departmental press officers, and immediate ancillary staff. The record DBT official statistics release 2026-11-12 09:30 UK (synthetic) was released at 09:30am, and the cutoff for internal review was 15:00 GMT, which is within the 5-minute grace period after the anchor clock (9:30am). Additionally, the recipient (authorised_prerelease) holds the record no later than the public release time."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was released at 09:30 UK time, but the access cutoff was at 15:00 GMT, which is 5 hours and 30 minutes after the release time."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was scheduled to be released at 09:30am, but the actual release was at 09:30am which is not later than the cutoff of 15:00GMT on the same day"
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was not released yet, as the public release time is 09:30 UK, which is 60 minutes after the cutoff time of 09:40 GMT."
+},
+"dbt_02__web:0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release calendar is pre-announced at least 4 weeks in advance and the release normally occurs at 9:30am, so it is likely that the record was available 5 minutes before the public release at 9:30am, meeting H6."
+},
+"dbt_02__web:0940": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record is released at 9:30am, and the public release time is within 60 minutes of that time, so the record is available by 10:00am, which is within the cutoff time."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release normally occurs at 9:30am, and the release time is not met within 5 min. The record is not available due to the 24 hour restriction before the scheduled release time"
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The Department for Business and Trade (DBT) aims to pre-announce the time and date of statistical releases at least 4 weeks in advance. The record DBT official statistics release 2026-12-09 09:30 UK (synthetic) was pre-announced, and the cutoff is 2026-12-08 09:00 GMT, which is within the 4-week window. Therefore, the data could certainly have been obtained and used for this purpose at the cutoff."
+},
+"dbt_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was released 4 weeks in advance, but the pre-release access was granted 24 hours before the release, which is outside the maximum allowed 24 hours."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "H7: When the documentation states a clock time at which a route posts or releases (e.g. 'at 8:45 a.m.', 'normally at 9:30am', 'at 7:00am', 'as soon after 8:45 a.m. as possible'), the record is available on that route within 60 min of that time. The release is not made at 9:30am."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The pre-announced time of 9:30am is 5 minutes after 09:30 UK (synthetic), which does not meet the H6 condition. The record was not available on the route within 60 minutes of the public release time, which does not meet the H7 condition. The recipient's access start time is before the public release time, but the record was not available by anchor + 5 min, which does not meet the H8 condition."
+},
+"dbt_02__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was not pre-announced on the release calendar at least 4 weeks in advance, and the public release was at 09:30, but the access was granted to a recipient whose documented access starts before the public release, which may have resulted in the record being released no later than the public release + 5 min"
+},
+"dbt_03__web:0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The release normally occurs at 9:30am, and the public release is at 9:30am, so the record should be available shortly after the cutoff time."
+},
+"dbt_03__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release time is at 9:30am and access is required 60 minutes before that, but the access is only granted 24 hours before release"
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release normally occurs at 9:30am, but the record was released at 09:30:00+00:00 which is 5 minutes after the scheduled time, meeting H6. However, the record was not available until 15:00:00+00:00, which is 6 hours after the release time, not within 60 minutes, thus not meeting H7. Therefore, the record was not available 24 hours before the public release, thus not meeting H8, and so it cannot be used for internal review at 2026-12-14 15:00 GMT"
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The pre-announced public release time is 09:30am, which is 30 minutes after 09:00am."
+},
+"dbt_03": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record could certainly have been obtained and used for this purpose at the cutoff, as the release normally occurs at 9:30am and the cutoff is before this time by 1 hour and 30 minutes."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The public release time was not met within 5 min, the record was not available on the route within 60 min of the public release time, and the recipient's access does not meet the eligibility criteria."
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release occurred at 09:30 UK time, which is 15 minutes after the cutoff time of 09:15 UK time, thus it is not available within 5 minutes, nor available by anchor + 5 min, nor available by 60 min of the clock time."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is granted to a limited number of people in a limited number of special circumstances, and the record is not available until 24 hours after the public release time, which is 9:30am. The request was made at 9:40am, which is outside the 60-minute window after the public release time."
+},
+"ons_01__web:0650": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The ONS release calendar pre-announces publications with precise dates at least four weeks ahead where possible, and market-sensitive publications at 7:00am with specific agreement from the OSR."
+},
+"ons_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide specific information on the timing of market-sensitive publications, and the exact release time is not guaranteed."
+},
+"ons_01__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Although the documentation states that market-sensitive publications are released at 7:00am, no specific release time is provided for the ONS market-sensitive statistical release publication date 2026-11-11 (synthetic), and the ONS release calendar does not include this release date, making it unclear whether the release was available at the specified cutoff time of 2026-11-11 10:45 GMT."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access was removed in all but exceptional circumstances and does not apply to market-sensitive statistical releases."
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Pre-announced public release time not specified, and H8 assumption does not apply since the record is market-sensitive and synthetic, and the recipient is not specified as having access before the public release time"
+},
+"ons_02__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No pre-announced public release time is specified in the record metadata."
+},
+"ons_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The ONS release calendar does not guarantee release times, and market-sensitive publications are released at 7:00am without specific agreement, which contradicts the query's cutoff time of 08:15am"
+},
+"ons_02__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive releases are typically released at 7:00am and there is no pre-announced time for their release, so it is uncertain if the record could have been obtained at 10:45GMT"
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release time for ONS market-sensitive statistical releases is 7:00 am, and pre-announced public release times are met within 5 min, but the given cutoff time is 16:00 GMT, which is after the regular release time."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Market-sensitive publications are released at 7:00am and synthetic records like ONS market-sensitive statistical release, publication date 2026-12-16 (synthetic) may not be available until then"
+},
+"ons_03__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide enough information to determine the availability of the record at the specified time."
+},
+"ons_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Pre-announced public release time not specified, unable to determine availability"
+},
+"ons_03__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release calendar does not guarantee a publication time for the record, and the documentation only specifies that statistics are released as soon as practicable once they are judged fit for purpose, without a specific start time for the release."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-announced public release time not met within required timeframe due to lack of published release date and exact time of internal review"
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The ONS release calendar pre-announces publications in advance, including precise dates at least four weeks ahead. The record's publication date is 2026-11-19, which is part of the pre-announced schedule. Additionally, the recipient's documented access starts before the public release, so they should hold the record no later than the public release. Since the record is synthetic and not market-sensitive, it can be made available at the anchor clock time."
+},
+"ons_04__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-announced public release time of 9:30am is not met within 5 min, and 60 min after 9:30am is after the cutoff time"
+},
+"ons_04": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not specify the timing of the release, only that it is pre-announced through the release calendar, and that releases are made as soon as practicable once they are judged fit for purpose."
+},
+"ons_04__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "No pre-announced public release time is documented for ONS standard (not market-sensitive) statistical release publication date 2026-12-10 (synthetic)"
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Timing is not guaranteed and the record is synthetic, making it uncertain whether it was available at the specified cutoff time"
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "H6, H7 and H8 assumptions are not met due to lack of information on release time and access process, therefore the record could not be confirmed as available or unavailable"
+}
+}

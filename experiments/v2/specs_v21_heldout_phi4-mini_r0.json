@@ -1,0 +1,274 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "02:45",
+   "upper": "03:00",
+   "at": "02:45"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "governmentsites.gov websites use .gov or .mil domains."
+   },
+   {
+    "effect": "permit",
+    "rule": "all_with_evidence",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "All data releases occur at 4 p.m. Washington, D.C. time*."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "04:00",
+   "upper": "04:00",
+   "at": null,
+   "evidence_quote": "Treasury International Capital (TIC) data are released at 4:00 PM Eastern time. Previously, the release time was normally at 09:00 a.m. in Washington D.C."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "This site is not intended for commercial purposes or for any other use outside the scope of the U.S. Department of the Treasury mission."
+   },
+   {
+    "effect": "permit",
+    "rule": "all_with_evidence",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The TIC data files are released for public use and consumption."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Notice on DATES: When Federal Government offices in Washington D.C. are closed on a release date, that date will be revised after offices reopen."
+  }
+ },
+ "census_website": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 13 column 61 (char 744)",
+  "raw": "```json\n{\n  \"possession\": {\n    \"modality\": \"date_only\",\n    \"at\": \"08:15\",\n    \"unknown_reason\": null,\n    \"evidence_quote\": \"Record anchor: An official website of the United States government --> Skip to main content end of header You are here: Census.gov › U.S. Census Bureau Economic Indicators › 2026 Economic Indicator Calendar Economic Indicators Briefing Room 2026 Economic Indicator Calendar 2025 Economic Indicator Calendar Census Bureau Economic Programs US Census Bureau: 2026 Economic Indicator Release Schedule: List View --> -->\"\n  },\n  \"policies\": [\n    {\n      \"effect\": \"permit\",\n      \"rule\": \"publication\",\n      \"purposes\": {\"kind\": \"listed\", \"values\": [\"publication\"]},\n      \"recipients\": {\"kind\": \"listed\", \"values\": [\"public\"]},\n      \"active_until\": \"release\",\n      \"eviden"
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Sign-up-below-calendar Sign up to receive our weekly release calendar by email into your inbox. Subscribe now"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "all_with_evidence",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": [
+      "public",
+      "registered_api_user",
+      "subscriber",
+      "authorised_prerelease",
+      "internal_system"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "This calendar uses Europe/Luxembourg time zone (CET/CEST). Sign-up-below-calendar Sign up to receive our weekly release calendar by email into your inbox. Subscribe now"
+   },
+   {
+    "effect": "permit",
+    "rule": "listed",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "This calendar uses Europe/Luxembourg time zone (CET/CEST). Sign-up-below-calendar Sign up to receive our weekly release calendar by email into your inbox. Subscribe now"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "10:00",
+   "upper": "10:05",
+   "at": "10:00",
+   "unknown_reason": null,
+   "evidence_quote": "Go live at 11:00; usually at 2pm; posted at 08:15."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "may not publish the figures"
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": "release",
+   "evidence_quote": "This calendar uses Europe/Luxembourg time zone (CET/CEST). Sign-up-below-calendar Sign up to receive our weekly release calendar by email into your inbox. Subscribe now."
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "upper": "18:00"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "public",
+    "active_until": "release",
+    "evidence_quote": "The release calendar specifies that this calendar uses Europe/Luxembourg time zone (CET/CEST) and sign-up-below-calendar Subscribe now"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": "18:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data. Based on our internal benchmarks, we also provide one of the most affordable exchange-licensed data offerings in the industry."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "exchange-licensed",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "active_until": null,
+    "evidence_quote": "Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "illegal_redistribution",
+    "purposes": {
+     "kind": "unspecified",
+     "values": [
+      "publication",
+      "trading_decision",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified",
+     "values": [
+      "public",
+      "registered_api_user",
+      "subscriber",
+      "authorised_prerelease",
+      "internal_system"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "If you only have 30 seconds for this article, please read the following: Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us and we will walk you through the data onboarding process."
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "upper": "18:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": null,
+    "evidence_quote": "If you only have 30 seconds for this article, please read the following: Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges (see policies from Nasdaq ), FINRA, and the SEC. A data provider must be licensed by the exchanges before it can distribute the information to data recipients / consumers like you."
+   },
+   {
+    "effect": "permit",
+    "rule": "internal_review",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": null,
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us and we will walk you through the data onboarding process."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans."
+  }
+ }
+}

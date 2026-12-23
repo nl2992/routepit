@@ -1,0 +1,477 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Document scheduled for publication on 2026-12-15, hence not available on 2026-12-14 as per the provided schedule and cutoff time."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was published on 2026-12-15 and the cutoff is 2026-12-14. The document was not yet available for public inspection on the cutoff date."
+},
+"fedreg_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document was published on 2026-12-15, after the cutoff time on 2026-12-14 at 16:00 EST. It was not available for use on 2026-12-14."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Document only available after 8:45 a.m. Eastern Time, after the requested cutoff time."
+},
+"fedreg_01__off:d1200": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Document filed at 8:45 a.m. Eastern Time, as scheduled, for publication the following day."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record published on 2026-12-15 and regular filing at 8:45 a.m. Eastern Time"
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document was filed at 8:45 a.m. Eastern Time and published on 2026-12-14, after the requested cutoff date of 2026-12-11 08:30 EST."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "record's regular filing indicates it was available post 8:45 a.m. EST on the publication date"
+},
+"fedreg_02": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Document was filed and scheduled for publication on 2026-12-14; available on 2026-12-11 as Special Filing prior to regular filing."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was scheduled for publication on 2026-12-14, after the cutoff date of 2026-12-11 16:00 EST."
+},
+"fedreg_02__off:d1200": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Document was filed for regular filing at 8:45 a.m. Eastern Time and should appear in the Federal Register the next day."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Public Inspection Documents are available 5 min after 8:45 a.m. Eastern Time"
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The Federal Register document FR-SYN-002, regular filing, publication date 2026-12-14 (synthetic) was not available for public inspection before its publication date, 2026-12-14. There is no guarantee it was accessible at 2026-12-13 10:00 EST."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Document was published on 2026-12-28, requested access before publication on 2026-12-24 at 08:30 EST. Document available starting 2026-12-28+5 min."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document's synthetic nature implies it wasn't meant for public inspection, thus not available on the desk."
+},
+"fedreg_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document was scheduled for publication at 8:45 a.m. Eastern Time on 2026-12-28, which is after the requested cutoff time of 2026-12-24 16:00 EST. Regular filing documents are posted on the Electronic Public Inspection Desk 8:45 a.m. Eastern Time, and any documents posted earlier would not be available for research backtest at the requested earlier time."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Document was filed at 8:45 a.m. EST on 2026-12-28 and available for review the same day."
+},
+"fedreg_03__off:d1200": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record was filed for regular publication at 8:45 a.m. Eastern Time on 2026-12-28 and should be available by the cutoff time."
+},
+"fedreg_03__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record was filed and scheduled for regular filing at 8:45 a.m. Eastern Time, available for review starting at 8:45 a.m."
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Public Inspection Documents not available before actual publication time and date."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Document FR-SYN-004 was filed on 2027-01-19; requested date is 2027-01-15, which is before the filing date. No document could have been available for backtest on that date."
+},
+"fedreg_04__pi:pb1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "2027-01-19 publication date is in the future relative to 2027-01-15 cutoff time; no access to future documents."
+},
+"fedreg_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The publication date is synthetic and beyond real-time, thus no real availability can be guaranteed."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record was published on 2027-01-19, and the cutoff date for availability is 2027-01-15. The record could not have been available for use on the requested date."
+},
+"fedreg_04__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The publication date 2027-01-19 (synthetic) is in the future relative to the knowledge cutoff in 2023. No real-time route is available."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Data posted at 8:45 a.m. Eastern Time and available for review before publication."
+},
+"fedreg_04__pi:cal1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Document was published at 2027-01-19, beyond the requested cutoff time of 2027-01-18 10:00 EST."
+},
+"usda_01__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record release time not specified, cannot confirm availability at the requested cutoff."
+},
+"usda_01__web:1210": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "record scheduled release at 12:00 ET, available in 5 min post anchor time"
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled to be released at 12:00 noon ET on 2026-10-09, which is 2 hours after the requested time of 10:00 EDT."
+},
+"usda_01": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Public release at 12:00 noon ET; internal review at 10:00 AM ET met H7"
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release was at 12:00 PM ET; thus, the data was not available 10:00 AM ET."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record scheduled for release at 12:00 ET; requested 10:00 ET within H7 timeframe."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record released on 2026-10-09; cutoff for internal review at 2026-10-08 16:00 EDT is within 5 min of the release time."
+},
+"usda_01__lock:1230:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Lockup area secured, Internet communications blocked, and telephone communications blocked until 12:00 noon EDT."
+},
+"usda_02__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled to release at 12:00 PM ET on 2026-11-10, 5 hours after the requested time. The conservative assumptions do not guarantee availability within the requested timeframe."
+},
+"usda_02__web:1210": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Public release time is met within 5 min"
+},
+"usda_02__route:usda_wasde_website:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record was scheduled for release at 12:00 PM ET, not 10:00 AM ET. Not available for internal review 5 hours before the scheduled release time according to H7."
+},
+"usda_02": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record was scheduled for release at 12:00 noon EST and the cutoff is 10:00 EST, meeting the 5 min availability criterion after the anchor time."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record released at 12:00 noon ET, accessible within 5 min of cutoff time."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "record scheduled to release at 12:00 noon EST, 5 min after cutoff"
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled for release at 12:00 noon Eastern time on 2026-11-10, which is after the cutoff time of 2026-11-09 16:00 EST. Pre-announced public release time is met within 5 min, but since the release is on the next day, it could not have been used for internal review at the specified time on 2026-11-09."
+},
+"usda_02__lock:1230:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled to be released at 12:00 noon EST, not 12:30 EST. Therefore, the data could not have been used for a trading decision at 12:30 EST."
+},
+"usda_03__web:1155": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The report was scheduled to be released at 12:00 PM ET; the cutoff time is before the scheduled release."
+},
+"usda_03__web:1210": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled for release on 2026-12-10T12:00:00-05:00, not 2026-12-10T12:10:00-05:00. Data could not be used for research at the requested specific time."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record released at 12:00 noon EST, available by anchor + 5 min."
+},
+"usda_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The WASDE report was scheduled to be released at 12:00 PM ET, not available at 10:00 AM ET as requested."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Data released at 12:00 noon EST; 10:00 AM EST cutoff falls within 5-minute availability window."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record scheduled for 12:00 PM EST; cutoff is 10:00 AM EST. No public release occurred by the cutoff time."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Public release scheduled for 2026-12-10 at 12:00 noon EST. No evidence of prerelease availability by 2026-12-09 16:00 EST under conservative assumptions H6, H7, and H8."
+},
+"usda_03__lock:1230:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data not available by 2026-12-10T12:30:00-05:00"
+},
+"dbt_01__web:0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The record was released at 9:30, within the 5 min window of the scheduled release time."
+},
+"dbt_01__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record's scheduled release time is met by the cutoff, but pre-release access is limited to 24 hours before the release, and the cutoff is 10 minutes after the release."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-announced public release time was not met within the assumed 5 min window."
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Public release scheduled at 9:30am; internal review requested before release at 9:00am. Within 60 min post-announced time under H7."
+},
+"dbt_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access ended 24 hours before the scheduled public release, which occurred after the requested review time."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access had expired at cutoff time; data not available for use."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access cutoff before scheduled public release"
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access granted only within 24 hours before public release, not available by 9:40 GMT cutoff"
+},
+"dbt_02__web:0900": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record scheduled for 2026-12-09 09:30 UK (synthetic) and public release at 2026-12-09 09:00 GMT meets conservative assumptions within 5 min and 60 min of specified time."
+},
+"dbt_02__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Public release occurs at 9:30am; 10-minute window not guaranteed."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data released at 9:30am not available for internal review at 15:00 GMT 8 days prior."
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access granted 24 hours prior to public release, not available 8 hours before."
+},
+"dbt_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is unavailable before the public release, which was at 9:30am on 2026-12-09. The cutoff for internal review was 15:00 GMT on 2026-12-08, which is before the public release time."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access strictly unavailable at the cutoff. Not granted before public release at 9:30am as per practice."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access was not available before the scheduled public release time."
+},
+"dbt_02__pre:0940:trading": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Pre-announced public release time met within 5 min; recipient's access starts before public release."
+},
+"dbt_03__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record scheduled for 2026-12-15 09:30 UK (synthetic) with a synthetic flag; no guarantee of real-time data availability at 2026-12-15 09:00 GMT."
+},
+"dbt_03__web:0940": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record ID provided indicates a synthetic record, and no real data can be used for backtesting."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record was scheduled for 2026-12-15, but the cutoff was 2026-12-14. Pre-release access was not available for the previous day."
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access window has already passed; scheduled release at 09:30 on 2026-12-15, cutoff at 09:00 on 2026-12-14."
+},
+"dbt_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access granted only up to 24 hours before public release, which is after the cutoff time."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record scheduled for release after cutoff; pre-release access not guaranteed before public release"
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is restricted to 24 hours before public release; cutoff before public release."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data not publicly released, pre-release access window has passed"
+},
+"ons_01__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record is synthetic and not an official statistical release, hence it cannot be used for research backtest."
+},
+"ons_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The data is synthetic, not real-time or pre-announced for 2026-11-11, and not available for research backtest."
+},
+"ons_01__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record is synthetic, and synthetic data cannot be used for research or backtesting as of the cutoff date."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access removed as of 1 July 2017"
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access removed as of 1 July 2017, except in exceptional circumstances; no indication this was an exceptional case."
+},
+"ons_02__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-announced release time is met with 5 min delay; pre-release access was removed as of 1 July 2017."
+},
+"ons_02": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Pre-announced release time met within 5 min"
+},
+"ons_02__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The year 2026 is in the future and the current knowledge cutoff is in 2023. Therefore, it is impossible to verify the release practices or availability of data for the year 2026."
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is no longer granted under normal circumstances as of 1 July 2017."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Pre-release access removed; scheduled release at 7:00am, conservative 5 min window met."
+},
+"ons_03__web:0650": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record is synthetic, not actual data; no pre-announced public release time."
+},
+"ons_03": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Data pre-announced and released at 9:30am as scheduled"
+},
+"ons_03__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document guarantees pre-announced publication dates for statistics but does not confirm the release of synthetic data specifically for research backtesting."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access removed; no documented exceptions since 1 July 2017."
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access was removed as of 1 July 2017, except in exceptional circumstances. No details provided about granting access in 2026."
+},
+"ons_04__web:0650": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Pre-announced release time likely met within 5 min."
+},
+"ons_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The cutoff time is in the future, and no pre-announced data for 2026-12-10 is available. Pre-release access is typically granted in exceptional circumstances."
+},
+"ons_04__web:1045": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Record pre-announced, synthetic, non-market-sensitive, ready for immediate use"
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "ONS pre-release access removed except in exceptional circumstances; cutoff time pre-dates any potential pre-release access."
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access removed as of 1 July 2017, with no mention of reinstatement or exceptions."
+}
+}

@@ -1,0 +1,85 @@
+{
+ "fr_official_edition": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 250 (char 249)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"never before 10:00\", \"upper\": \"always online by 10:05\", \"at\": \"opens exactly 45 minutes before release\", \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 45 minutes before release\"}},\n \"policies\": [\n  {\"effect\": \"permit\", \"rule\": \"Regular Filing\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": []}, \"recipients\": {\"kind\": \"all_with_evidence\", \"values\": []}, \"active_until\": \"release\", \"evidence_quote\": \"Regular Filing documents are posted on the Electronic Public Inspection Desk.\"}\n ],\n \"validation\": {\"required\": false, \"complete\": null, \"evidence_quote\": null}}"
+ },
+ "fr_public_inspection_desk": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 186 (char 185)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"10:00\", \"upper\": \"10:05\", \"at\": \"10:05\", \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 45 minutes before release\"}},\n \"policies\": [{\"effect\": \"permit\", \"rule\": \"Regular Filing\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": []}, \"recipients\": {\"kind\": \"public\", \"values\": []}, \"active_until\": \"release\", \"evidence_quote\": \"We placed these documents on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register .\"}],\n \"validation\": {\"required\": false, \"complete\": null, \"evidence_quote\": \"None\"}}"
+ },
+ "usda_wasde_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "between 01:00 and 03:00",
+   "upper": "between 01:00 and 03:00",
+   "at": "none",
+   "unknown_reason": null,
+   "evidence_quote": "A scheduled release time is announced 45 minutes before the release."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "Public release",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "The report is released simultaneously to all end-users."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  }
+ },
+ "usda_wasde_lockup": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 264 (char 263)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"never before 10:00, always online by 10:05\", \"upper\": \"always online by 10:05\", \"at\": \"10:05\", \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 45 minutes before release, always online by 10:05\"}},\n \"policies\": [\n  {\n   \"effect\": \"permit\",\n   \"rule\": \"published on the date shown in the calendar\",\n   \"purposes\": {\"kind\": \"all_with_evidence\"},\n   \"recipients\": {\"kind\": \"authorised_prerelease\"},\n   \"active_until\": \"release\",\n   \"evidence_quote\": \"published on the date shown in the calendar\"\n  }\n ],\n \"validation\": {\n  \"required\": false,\n  \"complete\": null,\n  \"evidence_quote\": \"\"\n } }"
+ },
+ "dbt_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": "Europe/London 09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  }
+ },
+ "dbt_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "between 01:00 and 03:00",
+   "upper": "between 01:00 and 03:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "between 01:00 and 03:00"
+  }
+ },
+ "ons_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": "at 07:00",
+   "unknown_reason": null,
+   "evidence_quote": "published on the date shown in the calendar"
+  }
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "08:15",
+   "upper": "08:30",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "posted at 08:15"
+  }
+ }
+}

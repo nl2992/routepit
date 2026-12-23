@@ -1,0 +1,10 @@
+86 calls planned (cap 88); longest prompt chars 23117
+10/86
+20/86
+30/86
+40/86
+50/86
+60/86
+70/86
+80/86
+{"note": "D-138; DEVELOPMENT; held-out direct QA_DOCS ollama:phi4-mini", "budget": {"model": "phi4-mini", "effort": "ollama num_ctx=16384 think=False", "max_calls": 88, "live_calls": 86, "cache_hits": 0, "max_prompt_tokens": 6641}, "score_of_86": {"strict": {"correct": 22, "false_safe": 11, "invalid": 0}, "practical": {"correct": 28, "false_safe": 12, "invalid": 0}}}

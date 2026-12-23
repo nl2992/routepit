@@ -1,0 +1,323 @@
+{
+ "fr_official_edition": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": "8:45 a.m.",
+   "unknown_reason": null,
+   "evidence_quote": "We post a new set of documents appears on our Electronic Public Inspection Desk (link opens in a new window) at 8:45 a.m. on every Federal business day."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "public_inspection_index",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "subscriber",
+      "authorised_prerelease",
+      "internal_system"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fr_public_inspection_desk": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "08:45",
+   "upper": "10:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "We post a new list every morning, as after 8:45 a.m. Eastern Time as possible."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "public",
+    "active_until": "release",
+    "evidence_quote": "The public inspection list is divided into 'Special Filing' and 'Regular Filing' sections."
+   },
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "registered_api_user",
+    "active_until": "release",
+    "evidence_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register."
+   },
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "subscriber",
+    "active_until": "release",
+    "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+   },
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "authorised_prerelease",
+    "active_until": "release",
+    "evidence_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_wasde_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "WASDE report is prepared under tight security in a designated 'lockup' area of USDA’s South Building. On the morning of release, doors in the 'lockup' area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": "release",
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report. Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  }
+ },
+ "usda_wasde_lockup": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "11:00",
+   "upper": "11:05",
+   "at": "12:00",
+   "unknown_reason": null,
+   "evidence_quote": "On the morning of release, doors in the ‘lockup’ area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "listed",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "Record anchor; you may not publish the figures."
+   },
+   {
+    "effect": "permit",
+    "rule": "internal_review",
+    "purposes": "unspecified",
+    "recipients": "authorised_prerelease",
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated 'lockup' area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "The WASDE report is prepared under tight security in a designated 'lockup' area of USDA’s South Building."
+  }
+ },
+ "dbt_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:30",
+   "upper": "09:30",
+   "at": "09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosing",
+    "purposes": "all_with_evidence",
+    "recipients": "public, registered_api_user, subscriber, authorised_prerelease, internal_system",
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "providing",
+    "purposes": "all_with_evidence",
+    "recipients": "public, registered_api_user, subscriber, authorised_prerelease, internal_system",
+    "active_until": "release",
+    "evidence_quote": "providing any indication of the size or direction of any trend revealed by the statistics using such access for personal gain, or taking any action for political advantage exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal_gain",
+    "purposes": "all_with_evidence",
+    "recipients": "public, registered_api_user, subscriber, authorised_prerelease, internal_system",
+    "active_until": "release",
+    "evidence_quote": "using such access for personal gain, or taking any action for political advantage exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "compromising_content",
+    "purposes": "all_with_evidence",
+    "recipients": "public, registered_api_user, subscriber, authorised_prerelease, internal_system",
+    "active_until": "release",
+    "evidence_quote": "exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics"
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Before granting any pre-release access to official statistics, a person must satisfy the Chief Statistician that he or she can comply with these rules."
+  }
+ },
+ "dbt_prerelease": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": "18:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am. We aim to pre-announce the time and date of statistical releases at least 4 weeks in advance."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosing",
+    "purposes": "public",
+    "recipients": "authorised_prerelease",
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "indicating",
+    "purposes": "public",
+    "recipients": "authorised_prerelease",
+    "active_until": "release",
+    "evidence_quote": "They must avoid: providing any indication of the size or direction of any trend revealed by the statistics using such access for personal gain, or taking any action for political advantage."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "changing",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "They must abide by certain conditions of access. They must avoid: exploiting such access to change or compromise the content, presentation, or timing of publication of official statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal gain",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "They must avoid: disclosing the statistics or any part of a publication containing those statistics to any person not listed as a pre-release recipient providing any indication of the size or direction of any trend revealed by the statistics using such access for personal gain, or taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Release normally occurs at 9:30am. We aim to pre-announce the time and date of statistical releases at least 4 weeks in advance."
+  }
+ },
+ "ons_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:30",
+   "upper": "09:30",
+   "at": "09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "user_requested_data",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "pre_release_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "As of 1 July 2017, pre-release access to Office for National Statistics (ONS) statistics was removed in all but exceptional circumstances."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": "release",
+   "evidence_quote": "Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page."
+  }
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR) Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics."
+   },
+   {
+    "effect": "permit",
+    "rule": "internal_review",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "All Office for National Statistics (ONS) release dates are pre-announced through the ONS release calendar."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page."
+  }
+ }
+}

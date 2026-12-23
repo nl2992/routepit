@@ -1,0 +1,2 @@
+llm_qa_docs {'strict': {'accuracy': 0.389, 'false_safe_rate': 0.253, 'fcr': 1.0, 'invalid_rate': 0.0, 'route_swap_accuracy': 0.0, 'same_answer_when_gold_differs': 0.667}, 'practical': {'accuracy': 0.474, 'false_safe_rate': 0.179, 'fcr': 1.0, 'invalid_rate': 0.0, 'route_swap_accuracy': 0.077, 'same_answer_when_gold_differs': 0.667}}
+{"model": "phi4-mini", "effort": "ollama num_ctx=16384 think=False", "max_calls": 97, "live_calls": 95, "cache_hits": 0, "max_prompt_tokens": 6351}

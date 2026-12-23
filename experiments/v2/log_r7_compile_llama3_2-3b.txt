@@ -1,0 +1,6 @@
+32 compile calls planned (cap 36)
+r0 transfer: 8 units, parse errors 4
+r0 heldout: 8 units, parse errors 4
+r1 transfer: 8 units, parse errors 3
+r1 heldout: 8 units, parse errors 3
+{'model': 'llama3.2:3b', 'effort': 'ollama num_ctx=16384 think=False', 'max_calls': 36, 'live_calls': 32, 'cache_hits': 0, 'max_prompt_tokens': 7613}

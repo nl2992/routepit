@@ -72,6 +72,6 @@
 | 2026-12-22 | ARIS-R3 transfer direct plain_conv | deepseek-flash API | 97 | 95 | D-129; 91 HTTP 402 (account balance); incomplete, not analysed |
 | ARIS-R6 held-out compile (v2.1, frozen) | gemma3:12b local Ollama | 18 | pending | D-138 |
 | ARIS-R6 held-out direct QA_DOCS | gemma3:12b local Ollama | 88 | pending | D-138 |
-| R7 registered replication (compile v2.1 + direct, transfer and held-out) | qwen3:8b, qwen3.5:4b, phi4-mini, llama3.2:3b local Ollama | 884 | pending | D-140 |
+| R7 registered replication (compile v2.1 + direct, transfer and held-out) | qwen3:8b, qwen3.5:4b, phi4-mini, llama3.2:3b local Ollama | 884 | done: 852 (128 compile, 380 transfer direct incl. 95 from the qwen3:8b rerun that failed at write and is not analysed, 344 held-out direct); no cap hit | D-140, D-146 |
 | (result) ARIS-R6 held-out compile + direct | gemma3:12b local | 16/18 + 86/88 used | done | D-141 |
 | R8 held-out compile v2.1 (after 2026-12-26 17:00) | gpt-6-luna low | 18 | pending | D-143 |

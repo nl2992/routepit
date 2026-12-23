@@ -1,0 +1,113 @@
+{
+ "tic_press_release": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 159 (char 158)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"08:15\", \"upper\": \"11:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"posted at 08:15\"}},\n \"policies\": [{\"effect\": \"permit\", \"rule\": \"TIC Press Release\", \"purposes\": {\"kind\": \"all_with_evidence\"}, \"recipients\": {\"kind\": \"unspecified\"}, \"active_until\": \"release\", \"evidence_quote\": \"The Treasury TIC monthly press release on the Treasury website\"}},\n \"validation\": {\"required\": false, \"complete\": null, \"evidence_quote\": null}}"
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": null,
+   "upper": null,
+   "at": "between 01:00 and 03:00",
+   "unknown_reason": null,
+   "evidence_quote": "between 01:00 and 03:00"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "posted at 08:15",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "posted at 08:15"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 186 (char 185)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"10:00\", \"upper\": \"10:05\", \"at\": \"10:00\", \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 45 minutes before release\"}},\n \"policies\": [{\"effect\": \"permit\", \"rule\": \"release\", \"purposes\": {\"kind\": \"listed\", \"values\": [\"publication\"]}, \"recipients\": {\"kind\": \"listed\", \"values\": [\"public\"]}, \"active_until\": \"release\", \"evidence_quote\": \"must not be used for any purpose\"}},\n \"validation\": {\"required\": true, \"complete\": \"release\", \"evidence_quote\": \"goes live at 11:00\"}}"
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "08:00",
+   "upper": "17:00",
+   "at": "08:00",
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 45 minutes before release"
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "01:00",
+   "upper": "03:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "between 01:00 and 03:00"
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "01:00",
+   "upper": "03:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "between 01:00 and 03:00"
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "at": "opens exactly 45 minutes before release",
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 45 minutes before release."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "Personal, non-commercial use",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "subscriber"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "For personal, non-commercial use — subscribe here"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Please read on for more detailed FAQs."
+  }
+ },
+ "av_delayed15": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 2 column 157 (char 369)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"never before 10:00\", \"upper\": \"always online by 10:05\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"opens exactly 45 minutes before release\"},\n \"policies\": [{\"effect\": \"prohibit\", \"rule\": \"use for commercial purposes\", \"purposes\": {\"kind\": \"all_with_evidence\"}, \"recipients\": {\"kind\": \"unspecified\"}, \"active_until\": \"release\", \"evidence_quote\": \"For business/commercial use\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u00A0\\u"
+ }
+}

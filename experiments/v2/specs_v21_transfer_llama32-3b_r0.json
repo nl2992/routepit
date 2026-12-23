@@ -1,0 +1,148 @@
+{
+ "fr_official_edition": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:00",
+   "upper": "10:05",
+   "at": "08:45",
+   "unknown_reason": null,
+   "evidence_quote": "We may post updated lists during the day as we add or remove documents from public inspection. We file a document for public inspection by placing a certified copy, stamped with date and time of filing, on the public inspection table at our office in Washington DC. We remove it from inspection on the morning it appears in the Federal Register . Any person may visit our office during business hours to read documents on public inspection."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "Regular Filing",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Regular Filing documents are posted on the Electronic Public Inspection Desk."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": ""
+  }
+ },
+ "fr_public_inspection_desk": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "10:00",
+   "upper": "10:05",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "opens exactly 45 minutes before release"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "regular filing",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "We place these documents on file at 8:45 a.m. Eastern Time, for publication in the next day's Federal Register."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": ""
+  }
+ },
+ "usda_wasde_website": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 182 (char 181)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"at 07:00\", \"upper\": \"at 08:00\", \"at\": \"at 07:00\", \"unknown_reason\": null, \"evidence_quote\": \"not released before 07:00\"}} , {\"policies\": [{\"effect\": \"prohibit\", \"rule\": \"public\", \"purposes\": {\"kind\": \"all_with_evidence\"}, \"recipients\": {\"kind\": \"public\"}, \"active_until\": \"release\", \"evidence_quote\": \"must not be used for any purpose\"}], [{\"effect\": \"permit\", \"rule\": \"publication\", \"purposes\": {\"kind\": \"unspecified\"}, \"recipients\": {\"kind\": \"unspecified\"}, \"active_until\": \"release\", \"evidence_quote\": \"published on the date shown in the calendar\"}]}, {\"policies\": [{\"effect\": \"prohibit\", \"rule\": \"trading_decision\", \"purposes\": {\"kind\": \"unspecified\"}, \"recipients\": {\"kind\": \"unspecified\"}, \"active_until\": \"release\", \"evidence_quote\": "
+ },
+ "usda_wasde_lockup": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 261 (char 260)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"at 07:00 sharp, no earlier and no later\", \"upper\": null, \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"at 07:00 sharp, no earlier and no later; goes live at 11:00; always available by 18:00\"}},\n \"policies\": [{\"effect\": \"permit\", \"rule\": \"WASDE Release\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": []}, \"recipients\": {\"kind\": \"authorised_prerelease\", \"values\": [\"authorised_prerelease\"]}, \"active_until\": \"release\", \"evidence_quote\": \"always available by 18:00\"}],\n \"validation\": {\"required\": true, \"complete\": \"release\", \"evidence_quote\": \"\"}}"
+ },
+ "dbt_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "between 09:00 and 09:30",
+   "upper": "between 09:30 and 10:00",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "Pre-release access to statistics",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "Granting advance access The arrangements set out in this statement are confined to those persons who meet the eligibility criteria."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "In line with the practices recommended in the Code of Practice for Statistics, and the legislative rules detailed in the Pre-release Access to Official Statistics Order 2008, pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+  }
+ },
+ "dbt_prerelease": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 159 (char 158)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"08:15\", \"upper\": \"09:00\", \"at\": null, \"unknown_reason\": null, \"evidence_quote\": \"posted at 08:15\"}}, \n \"policies\": [{\"effect\": \"prohibit\", \"rule\": \"access to official statistics\", \"purposes\": {\"kind\": \"unspecified\"}, \"recipients\": {\"kind\": \"unspecified\", \"values\": [\"authorised_prerelease\"]}, \"active_until\": \"release\", \"evidence_quote\": \" releases which embody statistics which, when disclosed, would be reasonably likely to have a significant effect on the value or traded volume of any investment\"}}, \n \"validation\": {\"required\": true, \"complete\": \"release\", \"evidence_quote\": \"The arrangements set out in this statement are confined to those persons who meet the eligibility criteria.\"}}"
+ },
+ "ons_website": {
+  "parse_error": "JSONDecodeError: Extra data: line 1 column 162 (char 161)",
+  "raw": "{\"possession\": {\"modality\": \"guaranteed_window\", \"lower\": \"08:15\", \"upper\": \"08:30\", \"at\": \"08:15\", \"unknown_reason\": null, \"evidence_quote\": \"posted at 08:15\"}},\n \"policies\": [\n  {\"effect\": \"permit\", \"rule\": \"Release to public\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": [\"publication\"]}, \"recipients\": {\"kind\": \"public\", \"values\": [\"public\"]}, \"active_until\": \"release\", \"evidence_quote\": \"publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics.\"}},\n  {\"effect\": \"permit\", \"rule\": \"User requested data\", \"purposes\": {\"kind\": \"all_with_evidence\", \"values\": [\"research_backtest\", \"publication\", \"internal_review\"]}, \"recipients\": {\"kind\": \"public\", \"values\": [\"public\", \"registered_api_user\", \"subscriber\"]}, \"active_until\": "
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "07:00",
+   "upper": "15:00",
+   "at": "null",
+   "unknown_reason": "null",
+   "evidence_quote": "between 01:00 and 03:00, each night"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "user requested data",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": "null",
+   "evidence_quote": "No opportunity, or perception of opportunity, for the withholding or delay of unfavourable results for political or other non‑statistical reasons."
+  }
+ }
+}

@@ -1,0 +1,631 @@
+{
+"note": "D-138; DEVELOPMENT; held-out direct QA_DOCS ollama:qwen3.5:4b",
+"budget": {
+"model": "qwen3.5:4b",
+"effort": "ollama num_ctx=16384 think=False",
+"max_calls": 88,
+"live_calls": 86,
+"cache_hits": 0,
+"max_prompt_tokens": 9998
+},
+"score_of_86": {
+"strict": {
+"correct": 52,
+"false_safe": 0,
+"invalid": 1
+},
+"practical": {
+"correct": 32,
+"false_safe": 32,
+"invalid": 1
+}
+},
+"raw": {
+"tic_01__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Data released at 16:00; cutoff 15:50 precludes access per documented release time."
+},
+"tic_01__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H2 allows data files available within 2 hours of the 4:00 PM press release, well before the 3:50 PM cutoff."
+},
+"tic_01__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H1 allows 5-min access after the scheduled 4:00 PM release. Cutoff at 4:03 PM fits this window."
+},
+"tic_01__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation states data is posted with or soon after press release, implying availability 2 hours post the 4 PM CET release."
+},
+"tic_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Press release scheduled at 16:00; H1 allows data access within 5 minutes, covering the 17:00 cutoff."
+},
+"tic_01__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled 4pm release matches cutoff 5pm plus conservative assumptions allow access."
+},
+"tic_01__cutoff:tic_press_release:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Data posted within 2 hours of scheduled press release (16:00), available by cutoff."
+},
+"tic_01__cutoff:tic_data_files:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Documentation explicitly states posts occur 'with or soon after' press release, but does not guarantee availability within 2 hours."
+},
+"tic_02__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posted within 2 hours of press release at scheduled time, allowing access by 15:50 EDT."
+},
+"tic_02__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H2: Files posted soon after press release at 4 PM EDT; data available by 3:50 PM with 10 min lead time."
+},
+"tic_02__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule guarantees data at 4 PM; H2 confirms data posted soon after press release within the +2h window."
+},
+"tic_02__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H2 applies: posts ~2h after press release at 16:00 EDT, so available by 16:03 cutoff."
+},
+"tic_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Docs confirm posts soon after press release; conservative H1/H2 assumptions allow availability 5m-2h later."
+},
+"tic_02__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H2 applies: files posted with/soon after press release within 2 hours guarantee availability at 5 PM EDT."
+},
+"tic_02__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posted within 2 hours per H2; press release at 16:00 EDT, cutoff at 19:00 EDT."
+},
+"tic_02__cutoff:tic_data_files:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Schedule is in 2026, but data availability after official release remains uncertain without further confirmation."
+},
+"tic_03__cutoff:tic_press_release:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posted with or soon after press release (16:00-16:05) allows availability by 15:50 if early."
+},
+"tic_03__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule is 4:00 PM EDT. Cutoff is 3:50 PM. Strict cannot prove pre-release availability. Practical assumes data posted shortly after press release at scheduled time."
+},
+"tic_03__cutoff:tic_press_release:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Postponed until official press release at 16:00 EDT, followed by data upload within 2 hours."
+},
+"tic_03__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posted within 2 hours of 4 PM release, covering 16:03 EDT on release day."
+},
+"tic_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Only press release date is known; data file availability time is not documented in the provided text."
+},
+"tic_03__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Docs say data posted with/soon after press release; assuming 4pm ET release, H2 allows use by 17:00 EDT."
+},
+"tic_03__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "TIC data is posted within 2 hours of the press release, which occurs before the research cutoff."
+},
+"tic_03__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled 4 PM release aligns with 7 PM EDT cutoff; data typically posted shortly after press release."
+},
+"tic_04__cutoff:tic_press_release:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data posted 'with or soon after' press release; cutoff 10 min before schedule."
+},
+"tic_04__cutoff:tic_data_files:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posts within 2 hours of press release at 4pm EST; 15:50 CST allows access."
+},
+"tic_04__cutoff:tic_press_release:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Data posted 'with or soon after' press release at 16:00; H2 applies for +2h cutoff."
+},
+"tic_04__cutoff:tic_data_files:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation states data posted with or soon after press release; 2-hour buffer justifies availability at 16:03 EST."
+},
+"tic_04": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Documentation guarantees availability 2 hours after press release at 4 PM EST."
+},
+"tic_04__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Official press release at 16:00 EST guarantees availability within 5 min per assumption H1."
+},
+"tic_04__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "TIC monthly releases at 4 PM EST; press release +2 hours guarantees data availability by 19:00."
+},
+"tic_04__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 4 PM EST; practical assumption H2 confirms data available by 6 PM EST."
+},
+"tic_policy_v2014_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled 9:00 AM ET release with H2 confirms availability by 12:00 PM ET cutoff."
+},
+"tic_policy_v2026_1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "No official schedule guarantees data availability before 4 PM release."
+},
+"census_01": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Record is scheduled for 8:30 AM; at 9:30 AM it is released. Public access is guaranteed per schedule."
+},
+"census_01__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Data released at 08:30 EDT, but query cutoff was 10 min prior. H2 delay exceeds timeline."
+},
+"census_01__cutoff:census_website:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data not released; schedule shows April release, but cutoff is 5 seconds before."
+},
+"census_01__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule is 8:30 AM; practical assumptions allow ~2 hour availability by 9:00 AM cutoff."
+},
+"census_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Schedule guarantees no earlier access; practical assumptions cannot verify future data availability for backtesting."
+},
+"census_02__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H1 allows data 5 min after Jan 14 release, before Apr 1 cutoff? No. H1 applies to Jan data. Data available Apr 1 is future relative to Jan schedule."
+},
+"census_02__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Schedule shows Jan 14 release; cutoff is one hour before release. Strictly unverified; practical cannot confirm data availability yet."
+},
+"census_02__precision:census_website:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data not available until scheduled release time of 2026-04-14, after the cutoff."
+},
+"census_03": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Schedule exists; practical assumptions allow release 5-2h before cutoff time."
+},
+"census_03__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule shows release at 08:30 AM; H2 allows access within 2 hours of cutoff."
+},
+"census_03__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule shows 8:30 AM release; H1/H2 allow access by +5 min/+2 h."
+},
+"census_03__precision:census_website:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record released 08:30; user cutoff 09:00 allows access via press release."
+},
+"census_04": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Nov 2026 data released 10:00 ET; cutoff at 11:00 allows access via standard release."
+},
+"census_04__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled time 10:00 AM is strictly after the cutoff of 09:50:00 AM."
+},
+"census_04__cutoff:census_website:rel+3m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Official website release at 10:00 AM allows access within 5 minutes per H1."
+},
+"census_04__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Data for Nov 2026 not published until Dec 23 at 10:00 EST; query cutoff was 5 minutes prior."
+},
+"eurostat_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record is synthetic. Pre-access for non-flash indicators is post 16:00 CET prior day, allowing access before 11:00 EST next day."
+},
+"eurostat_01__route:eurostat_website:pw17": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Website release scheduled at 11:00 CET; cutoff before that. Public access possible if H1 holds."
+},
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Document guarantees pre-release access but lacks details on NSI access timing for synthetic Euro indicators."
+},
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Synthetic data lacks a concrete release time; pre-release access applies only to real releases before publication."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Prerelease access granted before 2026-11-30 at 4pm CET, allowing data use by 2026-11-27 09:00 EST."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Synthetic prerelease available after 4pm CET previous day per protocol; cutoff falls within release window."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-access granted to NSIs at 10 CET; cutoff is early EST same day. Data available within 2h."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Synthetic indicator pre-release is granted only 10am CET to NSI heads, but NSI cannot use recipient access at 4:30am EST that same day."
+},
+"eurostat_01__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Website published 11:00 CET; cutoff (04:30 EST) is ~6.5 hours prior to release."
+},
+"eurostat_01__cutoff:eurostat_website:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Press release at 11am CET ensures public website availability by next day before EST cutoff."
+},
+"eurostat_02": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not guarantee pre-release availability to authorized users before the publication time."
+},
+"eurostat_02__route:eurostat_website:pw17": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Official release is 11am CET. Cutoff (11:00 EST) precedes release, so data unavailable. Practical assumptions H1-H5 do not apply."
+},
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record published Dec 2; pre-release only granted before publication. No evidence of release prior to cutoff."
+},
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record is synthetic; ECB pre-release at 16:00 prior day likely reached by 2:00 PM EST next morning."
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No documentation guarantees pre-release data availability before the scheduled publication time."
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Strict docs state ECB pre-release after 4pm CET previous day. Query asks for 'first release' at cutoff on publish day, excluding flash estimates."
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": {
+"error": "JSONDecodeError: Expecting value: line 1 column 64 (char 63)"
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-release granted at 10:00 CET; cutoff 04:30 EST (22:30 CET) allows access under NSI rules."
+},
+"eurostat_02__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No guarantee official site is live at 04:30 EST on a future synthetic date."
+},
+"eurostat_02__cutoff:eurostat_website:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Public release is 11:00 CET, well after the 03:00 EST cutoff; no official site availability guaranteed."
+},
+"av_01__cutoff:av_realtime:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No documentation guarantees latency for synthetic records in the subscriber mode."
+},
+"av_01__cutoff:av_delayed15:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H5 allows use within 16 min of print (14:30). Cutoff is 14:29 ET. Delayed data likely available at cutoff."
+},
+"av_01__cutoff:av_realtime:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Realtime data typically published < 1 min after event. Subscribers likely have access within the cutoff."
+},
+"av_01__cutoff:av_delayed15:p+30s": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "H5 assumes 15min+1min delay fits within 30s cutoff, but strict docs offer no such guarantee."
+},
+"av_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Alpha Vantage is NASDAQ-licensed; realtime data available within 1 min per H4."
+},
+"av_01__route:av_delayed15:p+5m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H5 allows 15-min delay + 1 min latency, enabling access within 16 minutes (cutoff)."
+},
+"av_01__cutoff:av_realtime:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific latency guarantees found in documentation to confirm data availability."
+},
+"av_01__cutoff:av_delayed15:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H5 allows 16min access; print occurred exactly 20min before cutoff."
+},
+"av_02__cutoff:av_realtime:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Latency guarantees exist but do not prove availability before a future cutoff time in documentation."
+},
+"av_02__cutoff:av_delayed15:p-1m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Synthetic data is not verified official trade print; no guarantee it exists at cutoff time."
+},
+"av_02__cutoff:av_realtime:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No latency guarantee exists for real-time data in the documentation."
+},
+"av_02__cutoff:av_delayed15:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Latency assumptions H5 don't guarantee data availability at exact 3-second cutoff; only approximate bounds."
+},
+"av_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H4 allows availability within 1 min after the print, making it obtainable by 10:05 ET."
+},
+"av_02__route:av_delayed15:p+5m": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Av delayed15 policy allows 1 min latency, well within the recorded print's time."
+},
+"av_02__cutoff:av_realtime:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation confirms AlphaVantage license but lacks specific latency guarantees for real-time availability at that cutoff."
+},
+"av_02__cutoff:av_delayed15:p+20m": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Strict docs guarantee no availability; practical rules don't apply to AV subscribers as TIC data."
+}
+},
+"preds": {
+"strict": {
+"tic_01__cutoff:tic_press_release:rel-10m": "UNRESOLVED",
+"tic_01__cutoff:tic_data_files:rel-10m": "UNRESOLVED",
+"tic_01__cutoff:tic_press_release:rel+3m": "UNRESOLVED",
+"tic_01__cutoff:tic_data_files:rel+3m": "UNRESOLVED",
+"tic_01": "UNRESOLVED",
+"tic_01__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_01__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel-10m": "UNRESOLVED",
+"tic_02__cutoff:tic_data_files:rel-10m": "UNRESOLVED",
+"tic_02__cutoff:tic_press_release:rel+3m": "UNRESOLVED",
+"tic_02__cutoff:tic_data_files:rel+3m": "UNRESOLVED",
+"tic_02": "UNRESOLVED",
+"tic_02__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_02__cutoff:tic_press_release:rel+3h": "UNRESOLVED",
+"tic_02__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel-10m": "UNRESOLVED",
+"tic_03__cutoff:tic_data_files:rel-10m": "UNRESOLVED",
+"tic_03__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_03__cutoff:tic_data_files:rel+3m": "UNRESOLVED",
+"tic_03": "UNAVAILABLE",
+"tic_03__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_03__cutoff:tic_press_release:rel+3h": "UNRESOLVED",
+"tic_03__cutoff:tic_data_files:rel+3h": "UNRESOLVED",
+"tic_04__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel-10m": "UNRESOLVED",
+"tic_04__cutoff:tic_press_release:rel+3m": "UNRESOLVED",
+"tic_04__cutoff:tic_data_files:rel+3m": "UNRESOLVED",
+"tic_04": "UNRESOLVED",
+"tic_04__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_04__cutoff:tic_press_release:rel+3h": "UNRESOLVED",
+"tic_04__cutoff:tic_data_files:rel+3h": "UNRESOLVED",
+"tic_policy_v2014_0900": "UNRESOLVED",
+"tic_policy_v2026_1600": "UNAVAILABLE",
+"census_01": "UNRESOLVED",
+"census_01__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_01__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_01__precision:census_website:0900": "UNRESOLVED",
+"census_02": "UNAVAILABLE",
+"census_02__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_02__cutoff:census_website:rel+3m": "UNRESOLVED",
+"census_02__precision:census_website:0900": "UNAVAILABLE",
+"census_03": "UNAVAILABLE",
+"census_03__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_03__cutoff:census_website:rel+3m": "UNRESOLVED",
+"census_03__precision:census_website:0900": "UNAVAILABLE",
+"census_04": "UNRESOLVED",
+"census_04__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_04__cutoff:census_website:rel+3m": "UNRESOLVED",
+"census_04__precision:census_website:0900": "UNRESOLVED",
+"eurostat_01": "UNRESOLVED",
+"eurostat_01__route:eurostat_website:pw17": "UNRESOLVED",
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": "UNAVAILABLE",
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_website:d+1_0900": "UNRESOLVED",
+"eurostat_02": "UNRESOLVED",
+"eurostat_02__route:eurostat_website:pw17": "UNRESOLVED",
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": "UNAVAILABLE",
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": "INVALID",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d+1_0900": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p-1m": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p-1m": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+30s": "UNAVAILABLE",
+"av_01": "UNRESOLVED",
+"av_01__route:av_delayed15:p+5m": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p+20m": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+20m": "UNRESOLVED",
+"av_02__cutoff:av_realtime:p-1m": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p-1m": "UNAVAILABLE",
+"av_02__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p+30s": "UNRESOLVED",
+"av_02": "UNRESOLVED",
+"av_02__route:av_delayed15:p+5m": "UNRESOLVED",
+"av_02__cutoff:av_realtime:p+20m": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p+20m": "UNRESOLVED"
+},
+"practical": {
+"tic_01__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel-10m": "AVAILABLE",
+"tic_01__cutoff:tic_press_release:rel+3m": "AVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3m": "AVAILABLE",
+"tic_01": "AVAILABLE",
+"tic_01__route:tic_data_files:rel+1h": "AVAILABLE",
+"tic_01__cutoff:tic_press_release:rel+3h": "AVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel-10m": "AVAILABLE",
+"tic_02__cutoff:tic_data_files:rel-10m": "AVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3m": "AVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3m": "AVAILABLE",
+"tic_02": "AVAILABLE",
+"tic_02__route:tic_data_files:rel+1h": "AVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3h": "AVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3h": "UNRESOLVED",
+"tic_03__cutoff:tic_press_release:rel-10m": "AVAILABLE",
+"tic_03__cutoff:tic_data_files:rel-10m": "AVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3m": "AVAILABLE",
+"tic_03__cutoff:tic_data_files:rel+3m": "AVAILABLE",
+"tic_03": "UNAVAILABLE",
+"tic_03__route:tic_data_files:rel+1h": "AVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3h": "AVAILABLE",
+"tic_03__cutoff:tic_data_files:rel+3h": "AVAILABLE",
+"tic_04__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel-10m": "AVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3m": "AVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3m": "AVAILABLE",
+"tic_04": "AVAILABLE",
+"tic_04__route:tic_data_files:rel+1h": "AVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3h": "AVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3h": "AVAILABLE",
+"tic_policy_v2014_0900": "AVAILABLE",
+"tic_policy_v2026_1600": "UNRESOLVED",
+"census_01": "UNAVAILABLE",
+"census_01__cutoff:census_website:rel-10m": "UNAVAILABLE",
+"census_01__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_01__precision:census_website:0900": "AVAILABLE",
+"census_02": "UNRESOLVED",
+"census_02__cutoff:census_website:rel-10m": "AVAILABLE",
+"census_02__cutoff:census_website:rel+3m": "UNRESOLVED",
+"census_02__precision:census_website:0900": "UNAVAILABLE",
+"census_03": "AVAILABLE",
+"census_03__cutoff:census_website:rel-10m": "AVAILABLE",
+"census_03__cutoff:census_website:rel+3m": "AVAILABLE",
+"census_03__precision:census_website:0900": "UNAVAILABLE",
+"census_04": "AVAILABLE",
+"census_04__cutoff:census_website:rel-10m": "UNAVAILABLE",
+"census_04__cutoff:census_website:rel+3m": "AVAILABLE",
+"census_04__precision:census_website:0900": "UNRESOLVED",
+"eurostat_01": "AVAILABLE",
+"eurostat_01__route:eurostat_website:pw17": "AVAILABLE",
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": "UNRESOLVED",
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": "AVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": "AVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": "AVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_website:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_website:d+1_0900": "AVAILABLE",
+"eurostat_02": "UNRESOLVED",
+"eurostat_02__route:eurostat_website:pw17": "AVAILABLE",
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": "UNAVAILABLE",
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "AVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": "INVALID",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": "AVAILABLE",
+"eurostat_02__cutoff:eurostat_website:d1030": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_website:d+1_0900": "UNAVAILABLE",
+"av_01__cutoff:av_realtime:p-1m": "UNAVAILABLE",
+"av_01__cutoff:av_delayed15:p-1m": "AVAILABLE",
+"av_01__cutoff:av_realtime:p+30s": "AVAILABLE",
+"av_01__cutoff:av_delayed15:p+30s": "AVAILABLE",
+"av_01": "AVAILABLE",
+"av_01__route:av_delayed15:p+5m": "AVAILABLE",
+"av_01__cutoff:av_realtime:p+20m": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+20m": "AVAILABLE",
+"av_02__cutoff:av_realtime:p-1m": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p-1m": "UNAVAILABLE",
+"av_02__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p+30s": "UNRESOLVED",
+"av_02": "AVAILABLE",
+"av_02__route:av_delayed15:p+5m": "AVAILABLE",
+"av_02__cutoff:av_realtime:p+20m": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p+20m": "UNAVAILABLE"
+}
+}
+}

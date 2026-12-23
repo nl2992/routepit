@@ -1,0 +1,312 @@
+{
+ "fr_official_edition": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "next_business_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "public access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person may visit our office during business hours to read documents on public inspection."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fr_public_inspection_desk": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "08:45",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "daily",
+    "start": "08:45",
+    "end": "08:45"
+   },
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible. We may post updated lists during the day as we add or remove documents from public inspection."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "public use restriction",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Any person may visit our office during business hours to read documents on public inspection."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_wasde_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -20
+   },
+   "upper": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "Use for trading decisions",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Use for publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  }
+ },
+ "usda_wasde_lockup": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "offset",
+    "minutes": -20
+   },
+   "upper": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": {
+    "op": "clock",
+    "time": "12:00",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  }
+ },
+ "dbt_website": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 6 column 22 (char 115)",
+  "raw": "{\n  \"possession\": {\n    \"modality\": \"guaranteed_window\",\n    \"lower\": {\n      \"op\": \"offset\",\n      \"minutes\": -24 * 60\n    },\n    \"upper\": {\n      \"op\": \"clock\",\n      \"time\": \"09:30\",\n      \"day\": \"next_day\"\n    },\n    \"evidence_quote\": \"pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.\"\n  },\n  \"policies\": [\n    {\n      \"effect\": \"prohibit\",\n      \"rule\": \"disclosure to unlisted recipients\",\n      \"purposes\": {\n        \"kind\": \"listed\",\n        \"values\": [\"publication\"]\n      },\n      \"recipients\": {\n        \"kind\": \"listed\",\n        \"values\": [\"public\"]\n      },\n      \"active_until\": \"release\",\n      \"evidence_quote\": \"disclosing the statistics or any part of a publication cont"
+ },
+ "dbt_prerelease": {
+  "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 6 column 22 (char 115)",
+  "raw": "{\n  \"possession\": {\n    \"modality\": \"guaranteed_window\",\n    \"lower\": {\n      \"op\": \"offset\",\n      \"minutes\": -24 * 60\n    },\n    \"upper\": {\n      \"op\": \"clock\",\n      \"time\": \"09:30\",\n      \"day\": \"next_day\"\n    },\n    \"evidence_quote\": \"pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am.\"\n  },\n  \"policies\": [\n    {\n      \"effect\": \"prohibit\",\n      \"rule\": \"disclosure to unlisted recipients\",\n      \"purposes\": {\n        \"kind\": \"listed\",\n        \"values\": [\"publication\"]\n      },\n      \"recipients\": {\n        \"kind\": \"listed\",\n        \"values\": [\"public\"]\n      },\n      \"active_until\": \"release\",\n      \"evidence_quote\": \"those who are given access to DBT’s statistics ahead of the"
+ },
+ "ons_website": {
+  "possession": {
+   "modality": "guaranteed_by",
+   "lower": null,
+   "upper": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "use for trading decisions",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "must not be used for any purpose"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for research backtests",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "research_backtest"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "must not be used for any purpose"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for internal review",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "must not be used for any purpose"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "must not be used for any purpose"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": -1440
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "use for trading decisions",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use for publication without permission",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "We will not release underlying data before publication of the statistical release that it underpins."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": {
+    "op": "clock",
+    "time": "09:30",
+    "day": "anchor_day"
+   },
+   "evidence_quote": "releasing publications at 9:30am on the scheduled day"
+  }
+ }
+}

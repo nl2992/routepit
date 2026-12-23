@@ -1,0 +1,72 @@
+{
+  "status": "VERIFIED labels (transfer, D-028)",
+  "stage": "T3",
+  "budget": {
+    "model": "qwen3.5:4b",
+    "effort": "ollama num_ctx=16384 think=False",
+    "max_calls": 97,
+    "live_calls": 95,
+    "cache_hits": 0,
+    "max_prompt_tokens": 6586
+  },
+  "n_invalid": {
+    "strict": 1,
+    "practical": 1
+  },
+  "resolution": {
+    "strict": {
+      "n": 95,
+      "accuracy": 0.42105263157894735,
+      "false_safe_rate": 0.010526315789473684,
+      "fcr": 0.17391304347826086,
+      "n_invalid": 1,
+      "invalid_rate": 0.010526315789473684,
+      "route_swap_accuracy": 0.07692307692307693,
+      "same_answer_when_gold_differs": 0.625,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 24,
+      "ci95": {
+        "accuracy": [
+          0.3627450980392157,
+          0.4883720930232558
+        ],
+        "false_safe_rate": [
+          0.0,
+          0.034482758620689655
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 28,
+        "c": 45,
+        "p": 0.060370037339928545
+      }
+    },
+    "practical": {
+      "n": 95,
+      "accuracy": 0.3894736842105263,
+      "false_safe_rate": 0.2,
+      "fcr": 0.5333333333333333,
+      "n_invalid": 1,
+      "invalid_rate": 0.010526315789473684,
+      "route_swap_accuracy": 0.15384615384615385,
+      "same_answer_when_gold_differs": 0.25,
+      "n_swap_pairs": 26,
+      "n_gold_differs": 24,
+      "ci95": {
+        "accuracy": [
+          0.30526315789473685,
+          0.46938775510204084
+        ],
+        "false_safe_rate": [
+          0.1348314606741573,
+          0.2708333333333333
+        ]
+      },
+      "mcnemar_vs_route_agnostic": {
+        "b": 11,
+        "c": 35,
+        "p": 0.0005355850721002753
+      }
+    }
+  }
+}

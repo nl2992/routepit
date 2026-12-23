@@ -1,0 +1,304 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "16:05",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "* Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "04:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "* Data are posted with or soon after the press release."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "public_access",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "active_until": null,
+    "evidence_quote": "* Data are posted with or soon after the press release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "11:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "publish Eurostat first data releases at 11 am CET"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosure_before_release",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "registered_api_user",
+      "subscriber"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Pre-release access arrangements concern specifically and only the first release of data, and not data that have already been published... Pre-release access is given to a limited number of indicators in areas of statistics that may require a response or action when they are published, and to statistics which the institutions gaining access to would generally be expected to comment on to the media or answer the media's questions shortly after publication."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "pre_release_disclosure",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "registered_api_user",
+      "subscriber"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "previous_business_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "23:59",
+    "day": "previous_business_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "The pre-release access is granted based on the following criteria: to allow the Commissioners and ECB board members to prepare answers to immediate media requests in the policy areas for which they are responsible. It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "disclosure_embargo",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Those institutions and those persons who are given pre-release access to Eurostat's first-time statistics releases must, ahead of their release, keep the statistics secure and under embargo and abide by certain conditions of access. They should not disclose the statistics, or any part of a publication containing those statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "personal_gain",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": -180
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Pre-release access to Eurostat's euro indicators is also given to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "use for media preparation",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "to allow national statistical institutes in the EU and EFTA countries to prepare their own news releases and to translate them into the languages they cover."
+   },
+   {
+    "effect": "permit",
+    "rule": "equal access",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "All users have equal access to statistical releases at the same time. Any privileged pre-release access to any outside user is limited, well-justified, controlled and publicised."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "date_only: previous_business_day",
+   "upper": "time_offset: +5 minutes",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "commercial_use_without_license",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "trading_decision"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "unlicensed_provider"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "If you find other data sources that offer \"free\" realtime or 15-minute delayed data, please be vigilant and ensure they are properly licensed by the exchanges to minimize the risk of opening yourself up to fines, penalties, or other legal actions from the exchanges or the regulatory bodies."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation describes subscription plans and onboarding processes but does not specify when a subscriber first holds the market data.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions... For business/commercial purposes, please contact us and we will walk you through the data onboarding process.",
+   "policies": []
+  },
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

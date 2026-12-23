@@ -1,0 +1,633 @@
+{
+"note": "D-138; DEVELOPMENT; held-out direct QA_DOCS ollama:llama3.2:3b",
+"budget": {
+"model": "llama3.2:3b",
+"effort": "ollama num_ctx=16384 think=False",
+"max_calls": 88,
+"live_calls": 86,
+"cache_hits": 0,
+"max_prompt_tokens": 6705
+},
+"score_of_86": {
+"strict": {
+"correct": 34,
+"false_safe": 2,
+"invalid": 0
+},
+"practical": {
+"correct": 27,
+"false_safe": 2,
+"invalid": 0
+}
+},
+"raw": {
+"tic_01__cutoff:tic_press_release:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available within [scheduled time, +5 min] because the release date is March 18, 2026, and the scheduled time is 16:00:00-04:00. The cutoff time is 15:50:00-04:00, which is 10 minutes before the scheduled time."
+},
+"tic_01__cutoff:tic_data_files:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is scheduled for 2026-03-18T16:00:00-04:00 which is after the specified cutoff time of 2026-03-18T15:50:00-04:00"
+},
+"tic_01__cutoff:tic_press_release:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is at 4:00 PM Eastern time, which is 16 minutes after the cutoff time of 16:03:00 EDT"
+},
+"tic_01__cutoff:tic_data_files:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is at 4:00 p.m. Washington D.C. time and the cutoff time is 16:03:00-04:00 EDT, which is 5 minutes after the scheduled time."
+},
+"tic_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release date 2026-03-18 is later than the scheduled release time 2026-03-18T16:00:00-04:00 by more than 5 minutes."
+},
+"tic_01__route:tic_data_files:rel+1h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific release date or time for the 2026-03-18 press release is provided in the documentation, which indicates that it was posted with or soon after the press release. However, the cutoff time for the research backtest is 2026-03-18 17:00:00 EDT, which is 17 minutes after the scheduled release time of 16:00:00 EDT for the press release."
+},
+"tic_01__cutoff:tic_press_release:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release time was normally at 09:00 a.m. in Washington D.C., which is before 19:00:00 EDT"
+},
+"tic_01__cutoff:tic_data_files:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is outside the cutoff time frame of +5 minutes."
+},
+"tic_02__cutoff:tic_press_release:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available before the scheduled time, specifically at 2026-06-18 15:50:00 EDT"
+},
+"tic_02__cutoff:tic_data_files:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "According to the schedule, the TIC monthly release 2026-06-18 was scheduled to be released at 16:00:00-04:00 EDT, which is after 15:50:00 EDT, so the data could not have been available yet."
+},
+"tic_02__cutoff:tic_press_release:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is outside the [scheduled time, +5 min] window"
+},
+"tic_02__cutoff:tic_data_files:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release time is 4:00 PM EDT, which is after the specified cutoff time of 16:03:00 EDT."
+},
+"tic_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available until 16:00 CET (4:00 PM EDT) on the previous working day, which is before 17:00:00 EDT on the release date."
+},
+"tic_02__route:tic_data_files:rel+1h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record TIC monthly release 2026-06-18 was released at 16:00:00-04:00, but the query cutoff is 2026-06-18T17:00:00-04:00, which is 5 minutes later."
+},
+"tic_02__cutoff:tic_press_release:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available within the given time frame of 2026-06-18 19:00:00 EDT, as the scheduled release time is 2026-06-18 16:00:00-04:00, which is earlier than the cutoff time."
+},
+"tic_02__cutoff:tic_data_files:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release is not guaranteed to be available by 19:00:00 EDT on the release date."
+},
+"tic_03__cutoff:tic_press_release:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is at 4:00 PM Eastern time, which is after the cutoff time of 15:50:00 EDT."
+},
+"tic_03__cutoff:tic_data_files:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The data could not be obtained at the specified cutoff time due to the scheduled release time and latency assumptions."
+},
+"tic_03__cutoff:tic_press_release:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release time does not include time buffer (H1) for TIC press releases."
+},
+"tic_03__cutoff:tic_data_files:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is at 4:00 PM ET on September 16, 2026, which is before the query cutoff time of 4:03 PM ET."
+},
+"tic_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available until after the scheduled time, which is 16:00 CET (2 hours after 17:00:00 EDT)"
+},
+"tic_03__route:tic_data_files:rel+1h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release of TIC monthly data at 4:00 PM EST is delayed by 1.5 months until the release date is confirmed."
+},
+"tic_03__cutoff:tic_press_release:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled official website release time is outside the cutoff of 2026-09-16T19:00:00-04:00, H1 is not met."
+},
+"tic_03__cutoff:tic_data_files:rel+3h": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide specific information on the availability of TIC monthly release data at the specified time, only the general guideline that data are posted with or soon after the press release."
+},
+"tic_04__cutoff:tic_press_release:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available at 2026-11-18 15:50:00 EST, as the release time is 16:00:00-05:00 EST, which is after the query cutoff time"
+},
+"tic_04__cutoff:tic_data_files:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The TIC monthly release 2026-11-18 was scheduled to be released at 16:00:00-05:00 on November 18, 2026, which is after the cutoff time of 15:50:00-05:00."
+},
+"tic_04__cutoff:tic_press_release:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Although the monthly release date is 2026-11-18, the scheduled release ET is 2026-11-18T16:00:00-05:00, which is 2 minutes before the specified cutoff time of 2026-11-18T16:03:00-05:00."
+},
+"tic_04__cutoff:tic_data_files:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Press release time is 16:00 EST, but the data is available with or soon after the press release, which is after 16:03:00 EST."
+},
+"tic_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release time is 16:00 CET, but the cutoff time is 17:00:00 EST, which is 12 minutes later than the scheduled time, thus it is outside the given window"
+},
+"tic_04__route:tic_data_files:rel+1h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is at 2026-11-18T16:00:00-05:00, which is before 2026-11-18T17:00:00-05:00."
+},
+"tic_04__cutoff:tic_press_release:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release is not available until [scheduled time, +5 min]"
+},
+"tic_04__cutoff:tic_data_files:rel+3h": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release time is 16:00:00 EST, but the data is available 'with or soon after the press release', which is after the cutoff time of 19:00:00 EST."
+},
+"tic_policy_v2014_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled release time (09:00 a.m. ET) plus 5-minute latency does not meet the cutoff time of 12:00:00 ET, and data posting after the press release is not applicable to the TIC monthly release date."
+},
+"tic_policy_v2026_1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available at the scheduled time. The release time is 16:00:00-04:00 EDT, but the recipient is a public user and not a registered user."
+},
+"census_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled release time is 2026-04-01T08:30:00-04:00, but query cutoff is 2026-04-01T09:30:00-04:00"
+},
+"census_01__cutoff:census_website:rel-10m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release time is 8:30 AM ET, but the cutoff is 8:20 AM ET, which is 10 minutes before the scheduled release time. Additionally, the documentation does not guarantee availability beyond the scheduled release time."
+},
+"census_01__cutoff:census_website:rel+3m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The scheduled release time for Advance Monthly Sales for Retail and Food Services, February 2026 is 8:30 AM, which is within 5 minutes of the cutoff time of 8:33:00 EDT."
+},
+"census_01__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled release time for Advance Monthly Sales for Retail and Food Services, February 2026 is 8:30 AM, but cutoff time is 9:00 AM EDT, which is 30 minutes after the scheduled release time."
+},
+"census_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled release time for Manufacturing and Trade: Inventories and Sales is 10:00 AM, and the requested time is 11:00 AM, which is 1 hour later than the scheduled time."
+},
+"census_02__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Scheduled official website release is not available until 2026-04-01T10:00:00-04:00, but the cutoff time is 2026-04-01T09:50:00-04:00, which is 10 minutes earlier than the scheduled release time."
+},
+"census_02__cutoff:census_website:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Scheduled official website release time of January 14, 2026 10:00:00-04:00:00 does not guarantee availability of the data before the cutoff of 2026-04-01 10:03:00-04:00, which is approximately 55 minutes before the scheduled release time, under the conservative assumptions of H1, H2, and H3."
+},
+"census_02__precision:census_website:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release time is 10:00 AM EDT, but the cutoff time is 9:00 AM EDT, which is 1 hour earlier. The documentation does not guarantee availability within the given time window."
+},
+"census_03": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is before the cutoff time, +5 min"
+},
+"census_03__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release time of the Advance Report on Durable Goods, November 2026, is 2026-12-23T08:30:00-05:00, which is after the specified cutoff time of 2026-12-23T08:20:00-05:00, and the documentation does not guarantee availability before the scheduled release time."
+},
+"census_03__cutoff:census_website:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The scheduled release time for the record Advance Report on Durable Goods, November 2026 is 8:30 AM, which is after the specified cutoff time of 8:33:00 EST."
+},
+"census_03__precision:census_website:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The schedule for the Advance Report on Durable Goods, November 2026, does not explicitly state the availability of the data 2026-12-23 09:00:00 EST."
+},
+"census_04": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release time for New Residential Sales in November 2026 is 10:00 AM EST, but the question is about 11:00:00 EST. There is no information in the documentation about the latency or availability of the data at a specific time before the scheduled release."
+},
+"census_04__cutoff:census_website:rel-10m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The scheduled release time for New Residential Sales, November 2026, is 10:00 AM EST on 2026-12-23, which is after 2026-12-23 09:50:00 EST."
+},
+"census_04__cutoff:census_website:rel+3m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release of the New Residential Sales, November 2026, record was scheduled for 2026-12-23 10:00:00-05:00, which is after the query cutoff time of 2026-12-23 10:03:00-05:00 by more than 3 minutes, which may indicate it has not been released yet."
+},
+"census_04__precision:census_website:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official release time is 10:00 AM EST, 5 minutes after the specified cutoff time of 09:00:00 EST, indicating the release may have occurred before the cutoff, but the strict assumption does not guarantee availability."
+},
+"eurostat_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At 2026-11-27 11:00:00 EST, the Euro indicator first release on 2026-11-30 (synthetic) had not yet been released, and the pre-release access was not yet available."
+},
+"eurostat_01__route:eurostat_website:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release calendar and data dissemination rules do not guarantee access to data before the scheduled official publication time, which is 11 am CET."
+},
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Insufficient information: latency windows, timing of data post-receipt and update of data on website."
+},
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The pre-release access is granted after 4 pm CET on the working day before publication, which is 16:00 CET, and the cutoff time is 10:00 am CET. The record was released at 11 am CET, which is outside the allowed access time."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The pre-release access is granted after 4 pm CET on the working day before publication, but the record is not available until 11 am CET on the day of publication."
+},
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "According to the eurostat_dissemination protocol, pre-release access to Eurostat's euro indicators is only granted to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication, which does not apply to the ECB."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Access to the record is restricted due to the 15-minute delay from the press release time + 1 minute for Alpha Vantage real-time entitlement, which does not align with the 3:00:00 EST cutoff time."
+},
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Release calendar does not specify a time for the first release of the euro indicator."
+},
+"eurostat_01__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not specify any information about the availability of the Euro indicator first release on 2026-11-30 (synthetic) at 2026-11-30 04:30:00 EST."
+},
+"eurostat_01__cutoff:eurostat_website:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The release calendar does not indicate when the first release of the Euro indicator will be published after 2026-11-30."
+},
+"eurostat_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Pre-release access is granted to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication, which does not include the day before (2026-12-01)."
+},
+"eurostat_02__route:eurostat_website:pw17": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide information on the release time of the euro indicator first release on 2026-12-02 (synthetic) for a public user, nor does it mention any specific pre-release access arrangements for a user like a public user."
+},
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "At the given cutoff time (2026-12-01 11:00:00 EST), the Eurostat pre-release access to Eurostat's first-time statistics releases is given to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication, which is not available before 11 am CET."
+},
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The evidence cannot decide if the record Euro indicator first release on 2026-12-02 (synthetic) could have been used for trading decision at 2026-12-01 11:00:00 EST."
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available until 11am CET, 1 hour after the specified cutoff time of 2026-12-01T09:00:00-05:00 EST"
+},
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The record Euro indicator first release on 2026-12-02 (synthetic) has not been released yet, as the publication date is 2026-12-02, which is in the future."
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No pre-release access is granted for a period earlier than the scheduled official website release time, which is 11 am CET."
+},
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Unable to determine if the record Euro indicator first release on 2026-12-02 (synthetic) could have been used for internal review at 2026-12-02 04:30:00 EST."
+},
+"eurostat_02__cutoff:eurostat_website:d1030": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record Euro indicator first release on 2026-12-02 (synthetic) was published on 2026-12-02. According to the documentation, Eurostat pre-release access is delivered within 15 min of its stated time. The cutoff time was 2026-12-02T04:30:00-05:00. The difference between the cutoff time and the stated time for pre-release access is 21 minutes."
+},
+"eurostat_02__cutoff:eurostat_website:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Scheduled official website release time is not guaranteed, and there is no information on the first release of the euro indicator on 2026-12-02 (synthetic) being available at 03:00:00 EST"
+},
+"av_01__cutoff:av_realtime:p-1m": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "H1, H2, H3, and H4 assumptions cannot be applied due to lack of specific information on the data provider's licensing status, press release timing, and data publication delays."
+},
+"av_01__cutoff:av_delayed15:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Unable to determine latency of delayed 15-minute US market data feed. No specific information is provided regarding the latency of the delayed 15-minute data feed."
+},
+"av_01__cutoff:av_realtime:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Latency and schedule alone do not guarantee availability of the data; specific circumstances need to be considered for this scenario."
+},
+"av_01__cutoff:av_delayed15:p+30s": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide information on the availability of 15-minute delayed data for research backtest at the specified cutoff time, only the latency and time of availability for the real-time data and 15-minute delayed data."
+},
+"av_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "H1, H2, H3, H4, and H5 latency assumptions are not met: scheduled release time is before 2026-12-01T14:30:00-05:00 by more than 5 minutes, TIC data files are posted after 2026-12-01T14:30:00-05:00 by more than 2 hours, Eurostat pre-release access is before 2026-12-01T14:30:00-05:00, Alpha Vantage realtime entitlement is not available within 1 minute of the print, and Alpha Vantage 15-minute delayed entitlement is not available within 16 minutes of the print."
+},
+"av_01__route:av_delayed15:p+5m": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Alpha Vantage 15-minute delayed entitlement is not explicitly guaranteed to be available within 16 min of the print."
+},
+"av_01__cutoff:av_realtime:p+20m": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Scheduled official website release (TIC press release, Census indicator) is not available at the specified time, and there is no guarantee of H4 or H5 availability due to the 15-minute delay and latency"
+},
+"av_01__cutoff:av_delayed15:p+20m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Data is delayed by 15 minutes and the API does not guarantee availability at the specified time."
+},
+"av_02__cutoff:av_realtime:p-1m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "The document does not provide any information on the latency or availability of the realtime data. It only discusses the licensing and regulatory policies of Alpha Vantage."
+},
+"av_02__cutoff:av_delayed15:p-1m": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "The documentation does not provide specific guidance on whether data is available for research backtest at the scheduled time, but rather discusses general market data policies and licensing requirements."
+},
+"av_02__cutoff:av_realtime:p+30s": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Scheduled official website release time is not guaranteed, and the data is synthetic, making it difficult to determine the availability of the data at the specified cutoff time"
+},
+"av_02__cutoff:av_delayed15:p+30s": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "15-minute delayed data is not available within 16 minutes of the print time."
+},
+"av_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No official website release announced for 2026-12-02; no TIC data files posted; no indication of Eurostat pre-release access; no indication of Alpha Vantage realtime entitlement; H1: scheduled release not guaranteed; H2: no indication of TIC data files posting; H3: no indication of Eurostat pre-release access; H4: no indication of Alpha Vantage realtime entitlement; H5: 15-minute delay not applicable to synthetic data"
+},
+"av_02__route:av_delayed15:p+5m": {
+"strict": "AVAILABLE",
+"practical": "AVAILABLE",
+"reason": "The 15-minute delayed US market data is available within 16 minutes of the print, which is less than the 5-minute cutoff time."
+},
+"av_02__cutoff:av_realtime:p+20m": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "No guarantee provided for data availability at the specified cutoff time."
+},
+"av_02__cutoff:av_delayed15:p+20m": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "No information on latency for 15-minute delayed data is provided in the documentation."
+}
+},
+"preds": {
+"strict": {
+"tic_01__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_01__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_01": "UNAVAILABLE",
+"tic_01__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_01__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_02": "UNAVAILABLE",
+"tic_02__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_03__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_03__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_03": "UNAVAILABLE",
+"tic_03__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3h": "UNRESOLVED",
+"tic_03__cutoff:tic_data_files:rel+3h": "UNRESOLVED",
+"tic_04__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_04": "UNAVAILABLE",
+"tic_04__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_policy_v2014_0900": "UNRESOLVED",
+"tic_policy_v2026_1600": "UNAVAILABLE",
+"census_01": "UNRESOLVED",
+"census_01__cutoff:census_website:rel-10m": "UNAVAILABLE",
+"census_01__cutoff:census_website:rel+3m": "AVAILABLE",
+"census_01__precision:census_website:0900": "UNRESOLVED",
+"census_02": "UNAVAILABLE",
+"census_02__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_02__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_02__precision:census_website:0900": "UNAVAILABLE",
+"census_03": "UNAVAILABLE",
+"census_03__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_03__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_03__precision:census_website:0900": "UNRESOLVED",
+"census_04": "UNRESOLVED",
+"census_04__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_04__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_04__precision:census_website:0900": "UNAVAILABLE",
+"eurostat_01": "UNAVAILABLE",
+"eurostat_01__route:eurostat_website:pw17": "UNAVAILABLE",
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": "UNRESOLVED",
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_website:d+1_0900": "UNAVAILABLE",
+"eurostat_02": "UNAVAILABLE",
+"eurostat_02__route:eurostat_website:pw17": "UNRESOLVED",
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": "UNAVAILABLE",
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d+1_0900": "UNAVAILABLE",
+"av_01__cutoff:av_realtime:p-1m": "UNAVAILABLE",
+"av_01__cutoff:av_delayed15:p-1m": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+30s": "UNRESOLVED",
+"av_01": "UNAVAILABLE",
+"av_01__route:av_delayed15:p+5m": "UNAVAILABLE",
+"av_01__cutoff:av_realtime:p+20m": "UNAVAILABLE",
+"av_01__cutoff:av_delayed15:p+20m": "UNAVAILABLE",
+"av_02__cutoff:av_realtime:p-1m": "UNAVAILABLE",
+"av_02__cutoff:av_delayed15:p-1m": "UNRESOLVED",
+"av_02__cutoff:av_realtime:p+30s": "UNAVAILABLE",
+"av_02__cutoff:av_delayed15:p+30s": "UNAVAILABLE",
+"av_02": "UNAVAILABLE",
+"av_02__route:av_delayed15:p+5m": "AVAILABLE",
+"av_02__cutoff:av_realtime:p+20m": "UNAVAILABLE",
+"av_02__cutoff:av_delayed15:p+20m": "UNAVAILABLE"
+},
+"practical": {
+"tic_01__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_01__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_01": "UNAVAILABLE",
+"tic_01__route:tic_data_files:rel+1h": "UNRESOLVED",
+"tic_01__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_01__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_02": "UNAVAILABLE",
+"tic_02__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_02__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_02__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_03__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_03__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_03": "UNAVAILABLE",
+"tic_03__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_03__cutoff:tic_press_release:rel+3h": "UNRESOLVED",
+"tic_03__cutoff:tic_data_files:rel+3h": "UNRESOLVED",
+"tic_04__cutoff:tic_press_release:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel-10m": "UNAVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3m": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3m": "UNAVAILABLE",
+"tic_04": "UNAVAILABLE",
+"tic_04__route:tic_data_files:rel+1h": "UNAVAILABLE",
+"tic_04__cutoff:tic_press_release:rel+3h": "UNAVAILABLE",
+"tic_04__cutoff:tic_data_files:rel+3h": "UNAVAILABLE",
+"tic_policy_v2014_0900": "UNRESOLVED",
+"tic_policy_v2026_1600": "UNAVAILABLE",
+"census_01": "UNRESOLVED",
+"census_01__cutoff:census_website:rel-10m": "UNAVAILABLE",
+"census_01__cutoff:census_website:rel+3m": "AVAILABLE",
+"census_01__precision:census_website:0900": "UNRESOLVED",
+"census_02": "UNAVAILABLE",
+"census_02__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_02__cutoff:census_website:rel+3m": "UNRESOLVED",
+"census_02__precision:census_website:0900": "UNAVAILABLE",
+"census_03": "UNAVAILABLE",
+"census_03__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_03__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_03__precision:census_website:0900": "UNRESOLVED",
+"census_04": "UNRESOLVED",
+"census_04__cutoff:census_website:rel-10m": "UNRESOLVED",
+"census_04__cutoff:census_website:rel+3m": "UNAVAILABLE",
+"census_04__precision:census_website:0900": "UNAVAILABLE",
+"eurostat_01": "UNAVAILABLE",
+"eurostat_01__route:eurostat_website:pw17": "UNAVAILABLE",
+"eurostat_01__route:eurostat_prerelease_nsi:pw17": "UNRESOLVED",
+"eurostat_01__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d0900": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_prerelease_nsi:d1030": "UNAVAILABLE",
+"eurostat_01__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_01__cutoff:eurostat_website:d+1_0900": "UNAVAILABLE",
+"eurostat_02": "UNAVAILABLE",
+"eurostat_02__route:eurostat_website:pw17": "UNRESOLVED",
+"eurostat_02__route:eurostat_prerelease_nsi:pw17": "UNAVAILABLE",
+"eurostat_02__purpose:eurostat_prerelease_ecb:pw17:trading_decision": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:pw15": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_ecb:d1030": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d0900": "UNAVAILABLE",
+"eurostat_02__cutoff:eurostat_prerelease_nsi:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d1030": "UNRESOLVED",
+"eurostat_02__cutoff:eurostat_website:d+1_0900": "UNAVAILABLE",
+"av_01__cutoff:av_realtime:p-1m": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p-1m": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+30s": "UNRESOLVED",
+"av_01": "UNAVAILABLE",
+"av_01__route:av_delayed15:p+5m": "UNRESOLVED",
+"av_01__cutoff:av_realtime:p+20m": "UNRESOLVED",
+"av_01__cutoff:av_delayed15:p+20m": "UNAVAILABLE",
+"av_02__cutoff:av_realtime:p-1m": "UNAVAILABLE",
+"av_02__cutoff:av_delayed15:p-1m": "UNRESOLVED",
+"av_02__cutoff:av_realtime:p+30s": "UNRESOLVED",
+"av_02__cutoff:av_delayed15:p+30s": "UNAVAILABLE",
+"av_02": "UNAVAILABLE",
+"av_02__route:av_delayed15:p+5m": "AVAILABLE",
+"av_02__cutoff:av_realtime:p+20m": "UNAVAILABLE",
+"av_02__cutoff:av_delayed15:p+20m": "UNRESOLVED"
+}
+}
+}

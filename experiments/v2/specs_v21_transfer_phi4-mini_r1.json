@@ -1,0 +1,290 @@
+{
+ "fr_official_edition": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "08:45",
+   "upper": "08:45",
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "We post a new list every morning, as soon after 8:45 a.m. Eastern Time as possible."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "scheduled",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "reading"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "These documents are also on file at the Office of the Federal Register (OFR) and are scheduled to publish in the Federal Register on the dates listed."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "fr_public_inspection_desk": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "08:45",
+   "upper": "08:45",
+   "at": "08:45",
+   "unknown_reason": null,
+   "evidence_quote": "A new set of documents appears on our Electronic Public Inspection Desk at 8:45 a.m. on every Federal business day."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "date_only",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register."
+   },
+   {
+    "effect": "permit",
+    "rule": "typical",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "Public Inspection Documents are a preview required by law for the public to review before they appear in the Federal Register."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "usda_wasde_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "at": "10:05"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building. On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report. Lockup is lifted when the report is released at 12:00 noon Eastern time."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": "release",
+   "evidence_quote": "The WASDE report is prepared under tight security in a designated “lockup” area of USDA’s South Building. On the morning of release, doors in the “lockup” area are secured, window shades are sealed, and telephone and Internet communications are blocked. Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report. Lockup is lifted when the report is released at 12:00 noon Eastern time."
+  }
+ },
+ "usda_wasde_lockup": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "11:00",
+   "upper": "11:05"
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "The WASDE report is prepared under tight security in a designated 'lockup' area of USDA’s South Building. On the morning of release, doors in the 'lockup' area are secured, window shades are sealed, and telephone and Internet communications are blocked."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Once analysts present their credentials to a guard, they enter the secured area to finalize the WASDE report."
+  }
+ },
+ "dbt_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": "09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am. We aim to pre-announce the time and date of statistical releases at least 4 weeks in advance."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "access",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "research_backtest",
+      "trading_decision",
+      "publication",
+      "internal_review"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Release normally occurs at 9:30am. We aim to pre-announce the time and date of statistical releases at least 4 weeks in advance."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "disclosure",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Pre-release access to the organisation’s statistics is restricted to a maximum of 24 hours before their public release on the following day – usually at 9:30am."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "The arrangements set out in this statement are confined to those persons who meet the eligibility criteria. Their advance access is limited to statistics which meet the eligibility criteria and which are in their final form prior to being published for the first time."
+  }
+ },
+ "dbt_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:30",
+   "upper": "09:00",
+   "at": "09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Release normally occurs at 9:30am."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "unspecified",
+    "recipients": "unspecified",
+    "active_until": "release",
+    "evidence_quote": "This publication is licensed under the terms of the Open Government Licence v3.0 except where otherwise stated."
+   },
+   {
+    "effect": "permit",
+    "rule": "internal_review",
+    "purposes": "internal_review",
+    "recipients": "internal_system",
+    "active_until": "release",
+    "evidence_quote": "This statement sets out the department’s commitments on release practices (standard 3.11)."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "ons_website": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "09:30",
+   "upper": "09:30",
+   "at": "09:30",
+   "unknown_reason": null,
+   "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 09:30am on the scheduled day releasing market sensitive publications at 07:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "scheduled",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Office for National Statistics (ONS) statistical releases include: a publication with commentary on important figures or trends, and charts and tables where appropriate to aid with visual understanding supporting dataset(s) files"
+   },
+   {
+    "effect": "permit",
+    "rule": "scheduled",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 09:30am on the scheduled day releasing market sensitive publications at 07:00am, with specific agreement from the Office for Statistics Regulation (OSR)"
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "Publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics."
+  }
+ },
+ "ons_prerelease": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": "never before 10:00",
+   "upper": "always online by 10:05",
+   "evidence_quote": "Standard practice includes: pre-announcing publications in advance, including publishing precise dates at least four weeks ahead where possible releasing publications at 9:30am on the scheduled day releasing market sensitive publications at 7:00am, with specific agreement from the Office for Statistics Regulation (OSR) Statistics are released as soon as practicable once they and any accompanying commentary or analyses are judged fit for purpose."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "publication",
+    "purposes": "all_with_evidence",
+    "recipients": "all_with_evidence",
+    "active_until": "release",
+    "evidence_quote": "Publishing responses to user requests will follow the same principles as the ONS uses for publishing regular statistics. In practice, this means the ONS will: publish data tables and analyses produced in response to user requests, whether paid for or not on the ONS website publish these at the same time as they are provided directly to the user requesting the information, making official statistics equally available to all."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": "null",
+   "evidence_quote": "Whenever a decision is taken to grant exceptional pre-release access, details are published on our pre-release access page ."
+  }
+ }
+}

@@ -1,0 +1,2 @@
+llm_qa_docs {'strict': {'accuracy': 0.421, 'false_safe_rate': 0.011, 'fcr': 0.174, 'invalid_rate': 0.011, 'route_swap_accuracy': 0.077, 'same_answer_when_gold_differs': 0.625}, 'practical': {'accuracy': 0.389, 'false_safe_rate': 0.2, 'fcr': 0.533, 'invalid_rate': 0.011, 'route_swap_accuracy': 0.154, 'same_answer_when_gold_differs': 0.25}}
+{"model": "qwen3.5:4b", "effort": "ollama num_ctx=16384 think=False", "max_calls": 97, "live_calls": 95, "cache_hits": 0, "max_prompt_tokens": 6586}

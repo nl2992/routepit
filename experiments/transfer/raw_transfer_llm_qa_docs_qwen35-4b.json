@@ -1,0 +1,473 @@
+{
+"fedreg_01__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic record with future publication date lacks anchor clock; no evidence supports availability before publication."
+},
+"fedreg_01__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing posts at 8:45 am; cutoff 10:00 am is within 75 mins of that time."
+},
+"fedreg_01": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are posted at 8:45 a.m., 30 hours before the cutoff. The document is well within release and review windows."
+},
+"fedreg_01__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Synthetic records and future dates cannot be verified; actual filing not documented."
+},
+"fedreg_01__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing at 8:45 AM ensures availability by 9:05 AM, well before the 12:00 PM cutoff."
+},
+"fedreg_01__off:d+1_0900": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filings posted by 8:45 AM EST; cutoff at 9:00 AM meets strict assumptions."
+},
+"fedreg_02__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings posted at 8:45 AM; cutoff at 08:30 is too early for H7 application, but synthetic record status implies pre-announced release time anchor."
+},
+"fedreg_02__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record is synthetic; no evidence of filing time exists to apply H6 or H7 constraints. Synthesizing specific availability is speculative."
+},
+"fedreg_02": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic records and future dates are unknown; documentation lacks specific synthetic record policies."
+},
+"fedreg_02__route:fr_official_edition:pb1600": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Synthetic records and future dates prevent confirming actual availability at the specified cutoff time."
+},
+"fedreg_02__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record is synthetic and lacks documented public release time to apply H6 or H7 guarantees."
+},
+"fedreg_02__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Synthetic records lack guaranteed data, but FR Regular Filing at 8:45 AM + 5 min (9:30 AM) before cutoff satisfies H7."
+},
+"fedreg_02__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record metadata explicitly states it is synthetic; no anchor time or real filing data exists to guarantee availability."
+},
+"fedreg_03__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic records cannot be verified as available via the Public Inspection Desk at that specific historical cutoff time."
+},
+"fedreg_03__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings post at 8:45 a.m. CST; the record would be available by the 10:00 EST cutoff."
+},
+"fedreg_03": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record is synthetic with future publication; no guarantee it exists or was posted by the cutoff time."
+},
+"fedreg_03__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic record lacks anchor time; no evidence to confirm availability before next-day publication."
+},
+"fedreg_03__off:d1200": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing posted at 8:45 a.m. prior to 12:00 p.m., meeting H6 and H7 assumptions."
+},
+"fedreg_03__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Record is synthetic and marked true; documentation does not guarantee access for synthetic records."
+},
+"fedreg_03__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing documents are posted within 60 min of the 8:45 a.m. release time."
+},
+"fedreg_04__pi:pb0830": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Filing time for regular documents is fixed at 8:45 AM, but the specific filing time for this synthetic record is unknown."
+},
+"fedreg_04__pi:pb1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filings are placed at 8:45 a.m., and the cutoff was within an hour."
+},
+"fedreg_04": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Record is synthetic; documentation guarantees no access before publication time on Jan 19."
+},
+"fedreg_04__route:fr_official_edition:pb1600": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record is marked synthetic with no specific clock anchor to apply conservative assumptions H6 or H7."
+},
+"fedreg_04__off:d1200": {
+"strict": "UNAVAILABLE",
+"practical": "AVAILABLE",
+"reason": "Regular filing documents are placed on public inspection at 8:45 a.m., allowing access before the cutoff time."
+},
+"fedreg_04__off:d+1_0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Regular filing documents are placed on file at 8:45 a.m. EST, making them available within the cutoff."
+},
+"fedreg_04__pi:cal1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic record lacks verified anchor time; strict rules forbid extrapolating from synthetic data."
+},
+"usda_01__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No guarantee of release within 11:55 ET for October 9th based on strict documentation."
+},
+"usda_01__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Scheduled release at 12:00pm ET; cutoff is 12:10pm. Practical H6 allows availability within 5 min."
+},
+"usda_01__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-announced 12:00 PM ET release; strict lacks H6 guarantee. Practical assumes availability within 5 minutes of anchor."
+},
+"usda_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Strict: No guarantee before 12:00. Practical: Pre-announce H6 not met; H7/H8 unverified for internal recipients."
+},
+"usda_01__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Release at 12:00pm ET; cutoff 10:00am EDT. Practical assumption H6 (within 5 min of anchor) allows availability by 11:55am ET."
+},
+"usda_01__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Document states release is exactly 12:00 ET; H6 fails as anchor time is not met within 5 min before cutoff."
+},
+"usda_01__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Docs state release at 12:00pm ET, but lack timing guarantees for pre-release access or recipient-specific early availability."
+},
+"usda_01__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict lacks proof of 12:30 availability. Practical assumes H6/H7 allow access within 30 min of release."
+},
+"usda_02__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Docs guarantee release at 12:00 ET; H7 applies for public access within 60 min of anchor."
+},
+"usda_02__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Public release at 12:00 ET guarantees availability within 60 mins per H7; actual time is unknown."
+},
+"usda_02__route:usda_wasde_website:1000": {
+"error": "TimeoutError: timed out"
+},
+"usda_02": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Report released at 12:00 PM ET; internal review requested before release. No early access documented."
+},
+"usda_02__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Public release at 12:00 noon ET with pre-release access assumed within H6's 5-minute window."
+},
+"usda_02__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation guarantees release at 12:00 ET. Cutoff (10:00) is before anchor. No proof of early access."
+},
+"usda_02__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED"
+},
+"usda_02__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H6 applies: documented release at 12:00 ET guarantees availability within 5 minutes, well before the 12:30 cutoff."
+},
+"usda_03__web:1155": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Released exactly 5 minutes after cutoff; conservative H6 assumption allows availability within that window."
+},
+"usda_03__web:1210": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-announced release time (12:00 PM ET) guarantees access within 5 minutes, covering the 12:10 cutoff."
+},
+"usda_03__route:usda_wasde_website:1000": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Release is at 12:00 PM ET; cutoff at 10:00 AM EST. H7 allows availability within 60 min of scheduled time."
+},
+"usda_03": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Documentation states lockup lifts at 12:00 PM ET; query is at 10:00 AM EST, which is before the anchor time."
+},
+"usda_03__purpose:trading_decision:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Docs guarantee release at 12:00; cutoff is 2:00 PM. Strict proves nothing before anchor."
+},
+"usda_03__purpose:publication:1000": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Release at 12:00 ET, cutoff 10:00 ET; strict docs guarantee no availability before release time."
+},
+"usda_03__lock:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Public release at 12:00 noon ET means data is available by 4:00 PM EST the next day via H6/H7."
+},
+"usda_03__lock:1230:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Lockup is 5-min tolerance; release at 12:00. Report available by 12:30 EST."
+},
+"dbt_01__web:0900": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Record marked 'synthetic' and anchor (09:30) is after cutoff (09:00); no pre-announcement or earlier access documented."
+},
+"dbt_01__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Record says 9:30, but documentation doesn't guarantee public release at that exact time, only that it occurs 'normally' then."
+},
+"dbt_01__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Record is synthetic with no documented anchor; strict and practical rules require proven release guarantees or anchors."
+},
+"dbt_01__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No documentation guarantees availability for pre-announced records within a specific cutoff time."
+},
+"dbt_01": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No record or release time allows access before public schedule within 60 min."
+},
+"dbt_01__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Record anchor (12-09:30) is after cutoff; no pre-release window exists for that specific release time."
+},
+"dbt_01__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Document allows authorized pre-release access up to 24h before release; H8 supports availability by anchor time."
+},
+"dbt_01__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Record is synthetic, making real-world availability assumptions impossible to validate strictly."
+},
+"dbt_02__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Schedule at 9:30 AM meets H7 (60 min window); synthetic flag does not prevent availability."
+},
+"dbt_02__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Strict policy allows no availability proof; practical H7 assumes 9:30am start, making data available by 10:30am (within cutoff)."
+},
+"dbt_02__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No evidence that 'recipient' had pre-release access; record timestamp does not guarantee 9:30 arrival."
+},
+"dbt_02__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record anchor at 09:30 meets release time; H8 allows recipient access by anchor + 5 min (by 09:35 GMT)."
+},
+"dbt_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-access allowed up to 24h before 9:30am; cutoff at 15:00 on release day (7.5h prior) is within permitted window."
+},
+"dbt_02__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-release access allowed 24h before public release (9:30am). Cutoff was within 24 hours and pre-announced time applies."
+},
+"dbt_02__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED"
+},
+"dbt_02__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Pre-release allows up to 24h before 9:30am (8:45-9:40). Cutoff is within this window."
+},
+"dbt_03__web:0900": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No H6/H7/H8 assumptions apply; record marked synthetic contradicts pre-announcement guarantees."
+},
+"dbt_03__web:0940": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific release time guarantee exists for DBT synthetic data in documentation; record metadata does not confirm a fixed anchor clock."
+},
+"dbt_03__route:dbt_website:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Pre-release window ends 24 hours before release; target time 9:30am is after cutoff."
+},
+"dbt_03__pre:prev0900:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Policy grants max 24h pre-access but allows Chief Statistician exceptions; cannot confirm eligibility for this synthetic record."
+},
+"dbt_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Doc allows pre-release 24h early; record is 18.5hrs before 9:30am release."
+},
+"dbt_03__purpose:trading_decision:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Pre-announced time (9:30am) not met within 5 min cutoff (12 Dec); no H7/H8 evidence."
+},
+"dbt_03__purpose:publication:prev1500": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No evidence links pre-release recipients to the specific record or confirms their availability at the cutoff."
+},
+"dbt_03__pre:0940:trading": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation guarantees 24 hours pre-access, but does not confirm record availability at specific minute within that window."
+},
+"ons_01__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Synthetic record lacks documented anchor time; H6/H7 assumptions unmet."
+},
+"ons_01": {
+"strict": "UNAVAILABLE",
+"practical": "UNAVAILABLE",
+"reason": "Market-sensitive releases are scheduled for 7:00am, but no evidence confirms availability by 8:15am on that day."
+},
+"ons_01__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No specific pre-announced time guarantees availability within 10:45 GMT for market-sensitive releases on that route."
+},
+"ons_01__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Docs show 7:00am public release, no guaranteed prerelease route for market-sensitive data."
+},
+"ons_01__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "Documentation confirms pre-release access removal and no specific 8:15 availability rules exist."
+},
+"ons_02__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific clock time for synthetic releases or guaranteed early access windows documented."
+},
+"ons_02": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "H7: Market-sensitive releases at 7:00am make data available within 60min of that time."
+},
+"ons_02__web:1045": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "No documentation links specific anchor times to this synthetic record type's availability window."
+},
+"ons_02__pre:prev1600:internal": {
+"strict": "UNAVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Pre-release access is removed except in exceptional, published circumstances not evident for this synthetic record."
+},
+"ons_02__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific route times or pre-release guarantees exist in documentation for 'ons_prerelease'."
+},
+"ons_03__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Doc says 9:30am, but synthetic date implies pre-announced schedule unknown; no proof of availability at 06:50 GMT."
+},
+"ons_03": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Record specifies 9:30am release; standard H7 guarantees availability within 60 min of that time."
+},
+"ons_03__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No specific anchor time or guaranteed latency for this record type found in documentation."
+},
+"ons_03__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation does not define release times for pre-announced standard releases, so pre-access rules cannot be applied."
+},
+"ons_03__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Docs state releases at 9:30am, but no anchor time or specific route availability rules exist for this record."
+},
+"ons_04__web:0650": {
+"strict": "UNRESOLVED",
+"practical": "AVAILABLE",
+"reason": "Synthetic records follow standard 9:30am release; cutoff at 6:50am is within 60min of the announced time."
+},
+"ons_04": {
+"strict": "AVAILABLE",
+"practical": "UNRESOLVED",
+"reason": "Standard practice states 9:30am release; cutoff at 08:15 GMT lacks evidence confirming availability."
+},
+"ons_04__web:1045": {
+"strict": "UNRESOLVED",
+"practical": "UNAVAILABLE",
+"reason": "No specific release time anchor for this synthetic record exists in documentation to apply H6, H7, or H8 conservatively."
+},
+"ons_04__pre:prev1600:internal": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "Documentation lacks specific pre-release routes or timing for internal review before public release."
+},
+"ons_04__route:ons_prerelease:0815": {
+"strict": "UNRESOLVED",
+"practical": "UNRESOLVED",
+"reason": "No release time found; record marked synthetic and non-standard; no anchor clock for H6/H7/H8."
+}
+}

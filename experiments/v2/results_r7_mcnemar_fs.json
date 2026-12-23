@@ -1,0 +1,103 @@
+{
+ "provenance": {
+  "tracker_item": "R7-mcnemar-fs",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "ca094a921e60167eb14f1d85e67e99e6fe28a2cf",
+  "generated_at": "2026-12-23T08:45:28+00:00",
+  "inputs": {}
+ },
+ "note": "zero calls, DEVELOPMENT; exact McNemar on false-safe, verified contracts (full arm, run 0) vs direct",
+ "per_split": {
+  "deepseek v2.1 transfer strict": {
+   "n": 95,
+   "direct_only": 0,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "deepseek v2.1 transfer practical": {
+   "n": 95,
+   "direct_only": 4,
+   "contract_only": 0,
+   "p": 0.125
+  },
+  "luna v2.1 pilot strict": {
+   "n": 181,
+   "direct_only": 1,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "luna v2.1 pilot practical": {
+   "n": 181,
+   "direct_only": 48,
+   "contract_only": 0,
+   "p": 0.0
+  },
+  "luna v2.1 transfer strict": {
+   "n": 95,
+   "direct_only": 2,
+   "contract_only": 0,
+   "p": 0.5
+  },
+  "luna v2.1 transfer practical": {
+   "n": 95,
+   "direct_only": 10,
+   "contract_only": 0,
+   "p": 0.001953
+  },
+  "gemma v2.1 transfer strict": {
+   "n": 95,
+   "direct_only": 5,
+   "contract_only": 0,
+   "p": 0.0625
+  },
+  "gemma v2.1 transfer practical": {
+   "n": 95,
+   "direct_only": 59,
+   "contract_only": 0,
+   "p": 0.0
+  }
+ },
+ "pooled": {
+  "deepseek v2.1 strict": {
+   "n": 95,
+   "direct_only": 0,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "deepseek v2.1 practical": {
+   "n": 95,
+   "direct_only": 4,
+   "contract_only": 0,
+   "p": 0.125
+  },
+  "luna v2.1 strict": {
+   "n": 276,
+   "direct_only": 3,
+   "contract_only": 0,
+   "p": 0.25
+  },
+  "luna v2.1 practical": {
+   "n": 276,
+   "direct_only": 58,
+   "contract_only": 0,
+   "p": 6.938893903907228e-18
+  },
+  "gemma v2.1 strict": {
+   "n": 95,
+   "direct_only": 5,
+   "contract_only": 0,
+   "p": 0.0625
+  },
+  "gemma v2.1 practical": {
+   "n": 95,
+   "direct_only": 59,
+   "contract_only": 0,
+   "p": 3.469446951953614e-18
+  }
+ }
+}

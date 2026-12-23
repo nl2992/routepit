@@ -666,3 +666,6 @@ Also: exact McNemar on practical false-safe, contract vs own direct, transfer: p
 
 ## D-147 (2026-12-23) D-146 replication written into the paper (Sonnet-implemented, lead-verified)
 New Appendix paragraph app:replication + Table tab:replication (verdicts per prediction as registered, failures named in the body); body paragraph "Registered replication" after Safety (both regimes of the held-out comparison); claims scoped: abstract, Intro, Finding 1, Discussion ("at most 2 per checked run, each from an omitted clause": gemma3:12b's 2 held-out calls are the same Eurostat items the null contract answers AVAILABLE), Limitations. Page-fit trims are wording only; figures at 0.97 textwidth. Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-148 (2026-12-23) ARIS Opus R9 (5/10, almost): stop rule not met; loop stopped
+Review saved verbatim (docs/reviews/ARIS_OPUS_R9_2026-12-23.md). Fixed its internal-consistency items 1-2 (split scope named in Intro and Finding 1). Per the agreed stop advice, no further text-only round: the 7.5 rule is not met. Open: Set A/B (zero-call presentation and analysis); Set C needs a human-built locked test or funded frontier-model calls.

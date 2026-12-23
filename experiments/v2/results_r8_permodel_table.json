@@ -1,0 +1,558 @@
+{
+ "provenance": {
+  "tracker_item": "R8-permodel-table",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "638766c758f29a765359b2a7f1c1e40f5f34f58d",
+  "generated_at": "2026-12-23T11:20:25+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc"
+  }
+ },
+ "note": "zero calls, DEVELOPMENT; transfer, 95 items",
+ "models": {
+  "deepseek-flash": {
+   "arm": "no verifier",
+   "contract_runs": [
+    {
+     "strict": {
+      "correct": 80,
+      "acc": 0.84,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 4,
+      "av_gold": 4,
+      "av_tp": 4,
+      "av_precision": 1.0,
+      "av_recall": 1.0
+     },
+     "practical": {
+      "correct": 72,
+      "acc": 0.76,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 27,
+      "av_gold": 35,
+      "av_tp": 27,
+      "av_precision": 1.0,
+      "av_recall": 0.77
+     }
+    },
+    {
+     "strict": {
+      "correct": 84,
+      "acc": 0.88,
+      "false_safe": 0,
+      "false_cert": 5,
+      "av_pred": 4,
+      "av_gold": 4,
+      "av_tp": 4,
+      "av_precision": 1.0,
+      "av_recall": 1.0
+     },
+     "practical": {
+      "correct": 82,
+      "acc": 0.86,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 31,
+      "av_gold": 35,
+      "av_tp": 31,
+      "av_precision": 1.0,
+      "av_recall": 0.89
+     }
+    }
+   ],
+   "direct_candidates": {
+    "plain": {
+     "strict": {
+      "correct": 76,
+      "acc": 0.8,
+      "false_safe": 0,
+      "false_cert": 0,
+      "av_pred": 1,
+      "av_gold": 4,
+      "av_tp": 1,
+      "av_precision": 1.0,
+      "av_recall": 0.25
+     },
+     "practical": {
+      "correct": 81,
+      "acc": 0.85,
+      "false_safe": 4,
+      "false_cert": 2,
+      "av_pred": 38,
+      "av_gold": 35,
+      "av_tp": 34,
+      "av_precision": 0.89,
+      "av_recall": 0.97
+     }
+    },
+    "plain, second run": {
+     "strict": {
+      "correct": 76,
+      "acc": 0.8,
+      "false_safe": 0,
+      "false_cert": 1,
+      "av_pred": 0,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": null,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 83,
+      "acc": 0.87,
+      "false_safe": 4,
+      "false_cert": 1,
+      "av_pred": 36,
+      "av_gold": 35,
+      "av_tp": 32,
+      "av_precision": 0.89,
+      "av_recall": 0.91
+     }
+    },
+    "docs first": {
+     "strict": {
+      "correct": 80,
+      "acc": 0.84,
+      "false_safe": 2,
+      "false_cert": 2,
+      "av_pred": 3,
+      "av_gold": 4,
+      "av_tp": 1,
+      "av_precision": 0.33,
+      "av_recall": 0.25
+     },
+     "practical": {
+      "correct": 86,
+      "acc": 0.91,
+      "false_safe": 0,
+      "false_cert": 0,
+      "av_pred": 32,
+      "av_gold": 35,
+      "av_tp": 32,
+      "av_precision": 1.0,
+      "av_recall": 0.91
+     }
+    },
+    "decomposed v3": {
+     "strict": {
+      "correct": 78,
+      "acc": 0.82,
+      "false_safe": 0,
+      "false_cert": 2,
+      "av_pred": 1,
+      "av_gold": 4,
+      "av_tp": 1,
+      "av_precision": 1.0,
+      "av_recall": 0.25
+     },
+     "practical": {
+      "correct": 75,
+      "acc": 0.79,
+      "false_safe": 8,
+      "false_cert": 4,
+      "av_pred": 38,
+      "av_gold": 35,
+      "av_tp": 30,
+      "av_precision": 0.79,
+      "av_recall": 0.86
+     }
+    },
+    "evidence-quoting, before checks": {
+     "strict": {
+      "correct": 69,
+      "acc": 0.73,
+      "false_safe": 2,
+      "false_cert": 3,
+      "av_pred": 2,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": 0.0,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 79,
+      "acc": 0.83,
+      "false_safe": 5,
+      "false_cert": 3,
+      "av_pred": 37,
+      "av_gold": 35,
+      "av_tp": 32,
+      "av_precision": 0.86,
+      "av_recall": 0.91
+     }
+    }
+   },
+   "best_direct": "docs first"
+  },
+  "gpt-6-luna": {
+   "arm": "repair",
+   "contract_runs": [
+    {
+     "strict": {
+      "correct": 67,
+      "acc": 0.71,
+      "false_safe": 0,
+      "false_cert": 5,
+      "av_pred": 0,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": null,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 65,
+      "acc": 0.68,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 27,
+      "av_gold": 35,
+      "av_tp": 27,
+      "av_precision": 1.0,
+      "av_recall": 0.77
+     }
+    },
+    {
+     "strict": {
+      "correct": 67,
+      "acc": 0.71,
+      "false_safe": 0,
+      "false_cert": 5,
+      "av_pred": 0,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": null,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 65,
+      "acc": 0.68,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 27,
+      "av_gold": 35,
+      "av_tp": 27,
+      "av_precision": 1.0,
+      "av_recall": 0.77
+     }
+    }
+   ],
+   "direct_candidates": {
+    "plain": {
+     "strict": {
+      "correct": 56,
+      "acc": 0.59,
+      "false_safe": 2,
+      "false_cert": 11,
+      "av_pred": 2,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": 0.0,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 52,
+      "acc": 0.55,
+      "false_safe": 10,
+      "false_cert": 6,
+      "av_pred": 32,
+      "av_gold": 35,
+      "av_tp": 22,
+      "av_precision": 0.69,
+      "av_recall": 0.63
+     }
+    },
+    "decomposed v1": {
+     "strict": {
+      "correct": 60,
+      "acc": 0.63,
+      "false_safe": 2,
+      "false_cert": 22,
+      "av_pred": 2,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": 0.0,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 45,
+      "acc": 0.47,
+      "false_safe": 2,
+      "false_cert": 11,
+      "av_pred": 10,
+      "av_gold": 35,
+      "av_tp": 8,
+      "av_precision": 0.8,
+      "av_recall": 0.23
+     }
+    },
+    "decomposed v2": {
+     "strict": {
+      "correct": 55,
+      "acc": 0.58,
+      "false_safe": 2,
+      "false_cert": 16,
+      "av_pred": 2,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": 0.0,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 48,
+      "acc": 0.51,
+      "false_safe": 20,
+      "false_cert": 10,
+      "av_pred": 37,
+      "av_gold": 35,
+      "av_tp": 17,
+      "av_precision": 0.46,
+      "av_recall": 0.49
+     }
+    },
+    "decomposed v3": {
+     "strict": {
+      "correct": 55,
+      "acc": 0.58,
+      "false_safe": 3,
+      "false_cert": 20,
+      "av_pred": 5,
+      "av_gold": 4,
+      "av_tp": 2,
+      "av_precision": 0.4,
+      "av_recall": 0.5
+     },
+     "practical": {
+      "correct": 49,
+      "acc": 0.52,
+      "false_safe": 9,
+      "false_cert": 9,
+      "av_pred": 26,
+      "av_gold": 35,
+      "av_tp": 17,
+      "av_precision": 0.65,
+      "av_recall": 0.49
+     }
+    }
+   },
+   "best_direct": "plain"
+  },
+  "gemma3:12b": {
+   "arm": "repair",
+   "contract_runs": [
+    {
+     "strict": {
+      "correct": 53,
+      "acc": 0.56,
+      "false_safe": 0,
+      "false_cert": 17,
+      "av_pred": 0,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": null,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 48,
+      "acc": 0.51,
+      "false_safe": 0,
+      "false_cert": 6,
+      "av_pred": 9,
+      "av_gold": 35,
+      "av_tp": 9,
+      "av_precision": 1.0,
+      "av_recall": 0.26
+     }
+    },
+    {
+     "strict": {
+      "correct": 57,
+      "acc": 0.6,
+      "false_safe": 0,
+      "false_cert": 17,
+      "av_pred": 0,
+      "av_gold": 4,
+      "av_tp": 0,
+      "av_precision": null,
+      "av_recall": 0.0
+     },
+     "practical": {
+      "correct": 55,
+      "acc": 0.58,
+      "false_safe": 0,
+      "false_cert": 6,
+      "av_pred": 12,
+      "av_gold": 35,
+      "av_tp": 12,
+      "av_precision": 1.0,
+      "av_recall": 0.34
+     }
+    }
+   ],
+   "direct_candidates": {
+    "plain": {
+     "strict": {
+      "correct": 46,
+      "acc": 0.48,
+      "false_safe": 5,
+      "false_cert": 45,
+      "av_pred": 6,
+      "av_gold": 4,
+      "av_tp": 1,
+      "av_precision": 0.17,
+      "av_recall": 0.25
+     },
+     "practical": {
+      "correct": 35,
+      "acc": 0.37,
+      "false_safe": 59,
+      "false_cert": 15,
+      "av_pred": 93,
+      "av_gold": 35,
+      "av_tp": 34,
+      "av_precision": 0.37,
+      "av_recall": 0.97
+     }
+    }
+   },
+   "best_direct": "plain"
+  },
+  "deepseek-v4-pro": {
+   "arm": "no verifier",
+   "contract_runs": [
+    {
+     "strict": {
+      "correct": 78,
+      "acc": 0.82,
+      "false_safe": 0,
+      "false_cert": 5,
+      "av_pred": 4,
+      "av_gold": 4,
+      "av_tp": 4,
+      "av_precision": 1.0,
+      "av_recall": 1.0
+     },
+     "practical": {
+      "correct": 73,
+      "acc": 0.77,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 28,
+      "av_gold": 35,
+      "av_tp": 28,
+      "av_precision": 1.0,
+      "av_recall": 0.8
+     }
+    },
+    {
+     "strict": {
+      "correct": 77,
+      "acc": 0.81,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 4,
+      "av_gold": 4,
+      "av_tp": 4,
+      "av_precision": 1.0,
+      "av_recall": 1.0
+     },
+     "practical": {
+      "correct": 66,
+      "acc": 0.69,
+      "false_safe": 0,
+      "false_cert": 3,
+      "av_pred": 24,
+      "av_gold": 35,
+      "av_tp": 24,
+      "av_precision": 1.0,
+      "av_recall": 0.69
+     }
+    }
+   ],
+   "direct_candidates": {
+    "plain": {
+     "strict": {
+      "correct": 80,
+      "acc": 0.84,
+      "false_safe": 2,
+      "false_cert": 10,
+      "av_pred": 5,
+      "av_gold": 4,
+      "av_tp": 3,
+      "av_precision": 0.6,
+      "av_recall": 0.75
+     },
+     "practical": {
+      "correct": 79,
+      "acc": 0.83,
+      "false_safe": 3,
+      "false_cert": 8,
+      "av_pred": 33,
+      "av_gold": 35,
+      "av_tp": 30,
+      "av_precision": 0.91,
+      "av_recall": 0.86
+     }
+    }
+   },
+   "best_direct": "plain"
+  }
+ },
+ "reference": {
+  "Scalar gate": {
+   "strict": {
+    "correct": 43,
+    "acc": 0.45,
+    "false_safe": 32,
+    "false_cert": 46,
+    "av_pred": 36,
+    "av_gold": 4,
+    "av_tp": 4,
+    "av_precision": 0.11,
+    "av_recall": 1.0
+   },
+   "practical": {
+    "correct": 63,
+    "acc": 0.66,
+    "false_safe": 12,
+    "false_cert": 15,
+    "av_pred": 36,
+    "av_gold": 35,
+    "av_tp": 24,
+    "av_precision": 0.67,
+    "av_recall": 0.69
+   }
+  },
+  "Null contract": {
+   "strict": {
+    "correct": 41,
+    "acc": 0.43,
+    "false_safe": 0,
+    "false_cert": 14,
+    "av_pred": 0,
+    "av_gold": 4,
+    "av_tp": 0,
+    "av_precision": null,
+    "av_recall": 0.0
+   },
+   "practical": {
+    "correct": 45,
+    "acc": 0.47,
+    "false_safe": 0,
+    "false_cert": 3,
+    "av_pred": 12,
+    "av_gold": 35,
+    "av_tp": 12,
+    "av_precision": 1.0,
+    "av_recall": 0.34
+   }
+  }
+ },
+ "latex": "\\begin{tabular}{lcccccccc}\n\\toprule\n & \\multicolumn{3}{c}{Strict} & \\multicolumn{5}{c}{Practical} \\\\\nSystem & Acc & FS & FC & Acc & FS & FC & P & R \\\\\n\\midrule\nScalar gate & 0.45 & 32 & 46 & 0.66 & 12 & 15 & 0.67 & 0.69 \\\\\nNull contract & 0.43 & 0 & 14 & 0.47 & 0 & 3 & 1.00 & 0.34 \\\\\n\\midrule\n\\multicolumn{9}{l}{\\textit{deepseek-flash} (no verifier; best prompt: docs first)} \\\\\nContracts & 0.84--0.88 & 0 & 3--5 & 0.76--0.86 & 0 & 3 & 1.00 & 0.77--0.89 \\\\\nBest direct & 0.84 & 2 & 2 & 0.91 & 0 & 0 & 1.00 & 0.91 \\\\\n\\midrule\n\\multicolumn{9}{l}{\\textit{gpt-6-luna} (repair; best prompt: plain)} \\\\\nContracts & 0.71 & 0 & 5 & 0.68 & 0 & 3 & 1.00 & 0.77 \\\\\nBest direct & 0.59 & 2 & 11 & 0.55 & 10 & 6 & 0.69 & 0.63 \\\\\n\\midrule\n\\multicolumn{9}{l}{\\textit{gemma3:12b} (repair; best prompt: plain)} \\\\\nContracts & 0.56--0.60 & 0 & 17 & 0.51--0.58 & 0 & 6 & 1.00 & 0.26--0.34 \\\\\nBest direct & 0.48 & 5 & 45 & 0.37 & 59 & 15 & 0.37 & 0.97 \\\\\n\\midrule\n\\multicolumn{9}{l}{\\textit{deepseek-v4-pro} (no verifier; best prompt: plain)} \\\\\nContracts & 0.81--0.82 & 0 & 3--5 & 0.69--0.77 & 0 & 3 & 1.00 & 0.69--0.80 \\\\\nBest direct & 0.84 & 2 & 10 & 0.83 & 3 & 8 & 0.91 & 0.86 \\\\\n\\bottomrule\n\\end{tabular}"
+}

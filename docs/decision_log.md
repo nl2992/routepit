@@ -652,3 +652,6 @@ Advised (R7 path, cheapest same-model comparison on a stronger model than gemma)
 
 ## D-144 (2026-12-23) ARIS Opus R8 (5.5/10, almost): Sonnet-implemented presentation fixes, lead-verified
 Workflow per user: Opus judges, Sonnet implements, lead verifies. Changes listed in the R8 Status. Lead re-derived the abstract accuracy numbers from stored contracts (deepseek-flash no-verifier practical 72 and 82 of 95; documentation-first 86 of 95). New zero-call output: experiments/v2/results_r8_pair_counts.json. Checks: Discussion ends on page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-145 (2026-12-23) R8 analysis table: per-model contracts vs best direct prompt (Sonnet-built, lead-verified)
+New main-text Table 1 (tab:permodel) from stored predictions only (experiments/v2/r8_permodel_table.py -> results_r8_permodel_table.json; rerun by the lead reproduces it byte for byte); the former full transfer table moves unchanged to Appendix D. Cross-checks: deepseek-flash no-verifier practical 72/82 of 95, documentation-first 80/86, deepseek-v4-pro run 0 78/73. Body now states deepseek-v4-pro contracts trail its direct answers in accuracy. Checks: page 8, 0 undefined, 99 tests, no em-dashes.

@@ -3,7 +3,7 @@
 
 \subsection{Experiment 1: Real documentation (development for v2)}
 \label{sec:v2transfer}\label{sec:rq1}
-\textbf{Finding 1:} on new providers' real documentation, verified contracts make no false-safe call with any model; deepseek-flash contracts without the verifier beat a one-timestamp gate by 0.39--0.43 and match the same model's direct answers under strict labels.
+\textbf{Finding 1:} on new providers' real documentation, verified contracts make no false-safe call with any model; deepseek-flash contracts without the verifier beat a one-timestamp gate by 0.39--0.43 and match the same model's best direct prompt under strict labels, trailing it under practical ones.
 
 \begin{table}[t]
 \centering\small
@@ -11,44 +11,36 @@
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
- & \multicolumn{4}{c}{Strict} & \multicolumn{4}{c}{Practical} \\
-System & Acc & FS & FC & Pairs & Acc & FS & FC & Pairs \\
+ & \multicolumn{3}{c}{Strict} & \multicolumn{5}{c}{Practical} \\
+System & Acc & FS & FC & Acc & FS & FC & P & R \\
 \midrule
-Null contract & 0.43 & 0.00 & 14 & 2 & 0.47 & 0.00 & 3 & 6 \\
-Always \textsc{unavailable} & 0.47 & 0.00 & 46 & 0 & 0.47 & 0.00 & 15 & 0 \\
-Scalar gate & 0.45 & 0.34 & 46 & 0 & 0.66 & 0.13 & 15 & 2 \\
-Route-agnostic contract & 0.60 & 0.13 & 32 & 2 & 0.64 & 0.00 & 9 & 0 \\
+Scalar gate & 0.45 & 32 & 46 & 0.66 & 12 & 15 & 0.67 & 0.69 \\
+Null contract & 0.43 & 0 & 14 & 0.47 & 0 & 3 & 1.00 & 0.34 \\
 \midrule
-\multicolumn{9}{l}{\textit{gpt-6-luna}} \\
-Direct + docs & 0.59 & 0.02 & 11 & 11 & 0.55 & 0.11 & 6 & 4 \\
-Decomposed + docs & 0.58 & 0.03 & 20 & 3 & 0.52 & 0.09 & 9 & 2 \\
-v2, no verifier & 0.59--0.71 & 0.00 & 5--16 & 8 & 0.57--0.68 & 0.00 & 3 & 8 \\
-v2 + repair & 0.71 & 0.00 & 5 & 8 & 0.68 & 0.00 & 3 & 8 \\
+\multicolumn{9}{l}{\textit{deepseek-flash} (no verifier; best prompt: docs first)} \\
+Contracts & 0.84--0.88 & 0 & 3--5 & 0.76--0.86 & 0 & 3 & 1.00 & 0.77--0.89 \\
+Best direct & 0.84 & 2 & 2 & 0.91 & 0 & 0 & 1.00 & 0.91 \\
 \midrule
-\multicolumn{9}{l}{\textit{deepseek-flash}} \\
-Direct + docs & 0.80 & 0.00 & 0--1 & 16--17 & 0.85--0.87 & 0.04 & 1--2 & 17--19 \\
-Direct, docs first$^\ddagger$ & 0.84 & 0.02 & 2 & 21 & 0.91 & 0.00 & 0 & 22 \\
-Decomposed + docs & 0.82$^*$ & 0.00 & 2 & 14 & 0.79$^*$ & 0.08 & 4 & 15 \\
-v2, no verifier & 0.84--0.88 & 0.00 & 3--5 & 18 & 0.76--0.86 & 0.00 & 3 & 16--18 \\
-v2 + repair & 0.78--0.82 & 0.00 & 3--5 & 12 & 0.69--0.80 & 0.00 & 3 & 10--12 \\
+\multicolumn{9}{l}{\textit{gpt-6-luna} (repair; best prompt: plain)} \\
+Contracts & 0.71 & 0 & 5 & 0.68 & 0 & 3 & 1.00 & 0.77 \\
+Best direct & 0.59 & 2 & 11 & 0.55 & 10 & 6 & 0.69 & 0.63 \\
 \midrule
-\multicolumn{9}{l}{\textit{deepseek-v4-pro} (after the freeze)} \\
-Direct + docs & 0.84 & 0.02 & 10 & 13 & 0.83 & 0.03 & 8 & 10 \\
-v2, no verifier & 0.81--0.82 & 0.00 & 3--5 & 15 & 0.69--0.77 & 0.00 & 3 & 13--15 \\
+\multicolumn{9}{l}{\textit{gemma3:12b} (repair; best prompt: plain)} \\
+Contracts & 0.56--0.60 & 0 & 17 & 0.51--0.58 & 0 & 6 & 1.00 & 0.26--0.34 \\
+Best direct & 0.48 & 5 & 45 & 0.37 & 59 & 15 & 0.37 & 0.97 \\
 \midrule
-\multicolumn{9}{l}{\textit{gemma3:12b}} \\
-Direct + docs & 0.48 & 0.05 & 45 & 0 & 0.37 & 0.62 & 15 & 1 \\
-v2, no verifier & 0.60--0.62 & 0.00--0.04 & 17--21 & 2--5 & 0.58--0.61 & 0.00--0.02 & 6 & 3 \\
-v2 + repair & 0.56--0.60 & 0.00 & 17 & 2 & 0.51--0.58 & 0.00 & 6 & 3 \\
+\multicolumn{9}{l}{\textit{deepseek-v4-pro} (no verifier; best prompt: plain)} \\
+Contracts & 0.81--0.82 & 0 & 3--5 & 0.69--0.77 & 0 & 3 & 1.00 & 0.69--0.80 \\
+Best direct & 0.84 & 2 & 10 & 0.83 & 3 & 8 & 0.91 & 0.86 \\
 \bottomrule
 \end{tabular}}
-\caption{Transfer split: real documentation from four providers in no other split, 95 items, collected after the earlier compilers were frozen. FS: false-safe rate. FC: false certifications, definitive answers where the gold is \textsc{unresolved} (of 95). Pairs: of the 26 pairs (14 route, 12 purpose; 12 of each differ in gold under both regimes), those on which both members are right. Ranges span two runs. Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: direct answers that judge access, permission and validity separately before answering (v3 prompt; gpt-6-luna v2 prompt: 14 strict, 3 practical pairs; one run; $^*$4 replies are errors). $^\ddagger$Direct answers with the documentation placed first for prompt caching; one run after the freeze. The gpt-6-luna v2 rows are in-sample. The earlier v1 compiler is in Appendix~\ref{app:legacy} (Table~\ref{tab:transfer}).}
-\label{tab:v2transfer}
+\caption{Per model on the transfer split (95 items; development): checked contracts against that model's best direct prompt, the stored one with most correct answers over both regimes (gpt-6-luna's decomposed prompt reaches 0.63 strict, 0.47 practical). FS: false-safe calls; FC: definitive answers where the gold is \textsc{unresolved}; P, R: precision and recall of \textsc{available} (practical; 35 gold, against 4 strict). Contract arms (all arms in Table~\ref{tab:v2transfer}) and prompts were chosen on these development results. Contract ranges span two runs; direct rows are one run. gpt-6-luna contracts are in-sample; deepseek-v4-pro and the documentation-first prompt were run after the freeze.}
+\label{tab:permodel}
 \end{table}
 
-Table~\ref{tab:v2transfer} gives the results on the transfer split, real documentation from four providers in no other split (\S\ref{sec:transfer}). A system blind to the route and recipient answers both members of a pair alike, which caps it at 0.87 on our labels (Proposition~1, Appendix~\ref{app:theory}). Route-blind baselines stay well below that: the scalar gate scores 0.45 strict with a false-safe rate of 0.34, the route-agnostic contract 0.60 with 0.13.
+Table~\ref{tab:permodel} compares each model's checked contracts with its best direct prompt on the transfer split, real documentation from four providers in no other split (\S\ref{sec:transfer}); full results, with every arm, prompt and pair count, are in Appendix~\ref{app:systems} (Table~\ref{tab:v2transfer}). A system blind to the route and recipient answers both members of a pair alike, which caps it at 0.87 on our labels (Proposition~1, Appendix~\ref{app:theory}). Route-blind baselines stay well below that: the scalar gate scores 0.45 strict with a false-safe rate of 0.34, the route-agnostic contract 0.60 with 0.13.
 
-\paragraph{Accuracy.} Under practical labels (35 gold \textsc{available}), deepseek-flash contracts say \textsc{available} with precision 1.00 and recall 0.77--0.89, the documentation-first prompt with 1.00 and 0.91, and the plain prompt with 0.89 and 0.97. With deepseek-flash and no verifier, contracts score 0.84 and 0.88 strict, against 0.45 for the scalar gate and 0.80 for direct answers with the same documents. Paired over the 14 records, the gains over direct answers are 0.04 [$-$0.09, 0.16] and 0.08 [$-$0.02, 0.19] strict and $-$0.09 and 0.01 practical (Appendix~\ref{app:stats}). The two are level, and the decomposed and documentation-first prompts are as accurate or more; under practical labels the contracts, like the documentation-first prompt, avoid the plain prompt's false-safe calls (0.00 against 0.04). gpt-6-luna and gemma3:12b contracts beat their own direct answers (gpt-6-luna strict gain 0.12 [0.01, 0.21], in-sample for its prompt; gemma3:12b practical gains 0.14--0.24).
+\paragraph{Accuracy.} Against its best prompt (documentation first), deepseek-flash contracts without the verifier are level under strict labels and behind under practical ones (Table~\ref{tab:permodel}). Their \textsc{available} precision is 1.00, as for that prompt, with recall 0.77--0.89 against its 0.91; the plain prompt has precision 0.89 and recall 0.97, and scores 0.80 strict. Paired over the 14 records, the gains over the documentation-first prompt are 0.00 [$-$0.13, 0.10] and 0.04 [$-$0.04, 0.12] strict and $-$0.15 [$-$0.34, 0.01] and $-$0.04 [$-$0.14, 0.05] practical, all intervals including zero (Appendix~\ref{app:stats}); the decomposed prompt is level with the contracts. gpt-6-luna and gemma3:12b contracts beat their own direct answers (gpt-6-luna strict gain 0.12 [0.01, 0.21], in-sample for its prompt; gemma3:12b practical gains 0.14--0.24). deepseek-v4-pro contracts trail its direct answers on accuracy.
 
 \paragraph{Held-out split.} Run twice with deepseek-flash, contracts score 0.84 and 0.80 strict (equal across verifier arms) against 0.72 for the null contract and 0.67 for always \textsc{unresolved}, with no false-safe call; under practical labels they score 0.84--0.87 against 0.88 for the null contract, which makes 2 false-safe calls. gemma3:12b contracts score 0.58--0.60 strict (below the null contract) and 0.70--0.79 practical against 0.22 and 0.44 for its direct answers (paired gains 0.36 [0.17, 0.54] and 0.26--0.35), which make 19 strict and 47 practical false-safe calls to the contracts' 0 and at most 2.
 \paragraph{Pairs.} With deepseek-flash, contracts get both members right on 16--18 of 26 pairs, as its direct answers do (16--19), against 21--22 for the documentation-first prompt; gpt-6-luna and gemma3:12b compilers get at most 8. On the 12 route pairs whose gold answers differ, deepseek-flash contracts get 10--12 in every run and arm, against 7--8 for its direct answers and 10--11 for the documentation-first prompt. Of the 12 purpose pairs, deepseek-flash contracts without the verifier get 6 and its direct answers 7; every other compiler run gets none (\S\ref{sec:purpose}).

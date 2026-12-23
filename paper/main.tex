@@ -283,6 +283,47 @@ validation: {required: false}
 
 \section{Systems and budget}
 \label{app:systems}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Strict} & \multicolumn{4}{c}{Practical} \\
+System & Acc & FS & FC & Pairs & Acc & FS & FC & Pairs \\
+\midrule
+Null contract & 0.43 & 0.00 & 14 & 2 & 0.47 & 0.00 & 3 & 6 \\
+Always \textsc{unavailable} & 0.47 & 0.00 & 46 & 0 & 0.47 & 0.00 & 15 & 0 \\
+Scalar gate & 0.45 & 0.34 & 46 & 0 & 0.66 & 0.13 & 15 & 2 \\
+Route-agnostic contract & 0.60 & 0.13 & 32 & 2 & 0.64 & 0.00 & 9 & 0 \\
+\midrule
+\multicolumn{9}{l}{\textit{gpt-6-luna}} \\
+Direct + docs & 0.59 & 0.02 & 11 & 11 & 0.55 & 0.11 & 6 & 4 \\
+Decomposed + docs & 0.58 & 0.03 & 20 & 3 & 0.52 & 0.09 & 9 & 2 \\
+v2, no verifier & 0.59--0.71 & 0.00 & 5--16 & 8 & 0.57--0.68 & 0.00 & 3 & 8 \\
+v2 + repair & 0.71 & 0.00 & 5 & 8 & 0.68 & 0.00 & 3 & 8 \\
+\midrule
+\multicolumn{9}{l}{\textit{deepseek-flash}} \\
+Direct + docs & 0.80 & 0.00 & 0--1 & 16--17 & 0.85--0.87 & 0.04 & 1--2 & 17--19 \\
+Direct, docs first$^\ddagger$ & 0.84 & 0.02 & 2 & 21 & 0.91 & 0.00 & 0 & 22 \\
+Decomposed + docs & 0.82$^*$ & 0.00 & 2 & 14 & 0.79$^*$ & 0.08 & 4 & 15 \\
+v2, no verifier & 0.84--0.88 & 0.00 & 3--5 & 18 & 0.76--0.86 & 0.00 & 3 & 16--18 \\
+v2 + repair & 0.78--0.82 & 0.00 & 3--5 & 12 & 0.69--0.80 & 0.00 & 3 & 10--12 \\
+\midrule
+\multicolumn{9}{l}{\textit{deepseek-v4-pro} (after the freeze)} \\
+Direct + docs & 0.84 & 0.02 & 10 & 13 & 0.83 & 0.03 & 8 & 10 \\
+v2, no verifier & 0.81--0.82 & 0.00 & 3--5 & 15 & 0.69--0.77 & 0.00 & 3 & 13--15 \\
+\midrule
+\multicolumn{9}{l}{\textit{gemma3:12b}} \\
+Direct + docs & 0.48 & 0.05 & 45 & 0 & 0.37 & 0.62 & 15 & 1 \\
+v2, no verifier & 0.60--0.62 & 0.00--0.04 & 17--21 & 2--5 & 0.58--0.61 & 0.00--0.02 & 6 & 3 \\
+v2 + repair & 0.56--0.60 & 0.00 & 17 & 2 & 0.51--0.58 & 0.00 & 6 & 3 \\
+\bottomrule
+\end{tabular}}
+\caption{Transfer split: real documentation from four providers in no other split, 95 items, collected after the earlier compilers were frozen. FS: false-safe rate. FC: false certifications, definitive answers where the gold is \textsc{unresolved} (of 95). Pairs: of the 26 pairs (14 route, 12 purpose; 12 of each differ in gold under both regimes), those on which both members are right. Ranges span two runs. Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: direct answers that judge access, permission and validity separately before answering (v3 prompt; gpt-6-luna v2 prompt: 14 strict, 3 practical pairs; one run; $^*$4 replies are errors). $^\ddagger$Direct answers with the documentation placed first for prompt caching; one run after the freeze. The gpt-6-luna v2 rows are in-sample. The earlier v1 compiler is in Appendix~\ref{app:legacy} (Table~\ref{tab:transfer}).}
+\label{tab:v2transfer}
+\end{table}
 The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text; a second run adds a run marker to the prompt and is a fresh call. Every stage had a hard call cap declared before its first call; the experiments used 1{,}305 calls against 1{,}394 declared, and no cap was exceeded (the three decomposed direct runs, one call per item, used exactly their caps). The second-family runs use Qwen3-8B (4-bit, through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling; they used 271 calls against 307 declared, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.
 
 \begin{table}[ht]
@@ -312,7 +353,7 @@ gemma v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 (12) \\
 
 \paragraph{A stronger model.}\label{app:v4pro} After the freeze we ran deepseek-v4-pro on the transfer split under a declared cap of 115 calls (111 used): two compile runs with the frozen prompt and one direct-answer run with the same prompt as the deepseek-flash direct row. Its contracts score 0.82 and 0.81 strict without the verifier and 0.78--0.79 with reject or repair, 0.69--0.77 practical, with no false-safe call in any arm or run, and get both members of 15 of 26 pairs right under strict labels (13--15 practical). Its direct answers score 0.84 strict and 0.83 practical (80 and 79 of 95, two unparseable) with 2 strict and 3 practical false-safe calls and 13 and 10 pairs. A compile run used 86{,}359 tokens and the direct run 669{,}969, so one compile pass cost 0.13 of answering directly (\path|experiments/v2/results_w7_transfer_v21_deepseek-v4-pro.json|, \path|experiments/transfer/results_transfer_llm_qa_docs_deepseek-v4-pro.json|).
 
-\paragraph{A second direct run.} A second deepseek-flash direct run on the transfer split with the plain prompt, after the freeze, gets 76 strict and 83 practical answers of 95 right (0.80, 0.87), with no strict and 4 practical false-safe calls, as in the first run, and both members of 17 and 19 of 26 pairs (\path|experiments/v2/results_r3_plain_r1.json|).
+\paragraph{A second direct run.} A second deepseek-flash direct run on the transfer split with the plain prompt, after the freeze, gets 76 strict and 83 practical answers of 95 right (0.80, 0.87), with no strict and 4 practical false-safe calls, as in the first run, and both members of 17 and 19 of 26 pairs (\path|experiments/v2/results_r3_plain_r1.json|). A second documentation-first run stopped on an exhausted API balance with 76 of 95 questions answered and is not analysed.
 
 \paragraph{v2 runs.} The v2 stages used 757 calls against 760 declared: 142 for the first prompt and 142 for the frozen revision with gpt-6-luna, and 473 for deepseek-flash and gemma3:12b (two smoke tests, two compile runs over five splits each, and one direct-answer run on the transfer split each), plus, under separate caps, 16 for two post-freeze deepseek-flash compile runs on the held-out split and 111 for deepseek-v4-pro. Two compile calls were served from the smoke-test cache. One deepseek-flash direct answer on the transfer split was unparseable; it is scored as wrong and never as false-safe, and invalid outputs are excluded from false-certification counts. The first, unrevised v2 prompt scored 0.66/0.64 (strict/practical) on the transfer split and 0.70--0.76/0.78--0.84 on the pilot with gpt-6-luna (ranges over runs and verifier arms), with no false-safe call on these two splits; the revision added the guaranteed-window reading of stated ranges and recurring windows, and day offsets relative to the record anchor. Outputs: \path|experiments/v2/results_b7_specs_v2*.json|, \path|experiments/v2/results_d1_d4.json|. gpt-6-luna's two transfer runs without the verifier differ by 0.12 under strict labels, mostly in whether a stated release time is written as a guaranteed window, which repair downgrades.
 
@@ -320,7 +361,7 @@ gemma v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 (12) \\
 
 \paragraph{Per-question extraction.} A post-freeze baseline asks deepseek-flash for one contract per transfer question rather than per route: the frozen prompt for the item's route plus the question, record and query fields, with an instruction to extract the fields that bear on it without answering it. The same code compiles and resolves the result. Without the verifier it is right on 86 of 95 strict and 79 practical answers (both members right on 21 and 19 of 26 pairs), with repair on 79 and 72 (14 and 12 pairs), and makes no false-safe call; one reply was unparseable and compiled to safe defaults. The run used 420{,}859 prompt and 315{,}808 completion tokens, against 64{,}457 for one per-route compile pass (output: \path|experiments/v2/results_b24_query_transfer_deepseek-flash.json|).
 
-\paragraph{Direct answers with a verifier.} A second post-freeze baseline asks deepseek-flash for direct answers that, whenever they say \textsc{available}, also quote the sentence that gives the access time, state its modality, name the practical assumption used and quote any permission relied on. Code then turns an unsupported \textsc{available} into \textsc{unresolved}, with the compiler verifier's rules: the quote must be found in the documents, a claimed guarantee needs guarantee wording, and a scheduled or usual time supports \textsc{available} only under the item's named practical assumption. Before the checks the answers are right on 69 strict and 79 practical questions with 2 and 5 false-safe calls; after them on 71 and 76 with none (pairs 17 and 21 of 26; one reply unparseable). Plain direct answers score 76 and 81 (\S\ref{sec:v2transfer}), so asking for checkable evidence costs accuracy here, and the checks remove false-safe calls at a further cost of 3 practical answers (output: \path|experiments/v2/results_b26_direct_verified_transfer_deepseek-flash.json|).
+\paragraph{Direct answers with a verifier.} A second post-freeze baseline asks deepseek-flash for direct answers that, whenever they say \textsc{available}, also quote the sentence that gives the access time, state its modality, name the practical assumption used and quote any permission relied on. Code then turns an unsupported \textsc{available} into \textsc{unresolved}, with the compiler verifier's rules: the quote must be found in the documents, a claimed guarantee needs guarantee wording, and a scheduled or usual time supports \textsc{available} only under the item's named practical assumption. Before the checks the answers are right on 69 strict and 79 practical questions with 2 and 5 false-safe calls; after them on 71 and 76 with none (pairs 17 and 21 of 26; one reply unparseable). Plain direct answers score 76 and 81 (Table~\ref{tab:v2transfer}), so asking for checkable evidence costs accuracy here, and the checks remove false-safe calls at a further cost of 3 practical answers (output: \path|experiments/v2/results_b26_direct_verified_transfer_deepseek-flash.json|).
 
 \paragraph{Clause-level entailment.} A third post-freeze baseline splits the route documentation into numbered sentences and asks deepseek-flash, once per transfer question, which sentences entail or contradict three hypotheses: that the recipient could hold the record through the route by the cutoff, that it was permitted to use it for the purpose, and that no required validation step was outstanding. Under practical labels the item's named assumption is one more sentence. Code combines the judgements (entailment only gives YES, contradiction only NO, both UNKNOWN; with neither, access is UNKNOWN and permission and validity YES) in strong Kleene logic. It is right on 38 strict and 62 practical answers, with 40 and 20 false-safe calls and 0 and 3 of 26 pairs (one call failed on a dropped connection). Most strict false-safe calls come from sentences that state a usual time, such as ``Regular Filing Documents are routinely placed on file at 8:45 a.m.'', being judged to entail access, although the prompt says a usual time does not; 29 of the 40 have gold \textsc{unresolved}. Without a typed modality the entailment step repeats the error the contract format was built to prevent (output: \path|experiments/v2/results_b25_nli_transfer_deepseek-flash.json|).
 

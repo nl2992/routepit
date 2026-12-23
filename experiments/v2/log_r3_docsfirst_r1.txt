@@ -1,0 +1,2 @@
+docsfirst_r1: 95 calls planned (cap 97)
+{"note": "D-129; DEVELOPMENT; docsfirst_r1", "budget": {"model": "deepseek-flash", "effort": "deepseek max_tokens=16000", "max_calls": 97, "live_calls": 95, "cache_hits": 0, "tokens": {"prompt": 280403, "completion": 108336}}, "score_of_95": {"strict": {"correct": 60, "false_safe": 1, "invalid": 19}, "practical": {"correct": 66, "false_safe": 0, "invalid": 19}}}

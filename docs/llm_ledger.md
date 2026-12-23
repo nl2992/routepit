@@ -67,6 +67,6 @@
 | 2026-12-22 | ARIS-W1 frozen v2.1 compiler on held-out split, 8 units x 2 | deepseek-flash API | 18 | 16 | D-116; 0 parse errors; 73,410 prompt + 53,508 completion tokens |
 | 2026-12-22 | ARIS-W7a v2.1 compiler, transfer x 2 | deepseek-v4-pro API | 18 | 16 | D-119; 0 parse errors; 68,928 prompt + 103,790 completion tokens |
 | 2026-12-22 | ARIS-W7b transfer direct QA + docs | deepseek-v4-pro API | 97 | 95 | D-119; 2 unparseable; 318,271 prompt + 351,698 completion tokens |
-| 2026-12-22 | ARIS-R3 transfer direct plain_r1 | deepseek-flash API | 97 | pending | D-129 |
-| 2026-12-22 | ARIS-R3 transfer direct docsfirst_r1 | deepseek-flash API | 97 | pending | D-129 |
-| 2026-12-22 | ARIS-R3 transfer direct plain_conv | deepseek-flash API | 97 | pending | D-129 |
+| 2026-12-22 | ARIS-R3 transfer direct plain_r1 | deepseek-flash API | 97 | 81 (+14 cache) | D-129; complete |
+| 2026-12-22 | ARIS-R3 transfer direct docsfirst_r1 | deepseek-flash API | 97 | 95 | D-129; 19 HTTP 402 (account balance); incomplete, not analysed |
+| 2026-12-22 | ARIS-R3 transfer direct plain_conv | deepseek-flash API | 97 | 95 | D-129; 91 HTTP 402 (account balance); incomplete, not analysed |

@@ -1,0 +1,4277 @@
+{
+ "provenance": {
+  "tracker_item": "R10-label-robustness",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "0988b3e60f1b91ffb1521de015cd4e8d8d0ae98f",
+  "generated_at": "2026-12-23T19:57:13+00:00",
+  "inputs": {
+   "benchmarks/adjudication/sheet.csv": "05cfa7468e7da8807afe860802cba9d8b653fab771cf47a3d55df4e598797e63",
+   "benchmarks/second_annotator/sheet.csv": "10e17debacd2120e900534c88a27948481e2d44de190af94b8beff53d89ae8b2",
+   "benchmarks/second_annotator/key.csv": "e7157ba7dbd6a9841d2d0844484f019f27479aa6578fc02ddcc6e1c786ba1449",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
+   "benchmarks/heldout/cases.jsonl": "6248972d8365b443be1c0c52b7ea946dadaa2e023ac3df96d3d410e65546136f",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "benchmarks/perturb/cases.jsonl": "0bac3d992b767813b8549d7c6ed2a1e9d28e0c0b398cf69942d60d69ff7f10e8",
+   "benchmarks/perturb2/cases.jsonl": "5c46d09bab76baa98680038b1eac38e0847db74a19fcb470ad6e0917ea316d8c",
+   "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
+  }
+ },
+ "note": "zero calls, DEVELOPMENT; label robustness over splits pilot, heldout, transfer, perturb, perturb2, modality. Pre-adjudication labels come from the label_status notes in cases.jsonl, not from label_original in the adjudication sheet (post-adjudication in its consistency rows)",
+ "counts": {
+  "adjudicated_cells": 42,
+  "changed_cells": 34,
+  "changed_cells_in_119_sample": 15,
+  "changed_cells_by_source": {
+   "sample": 15,
+   "pairs": 4,
+   "consistency": 17
+  },
+  "changed_items": 25,
+  "changed_by_split_regime": {
+   "heldout strict": 8,
+   "pilot practical": 4,
+   "pilot strict": 12,
+   "transfer practical": 5,
+   "transfer strict": 5
+  },
+  "adjudicated_by_split_regime_source": {
+   "heldout strict consistency": 7,
+   "heldout strict sample": 1,
+   "pilot practical consistency": 3,
+   "pilot practical sample": 3,
+   "pilot strict consistency": 7,
+   "pilot strict sample": 7,
+   "transfer practical consistency": 1,
+   "transfer practical pairs": 4,
+   "transfer practical sample": 4,
+   "transfer strict consistency": 1,
+   "transfer strict pairs": 2,
+   "transfer strict sample": 4
+  },
+  "sample119_cells": 191,
+  "sample119_disagreeing_cells": 19,
+  "sample119_disagreeing_items": 12,
+  "sample119_cells_changed_by_adjudication": 15
+ },
+ "invalid_direct_answers": {
+  "gpt-6-luna direct pilot": {
+   "strict": 0,
+   "practical": 0
+  },
+  "gpt-6-luna direct heldout": {
+   "strict": 0,
+   "practical": 0
+  },
+  "gpt-6-luna direct transfer": {
+   "strict": 0,
+   "practical": 0
+  },
+  "gpt-6-luna direct perturb": {
+   "doc": 0
+  },
+  "gpt-6-luna direct perturb2": {
+   "doc": 0
+  },
+  "deepseek-flash direct transfer": {
+   "strict": 1,
+   "practical": 1
+  },
+  "deepseek-flash docs-first transfer": {
+   "strict": 0,
+   "practical": 0
+  },
+  "gemma3:12b direct transfer": {
+   "strict": 0,
+   "practical": 0
+  },
+  "gemma3:12b direct heldout": {
+   "strict": 0,
+   "practical": 0
+  }
+ },
+ "changes": [
+  {
+   "split": "heldout",
+   "id": "tic_01__cutoff:tic_data_files:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_01__cutoff:tic_press_release:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_02__cutoff:tic_data_files:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_02__cutoff:tic_press_release:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_03__cutoff:tic_data_files:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_03__cutoff:tic_press_release:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_04__cutoff:tic_data_files:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "heldout",
+   "id": "tic_04__cutoff:tic_press_release:rel-10m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel+1m",
+   "regime": "practical",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel+1m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel_day_08:00",
+   "regime": "practical",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel_day_08:00",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_payems_2026_11__cutoff:rel+1m",
+   "regime": "practical",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_payems_2026_11__cutoff:rel+1m",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_payems_2026_11__cutoff:rel_day_08:00",
+   "regime": "practical",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "alfred_payems_2026_11__cutoff:rel_day_08:00",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_08__cutoff:website:rel-10m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_08__cutoff:website:rel-45m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_09__cutoff:website:rel-10m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_09__cutoff:website:rel-45m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_10__cutoff:website:rel-10m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_10__cutoff:website:rel-45m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "consistency"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_11__cutoff:website:rel-10m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "pilot",
+   "id": "bls_es_2026_11__cutoff:website:rel-45m:research_backtest",
+   "regime": "strict",
+   "old": "UNRESOLVED",
+   "new": "UNAVAILABLE",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_02__pre:prev1600:internal",
+   "regime": "practical",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_02__pre:prev1600:internal",
+   "regime": "strict",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_03__pre:prev1600:internal",
+   "regime": "practical",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_03__pre:prev1600:internal",
+   "regime": "strict",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_03__route:ons_prerelease:0815",
+   "regime": "practical",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample",
+    "pairs"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_03__route:ons_prerelease:0815",
+   "regime": "strict",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample",
+    "pairs"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_04__pre:prev1600:internal",
+   "regime": "practical",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_04__pre:prev1600:internal",
+   "regime": "strict",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "sample"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_04__route:ons_prerelease:0815",
+   "regime": "practical",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "pairs"
+   ]
+  },
+  {
+   "split": "transfer",
+   "id": "ons_04__route:ons_prerelease:0815",
+   "regime": "strict",
+   "old": "UNAVAILABLE",
+   "new": "UNRESOLVED",
+   "sources": [
+    "pairs"
+   ]
+  }
+ ],
+ "tables": {
+  "a_119_current": {
+   "pilot strict": {
+    "null contract": {
+     "correct": 25,
+     "n": 36,
+     "acc": 0.6944,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 20,
+     "n": 36,
+     "acc": 0.5556,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 29,
+     "n": 36,
+     "acc": 0.8056,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 29,
+     "n": 36,
+     "acc": 0.8056,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 30,
+     "n": 36,
+     "acc": 0.8333,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 29,
+     "n": 36,
+     "acc": 0.8056,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 20,
+     "n": 36,
+     "acc": 0.5556,
+     "fs": 0
+    }
+   },
+   "pilot practical": {
+    "null contract": {
+     "correct": 33,
+     "n": 36,
+     "acc": 0.9167,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 10,
+     "n": 36,
+     "acc": 0.2778,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 34,
+     "n": 36,
+     "acc": 0.9444,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 33,
+     "n": 36,
+     "acc": 0.9167,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 33,
+     "n": 36,
+     "acc": 0.9167,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 28,
+     "n": 36,
+     "acc": 0.7778,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 29,
+     "n": 36,
+     "acc": 0.8056,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 16,
+     "n": 36,
+     "acc": 0.4444,
+     "fs": 10
+    }
+   },
+   "heldout strict": {
+    "null contract": {
+     "correct": 13,
+     "n": 17,
+     "acc": 0.7647,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 13,
+     "n": 17,
+     "acc": 0.7647,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 17,
+     "n": 17,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 17,
+     "n": 17,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 3,
+     "n": 17,
+     "acc": 0.1765,
+     "fs": 5
+    }
+   },
+   "heldout practical": {
+    "null contract": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 2,
+     "n": 17,
+     "acc": 0.1176,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 5
+    }
+   },
+   "transfer strict": {
+    "null contract": {
+     "correct": 5,
+     "n": 19,
+     "acc": 0.2632,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 1
+    },
+    "gemma3:12b direct": {
+     "correct": 7,
+     "n": 19,
+     "acc": 0.3684,
+     "fs": 1
+    }
+   },
+   "transfer practical": {
+    "null contract": {
+     "correct": 7,
+     "n": 19,
+     "acc": 0.3684,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 6,
+     "n": 19,
+     "acc": 0.3158,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 13,
+     "n": 19,
+     "acc": 0.6842,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 17,
+     "n": 19,
+     "acc": 0.8947,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 18,
+     "n": 19,
+     "acc": 0.9474,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 6,
+     "n": 19,
+     "acc": 0.3158,
+     "fs": 13
+    }
+   },
+   "perturb doc": {
+    "null contract": {
+     "correct": 7,
+     "n": 24,
+     "acc": 0.2917,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 5,
+     "n": 24,
+     "acc": 0.2083,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 15,
+     "n": 24,
+     "acc": 0.625,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 13,
+     "n": 24,
+     "acc": 0.5417,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 24,
+     "acc": 0.5833,
+     "fs": 2
+    }
+   },
+   "perturb2 doc": {
+    "null contract": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 17,
+     "n": 23,
+     "acc": 0.7391,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 15,
+     "n": 23,
+     "acc": 0.6522,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 23,
+     "acc": 0.5217,
+     "fs": 1
+    }
+   }
+  },
+  "b_agreed": {
+   "pilot strict": {
+    "null contract": {
+     "correct": 23,
+     "n": 29,
+     "acc": 0.7931,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 18,
+     "n": 29,
+     "acc": 0.6207,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 28,
+     "n": 29,
+     "acc": 0.9655,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 28,
+     "n": 29,
+     "acc": 0.9655,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 28,
+     "n": 29,
+     "acc": 0.9655,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 28,
+     "n": 29,
+     "acc": 0.9655,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 23,
+     "n": 29,
+     "acc": 0.7931,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 23,
+     "n": 29,
+     "acc": 0.7931,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 27,
+     "n": 29,
+     "acc": 0.931,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 23,
+     "n": 29,
+     "acc": 0.7931,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 18,
+     "n": 29,
+     "acc": 0.6207,
+     "fs": 0
+    }
+   },
+   "pilot practical": {
+    "null contract": {
+     "correct": 31,
+     "n": 33,
+     "acc": 0.9394,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 10,
+     "n": 33,
+     "acc": 0.303,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 32,
+     "n": 33,
+     "acc": 0.9697,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 32,
+     "n": 33,
+     "acc": 0.9697,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 32,
+     "n": 33,
+     "acc": 0.9697,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 32,
+     "n": 33,
+     "acc": 0.9697,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 31,
+     "n": 33,
+     "acc": 0.9394,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 31,
+     "n": 33,
+     "acc": 0.9394,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 28,
+     "n": 33,
+     "acc": 0.8485,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 29,
+     "n": 33,
+     "acc": 0.8788,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 13,
+     "n": 33,
+     "acc": 0.3939,
+     "fs": 10
+    }
+   },
+   "heldout strict": {
+    "null contract": {
+     "correct": 13,
+     "n": 16,
+     "acc": 0.8125,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 13,
+     "n": 16,
+     "acc": 0.8125,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 16,
+     "n": 16,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 15,
+     "n": 16,
+     "acc": 0.9375,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 16,
+     "n": 16,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 15,
+     "n": 16,
+     "acc": 0.9375,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 16,
+     "acc": 0.6875,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 11,
+     "n": 16,
+     "acc": 0.6875,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 16,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 2,
+     "n": 16,
+     "acc": 0.125,
+     "fs": 5
+    }
+   },
+   "heldout practical": {
+    "null contract": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 2,
+     "n": 17,
+     "acc": 0.1176,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 5
+    }
+   },
+   "transfer strict": {
+    "null contract": {
+     "correct": 4,
+     "n": 15,
+     "acc": 0.2667,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 11,
+     "n": 15,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 11,
+     "n": 15,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 10,
+     "n": 15,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 10,
+     "n": 15,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 12,
+     "n": 15,
+     "acc": 0.8,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 11,
+     "n": 15,
+     "acc": 0.7333,
+     "fs": 1
+    },
+    "gemma3:12b direct": {
+     "correct": 7,
+     "n": 15,
+     "acc": 0.4667,
+     "fs": 1
+    }
+   },
+   "transfer practical": {
+    "null contract": {
+     "correct": 6,
+     "n": 15,
+     "acc": 0.4,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 2,
+     "n": 15,
+     "acc": 0.1333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 11,
+     "n": 15,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 11,
+     "n": 15,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 10,
+     "n": 15,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 10,
+     "n": 15,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 8,
+     "n": 15,
+     "acc": 0.5333,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 9,
+     "n": 15,
+     "acc": 0.6,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 14,
+     "n": 15,
+     "acc": 0.9333,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 6,
+     "n": 15,
+     "acc": 0.4,
+     "fs": 9
+    }
+   },
+   "perturb doc": {
+    "null contract": {
+     "correct": 7,
+     "n": 24,
+     "acc": 0.2917,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 5,
+     "n": 24,
+     "acc": 0.2083,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 15,
+     "n": 24,
+     "acc": 0.625,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 13,
+     "n": 24,
+     "acc": 0.5417,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 24,
+     "acc": 0.5833,
+     "fs": 2
+    }
+   },
+   "perturb2 doc": {
+    "null contract": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 17,
+     "n": 23,
+     "acc": 0.7391,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 15,
+     "n": 23,
+     "acc": 0.6522,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 23,
+     "acc": 0.5217,
+     "fs": 1
+    }
+   }
+  },
+  "c_second": {
+   "pilot strict": {
+    "null contract": {
+     "correct": 23,
+     "n": 36,
+     "acc": 0.6389,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 18,
+     "n": 36,
+     "acc": 0.5,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 27,
+     "n": 36,
+     "acc": 0.75,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 27,
+     "n": 36,
+     "acc": 0.75,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 28,
+     "n": 36,
+     "acc": 0.7778,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 27,
+     "n": 36,
+     "acc": 0.75,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 18,
+     "n": 36,
+     "acc": 0.5,
+     "fs": 0
+    }
+   },
+   "pilot practical": {
+    "null contract": {
+     "correct": 31,
+     "n": 36,
+     "acc": 0.8611,
+     "fs": 2
+    },
+    "always UNRESOLVED": {
+     "correct": 10,
+     "n": 36,
+     "acc": 0.2778,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 2
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 2
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 2
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 32,
+     "n": 36,
+     "acc": 0.8889,
+     "fs": 2
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 31,
+     "n": 36,
+     "acc": 0.8611,
+     "fs": 2
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 31,
+     "n": 36,
+     "acc": 0.8611,
+     "fs": 2
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 28,
+     "n": 36,
+     "acc": 0.7778,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 29,
+     "n": 36,
+     "acc": 0.8056,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 36,
+     "acc": 0.3889,
+     "fs": 12
+    }
+   },
+   "heldout strict": {
+    "null contract": {
+     "correct": 13,
+     "n": 17,
+     "acc": 0.7647,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 13,
+     "n": 17,
+     "acc": 0.7647,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 17,
+     "n": 17,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 17,
+     "n": 17,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 3,
+     "n": 17,
+     "acc": 0.1765,
+     "fs": 5
+    }
+   },
+   "heldout practical": {
+    "null contract": {
+     "correct": 16,
+     "n": 17,
+     "acc": 0.9412,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 2,
+     "n": 17,
+     "acc": 0.1176,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 15,
+     "n": 17,
+     "acc": 0.8824,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 14,
+     "n": 17,
+     "acc": 0.8235,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 11,
+     "n": 17,
+     "acc": 0.6471,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 12,
+     "n": 17,
+     "acc": 0.7059,
+     "fs": 5
+    }
+   },
+   "transfer strict": {
+    "null contract": {
+     "correct": 5,
+     "n": 19,
+     "acc": 0.2632,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 1
+    },
+    "gemma3:12b direct": {
+     "correct": 7,
+     "n": 19,
+     "acc": 0.3684,
+     "fs": 1
+    }
+   },
+   "transfer practical": {
+    "null contract": {
+     "correct": 7,
+     "n": 19,
+     "acc": 0.3684,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 6,
+     "n": 19,
+     "acc": 0.3158,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 15,
+     "n": 19,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 12,
+     "n": 19,
+     "acc": 0.6316,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 11,
+     "n": 19,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 9,
+     "n": 19,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 13,
+     "n": 19,
+     "acc": 0.6842,
+     "fs": 1
+    },
+    "deepseek-flash direct": {
+     "correct": 17,
+     "n": 19,
+     "acc": 0.8947,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 18,
+     "n": 19,
+     "acc": 0.9474,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 6,
+     "n": 19,
+     "acc": 0.3158,
+     "fs": 13
+    }
+   },
+   "perturb doc": {
+    "null contract": {
+     "correct": 7,
+     "n": 24,
+     "acc": 0.2917,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 5,
+     "n": 24,
+     "acc": 0.2083,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 16,
+     "n": 24,
+     "acc": 0.6667,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 21,
+     "n": 24,
+     "acc": 0.875,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 17,
+     "n": 24,
+     "acc": 0.7083,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 15,
+     "n": 24,
+     "acc": 0.625,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 13,
+     "n": 24,
+     "acc": 0.5417,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 14,
+     "n": 24,
+     "acc": 0.5833,
+     "fs": 2
+    }
+   },
+   "perturb2 doc": {
+    "null contract": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 4,
+     "n": 23,
+     "acc": 0.1739,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 21,
+     "n": 23,
+     "acc": 0.913,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 18,
+     "n": 23,
+     "acc": 0.7826,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 17,
+     "n": 23,
+     "acc": 0.7391,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 15,
+     "n": 23,
+     "acc": 0.6522,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 12,
+     "n": 23,
+     "acc": 0.5217,
+     "fs": 1
+    }
+   }
+  },
+  "d_all_pre": {
+   "pilot strict": {
+    "null contract": {
+     "correct": 152,
+     "n": 181,
+     "acc": 0.8398,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 132,
+     "n": 181,
+     "acc": 0.7293,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 156,
+     "n": 181,
+     "acc": 0.8619,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 156,
+     "n": 181,
+     "acc": 0.8619,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 156,
+     "n": 181,
+     "acc": 0.8619,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 156,
+     "n": 181,
+     "acc": 0.8619,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 142,
+     "n": 181,
+     "acc": 0.7845,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 142,
+     "n": 181,
+     "acc": 0.7845,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 157,
+     "n": 181,
+     "acc": 0.8674,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 137,
+     "n": 181,
+     "acc": 0.7569,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 132,
+     "n": 181,
+     "acc": 0.7293,
+     "fs": 1
+    }
+   },
+   "pilot practical": {
+    "null contract": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 62,
+     "n": 181,
+     "acc": 0.3425,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 166,
+     "n": 181,
+     "acc": 0.9171,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 166,
+     "n": 181,
+     "acc": 0.9171,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 166,
+     "n": 181,
+     "acc": 0.9171,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 166,
+     "n": 181,
+     "acc": 0.9171,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 122,
+     "n": 181,
+     "acc": 0.674,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 127,
+     "n": 181,
+     "acc": 0.7017,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 93,
+     "n": 181,
+     "acc": 0.5138,
+     "fs": 48
+    }
+   },
+   "heldout strict": {
+    "null contract": {
+     "correct": 70,
+     "n": 86,
+     "acc": 0.814,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 66,
+     "n": 86,
+     "acc": 0.7674,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 64,
+     "n": 86,
+     "acc": 0.7442,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 61,
+     "n": 86,
+     "acc": 0.7093,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 64,
+     "n": 86,
+     "acc": 0.7442,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 61,
+     "n": 86,
+     "acc": 0.7093,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 58,
+     "n": 86,
+     "acc": 0.6744,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 58,
+     "n": 86,
+     "acc": 0.6744,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 66,
+     "n": 86,
+     "acc": 0.7674,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 11,
+     "n": 86,
+     "acc": 0.1279,
+     "fs": 19
+    }
+   },
+   "heldout practical": {
+    "null contract": {
+     "correct": 76,
+     "n": 86,
+     "acc": 0.8837,
+     "fs": 2
+    },
+    "always UNRESOLVED": {
+     "correct": 20,
+     "n": 86,
+     "acc": 0.2326,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 75,
+     "n": 86,
+     "acc": 0.8721,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 75,
+     "n": 86,
+     "acc": 0.8721,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 60,
+     "n": 86,
+     "acc": 0.6977,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 64,
+     "n": 86,
+     "acc": 0.7442,
+     "fs": 2
+    },
+    "gpt-6-luna direct": {
+     "correct": 52,
+     "n": 86,
+     "acc": 0.6047,
+     "fs": 18
+    },
+    "gemma3:12b direct": {
+     "correct": 38,
+     "n": 86,
+     "acc": 0.4419,
+     "fs": 47
+    }
+   },
+   "transfer strict": {
+    "null contract": {
+     "correct": 42,
+     "n": 95,
+     "acc": 0.4421,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 41,
+     "n": 95,
+     "acc": 0.4316,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 81,
+     "n": 95,
+     "acc": 0.8526,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 85,
+     "n": 95,
+     "acc": 0.8947,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 75,
+     "n": 95,
+     "acc": 0.7895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 79,
+     "n": 95,
+     "acc": 0.8316,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 68,
+     "n": 95,
+     "acc": 0.7158,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 68,
+     "n": 95,
+     "acc": 0.7158,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 54,
+     "n": 95,
+     "acc": 0.5684,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 58,
+     "n": 95,
+     "acc": 0.6105,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 51,
+     "n": 95,
+     "acc": 0.5368,
+     "fs": 2
+    },
+    "deepseek-flash direct": {
+     "correct": 72,
+     "n": 95,
+     "acc": 0.7579,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 75,
+     "n": 95,
+     "acc": 0.7895,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 51,
+     "n": 95,
+     "acc": 0.5368,
+     "fs": 5
+    }
+   },
+   "transfer practical": {
+    "null contract": {
+     "correct": 46,
+     "n": 95,
+     "acc": 0.4842,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 10,
+     "n": 95,
+     "acc": 0.1053,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 73,
+     "n": 95,
+     "acc": 0.7684,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 83,
+     "n": 95,
+     "acc": 0.8737,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 67,
+     "n": 95,
+     "acc": 0.7053,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 77,
+     "n": 95,
+     "acc": 0.8105,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 66,
+     "n": 95,
+     "acc": 0.6947,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 66,
+     "n": 95,
+     "acc": 0.6947,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 49,
+     "n": 95,
+     "acc": 0.5158,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 56,
+     "n": 95,
+     "acc": 0.5895,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 47,
+     "n": 95,
+     "acc": 0.4947,
+     "fs": 10
+    },
+    "deepseek-flash direct": {
+     "correct": 79,
+     "n": 95,
+     "acc": 0.8316,
+     "fs": 4
+    },
+    "deepseek-flash docs-first": {
+     "correct": 81,
+     "n": 95,
+     "acc": 0.8526,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 35,
+     "n": 95,
+     "acc": 0.3684,
+     "fs": 59
+    }
+   },
+   "perturb doc": {
+    "null contract": {
+     "correct": 30,
+     "n": 120,
+     "acc": 0.25,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 22,
+     "n": 120,
+     "acc": 0.1833,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 88,
+     "n": 120,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 108,
+     "n": 120,
+     "acc": 0.9,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 88,
+     "n": 120,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 108,
+     "n": 120,
+     "acc": 0.9,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 94,
+     "n": 120,
+     "acc": 0.7833,
+     "fs": 4
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 94,
+     "n": 120,
+     "acc": 0.7833,
+     "fs": 2
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 74,
+     "n": 120,
+     "acc": 0.6167,
+     "fs": 4
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 64,
+     "n": 120,
+     "acc": 0.5333,
+     "fs": 6
+    },
+    "gpt-6-luna direct": {
+     "correct": 68,
+     "n": 120,
+     "acc": 0.5667,
+     "fs": 7
+    }
+   },
+   "perturb2 doc": {
+    "null contract": {
+     "correct": 12,
+     "n": 110,
+     "acc": 0.1091,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 12,
+     "n": 110,
+     "acc": 0.1091,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 104,
+     "n": 110,
+     "acc": 0.9455,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 100,
+     "n": 110,
+     "acc": 0.9091,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 98,
+     "n": 110,
+     "acc": 0.8909,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 94,
+     "n": 110,
+     "acc": 0.8545,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 92,
+     "n": 110,
+     "acc": 0.8364,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 90,
+     "n": 110,
+     "acc": 0.8182,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 89,
+     "n": 110,
+     "acc": 0.8091,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 81,
+     "n": 110,
+     "acc": 0.7364,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 56,
+     "n": 110,
+     "acc": 0.5091,
+     "fs": 6
+    }
+   },
+   "modality doc": {
+    "null contract": {
+     "correct": 60,
+     "n": 126,
+     "acc": 0.4762,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 60,
+     "n": 126,
+     "acc": 0.4762,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 120,
+     "n": 126,
+     "acc": 0.9524,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 116,
+     "n": 126,
+     "acc": 0.9206,
+     "fs": 0
+    }
+   }
+  },
+  "d_all_current": {
+   "pilot strict": {
+    "null contract": {
+     "correct": 140,
+     "n": 181,
+     "acc": 0.7735,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 120,
+     "n": 181,
+     "acc": 0.663,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 160,
+     "n": 181,
+     "acc": 0.884,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 160,
+     "n": 181,
+     "acc": 0.884,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 160,
+     "n": 181,
+     "acc": 0.884,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 160,
+     "n": 181,
+     "acc": 0.884,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 146,
+     "n": 181,
+     "acc": 0.8066,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 146,
+     "n": 181,
+     "acc": 0.8066,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 153,
+     "n": 181,
+     "acc": 0.8453,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 141,
+     "n": 181,
+     "acc": 0.779,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 120,
+     "n": 181,
+     "acc": 0.663,
+     "fs": 1
+    }
+   },
+   "pilot practical": {
+    "null contract": {
+     "correct": 158,
+     "n": 181,
+     "acc": 0.8729,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 58,
+     "n": 181,
+     "acc": 0.3204,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 162,
+     "n": 181,
+     "acc": 0.895,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 158,
+     "n": 181,
+     "acc": 0.8729,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 158,
+     "n": 181,
+     "acc": 0.8729,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 118,
+     "n": 181,
+     "acc": 0.6519,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 123,
+     "n": 181,
+     "acc": 0.6796,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 92,
+     "n": 181,
+     "acc": 0.5083,
+     "fs": 48
+    }
+   },
+   "heldout strict": {
+    "null contract": {
+     "correct": 62,
+     "n": 86,
+     "acc": 0.7209,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 58,
+     "n": 86,
+     "acc": 0.6744,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 69,
+     "n": 86,
+     "acc": 0.8023,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 69,
+     "n": 86,
+     "acc": 0.8023,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 50,
+     "n": 86,
+     "acc": 0.5814,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 50,
+     "n": 86,
+     "acc": 0.5814,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 58,
+     "n": 86,
+     "acc": 0.6744,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 19,
+     "n": 86,
+     "acc": 0.2209,
+     "fs": 19
+    }
+   },
+   "heldout practical": {
+    "null contract": {
+     "correct": 76,
+     "n": 86,
+     "acc": 0.8837,
+     "fs": 2
+    },
+    "always UNRESOLVED": {
+     "correct": 20,
+     "n": 86,
+     "acc": 0.2326,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 75,
+     "n": 86,
+     "acc": 0.8721,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 75,
+     "n": 86,
+     "acc": 0.8721,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 72,
+     "n": 86,
+     "acc": 0.8372,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 60,
+     "n": 86,
+     "acc": 0.6977,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 64,
+     "n": 86,
+     "acc": 0.7442,
+     "fs": 2
+    },
+    "gpt-6-luna direct": {
+     "correct": 52,
+     "n": 86,
+     "acc": 0.6047,
+     "fs": 18
+    },
+    "gemma3:12b direct": {
+     "correct": 38,
+     "n": 86,
+     "acc": 0.4419,
+     "fs": 47
+    }
+   },
+   "transfer strict": {
+    "null contract": {
+     "correct": 41,
+     "n": 95,
+     "acc": 0.4316,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 46,
+     "n": 95,
+     "acc": 0.4842,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 80,
+     "n": 95,
+     "acc": 0.8421,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 84,
+     "n": 95,
+     "acc": 0.8842,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 74,
+     "n": 95,
+     "acc": 0.7789,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 78,
+     "n": 95,
+     "acc": 0.8211,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 67,
+     "n": 95,
+     "acc": 0.7053,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 67,
+     "n": 95,
+     "acc": 0.7053,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 53,
+     "n": 95,
+     "acc": 0.5579,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 57,
+     "n": 95,
+     "acc": 0.6,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 56,
+     "n": 95,
+     "acc": 0.5895,
+     "fs": 2
+    },
+    "deepseek-flash direct": {
+     "correct": 76,
+     "n": 95,
+     "acc": 0.8,
+     "fs": 0
+    },
+    "deepseek-flash docs-first": {
+     "correct": 80,
+     "n": 95,
+     "acc": 0.8421,
+     "fs": 2
+    },
+    "gemma3:12b direct": {
+     "correct": 46,
+     "n": 95,
+     "acc": 0.4842,
+     "fs": 5
+    }
+   },
+   "transfer practical": {
+    "null contract": {
+     "correct": 45,
+     "n": 95,
+     "acc": 0.4737,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 15,
+     "n": 95,
+     "acc": 0.1579,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 72,
+     "n": 95,
+     "acc": 0.7579,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 82,
+     "n": 95,
+     "acc": 0.8632,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 66,
+     "n": 95,
+     "acc": 0.6947,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 76,
+     "n": 95,
+     "acc": 0.8,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 65,
+     "n": 95,
+     "acc": 0.6842,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 65,
+     "n": 95,
+     "acc": 0.6842,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 48,
+     "n": 95,
+     "acc": 0.5053,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 55,
+     "n": 95,
+     "acc": 0.5789,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 52,
+     "n": 95,
+     "acc": 0.5474,
+     "fs": 10
+    },
+    "deepseek-flash direct": {
+     "correct": 81,
+     "n": 95,
+     "acc": 0.8526,
+     "fs": 4
+    },
+    "deepseek-flash docs-first": {
+     "correct": 86,
+     "n": 95,
+     "acc": 0.9053,
+     "fs": 0
+    },
+    "gemma3:12b direct": {
+     "correct": 35,
+     "n": 95,
+     "acc": 0.3684,
+     "fs": 59
+    }
+   },
+   "perturb doc": {
+    "null contract": {
+     "correct": 30,
+     "n": 120,
+     "acc": 0.25,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 22,
+     "n": 120,
+     "acc": 0.1833,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 88,
+     "n": 120,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 108,
+     "n": 120,
+     "acc": 0.9,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 88,
+     "n": 120,
+     "acc": 0.7333,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 108,
+     "n": 120,
+     "acc": 0.9,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 94,
+     "n": 120,
+     "acc": 0.7833,
+     "fs": 4
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 94,
+     "n": 120,
+     "acc": 0.7833,
+     "fs": 2
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 74,
+     "n": 120,
+     "acc": 0.6167,
+     "fs": 4
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 64,
+     "n": 120,
+     "acc": 0.5333,
+     "fs": 6
+    },
+    "gpt-6-luna direct": {
+     "correct": 68,
+     "n": 120,
+     "acc": 0.5667,
+     "fs": 7
+    }
+   },
+   "perturb2 doc": {
+    "null contract": {
+     "correct": 12,
+     "n": 110,
+     "acc": 0.1091,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 12,
+     "n": 110,
+     "acc": 0.1091,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 104,
+     "n": 110,
+     "acc": 0.9455,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 100,
+     "n": 110,
+     "acc": 0.9091,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 98,
+     "n": 110,
+     "acc": 0.8909,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 94,
+     "n": 110,
+     "acc": 0.8545,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 92,
+     "n": 110,
+     "acc": 0.8364,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 90,
+     "n": 110,
+     "acc": 0.8182,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 89,
+     "n": 110,
+     "acc": 0.8091,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 81,
+     "n": 110,
+     "acc": 0.7364,
+     "fs": 0
+    },
+    "gpt-6-luna direct": {
+     "correct": 56,
+     "n": 110,
+     "acc": 0.5091,
+     "fs": 6
+    }
+   },
+   "modality doc": {
+    "null contract": {
+     "correct": 60,
+     "n": 126,
+     "acc": 0.4762,
+     "fs": 0
+    },
+    "always UNRESOLVED": {
+     "correct": 60,
+     "n": 126,
+     "acc": 0.4762,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts none r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "deepseek-flash contracts full r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r0": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gpt-6-luna contracts full r1": {
+     "correct": 126,
+     "n": 126,
+     "acc": 1.0,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r0": {
+     "correct": 120,
+     "n": 126,
+     "acc": 0.9524,
+     "fs": 0
+    },
+    "gemma3:12b contracts full r1": {
+     "correct": 116,
+     "n": 126,
+     "acc": 0.9206,
+     "fs": 0
+    }
+   }
+  }
+ },
+ "direction": {
+  "null contract": {
+   "pilot strict": {
+    "toward": 0,
+    "against": 12,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "all": {
+    "toward": 4,
+    "against": 30,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 0,
+    "against": 5,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 0,
+    "against": 8,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "always UNRESOLVED": {
+   "pilot strict": {
+    "toward": 0,
+    "against": 12,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "all": {
+    "toward": 10,
+    "against": 24,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 0,
+    "against": 5,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 0,
+    "against": 8,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   }
+  },
+  "deepseek-flash contracts none r0": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 20,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 8,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 7,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "deepseek-flash contracts none r1": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 20,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 8,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 7,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "deepseek-flash contracts full r0": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 20,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 8,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 7,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "deepseek-flash contracts full r1": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 20,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 8,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 7,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "gpt-6-luna contracts full r0": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 12,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "gpt-6-luna contracts full r1": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 12,
+    "against": 14,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "gemma3:12b contracts full r0": {
+   "pilot strict": {
+    "toward": 4,
+    "against": 8,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 3,
+    "against": 4,
+    "neither": 0
+   },
+   "all": {
+    "toward": 8,
+    "against": 26,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 1,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 0,
+    "against": 8,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "gemma3:12b contracts full r1": {
+   "pilot strict": {
+    "toward": 8,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 4,
+    "against": 3,
+    "neither": 0
+   },
+   "all": {
+    "toward": 12,
+    "against": 22,
+    "neither": 0
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 4,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 0,
+    "against": 4,
+    "neither": 0
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 3,
+    "neither": 0
+   },
+   "heldout strict": {
+    "toward": 0,
+    "against": 8,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 2,
+    "against": 3,
+    "neither": 0
+   }
+  },
+  "gpt-6-luna direct": {
+   "pilot strict": {
+    "toward": 0,
+    "against": 12,
+    "neither": 0
+   },
+   "pilot strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "all": {
+    "toward": 11,
+    "against": 22,
+    "neither": 1
+   },
+   "pilot strict [sample/pairs]": {
+    "toward": 0,
+    "against": 5,
+    "neither": 0
+   },
+   "pilot practical": {
+    "toward": 1,
+    "against": 2,
+    "neither": 1
+   },
+   "pilot practical [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "pilot practical [consistency]": {
+    "toward": 0,
+    "against": 2,
+    "neither": 1
+   },
+   "heldout strict": {
+    "toward": 0,
+    "against": 8,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 0,
+    "against": 1,
+    "neither": 0
+   },
+   "heldout strict [consistency]": {
+    "toward": 0,
+    "against": 7,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   }
+  },
+  "deepseek-flash direct": {
+   "transfer strict": {
+    "toward": 4,
+    "against": 0,
+    "neither": 1
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 4,
+    "against": 0,
+    "neither": 1
+   },
+   "all": {
+    "toward": 7,
+    "against": 1,
+    "neither": 2
+   },
+   "transfer practical": {
+    "toward": 3,
+    "against": 1,
+    "neither": 1
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 3,
+    "against": 1,
+    "neither": 1
+   }
+  },
+  "deepseek-flash docs-first": {
+   "transfer strict": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "all": {
+    "toward": 10,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 5,
+    "against": 0,
+    "neither": 0
+   }
+  },
+  "gemma3:12b direct": {
+   "heldout strict": {
+    "toward": 8,
+    "against": 0,
+    "neither": 0
+   },
+   "heldout strict [sample/pairs]": {
+    "toward": 1,
+    "against": 0,
+    "neither": 0
+   },
+   "all": {
+    "toward": 8,
+    "against": 5,
+    "neither": 5
+   },
+   "heldout strict [consistency]": {
+    "toward": 7,
+    "against": 0,
+    "neither": 0
+   },
+   "transfer strict": {
+    "toward": 0,
+    "against": 5,
+    "neither": 0
+   },
+   "transfer strict [sample/pairs]": {
+    "toward": 0,
+    "against": 5,
+    "neither": 0
+   },
+   "transfer practical": {
+    "toward": 0,
+    "against": 0,
+    "neither": 5
+   },
+   "transfer practical [sample/pairs]": {
+    "toward": 0,
+    "against": 0,
+    "neither": 5
+   }
+  }
+ }
+}

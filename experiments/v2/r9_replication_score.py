@@ -17,6 +17,26 @@ MODELS = {"qwen3:8b": ("qwen3-8b", 8), "qwen3.5:4b": ("qwen35-4b", 4), "phi4-min
 SPL = {n: v2_splits.get(n) for n in ("transfer", "heldout")}
 LAB = {n: {i["id"]: i["labels"] for i in s.items} for n, s in SPL.items()}
 REC = {n: {i["id"]: i["base_id"] for i in s.items} for n, s in SPL.items()}
+from routepit.v2.compiler_v2 import compile_contract  # noqa: E402
+import routepit.v2.verify as VF  # noqa: E402
+
+
+def contracts(s, specs, cfg):
+    """As s1_salvage.contracts, but cfg in none/reject/full selects the verifier MODE (s1_salvage always repairs)."""
+    if cfg != "reject":
+        return S.contracts(s, specs, "full" if cfg == "full" else "none")
+    units = {u["unit_id"]: u for u in s.units()}; out = {}
+    for i in s.items:
+        base, pub = s.base(i); unit = s.item_unit(i)
+        if unit is None:
+            out[i["id"]] = base; continue
+        sp = specs.get(unit, {}); sp = {} if "parse_error" in sp else sp
+        tz, cal = s.ctx(i)
+        c = compile_contract(sp, base, i["query"]["route"], s.store, units[unit]["docs"], tz, cal, pub)
+        out[i["id"]] = VF.verify(c, "reject", s.store, units[unit]["docs"]).contract
+    return out
+
+
 NULL = {n: S.answers(s, S.contracts(s, {}, "none")) for n, s in SPL.items()}
 
 
@@ -64,7 +84,7 @@ for m, (tag, size) in MODELS.items():
             specs = json.loads((ROOT / f"experiments/v2/specs_v21_{n}_{tag}_r{r}.json").read_text(encoding="utf-8"))
             x = {"parse_errors": sum(1 for v in specs.values() if isinstance(v, dict) and "parse_error" in v), "units": len(specs)}
             for cfg in ("none", "reject", "full"):
-                P = S.answers(s, S.contracts(s, specs, cfg))
+                P = S.answers(s, contracts(s, specs, cfg))
                 x[cfg] = {g: {**sc(P, n, g), "mcnemar_fs_vs_direct": mcn(P, D, n, g)} for g in s.regimes}
                 if n == "heldout" and cfg == "full":
                     for g in s.regimes:

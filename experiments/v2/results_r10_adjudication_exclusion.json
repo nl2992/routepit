@@ -1,0 +1,377 @@
+{
+ "provenance": {
+  "tracker_item": "R10-adjudication-exclusion",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "0988b3e60f1b91ffb1521de015cd4e8d8d0ae98f",
+  "generated_at": "2026-12-23T20:01:42+00:00",
+  "inputs": {}
+ },
+ "note": "zero calls; DEVELOPMENT; pre-adjudication labels from git bff184b^",
+ "pilot/strict": {
+  "changed": 12,
+  "kept": 169,
+  "n": 181,
+  "rows": {
+   "null": {
+    "correct_kept": 140,
+    "correct_pre_adjudication": 152,
+    "correct_current": 140
+   },
+   "luna V1 r0 full": {
+    "correct_kept": 128,
+    "correct_pre_adjudication": 132,
+    "correct_current": 136
+   },
+   "luna V1 r1 full": {
+    "correct_kept": 123,
+    "correct_pre_adjudication": 127,
+    "correct_current": 131
+   },
+   "luna v2.1 r0 full": {
+    "correct_kept": 138,
+    "correct_pre_adjudication": 142,
+    "correct_current": 146
+   },
+   "luna v2.1 r1 full": {
+    "correct_kept": 138,
+    "correct_pre_adjudication": 142,
+    "correct_current": 146
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 152,
+    "correct_pre_adjudication": 156,
+    "correct_current": 160
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 152,
+    "correct_pre_adjudication": 156,
+    "correct_current": 160
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 149,
+    "correct_pre_adjudication": 157,
+    "correct_current": 153
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 133,
+    "correct_pre_adjudication": 137,
+    "correct_current": 141
+   }
+  }
+ },
+ "pilot/practical": {
+  "changed": 4,
+  "kept": 177,
+  "n": 181,
+  "rows": {
+   "null": {
+    "correct_kept": 158,
+    "correct_pre_adjudication": 162,
+    "correct_current": 158
+   },
+   "luna V1 r0 full": {
+    "correct_kept": 148,
+    "correct_pre_adjudication": 152,
+    "correct_current": 148
+   },
+   "luna V1 r1 full": {
+    "correct_kept": 143,
+    "correct_pre_adjudication": 147,
+    "correct_current": 143
+   },
+   "luna v2.1 r0 full": {
+    "correct_kept": 158,
+    "correct_pre_adjudication": 162,
+    "correct_current": 158
+   },
+   "luna v2.1 r1 full": {
+    "correct_kept": 158,
+    "correct_pre_adjudication": 162,
+    "correct_current": 158
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 162,
+    "correct_pre_adjudication": 166,
+    "correct_current": 162
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 162,
+    "correct_pre_adjudication": 166,
+    "correct_current": 162
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 118,
+    "correct_pre_adjudication": 122,
+    "correct_current": 118
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 123,
+    "correct_pre_adjudication": 127,
+    "correct_current": 123
+   }
+  }
+ },
+ "heldout/strict": {
+  "changed": 8,
+  "kept": 78,
+  "n": 86,
+  "rows": {
+   "null": {
+    "correct_kept": 62,
+    "correct_pre_adjudication": 70,
+    "correct_current": 62
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 64,
+    "correct_pre_adjudication": 64,
+    "correct_current": 72
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 61,
+    "correct_pre_adjudication": 61,
+    "correct_current": 69
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 50,
+    "correct_pre_adjudication": 58,
+    "correct_current": 50
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 50,
+    "correct_pre_adjudication": 58,
+    "correct_current": 50
+   },
+   "qwen3-8b r0 full": {
+    "correct_kept": 62,
+    "correct_pre_adjudication": 62,
+    "correct_current": 70
+   },
+   "qwen3-8b r1 full": {
+    "correct_kept": 66,
+    "correct_pre_adjudication": 66,
+    "correct_current": 74
+   },
+   "qwen35-4b r0 full": {
+    "correct_kept": 64,
+    "correct_pre_adjudication": 64,
+    "correct_current": 72
+   },
+   "qwen35-4b r1 full": {
+    "correct_kept": 60,
+    "correct_pre_adjudication": 64,
+    "correct_current": 64
+   }
+  }
+ },
+ "heldout/practical": {
+  "changed": 0,
+  "kept": 86,
+  "n": 86,
+  "rows": {
+   "null": {
+    "correct_kept": 76,
+    "correct_pre_adjudication": 76,
+    "correct_current": 76
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 75,
+    "correct_pre_adjudication": 75,
+    "correct_current": 75
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 72,
+    "correct_pre_adjudication": 72,
+    "correct_current": 72
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 60,
+    "correct_pre_adjudication": 60,
+    "correct_current": 60
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 64,
+    "correct_pre_adjudication": 64,
+    "correct_current": 64
+   },
+   "qwen3-8b r0 full": {
+    "correct_kept": 69,
+    "correct_pre_adjudication": 69,
+    "correct_current": 69
+   },
+   "qwen3-8b r1 full": {
+    "correct_kept": 73,
+    "correct_pre_adjudication": 73,
+    "correct_current": 73
+   },
+   "qwen35-4b r0 full": {
+    "correct_kept": 65,
+    "correct_pre_adjudication": 65,
+    "correct_current": 65
+   },
+   "qwen35-4b r1 full": {
+    "correct_kept": 67,
+    "correct_pre_adjudication": 67,
+    "correct_current": 67
+   }
+  }
+ },
+ "transfer/strict": {
+  "changed": 5,
+  "kept": 90,
+  "n": 95,
+  "rows": {
+   "null": {
+    "correct_kept": 39,
+    "correct_pre_adjudication": 42,
+    "correct_current": 41
+   },
+   "luna V1 r0 full": {
+    "correct_kept": 60,
+    "correct_pre_adjudication": 63,
+    "correct_current": 62
+   },
+   "luna V1 r1 full": {
+    "correct_kept": 60,
+    "correct_pre_adjudication": 63,
+    "correct_current": 62
+   },
+   "luna v2.1 r0 full": {
+    "correct_kept": 65,
+    "correct_pre_adjudication": 68,
+    "correct_current": 67
+   },
+   "luna v2.1 r1 full": {
+    "correct_kept": 65,
+    "correct_pre_adjudication": 68,
+    "correct_current": 67
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 72,
+    "correct_pre_adjudication": 75,
+    "correct_current": 74
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 76,
+    "correct_pre_adjudication": 79,
+    "correct_current": 78
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 51,
+    "correct_pre_adjudication": 54,
+    "correct_current": 53
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 55,
+    "correct_pre_adjudication": 58,
+    "correct_current": 57
+   },
+   "qwen3-8b r0 full": {
+    "correct_kept": 47,
+    "correct_pre_adjudication": 47,
+    "correct_current": 52
+   },
+   "qwen3-8b r1 full": {
+    "correct_kept": 51,
+    "correct_pre_adjudication": 54,
+    "correct_current": 53
+   },
+   "qwen35-4b r0 full": {
+    "correct_kept": 54,
+    "correct_pre_adjudication": 57,
+    "correct_current": 56
+   },
+   "qwen35-4b r1 full": {
+    "correct_kept": 52,
+    "correct_pre_adjudication": 55,
+    "correct_current": 54
+   }
+  }
+ },
+ "transfer/practical": {
+  "changed": 5,
+  "kept": 90,
+  "n": 95,
+  "rows": {
+   "null": {
+    "correct_kept": 43,
+    "correct_pre_adjudication": 46,
+    "correct_current": 45
+   },
+   "luna V1 r0 full": {
+    "correct_kept": 58,
+    "correct_pre_adjudication": 61,
+    "correct_current": 60
+   },
+   "luna V1 r1 full": {
+    "correct_kept": 58,
+    "correct_pre_adjudication": 61,
+    "correct_current": 60
+   },
+   "luna v2.1 r0 full": {
+    "correct_kept": 63,
+    "correct_pre_adjudication": 66,
+    "correct_current": 65
+   },
+   "luna v2.1 r1 full": {
+    "correct_kept": 63,
+    "correct_pre_adjudication": 66,
+    "correct_current": 65
+   },
+   "deepseek v2.1 r0 full": {
+    "correct_kept": 64,
+    "correct_pre_adjudication": 67,
+    "correct_current": 66
+   },
+   "deepseek v2.1 r1 full": {
+    "correct_kept": 74,
+    "correct_pre_adjudication": 77,
+    "correct_current": 76
+   },
+   "gemma v2.1 r0 full": {
+    "correct_kept": 46,
+    "correct_pre_adjudication": 49,
+    "correct_current": 48
+   },
+   "gemma v2.1 r1 full": {
+    "correct_kept": 53,
+    "correct_pre_adjudication": 56,
+    "correct_current": 55
+   },
+   "qwen3-8b r0 full": {
+    "correct_kept": 54,
+    "correct_pre_adjudication": 54,
+    "correct_current": 59
+   },
+   "qwen3-8b r1 full": {
+    "correct_kept": 57,
+    "correct_pre_adjudication": 60,
+    "correct_current": 57
+   },
+   "qwen35-4b r0 full": {
+    "correct_kept": 52,
+    "correct_pre_adjudication": 55,
+    "correct_current": 54
+   },
+   "qwen35-4b r1 full": {
+    "correct_kept": 49,
+    "correct_pre_adjudication": 52,
+    "correct_current": 51
+   }
+  }
+ },
+ "luna_v21_pilot_full_identical_to_null_of_181": {
+  "r0": {
+   "strict": 171,
+   "practical": 181
+  },
+  "r1": {
+   "strict": 171,
+   "practical": 181
+  }
+ }
+}

@@ -7,8 +7,8 @@
   "model": "qwen3:8b+qwen3.5:4b+phi4-mini+llama3.2:3b",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "90842d270e3adb5bebb7adf8eaaa0387b3390d76",
-  "generated_at": "2026-12-23T18:51:57+00:00",
+  "git_commit": "0988b3e60f1b91ffb1521de015cd4e8d8d0ae98f",
+  "generated_at": "2026-12-23T19:59:12+00:00",
   "inputs": {}
  },
  "note": "D-140 scoring; zero calls; DEVELOPMENT; splits transfer + heldout",
@@ -135,11 +135,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.547,
+         "acc": 0.453,
          "fs": 0,
-         "fc": 20,
+         "fc": 11,
          "fs_items": [],
-         "same_as_null": 0.674,
+         "same_as_null": 0.958,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -147,11 +147,11 @@
          }
         },
         "practical": {
-         "acc": 0.621,
+         "acc": 0.495,
          "fs": 0,
-         "fc": 7,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.663,
+         "same_as_null": 0.958,
          "mcnemar_fs_vs_direct": {
           "direct_only": 21,
           "contract_only": 0,
@@ -231,11 +231,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.558,
+         "acc": 0.432,
          "fs": 0,
-         "fc": 23,
+         "fc": 14,
          "fs_items": [],
-         "same_as_null": 0.684,
+         "same_as_null": 1.0,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -243,14 +243,14 @@
          }
         },
         "practical": {
-         "acc": 0.6,
+         "acc": 0.474,
          "fs": 2,
-         "fc": 12,
+         "fc": 5,
          "fs_items": [
           "ons_03__route:ons_prerelease:0815",
           "ons_04__route:ons_prerelease:0815"
          ],
-         "same_as_null": 0.663,
+         "same_as_null": 0.958,
          "mcnemar_fs_vs_direct": {
           "direct_only": 19,
           "contract_only": 0,
@@ -396,11 +396,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.814,
+         "acc": 0.721,
          "fs": 0,
-         "fc": 6,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.767,
+         "same_as_null": 1.0,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -408,11 +408,11 @@
          }
         },
         "practical": {
-         "acc": 0.802,
+         "acc": 0.791,
          "fs": 0,
-         "fc": 2,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.826,
+         "same_as_null": 0.884,
          "mcnemar_fs_vs_direct": {
           "direct_only": 4,
           "contract_only": 0,
@@ -534,11 +534,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.86,
+         "acc": 0.721,
          "fs": 0,
-         "fc": 6,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.721,
+         "same_as_null": 1.0,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -546,11 +546,11 @@
          }
         },
         "practical": {
-         "acc": 0.849,
+         "acc": 0.837,
          "fs": 0,
-         "fc": 2,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.872,
+         "same_as_null": 0.93,
          "mcnemar_fs_vs_direct": {
           "direct_only": 4,
           "contract_only": 0,
@@ -728,11 +728,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.589,
+         "acc": 0.432,
          "fs": 0,
-         "fc": 23,
+         "fc": 20,
          "fs_items": [],
-         "same_as_null": 0.653,
+         "same_as_null": 0.874,
          "mcnemar_fs_vs_direct": {
           "direct_only": 1,
           "contract_only": 0,
@@ -740,11 +740,11 @@
          }
         },
         "practical": {
-         "acc": 0.568,
+         "acc": 0.474,
          "fs": 0,
-         "fc": 6,
+         "fc": 3,
          "fs_items": [],
-         "same_as_null": 0.653,
+         "same_as_null": 0.811,
          "mcnemar_fs_vs_direct": {
           "direct_only": 19,
           "contract_only": 0,
@@ -823,11 +823,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.568,
+         "acc": 0.474,
          "fs": 0,
          "fc": 16,
          "fs_items": [],
-         "same_as_null": 0.821,
+         "same_as_null": 0.916,
          "mcnemar_fs_vs_direct": {
           "direct_only": 1,
           "contract_only": 0,
@@ -835,11 +835,11 @@
          }
         },
         "practical": {
-         "acc": 0.537,
+         "acc": 0.505,
          "fs": 0,
          "fc": 3,
          "fs_items": [],
-         "same_as_null": 0.853,
+         "same_as_null": 0.884,
          "mcnemar_fs_vs_direct": {
           "direct_only": 19,
           "contract_only": 0,
@@ -988,11 +988,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.837,
+         "acc": 0.744,
          "fs": 0,
-         "fc": 8,
+         "fc": 2,
          "fs_items": [],
-         "same_as_null": 0.698,
+         "same_as_null": 0.93,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -1000,11 +1000,11 @@
          }
         },
         "practical": {
-         "acc": 0.756,
+         "acc": 0.744,
          "fs": 0,
-         "fc": 2,
+         "fc": 0,
          "fs_items": [],
-         "same_as_null": 0.686,
+         "same_as_null": 0.744,
          "mcnemar_fs_vs_direct": {
           "direct_only": 32,
           "contract_only": 0,
@@ -1087,11 +1087,11 @@
        },
        "reject": {
         "strict": {
-         "acc": 0.744,
+         "acc": 0.721,
          "fs": 0,
-         "fc": 4,
+         "fc": 2,
          "fs_items": [],
-         "same_as_null": 0.884,
+         "same_as_null": 0.953,
          "mcnemar_fs_vs_direct": {
           "direct_only": 0,
           "contract_only": 0,
@@ -1099,11 +1099,11 @@
          }
         },
         "practical": {
-         "acc": 0.779,
+         "acc": 0.791,
          "fs": 0,
          "fc": 2,
          "fs_items": [],
-         "same_as_null": 0.826,
+         "same_as_null": 0.837,
          "mcnemar_fs_vs_direct": {
           "direct_only": 32,
           "contract_only": 0,

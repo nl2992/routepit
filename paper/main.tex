@@ -23,8 +23,8 @@
 \begin{abstract}
 Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose. Point-in-time pipelines for backtests and AI agents reduce this to one timestamp, which cannot express a typical latency, access without permission to use, or an embargo on one purpose.
 We frame reading documentation as semantic compilation: a model maps it to a typed, executable contract in which each route's possession claim has a timing modality such as guaranteed, scheduled or typical, each use policy has a scope that may be left unspecified, and every claim quotes a hashed snapshot. Deterministic checks test each claim against its quote, and a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved} at any decision time; each contract is compiled once per document version.
-On real documentation from four providers collected after freezing our earlier systems, verified contracts from three model families make no false-safe call, while direct answers from the same models do on up to 62\%.
-With deepseek-flash, contracts reach 0.84--0.88 strict accuracy against 0.45 for a one-timestamp gate, and match the accuracy of direct answers at an eighth of the tokens.
+On real documentation from four providers collected after freezing our earlier systems, verified contracts from three model families make no false-safe call, while direct answers from the same models do on up to 62\% under practical labels.
+With deepseek-flash, contracts reach 0.78--0.88 strict accuracy against 0.45 for a one-timestamp gate, level with direct answers at an eighth of the tokens.
 Contracts also stay monotone across decision times. Our benchmark, RoutePIT, isolates purpose-scoped embargoes as the open problem.
 \end{abstract}
 
@@ -59,7 +59,7 @@ We frame reading documentation as semantic compilation: a model maps it to a typ
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; deterministic checks then test each claim against the wording of the quote it cites.
 Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}. The work builds on PIT correctness, event versus availability time and real-time data vintages \citep{croushore2001realtime,snodgrass1999developing}.
 
-On real documentation from four providers collected after our earlier systems were frozen, no verified contract set makes a false-safe call, while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.84--0.88 strict against 0.45 for the scalar gate and are level with its direct answers (0.80 strict, 0.85 practical). A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
+On real documentation from four providers collected after our earlier systems were frozen, no verified contract set makes a false-safe call, while direct answers from the same models do on 4--62\% of questions; deepseek-flash contracts score 0.84--0.88 strict without the verifier and 0.78--0.82 with repair, against 0.45 for the scalar gate, level with its direct answers (0.80 strict, 0.85 practical). A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
 
 \paragraph{Contributions.}
 (1) Executable temporal contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and deterministic consistency checks with ablation modes (\S\ref{sec:method}).
@@ -74,7 +74,7 @@ On real documentation from four providers collected after our earlier systems we
 It takes availability semantics as given; RoutePIT supplies them, and its contracts can feed such a checker.
 OpenPM gates every record on an availability timestamp and stamps filings by acceptance time and macro series by ALFRED vintage \citep{cai2026openpm}.
 This scalar gate is the natural design when route-level evidence is not modelled, and we use it as a baseline.
-BuySideFlow shows that result checks miss PIT errors, with violations in 193 of the 380 runs that passed result checks on its Chinese-language investment-research tasks \citep{bo2026buysideflow}.
+BuySideFlow finds PIT violations in 193 of 380 investment-research runs that passed result checks \citep{bo2026buysideflow}.
 RoutePIT addresses one upstream source of such errors, the temporal assumptions given to the pipeline.
 
 \paragraph{Sourcing, traceability and history-aware data access.}
@@ -153,11 +153,11 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Verified contracts gave no false-safe call on four new providers with three model families, against up to 62\% for direct answers; with deepseek-flash they beat a one-timestamp gate by 0.39--0.43 strict accuracy and matched the accuracy of direct answers. A PIT pipeline can therefore keep one contract per route and document version in place of one timestamp per record. Purpose-scoped embargoes are the open problem.
+Verified contracts gave no false-safe call on four new providers with three model families, against up to 62\% for direct answers under practical labels; deepseek-flash contracts beat a one-timestamp gate by 0.33--0.43 strict accuracy and were level with direct answers. A PIT pipeline can therefore keep one contract per route and document version in place of one timestamp per record. Purpose-scoped embargoes, including purpose-silent ones, are the open problem.
 
 \section{Limitations}
 \label{sec:limitations}
-All numbers are development results (\S\ref{sec:benchmark}); gpt-6-luna's v2 numbers are in-sample, and deepseek-flash and gemma3:12b saw only the frozen prompt but the same splits. The verifier's cue lists were tuned on development data, and its rule-by-rule analysis was done after the fact. The verifier is evidence-grounded consistency checking, not entailment. Injecting single errors into the 28 hand-written transfer contracts, it caught every inflated modality (24 of 24) and flipped policy effect (4 of 4), but no shifted time (0 of 28) or hour-for-minute unit error (0 of 12, leaving 8 false-safe answers in every verifier mode), and no deleted possession quote (0 of 28), since quote checks skip an empty evidence list. With the scope-wording rules off, as in the second registered arm, a permit copied over a prohibition also passes, and it never checks required validation steps (output: \path|experiments/v2/results_rp1_mutation.json|). RoutePIT-Hard, the locked test, needs people other than the authors and has not been built.
+All numbers are development results (\S\ref{sec:benchmark}); gpt-6-luna's v2 numbers are in-sample, and deepseek-flash and gemma3:12b saw only the frozen prompt but the same splits. The verifier's cue lists were tuned on development data, and its rule-by-rule analysis was done after the fact. The verifier is evidence-grounded consistency checking, not entailment. Injecting single errors into the 28 hand-written transfer contracts, it caught every inflated modality (24 of 24) and inverted possession window (4 of 4), but no shifted time (0 of 28) or hour-for-minute unit error (0 of 12, leaving 8 false-safe answers with checks on and 16 without), and no deleted possession quote (0 of 28), since quote checks skip an empty evidence list; it also flagged 20 of the 28 unmutated contracts (8 with the scope-wording rules off). With the scope-wording rules off, as in the second registered arm, a permit copied over a prohibition also passes, and it never checks required validation steps (output: \path|experiments/v2/results_rp1_mutation.json|). RoutePIT-Hard, the locked test, needs people other than the authors and has not been built.
 
 The real-document splits are small (30, 14 and 14 base cases, four providers each), and intervals resample records within those providers. The perturbation and modality sets were written by authors who knew the contract format.
 The labels of the five main splits were checked by a single annotator and the modality set's labels only through its hand contracts, and agreement is measured on a 119-item sample only; a third annotator adjudicated its disagreements and relabelled items that the same rules cover, so the adjudicated labels rest on one more reading than the rest. The purpose labels on the transfer split read purpose-silent embargo wording as denying permission, which the contract format would leave unspecified (\S\ref{sec:purpose}).
@@ -478,6 +478,6 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 \end{table}
 
 \section{Released materials}
-We release the five splits with labels and evidence spans, hashed documentation snapshots (as URL and hash, with a fetch script, where a provider's terms do not allow redistribution), the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and the second annotator's labels with a scoring script. Code is released under the MIT licence and the benchmark under CC BY 4.0.
+We release the six splits with labels and evidence spans, hashed documentation snapshots (as URL and hash, with a fetch script, where a provider's terms do not allow redistribution), the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and the second annotator's labels with a scoring script. Code is released under the MIT licence and the benchmark under CC BY 4.0.
 
 \end{document}

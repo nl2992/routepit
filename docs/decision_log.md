@@ -677,3 +677,6 @@ Bug: s1_salvage.contracts always runs repair mode, so "reject" in r9_replication
 
 ## D-150 (2026-12-23) Set A (R9) rewrite with Set B results (Sonnet-implemented, lead-verified)
 Abstract rebuilt around safety at useful recall (transfer, practical: deepseek-flash contracts 27-31 of 35 AVAILABLE correct, null 12, documentation-first 32) and the held-out adjudication dependence; "match/level" -> "not distinguishable at 14 records"; held-out paragraph with both label versions, exclusion (64/61 of 78 vs 62) and blind subset (16/15 vs 13); abstention claim narrowed (deepseek-flash only); gpt-6-luna pilot practical = null contract noted; Finding 3 narrowed; Propositions 2-3 presented as design properties; interval text matched to resolver_v2; R9 consistency items 3-5, 7, 8; risk-coverage table; date-only sensitivity (appendix, not adopted); Appendix G cut to about one page. Open, human-only: four held-out census_01-04 rel-10m strict cells (consistency2 rows) remain unadjudicated. Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-151 (2026-12-23) ARIS Opus R10 (5/10, not ready): loop stopped
+Saved verbatim (docs/reviews/ARIS_OPUS_R10_2026-12-23.md). Stop rule (>= 7.5) not met; per the agreed plan no further round. Reviewer's Set 2 (zero calls) and Set 1 remain available; Set 3 needs a human-built RoutePIT-Hard or funded frontier-model calls.

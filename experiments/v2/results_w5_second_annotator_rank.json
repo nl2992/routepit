@@ -1,0 +1,217 @@
+{
+ "note": "D-118; zero calls; DEVELOPMENT; second-annotator labels as a sensitivity check only",
+ "n": {
+  "strict": 52,
+  "practical": 52
+ },
+ "gold_agreement": {
+  "strict": 1.0,
+  "practical": 0.962
+ },
+ "systems": {
+  "scalar gate": {
+   "strict": {
+    "vs_annotator2": 0.481,
+    "vs_gold_same_items": 0.481,
+    "false_safe_vs_annotator2": 11
+   },
+   "practical": {
+    "vs_annotator2": 0.558,
+    "vs_gold_same_items": 0.596,
+    "false_safe_vs_annotator2": 7
+   }
+  },
+  "route-agnostic": {
+   "strict": {
+    "vs_annotator2": 0.615,
+    "vs_gold_same_items": 0.615,
+    "false_safe_vs_annotator2": 2
+   },
+   "practical": {
+    "vs_annotator2": 0.615,
+    "vs_gold_same_items": 0.577,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "null contract": {
+   "strict": {
+    "vs_annotator2": 0.365,
+    "vs_gold_same_items": 0.365,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.481,
+    "vs_gold_same_items": 0.442,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "direct deepseek-flash": {
+   "strict": {
+    "vs_annotator2": 0.75,
+    "vs_gold_same_items": 0.75,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.769,
+    "vs_gold_same_items": 0.808,
+    "false_safe_vs_annotator2": 5
+   }
+  },
+  "direct docs-first deepseek-flash": {
+   "strict": {
+    "vs_annotator2": 0.846,
+    "vs_gold_same_items": 0.846,
+    "false_safe_vs_annotator2": 1
+   },
+   "practical": {
+    "vs_annotator2": 0.885,
+    "vs_gold_same_items": 0.923,
+    "false_safe_vs_annotator2": 2
+   }
+  },
+  "v2 deepseek-flash none r0": {
+   "strict": {
+    "vs_annotator2": 0.788,
+    "vs_gold_same_items": 0.788,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.75,
+    "vs_gold_same_items": 0.712,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 deepseek-flash repair r0": {
+   "strict": {
+    "vs_annotator2": 0.673,
+    "vs_gold_same_items": 0.673,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.635,
+    "vs_gold_same_items": 0.596,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 deepseek-flash none r1": {
+   "strict": {
+    "vs_annotator2": 0.788,
+    "vs_gold_same_items": 0.788,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.788,
+    "vs_gold_same_items": 0.75,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 deepseek-flash repair r1": {
+   "strict": {
+    "vs_annotator2": 0.673,
+    "vs_gold_same_items": 0.673,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.673,
+    "vs_gold_same_items": 0.635,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gpt-6-luna none r0": {
+   "strict": {
+    "vs_annotator2": 0.442,
+    "vs_gold_same_items": 0.442,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.442,
+    "vs_gold_same_items": 0.404,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gpt-6-luna repair r0": {
+   "strict": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.577,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.538,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gpt-6-luna none r1": {
+   "strict": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.577,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.538,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gpt-6-luna repair r1": {
+   "strict": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.577,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.538,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gemma3:12b none r0": {
+   "strict": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.577,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.577,
+    "vs_gold_same_items": 0.538,
+    "false_safe_vs_annotator2": 2
+   }
+  },
+  "v2 gemma3:12b repair r0": {
+   "strict": {
+    "vs_annotator2": 0.519,
+    "vs_gold_same_items": 0.519,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.538,
+    "vs_gold_same_items": 0.5,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gemma3:12b none r1": {
+   "strict": {
+    "vs_annotator2": 0.519,
+    "vs_gold_same_items": 0.519,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.538,
+    "vs_gold_same_items": 0.5,
+    "false_safe_vs_annotator2": 0
+   }
+  },
+  "v2 gemma3:12b repair r1": {
+   "strict": {
+    "vs_annotator2": 0.519,
+    "vs_gold_same_items": 0.519,
+    "false_safe_vs_annotator2": 0
+   },
+   "practical": {
+    "vs_annotator2": 0.538,
+    "vs_gold_same_items": 0.5,
+    "false_safe_vs_annotator2": 0
+   }
+  }
+ }
+}

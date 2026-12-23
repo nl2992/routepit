@@ -643,3 +643,6 @@ D-138 finished within caps (compile 16 of 18, direct 86 of 88). Pre-stated readi
 
 ## D-140a (2026-12-23) Amendment before any qwen3:8b direct output: stored file protected
 qwen3:8b direct answers on the transfer split already exist (D-033, frozen QA_DOCS, experiments/transfer/preds_transfer_llm_qa_docs_qwen3-8b.json). P2 for qwen3:8b on transfer is therefore not registered before output; it is evaluated on the stored D-033 file and reported as such. The stored raw/preds/results files are set read-only so the chained rerun cannot overwrite them (its write fails; its calls are logged in the ledger and not analysed). No other model had stored direct answers on transfer or held-out.
+
+## D-142 (2026-12-23) ARIS Opus R7 (5.5/10, almost): corrections and Set A
+Listed in the R7 Status. New zero-call outputs: results_r7_mcnemar_fs.json (both runs, gemma held-out added), results_r4_pooled_fs.json regenerated with gemma held-out, results_r7_sign_test.json. Checks: Discussion ends on page 8, 0 undefined, 99 tests, no em-dashes.

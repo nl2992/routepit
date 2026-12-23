@@ -7,8 +7,8 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "9bef3518b1946045e71fc4eaa12b92e1372c63fa",
-  "generated_at": "2026-12-23T06:23:02+00:00",
+  "git_commit": "0065a269be550fad58c1513a40b874d5e636940a",
+  "generated_at": "2026-12-23T09:10:27+00:00",
   "inputs": {}
  },
  "note": "zero calls, DEVELOPMENT; pooled false-safe over real splits",
@@ -439,6 +439,22 @@
     "fs_records": 0
    },
    {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
     "split": "transfer",
     "run": 0,
     "n": 95,
@@ -471,6 +487,22 @@
     "fs": 0,
     "records": 30,
     "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 2,
+    "records": 14,
+    "fs_records": 2
    },
    {
     "split": "transfer",
@@ -507,6 +539,22 @@
     "fs_records": 0
    },
    {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
     "split": "transfer",
     "run": 0,
     "n": 95,
@@ -539,6 +587,22 @@
     "fs": 0,
     "records": 30,
     "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 2,
+    "records": 14,
+    "fs_records": 2
    },
    {
     "split": "transfer",
@@ -830,98 +894,106 @@
   "gemma v2.1 contract none strict run0": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 24,
-   "item_ub95": 0.1201,
-   "records": 44,
+   "item_ub95": 0.092,
+   "records": 58,
    "fs_records": 19,
-   "record_ub95": 0.5665
+   "record_ub95": 0.4426
   },
   "gemma v2.1 contract none strict run1": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
+   "item_ub95": 0.0082,
+   "records": 58,
    "fs_records": 0,
-   "record_ub95": 0.0658
+   "record_ub95": 0.0503
   },
   "gemma v2.1 contract none practical run0": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 7,
-   "item_ub95": 0.0471,
-   "records": 44,
+   "item_ub95": 0.036,
+   "records": 58,
    "fs_records": 7,
-   "record_ub95": 0.2781
+   "record_ub95": 0.2148
   },
   "gemma v2.1 contract none practical run1": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
-   "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
-   "fs_records": 0,
-   "record_ub95": 0.0658
+   "items": 362,
+   "fs": 2,
+   "item_ub95": 0.0173,
+   "records": 58,
+   "fs_records": 2,
+   "record_ub95": 0.1046
   },
   "gemma v2.1 contract full strict run0": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
+   "item_ub95": 0.0082,
+   "records": 58,
    "fs_records": 0,
-   "record_ub95": 0.0658
+   "record_ub95": 0.0503
   },
   "gemma v2.1 contract full strict run1": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
+   "item_ub95": 0.0082,
+   "records": 58,
    "fs_records": 0,
-   "record_ub95": 0.0658
+   "record_ub95": 0.0503
   },
   "gemma v2.1 contract full practical run0": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
+   "items": 362,
    "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
+   "item_ub95": 0.0082,
+   "records": 58,
    "fs_records": 0,
-   "record_ub95": 0.0658
+   "record_ub95": 0.0503
   },
   "gemma v2.1 contract full practical run1": {
    "splits": [
     "pilot",
+    "heldout",
     "transfer"
    ],
-   "items": 276,
-   "fs": 0,
-   "item_ub95": 0.0108,
-   "records": 44,
-   "fs_records": 0,
-   "record_ub95": 0.0658
+   "items": 362,
+   "fs": 2,
+   "item_ub95": 0.0173,
+   "records": 58,
+   "fs_records": 2,
+   "record_ub95": 0.1046
   },
   "gemma v2.1 direct strict run0": {
    "splits": [

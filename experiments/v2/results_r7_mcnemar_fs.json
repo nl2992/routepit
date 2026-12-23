@@ -7,55 +7,127 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "f2a686b8958d6f3d2b4ebfa88d0b093aeaae1d15",
-  "generated_at": "2026-12-23T08:46:30+00:00",
+  "git_commit": "0065a269be550fad58c1513a40b874d5e636940a",
+  "generated_at": "2026-12-23T09:10:12+00:00",
   "inputs": {}
  },
  "note": "zero calls, DEVELOPMENT; exact McNemar on false-safe, verified contracts (full arm, run 0) vs direct",
  "per_split": {
-  "deepseek v2.1 transfer strict": {
+  "deepseek v2.1 transfer r0 strict": {
    "n": 95,
    "direct_only": 0,
    "contract_only": 0,
    "p": 1.0
   },
-  "deepseek v2.1 transfer practical": {
+  "deepseek v2.1 transfer r0 practical": {
    "n": 95,
    "direct_only": 4,
    "contract_only": 0,
    "p": 0.125
   },
-  "luna v2.1 pilot strict": {
+  "deepseek v2.1 transfer r1 strict": {
+   "n": 95,
+   "direct_only": 0,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "deepseek v2.1 transfer r1 practical": {
+   "n": 95,
+   "direct_only": 4,
+   "contract_only": 0,
+   "p": 0.125
+  },
+  "luna v2.1 pilot r0 strict": {
    "n": 181,
    "direct_only": 1,
    "contract_only": 0,
    "p": 1.0
   },
-  "luna v2.1 pilot practical": {
+  "luna v2.1 pilot r0 practical": {
    "n": 181,
    "direct_only": 48,
    "contract_only": 0,
    "p": 0.0
   },
-  "luna v2.1 transfer strict": {
+  "luna v2.1 pilot r1 strict": {
+   "n": 181,
+   "direct_only": 1,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "luna v2.1 pilot r1 practical": {
+   "n": 181,
+   "direct_only": 48,
+   "contract_only": 0,
+   "p": 0.0
+  },
+  "luna v2.1 transfer r0 strict": {
    "n": 95,
    "direct_only": 2,
    "contract_only": 0,
    "p": 0.5
   },
-  "luna v2.1 transfer practical": {
+  "luna v2.1 transfer r0 practical": {
    "n": 95,
    "direct_only": 10,
    "contract_only": 0,
    "p": 0.001953
   },
-  "gemma v2.1 transfer strict": {
+  "luna v2.1 transfer r1 strict": {
+   "n": 95,
+   "direct_only": 2,
+   "contract_only": 0,
+   "p": 0.5
+  },
+  "luna v2.1 transfer r1 practical": {
+   "n": 95,
+   "direct_only": 10,
+   "contract_only": 0,
+   "p": 0.001953
+  },
+  "gemma v2.1 heldout r0 strict": {
+   "n": 86,
+   "direct_only": 19,
+   "contract_only": 0,
+   "p": 4e-06
+  },
+  "gemma v2.1 heldout r0 practical": {
+   "n": 86,
+   "direct_only": 47,
+   "contract_only": 0,
+   "p": 0.0
+  },
+  "gemma v2.1 heldout r1 strict": {
+   "n": 86,
+   "direct_only": 19,
+   "contract_only": 0,
+   "p": 4e-06
+  },
+  "gemma v2.1 heldout r1 practical": {
+   "n": 86,
+   "direct_only": 47,
+   "contract_only": 2,
+   "p": 0.0
+  },
+  "gemma v2.1 transfer r0 strict": {
    "n": 95,
    "direct_only": 5,
    "contract_only": 0,
    "p": 0.0625
   },
-  "gemma v2.1 transfer practical": {
+  "gemma v2.1 transfer r0 practical": {
+   "n": 95,
+   "direct_only": 59,
+   "contract_only": 0,
+   "p": 0.0
+  },
+  "gemma v2.1 transfer r1 strict": {
+   "n": 95,
+   "direct_only": 5,
+   "contract_only": 0,
+   "p": 0.0625
+  },
+  "gemma v2.1 transfer r1 practical": {
    "n": 95,
    "direct_only": 59,
    "contract_only": 0,
@@ -63,41 +135,77 @@
   }
  },
  "pooled": {
-  "deepseek v2.1 strict": {
+  "deepseek v2.1 r0 strict": {
    "n": 95,
    "direct_only": 0,
    "contract_only": 0,
    "p": 1.0
   },
-  "deepseek v2.1 practical": {
+  "deepseek v2.1 r0 practical": {
    "n": 95,
    "direct_only": 4,
    "contract_only": 0,
    "p": 0.125
   },
-  "luna v2.1 strict": {
+  "deepseek v2.1 r1 strict": {
+   "n": 95,
+   "direct_only": 0,
+   "contract_only": 0,
+   "p": 1.0
+  },
+  "deepseek v2.1 r1 practical": {
+   "n": 95,
+   "direct_only": 4,
+   "contract_only": 0,
+   "p": 0.125
+  },
+  "luna v2.1 r0 strict": {
    "n": 276,
    "direct_only": 3,
    "contract_only": 0,
    "p": 0.25
   },
-  "luna v2.1 practical": {
+  "luna v2.1 r0 practical": {
    "n": 276,
    "direct_only": 58,
    "contract_only": 0,
    "p": 6.938893903907228e-18
   },
-  "gemma v2.1 strict": {
-   "n": 95,
-   "direct_only": 5,
+  "luna v2.1 r1 strict": {
+   "n": 276,
+   "direct_only": 3,
    "contract_only": 0,
-   "p": 0.0625
+   "p": 0.25
   },
-  "gemma v2.1 practical": {
-   "n": 95,
-   "direct_only": 59,
+  "luna v2.1 r1 practical": {
+   "n": 276,
+   "direct_only": 58,
    "contract_only": 0,
-   "p": 3.469446951953614e-18
+   "p": 6.938893903907228e-18
+  },
+  "gemma v2.1 r0 strict": {
+   "n": 181,
+   "direct_only": 24,
+   "contract_only": 0,
+   "p": 1.1920928955078125e-07
+  },
+  "gemma v2.1 r0 practical": {
+   "n": 181,
+   "direct_only": 106,
+   "contract_only": 0,
+   "p": 2.465190328815662e-32
+  },
+  "gemma v2.1 r1 strict": {
+   "n": 181,
+   "direct_only": 24,
+   "contract_only": 0,
+   "p": 1.1920928955078125e-07
+  },
+  "gemma v2.1 r1 practical": {
+   "n": 181,
+   "direct_only": 106,
+   "contract_only": 2,
+   "p": 3.6281438664344504e-29
   }
  }
 }

@@ -23,8 +23,8 @@
 \begin{abstract}
 Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose. Point-in-time pipelines for backtests and AI agents reduce this to one timestamp, which cannot express a typical latency, access without permission to use, or an embargo on one purpose.
 We frame reading documentation as semantic compilation: a model maps it to a typed, executable contract in which each route's possession claim has a timing modality such as guaranteed, scheduled or typical, each use policy has a scope that may be left unspecified, and every claim quotes a hashed snapshot. Deterministic checks match each quote to the documentation, and a resolver answers \textsc{available}, \textsc{unavailable} or \textsc{unresolved} at any decision time; each contract is compiled once per document version.
-On real documentation from four new providers (a development split for the current format), contracts from three model families make no false-safe call at any labelled time once checked (the deepseek and gpt-6-luna contracts need no check), while direct answers from the same models make them on 3--62\% of questions under practical labels; paired on the same questions, direct answers are false-safe where the contract is not on 121 questions, and never the reverse.
-Accuracy is level with the strongest direct prompt under strict labels at a quarter of its tokens or less, and on a split held out from the current format contracts beat a null contract under strict labels with no false-safe call. Contracts answer monotonically in time by construction; direct answers move backwards on 3 of 14 questions.
+On real documentation from four providers new to the earlier formats (development data for the current one), checked contracts from three model families make no false-safe call at any labelled time, while direct answers from the same models do on 3--62\% of questions under practical labels; paired over the real splits, direct answers are false-safe where the contract is not on 168 questions and the reverse on at most 2.
+Accuracy is level with the strongest direct prompt under strict labels, which leads under practical labels, and contracts cost a quarter of its tokens or less. On a split held out from the current format, deepseek-flash contracts beat a null contract under strict labels (0.80--0.84 against 0.72) with no false-safe call; the null contract is nominally ahead under practical labels. Contracts answer monotonically in time by construction; direct answers move backwards on 3 of 14 questions.
 RoutePIT, 718 questions over real and synthetic documentation with strict and practical labels, locates the remaining error in restrictions that name no purpose, which the contract format exposes as one explicit convention.
 \end{abstract}
 
@@ -59,13 +59,13 @@ We frame reading documentation as semantic compilation: a model maps it to a typ
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; deterministic checks then test each claim against the wording of the quote it cites.
 Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}. The work builds on PIT correctness, event versus availability time and real-time data vintages \citep{croushore2001realtime,snodgrass1999developing}.
 
-On real documentation from four new providers (a development split for v2), no contract set with the verifier's reject or repair arm makes a false-safe call at a labelled time, while plain direct answers from the same models do on 3--62\% of questions under practical labels. Strict accuracy is level with the strongest direct prompt and far above a one-timestamp gate (0.84--0.88 against 0.45); on a held-out split gemma3:12b contracts beat its own direct answers by 0.36 strict. A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
+On real documentation from four providers new to the earlier formats (development data for v2), no contract set with the verifier's reject or repair arm makes a false-safe call at a labelled time, while plain direct answers from the same models do on 3--62\% of questions under practical labels. Strict accuracy is level with the strongest direct prompt and far above a one-timestamp gate (0.84--0.88 against 0.45); on a held-out split gemma3:12b contracts beat its own direct answers by 0.36 strict (0.58--0.60 against 0.22; null contract 0.72). A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
 
 \paragraph{Contributions.}
 (1) Executable temporal contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and deterministic consistency checks with ablation modes (\S\ref{sec:method}).
 (2) Reusable compilation: contracts compiled once per route and document version, with costs against plain and cached direct answers and the risk of stale contracts (\S\ref{sec:rq4}).
 (3) RoutePIT, 718 questions in six splits, mostly in minimal pairs, over real and synthetic documentation, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
-(4) An evaluation across three model families: verified contracts match direct answers in strict accuracy while making no false-safe call, cost an eighth to a quarter of the tokens and never move backwards in time; oracle and verifier ablations locate the remaining error (\S\ref{sec:experiments}, \S\ref{sec:results}).
+(4) An evaluation across three model families: on the development split checked contracts match direct answers in strict accuracy with no false-safe call at labelled times, cost 0.13 of the tokens of plain direct answers and never move backwards in time; oracle and verifier ablations locate the remaining error (\S\ref{sec:experiments}, \S\ref{sec:results}).
 
 \section{Related Work}
 
@@ -106,7 +106,7 @@ $V(x,r,t)$, any required validation is complete.
 Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over evidence. Each predicate and $U$ take values in \{true, false, unknown\}, which we report as \textsc{available}, \textsc{unavailable} and \textsc{unresolved}.
 
 Availability through a route is an interval $(\ell, u]$.
-Exact evidence gives $\ell=u$, read as holding from $u$ on; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
+Exact evidence gives $\ell=u$, read as holding at every time after $u$; observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone.
 A typical latency yields no upper bound, and a schedule never yields one.
 When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), on the premise that no public route serves a record before its source publishes it. A release time that appears only in a calendar gives no strict bound and enters only through practical assumptions; a release time that the route's own documentation states is a lower bound and nothing more (\S\ref{sec:method}). Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
 An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
@@ -153,7 +153,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Typed contracts trade a little practical accuracy for answers that are almost never false-safe (2 answers in one checked run on real documents), never move backwards in time and cost a quarter of the tokens. Compile when a route is reused or a false-safe answer is costly.
+Typed contracts trade a little practical accuracy against strong direct prompts for answers that are almost never false-safe at labelled times (2 answers in one checked run on real documents), never move backwards in time and cost less than a strong direct prompt. Compile when a route is reused or a false-safe answer is costly.
 
 \section{Limitations}
 \label{sec:limitations}

@@ -1,0 +1,50 @@
+{
+ "r0 vs direct strict": {
+  "records_better": 5,
+  "records_worse": 4,
+  "ties": 5,
+  "p": 1
+ },
+ "r0 vs direct practical": {
+  "records_better": 5,
+  "records_worse": 6,
+  "ties": 3,
+  "p": 1
+ },
+ "r0 vs docsfirst strict": {
+  "records_better": 7,
+  "records_worse": 3,
+  "ties": 4,
+  "p": 0.3438
+ },
+ "r0 vs docsfirst practical": {
+  "records_better": 3,
+  "records_worse": 6,
+  "ties": 5,
+  "p": 0.5078
+ },
+ "r1 vs direct strict": {
+  "records_better": 5,
+  "records_worse": 2,
+  "ties": 7,
+  "p": 0.4531
+ },
+ "r1 vs direct practical": {
+  "records_better": 5,
+  "records_worse": 4,
+  "ties": 5,
+  "p": 1
+ },
+ "r1 vs docsfirst strict": {
+  "records_better": 7,
+  "records_worse": 3,
+  "ties": 4,
+  "p": 0.3438
+ },
+ "r1 vs docsfirst practical": {
+  "records_better": 3,
+  "records_worse": 6,
+  "ties": 5,
+  "p": 0.5078
+ }
+}

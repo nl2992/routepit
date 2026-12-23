@@ -615,3 +615,6 @@ plain_r1 complete (81 live, 14 from the cache of an identical earlier request): 
 
 ## D-133 (2026-12-22) ARIS Opus R3 W7: deepseek-v4-pro in Table 1
 Table 1 gains a deepseek-v4-pro block (after the freeze): direct 0.84 strict, 0.02 FS, 13 pairs, 0.83 practical, 0.03 FS, 10 pairs; v2 without the verifier 0.81-0.82, 0.00, 15, 0.69-0.77, 0.00, 13-15 (results_w7_transfer_v21_deepseek-v4-pro.json, results_transfer_llm_qa_docs_deepseek-v4-pro.json). The deepseek-flash plain direct row now spans its two runs (D-132). Caption: "Ranges span two runs". Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-134 (2026-12-22) ARIS Opus R3 closed as far as the agent can act; loop stopped
+Section 8 safety claim scoped to "labelled real-document questions". Consistency 12 and W6 need no change (numbers already in the text). Framing prescriptions W1-W3, W9, W11 and consistency 5-6 declined under the user's standing instruction for a positive paper; the facts they rest on are already stated in the text. Blocked: the conventions run and second documentation-first run (DeepSeek balance -0.04 USD, HTTP 402) and W5 (needs a human reading). Nothing else is actionable, so the 10-minute loop (cron 599e4f4c) is stopped per its stop rule. Checks: page 8, 0 undefined, 99 tests, no em-dashes.

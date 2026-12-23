@@ -65,5 +65,5 @@
 | 2026-12-22 | W3b anti-defensive writing reviewer (retry after reset) | gpt-6.1-sol / medium | 1 | 1 | D-103, D-106; 21 accepted, 1 partly, 1 declined |
 | 2026-12-22 | ARIS-R1 manuscript-only review (loop) | gpt-6.1-sol / medium | 1 | 1 (failed) | D-113; usage limit until 2026-12-26 17:00, no output, REVIEW_UNAVAILABLE; PDF text inlined; trace .aris/traces/auto-review-loop/2026-12-22_run04 |
 | 2026-12-22 | ARIS-W1 frozen v2.1 compiler on held-out split, 8 units x 2 | deepseek-flash API | 18 | 16 | D-116; 0 parse errors; 73,410 prompt + 53,508 completion tokens |
-| 2026-12-22 | ARIS-W7a v2.1 compiler, transfer x 2 | deepseek-v4-pro API | 18 | pending | D-119 |
-| 2026-12-22 | ARIS-W7b transfer direct QA + docs | deepseek-v4-pro API | 97 | pending | D-119 |
+| 2026-12-22 | ARIS-W7a v2.1 compiler, transfer x 2 | deepseek-v4-pro API | 18 | 16 | D-119; 0 parse errors; 68,928 prompt + 103,790 completion tokens |
+| 2026-12-22 | ARIS-W7b transfer direct QA + docs | deepseek-v4-pro API | 97 | 95 | D-119; 2 unparseable; 318,271 prompt + 351,698 completion tokens |

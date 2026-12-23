@@ -34,7 +34,7 @@ def main():
     assert ini, "export has no annotator initials"
 
     # 1. second annotator, and the dense-grid check sheet (human_tasks/grid_check.html; same columns)
-    for name in ("second_annotator", "grid_check"):
+    for name in ("second_annotator", "grid_check", "transfer_rest"):
         p = ROOT / f"benchmarks/{name}/sheet.csv"
         if not p.exists():
             continue

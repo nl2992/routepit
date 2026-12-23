@@ -1,0 +1,97 @@
+{
+ "provenance": {
+  "tracker_item": "R4-W1-bootstrap-docsfirst",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "9bef3518b1946045e71fc4eaa12b92e1372c63fa",
+  "generated_at": "2026-12-23T06:18:19+00:00",
+  "inputs": {}
+ },
+ "note": "zero calls, DEVELOPMENT; paired per-record bootstrap 10000x, deepseek-flash contracts minus docs-first direct (one run)",
+ "results": {
+  "none r0 strict": {
+   "gain_questions": 0,
+   "gain": 0.0,
+   "ci95": [
+    -0.133,
+    0.104
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 2
+  },
+  "none r0 practical": {
+   "gain_questions": -14,
+   "gain": -0.147,
+   "ci95": [
+    -0.337,
+    0.009
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 0
+  },
+  "none r1 strict": {
+   "gain_questions": 4,
+   "gain": 0.042,
+   "ci95": [
+    -0.044,
+    0.115
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 2
+  },
+  "none r1 practical": {
+   "gain_questions": -4,
+   "gain": -0.042,
+   "ci95": [
+    -0.14,
+    0.047
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 0
+  },
+  "full r0 strict": {
+   "gain_questions": -6,
+   "gain": -0.063,
+   "ci95": [
+    -0.183,
+    0.041
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 2
+  },
+  "full r0 practical": {
+   "gain_questions": -20,
+   "gain": -0.211,
+   "ci95": [
+    -0.389,
+    -0.057
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 0
+  },
+  "full r1 strict": {
+   "gain_questions": -2,
+   "gain": -0.021,
+   "ci95": [
+    -0.098,
+    0.058
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 2
+  },
+  "full r1 practical": {
+   "gain_questions": -10,
+   "gain": -0.105,
+   "ci95": [
+    -0.204,
+    0.0
+   ],
+   "fs_contract": 0,
+   "fs_docsfirst": 0
+  }
+ }
+}

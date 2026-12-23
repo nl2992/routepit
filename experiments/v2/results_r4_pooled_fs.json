@@ -1,0 +1,949 @@
+{
+ "provenance": {
+  "tracker_item": "R4-W2-pooled-fs",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "9bef3518b1946045e71fc4eaa12b92e1372c63fa",
+  "generated_at": "2026-12-23T06:23:02+00:00",
+  "inputs": {}
+ },
+ "note": "zero calls, DEVELOPMENT; pooled false-safe over real splits",
+ "per_split": {
+  "deepseek v2.1 contract none strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "deepseek v2.1 contract none practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "deepseek v2.1 contract full strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "deepseek v2.1 contract full practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "heldout",
+    "run": 1,
+    "n": 86,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "deepseek v2.1 direct strict": [
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "deepseek v2.1 direct practical": [
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 4,
+    "records": 14,
+    "fs_records": 3
+   }
+  ],
+  "luna v2.1 contract none strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "luna v2.1 contract none practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "luna v2.1 contract full strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "luna v2.1 contract full practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "luna v2.1 direct strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 1,
+    "records": 30,
+    "fs_records": 1
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 2,
+    "records": 14,
+    "fs_records": 2
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 2,
+    "records": 14,
+    "fs_records": 2
+   }
+  ],
+  "luna v2.1 direct practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 48,
+    "records": 30,
+    "fs_records": 26
+   },
+   {
+    "split": "heldout",
+    "run": 0,
+    "n": 86,
+    "fs": 18,
+    "records": 14,
+    "fs_records": 12
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 10,
+    "records": 14,
+    "fs_records": 7
+   }
+  ],
+  "gemma v2.1 contract none strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 20,
+    "records": 30,
+    "fs_records": 15
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 4,
+    "records": 14,
+    "fs_records": 4
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "gemma v2.1 contract none practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 5,
+    "records": 30,
+    "fs_records": 5
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 2,
+    "records": 14,
+    "fs_records": 2
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "gemma v2.1 contract full strict": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "gemma v2.1 contract full practical": [
+   {
+    "split": "pilot",
+    "run": 0,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "pilot",
+    "run": 1,
+    "n": 181,
+    "fs": 0,
+    "records": 30,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   },
+   {
+    "split": "transfer",
+    "run": 1,
+    "n": 95,
+    "fs": 0,
+    "records": 14,
+    "fs_records": 0
+   }
+  ],
+  "gemma v2.1 direct strict": [
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 5,
+    "records": 14,
+    "fs_records": 3
+   }
+  ],
+  "gemma v2.1 direct practical": [
+   {
+    "split": "transfer",
+    "run": 0,
+    "n": 95,
+    "fs": 59,
+    "records": 14,
+    "fs_records": 14
+   }
+  ]
+ },
+ "pooled": {
+  "deepseek v2.1 contract none strict run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract none strict run1": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract none practical run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract none practical run1": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract full strict run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract full strict run1": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract full practical run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 contract full practical run1": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 0,
+   "item_ub95": 0.0082,
+   "records": 58,
+   "fs_records": 0,
+   "record_ub95": 0.0503
+  },
+  "deepseek v2.1 direct strict run0": {
+   "splits": [
+    "transfer"
+   ],
+   "items": 95,
+   "fs": 0,
+   "item_ub95": 0.031,
+   "records": 14,
+   "fs_records": 0,
+   "record_ub95": 0.1926
+  },
+  "deepseek v2.1 direct practical run0": {
+   "splits": [
+    "transfer"
+   ],
+   "items": 95,
+   "fs": 4,
+   "item_ub95": 0.0938,
+   "records": 14,
+   "fs_records": 3,
+   "record_ub95": 0.4657
+  },
+  "luna v2.1 contract none strict run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract none strict run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract none practical run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract none practical run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract full strict run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract full strict run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract full practical run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 contract full practical run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "luna v2.1 direct strict run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 5,
+   "item_ub95": 0.0288,
+   "records": 58,
+   "fs_records": 5,
+   "record_ub95": 0.1728
+  },
+  "luna v2.1 direct practical run0": {
+   "splits": [
+    "pilot",
+    "heldout",
+    "transfer"
+   ],
+   "items": 362,
+   "fs": 76,
+   "item_ub95": 0.2483,
+   "records": 58,
+   "fs_records": 45,
+   "record_ub95": 0.862
+  },
+  "gemma v2.1 contract none strict run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 24,
+   "item_ub95": 0.1201,
+   "records": 44,
+   "fs_records": 19,
+   "record_ub95": 0.5665
+  },
+  "gemma v2.1 contract none strict run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 contract none practical run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 7,
+   "item_ub95": 0.0471,
+   "records": 44,
+   "fs_records": 7,
+   "record_ub95": 0.2781
+  },
+  "gemma v2.1 contract none practical run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 contract full strict run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 contract full strict run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 contract full practical run0": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 contract full practical run1": {
+   "splits": [
+    "pilot",
+    "transfer"
+   ],
+   "items": 276,
+   "fs": 0,
+   "item_ub95": 0.0108,
+   "records": 44,
+   "fs_records": 0,
+   "record_ub95": 0.0658
+  },
+  "gemma v2.1 direct strict run0": {
+   "splits": [
+    "transfer"
+   ],
+   "items": 95,
+   "fs": 5,
+   "item_ub95": 0.1075,
+   "records": 14,
+   "fs_records": 3,
+   "record_ub95": 0.4657
+  },
+  "gemma v2.1 direct practical run0": {
+   "splits": [
+    "transfer"
+   ],
+   "items": 95,
+   "fs": 59,
+   "item_ub95": 0.7044,
+   "records": 14,
+   "fs_records": 14,
+   "record_ub95": 1.0
+  }
+ }
+}

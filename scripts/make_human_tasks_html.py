@@ -1,7 +1,7 @@
 """Build human_tasks/human_tasks.html: one offline form for the human annotation tasks.
 
 Blind: embeds only the blank sheets and the documentation text, never key.csv or gold labels.
-With --grid it writes human_tasks/grid_check.html: only the labels tab, for benchmarks/grid_check/sheet.csv.
+With --grid it writes human_tasks/grid_check.html: only the labels tab, for benchmarks/grid_check/sheet.csv and benchmarks/transfer_rest/sheet.csv.
 With --adjudication it writes human_tasks/adjudication.html instead: only the adjudication tab, which shows
 both labels for each disagreement in benchmarks/adjudication/sheet.csv.
 The form autosaves in the browser and exports one JSON file; scripts/import_human_tasks.py writes it back.
@@ -39,7 +39,7 @@ def main():
     stores = [DocStore(ROOT / f"data/{n}/manifest.jsonl", ROOT) for n in ("raw_documents", "transfer_documents", "heldout_documents")]
     adj_mode, grid_mode = "--adjudication" in sys.argv, "--grid" in sys.argv
     if grid_mode:
-        second, pairs, adj = rows("benchmarks/grid_check/sheet.csv"), [], []
+        second, pairs, adj = rows("benchmarks/grid_check/sheet.csv") + rows("benchmarks/transfer_rest/sheet.csv"), [], []
     elif adj_mode:
         second, pairs, adj = [], [], [r for r in rows("benchmarks/adjudication/sheet.csv") if not r.get("adjudicated_label")]
     else:

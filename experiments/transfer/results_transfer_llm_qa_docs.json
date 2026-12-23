@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED labels (transfer, D-028)",
+  "status": "rescored on adjudicated labels (D-109), zero calls",
   "stage": "T3",
   "budget": {
     "model": "gpt-6-luna",
@@ -15,17 +15,19 @@
   "resolution": {
     "strict": {
       "n": 95,
-      "accuracy": 0.5368421052631579,
+      "accuracy": 0.5894736842105263,
       "false_safe_rate": 0.021052631578947368,
-      "fcr": 0.2682926829268293,
+      "fcr": 0.2391304347826087,
+      "n_invalid": 0,
+      "invalid_rate": 0.0,
       "route_swap_accuracy": 0.4230769230769231,
-      "same_answer_when_gold_differs": 0.5,
+      "same_answer_when_gold_differs": 0.5416666666666666,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.43157894736842106,
-          0.6288659793814433
+          0.5,
+          0.673469387755102
         ],
         "false_safe_rate": [
           0.0,
@@ -33,24 +35,26 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 18,
-        "c": 25,
-        "p": 0.3603776529357674
+        "b": 21,
+        "c": 22,
+        "p": 1.0
       }
     },
     "practical": {
       "n": 95,
-      "accuracy": 0.49473684210526314,
+      "accuracy": 0.5473684210526316,
       "false_safe_rate": 0.10526315789473684,
-      "fcr": 0.6,
+      "fcr": 0.4,
+      "n_invalid": 0,
+      "invalid_rate": 0.0,
       "route_swap_accuracy": 0.15384615384615385,
-      "same_answer_when_gold_differs": 0.5,
+      "same_answer_when_gold_differs": 0.5416666666666666,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.34523809523809523,
-          0.6190476190476191
+          0.43333333333333335,
+          0.6458333333333334
         ],
         "false_safe_rate": [
           0.043478260869565216,
@@ -58,9 +62,9 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 8,
-        "c": 23,
-        "p": 0.010673840530216694
+        "b": 11,
+        "c": 20,
+        "p": 0.14961278438568115
       }
     }
   }

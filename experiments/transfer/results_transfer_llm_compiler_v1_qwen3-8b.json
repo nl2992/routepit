@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED labels (transfer, D-028)",
+  "status": "rescored on adjudicated labels (D-109), zero calls",
   "stage": "T2",
   "budget": {
     "model": "qwen3:8b",
@@ -15,17 +15,19 @@
       "resolution": {
         "strict": {
           "n": 95,
-          "accuracy": 0.7473684210526316,
+          "accuracy": 0.6947368421052632,
           "false_safe_rate": 0.031578947368421054,
-          "fcr": 0.5853658536585366,
-          "route_swap_accuracy": 0.07692307692307693,
+          "fcr": 0.6304347826086957,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "route_swap_accuracy": 0.0,
           "same_answer_when_gold_differs": 1.0,
           "n_swap_pairs": 26,
-          "n_gold_differs": 22,
+          "n_gold_differs": 24,
           "ci95": {
             "accuracy": [
-              0.6739130434782609,
-              0.8210526315789474
+              0.6179775280898876,
+              0.7596153846153846
             ],
             "false_safe_rate": [
               0.0,
@@ -33,24 +35,26 @@
             ]
           },
           "mcnemar_vs_route_agnostic": {
-            "b": 17,
-            "c": 4,
-            "p": 0.007197380065917969
+            "b": 15,
+            "c": 6,
+            "p": 0.0783538818359375
           }
         },
         "practical": {
           "n": 95,
-          "accuracy": 0.7789473684210526,
+          "accuracy": 0.7263157894736842,
           "false_safe_rate": 0.0,
-          "fcr": 0.6,
-          "route_swap_accuracy": 0.07692307692307693,
+          "fcr": 0.7333333333333333,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "route_swap_accuracy": 0.0,
           "same_answer_when_gold_differs": 1.0,
           "n_swap_pairs": 26,
-          "n_gold_differs": 22,
+          "n_gold_differs": 24,
           "ci95": {
             "accuracy": [
-              0.6966292134831461,
-              0.8529411764705882
+              0.6373626373626373,
+              0.801980198019802
             ],
             "false_safe_rate": [
               0.0,
@@ -58,9 +62,9 @@
             ]
           },
           "mcnemar_vs_route_agnostic": {
-            "b": 12,
-            "c": 0,
-            "p": 0.00048828125
+            "b": 10,
+            "c": 2,
+            "p": 0.03857421875
           }
         }
       },
@@ -72,17 +76,19 @@
       "resolution": {
         "strict": {
           "n": 95,
-          "accuracy": 0.7473684210526316,
+          "accuracy": 0.6947368421052632,
           "false_safe_rate": 0.031578947368421054,
-          "fcr": 0.5853658536585366,
-          "route_swap_accuracy": 0.07692307692307693,
+          "fcr": 0.6304347826086957,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "route_swap_accuracy": 0.0,
           "same_answer_when_gold_differs": 1.0,
           "n_swap_pairs": 26,
-          "n_gold_differs": 22,
+          "n_gold_differs": 24,
           "ci95": {
             "accuracy": [
-              0.6739130434782609,
-              0.8210526315789474
+              0.6179775280898876,
+              0.7596153846153846
             ],
             "false_safe_rate": [
               0.0,
@@ -90,24 +96,26 @@
             ]
           },
           "mcnemar_vs_route_agnostic": {
-            "b": 17,
-            "c": 4,
-            "p": 0.007197380065917969
+            "b": 15,
+            "c": 6,
+            "p": 0.0783538818359375
           }
         },
         "practical": {
           "n": 95,
-          "accuracy": 0.7789473684210526,
+          "accuracy": 0.7263157894736842,
           "false_safe_rate": 0.0,
-          "fcr": 0.6,
-          "route_swap_accuracy": 0.07692307692307693,
+          "fcr": 0.7333333333333333,
+          "n_invalid": 0,
+          "invalid_rate": 0.0,
+          "route_swap_accuracy": 0.0,
           "same_answer_when_gold_differs": 1.0,
           "n_swap_pairs": 26,
-          "n_gold_differs": 22,
+          "n_gold_differs": 24,
           "ci95": {
             "accuracy": [
-              0.6966292134831461,
-              0.8529411764705882
+              0.6373626373626373,
+              0.801980198019802
             ],
             "false_safe_rate": [
               0.0,
@@ -115,9 +123,9 @@
             ]
           },
           "mcnemar_vs_route_agnostic": {
-            "b": 12,
-            "c": 0,
-            "p": 0.00048828125
+            "b": 10,
+            "c": 2,
+            "p": 0.03857421875
           }
         }
       },

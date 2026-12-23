@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED labels (transfer, D-028)",
+  "status": "rescored on adjudicated labels (D-109), zero calls",
   "stage": "V3-07",
   "budget": {
     "model": "deepseek-flash",
@@ -19,19 +19,19 @@
   "resolution": {
     "strict": {
       "n": 95,
-      "accuracy": 0.7684210526315789,
+      "accuracy": 0.8210526315789474,
       "false_safe_rate": 0.0,
-      "fcr": 0.04878048780487805,
+      "fcr": 0.043478260869565216,
       "n_invalid": 4,
       "invalid_rate": 0.042105263157894736,
-      "route_swap_accuracy": 0.46153846153846156,
-      "same_answer_when_gold_differs": 0.3181818181818182,
+      "route_swap_accuracy": 0.5384615384615384,
+      "same_answer_when_gold_differs": 0.2916666666666667,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.7142857142857143,
-          0.8235294117647058
+          0.7692307692307693,
+          0.8850574712643678
         ],
         "false_safe_rate": [
           0.0,
@@ -39,26 +39,26 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 32,
-        "c": 17,
-        "p": 0.04438416098714981
+        "b": 35,
+        "c": 14,
+        "p": 0.003801654409748778
       }
     },
     "practical": {
       "n": 95,
-      "accuracy": 0.7368421052631579,
+      "accuracy": 0.7894736842105263,
       "false_safe_rate": 0.08421052631578947,
-      "fcr": 0.4,
+      "fcr": 0.26666666666666666,
       "n_invalid": 4,
       "invalid_rate": 0.042105263157894736,
-      "route_swap_accuracy": 0.5,
-      "same_answer_when_gold_differs": 0.2727272727272727,
+      "route_swap_accuracy": 0.5769230769230769,
+      "same_answer_when_gold_differs": 0.25,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.6630434782608695,
-          0.81
+          0.7096774193548387,
+          0.8723404255319149
         ],
         "false_safe_rate": [
           0.020833333333333332,
@@ -66,9 +66,9 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 30,
-        "c": 22,
-        "p": 0.3317497633694906
+        "b": 33,
+        "c": 19,
+        "p": 0.07039422106706228
       }
     }
   }

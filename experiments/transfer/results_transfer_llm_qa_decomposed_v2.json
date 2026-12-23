@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED labels (transfer, D-028)",
+  "status": "rescored on adjudicated labels (D-109), zero calls",
   "stage": "T5",
   "budget": {
     "model": "gpt-6-luna",
@@ -15,17 +15,19 @@
   "resolution": {
     "strict": {
       "n": 95,
-      "accuracy": 0.5263157894736842,
+      "accuracy": 0.5789473684210527,
       "false_safe_rate": 0.021052631578947368,
-      "fcr": 0.3902439024390244,
+      "fcr": 0.34782608695652173,
+      "n_invalid": 0,
+      "invalid_rate": 0.0,
       "route_swap_accuracy": 0.5384615384615384,
-      "same_answer_when_gold_differs": 0.3181818181818182,
+      "same_answer_when_gold_differs": 0.375,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.4044943820224719,
-          0.6458333333333334
+          0.47058823529411764,
+          0.6836734693877551
         ],
         "false_safe_rate": [
           0.0,
@@ -33,24 +35,26 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 14,
-        "c": 22,
-        "p": 0.2429849540349096
+        "b": 17,
+        "c": 19,
+        "p": 0.8679394004284404
       }
     },
     "practical": {
       "n": 95,
-      "accuracy": 0.47368421052631576,
+      "accuracy": 0.5052631578947369,
       "false_safe_rate": 0.21052631578947367,
-      "fcr": 0.9,
+      "fcr": 0.6666666666666666,
+      "n_invalid": 0,
+      "invalid_rate": 0.0,
       "route_swap_accuracy": 0.11538461538461539,
-      "same_answer_when_gold_differs": 0.36363636363636365,
+      "same_answer_when_gold_differs": 0.375,
       "n_swap_pairs": 26,
-      "n_gold_differs": 22,
+      "n_gold_differs": 24,
       "ci95": {
         "accuracy": [
-          0.3563218390804598,
-          0.5858585858585859
+          0.40425531914893614,
+          0.6060606060606061
         ],
         "false_safe_rate": [
           0.1411764705882353,
@@ -58,9 +62,9 @@
         ]
       },
       "mcnemar_vs_route_agnostic": {
-        "b": 7,
-        "c": 24,
-        "p": 0.003326892852783203
+        "b": 9,
+        "c": 22,
+        "p": 0.029449373483657837
       }
     }
   }

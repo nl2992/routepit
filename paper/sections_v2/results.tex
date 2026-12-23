@@ -26,11 +26,15 @@ v2, no verifier & 0.59--0.71 & 0.00 & 8 & 0.57--0.68 & 0.00 & 8 \\
 v2 + repair & 0.71 & 0.00 & 8 & 0.68 & 0.00 & 8 \\
 \midrule
 \multicolumn{7}{l}{\textit{deepseek-flash}} \\
-Direct + docs & 0.80 & 0.00 & 16 & 0.85 & 0.04 & 17 \\
+Direct + docs & 0.80 & 0.00 & 16--17 & 0.85--0.87 & 0.04 & 17--19 \\
 Direct, docs first$^\ddagger$ & 0.84 & 0.02 & 21 & 0.91 & 0.00 & 22 \\
 Decomposed + docs & 0.82$^*$ & 0.00 & 14 & 0.79$^*$ & 0.08 & 15 \\
 v2, no verifier & 0.84--0.88 & 0.00 & 18 & 0.76--0.86 & 0.00 & 16--18 \\
 v2 + repair & 0.78--0.82 & 0.00 & 12 & 0.69--0.80 & 0.00 & 10--12 \\
+\midrule
+\multicolumn{7}{l}{\textit{deepseek-v4-pro} (after the freeze)} \\
+Direct + docs & 0.84 & 0.02 & 13 & 0.83 & 0.03 & 10 \\
+v2, no verifier & 0.81--0.82 & 0.00 & 15 & 0.69--0.77 & 0.00 & 13--15 \\
 \midrule
 \multicolumn{7}{l}{\textit{gemma3:12b}} \\
 Direct + docs & 0.48 & 0.05 & 0 & 0.37 & 0.62 & 1 \\
@@ -38,7 +42,7 @@ v2, no verifier & 0.60--0.62 & 0.00--0.04 & 2--5 & 0.58--0.61 & 0.00--0.02 & 3 \
 v2 + repair & 0.56--0.60 & 0.00 & 2 & 0.51--0.58 & 0.00 & 3 \\
 \bottomrule
 \end{tabular}}
-\caption{Transfer split: real documentation from four providers in no other split, 95 items, collected after the earlier compilers were frozen. FS: false-safe rate. Pairs: of the 26 route or purpose pairs, those on which both members are right. Ranges span two compiler runs. Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: direct answers that judge access, permission and validity separately before answering (v3 prompt; gpt-6-luna v2 prompt: 14 strict, 3 practical pairs; one run; $^*$4 replies are errors). $^\ddagger$Direct answers with the documentation placed first for prompt caching; one run after the freeze. The gpt-6-luna v2 rows are in-sample. The earlier v1 compiler is in Appendix~\ref{app:legacy} (Table~\ref{tab:transfer}).}
+\caption{Transfer split: real documentation from four providers in no other split, 95 items, collected after the earlier compilers were frozen. FS: false-safe rate. Pairs: of the 26 route or purpose pairs, those on which both members are right. Ranges span two runs. Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: direct answers that judge access, permission and validity separately before answering (v3 prompt; gpt-6-luna v2 prompt: 14 strict, 3 practical pairs; one run; $^*$4 replies are errors). $^\ddagger$Direct answers with the documentation placed first for prompt caching; one run after the freeze. The gpt-6-luna v2 rows are in-sample. The earlier v1 compiler is in Appendix~\ref{app:legacy} (Table~\ref{tab:transfer}).}
 \label{tab:v2transfer}
 \end{table}
 

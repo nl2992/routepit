@@ -612,3 +612,6 @@ Table 1 caption: always UNRESOLVED scores 0.48 strict and 0.16 practical on tran
 
 ## D-132 (2026-12-22) ARIS-R3 direct runs: outcome
 plain_r1 complete (81 live, 14 from the cache of an identical earlier request): 76 strict and 83 practical of 95 correct, 0 strict and 4 practical false-safe calls (the first plain run also has 0 and 4), pairs 17 and 19 of 26. Added to Appendix D as "A second direct run". docsfirst_r1 and plain_conv stopped returning answers with DeepSeek HTTP 402 (insufficient account balance): 19 and 91 of 95 calls failed. Both are incomplete and, per the run rules, not analysed; the R3 W4 conventions test and the second documentation-first run need the balance topped up and a fresh run. Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-133 (2026-12-22) ARIS Opus R3 W7: deepseek-v4-pro in Table 1
+Table 1 gains a deepseek-v4-pro block (after the freeze): direct 0.84 strict, 0.02 FS, 13 pairs, 0.83 practical, 0.03 FS, 10 pairs; v2 without the verifier 0.81-0.82, 0.00, 15, 0.69-0.77, 0.00, 13-15 (results_w7_transfer_v21_deepseek-v4-pro.json, results_transfer_llm_qa_docs_deepseek-v4-pro.json). The deepseek-flash plain direct row now spans its two runs (D-132). Caption: "Ranges span two runs". Checks: page 8, 0 undefined, 99 tests, no em-dashes.

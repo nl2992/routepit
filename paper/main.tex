@@ -59,7 +59,7 @@ We frame reading documentation as semantic compilation: a model maps it to a typ
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; deterministic checks then test each claim against the wording of the quote it cites.
 Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}. The work builds on PIT correctness, event versus availability time and real-time data vintages \citep{croushore2001realtime,snodgrass1999developing}.
 
-On real documentation from four new providers (a development split for v2), no contract set with the verifier's reject or repair arm makes a false-safe call at a labelled time, while plain direct answers from the same models do on 3--62\% of questions under practical labels; deepseek-flash contracts score 0.84--0.88 strict without the verifier, against 0.45 for the scalar gate, and match its direct answers under strict labels, a documentation-first prompt included (0.84), which leads under practical labels (0.91 against 0.76--0.86). A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
+On real documentation from four new providers (a development split for v2), no contract set with the verifier's reject or repair arm makes a false-safe call at a labelled time, while plain direct answers from the same models do on 3--62\% of questions under practical labels. Strict accuracy is level with the strongest direct prompt and far above a one-timestamp gate (0.84--0.88 against 0.45); on a held-out split gemma3:12b contracts beat its own direct answers by 0.36 strict. A compile pass costs 0.13 of answering directly, contracts never move backwards in time, and the remaining error sits in timing and in purpose-scoped embargoes.
 
 \paragraph{Contributions.}
 (1) Executable temporal contracts: typed timing modalities, scoped policies, a small temporal language with business-day calendars, quotes located in hashed snapshots, and deterministic consistency checks with ablation modes (\S\ref{sec:method}).
@@ -153,7 +153,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Verified typed contracts trade a little practical accuracy against strong direct prompts for answers that made no false-safe call at labelled times in any stored run on real documents and, by construction, never move backwards in time, quote their evidence and cost a quarter of the tokens. Compile when a route is asked about more than three times or a false-safe answer is costly; otherwise answer directly.
+Typed contracts trade a little practical accuracy for answers that are almost never false-safe (2 answers in one checked run on real documents), never move backwards in time and cost a quarter of the tokens. Compile when a route is reused or a false-safe answer is costly.
 
 \section{Limitations}
 \label{sec:limitations}

@@ -73,3 +73,4 @@
 | ARIS-R6 held-out compile (v2.1, frozen) | gemma3:12b local Ollama | 18 | pending | D-138 |
 | ARIS-R6 held-out direct QA_DOCS | gemma3:12b local Ollama | 88 | pending | D-138 |
 | R7 registered replication (compile v2.1 + direct, transfer and held-out) | qwen3:8b, qwen3.5:4b, phi4-mini, llama3.2:3b local Ollama | 884 | pending | D-140 |
+| (result) ARIS-R6 held-out compile + direct | gemma3:12b local | 16/18 + 86/88 used | done | D-141 |

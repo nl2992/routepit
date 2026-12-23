@@ -1,0 +1,4 @@
+16 compile calls planned (cap 18)
+r0 heldout: 8 units, parse errors 0
+r1 heldout: 8 units, parse errors 0
+{'model': 'gemma3:12b', 'effort': 'ollama num_ctx=16384 think=False', 'max_calls': 18, 'live_calls': 16, 'cache_hits': 0, 'max_prompt_tokens': 10909}

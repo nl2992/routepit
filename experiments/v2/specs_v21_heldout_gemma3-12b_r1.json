@@ -1,0 +1,476 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Beginning September 16, 2014, the monthly Treasury International Capital (TIC) data are released at 4:00 p.m. Eastern time."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "data publication",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "NOTE that these data series are available on the TIC Homepage..."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "trading_decision",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "NOTE that these data series are available on the TIC Homepage..."
+   },
+   {
+    "effect": "permit",
+    "rule": "research_backtest",
+    "purposes": {
+     "kind": "unspecified",
+     "values": [
+      "research_backtest"
+     ]
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "NOTE that these data series are available on the TIC Homepage..."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "data publication",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "public",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "NOTICE on DATES: When Federal Government offices in Washington D.C. are closed on a release date, that date will be revised after offices reopen."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "A202601021000 A202511 Full Report - Manufacturers' Shipments, Inventories and Orders January 7, 2026 10:00 AM October 2025"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": null
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "impartial_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "all_with_evidence"
+    },
+    "active_until": null,
+    "evidence_quote": "All users have equal access to statistical releases at the same time."
+   },
+   {
+    "effect": "permit",
+    "rule": "pre_release_access_criteria",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "Commissioners",
+      "ECB board members",
+      "national statistical institutes in the EU and EFTA countries"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "pre-release access is given to a limited number of indicators...to allow the Commissioners and ECB board members...to allow national statistical institutes..."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "secure_access",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "Commissioners",
+      "ECB board members",
+      "national statistical institutes in the EU and EFTA countries"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "those institutions and those persons who are given pre-release access...must, ahead of their release, keep the statistics secure and under embargo"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no_political_advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "Commissioners",
+      "ECB board members",
+      "national statistical institutes in the EU and EFTA countries"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Eurostat disseminates EU and euro area aggregates as well as statistics that have been compiled by the national statistical authorities in the EU and EFTA countries."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "pre-release access to ECB",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Eurostat gives access to statistical data to a limited number of designated recipients to enable the ECB to carry out its tasks under the Treaty and to respond fully when questions arise at the time of release."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": null
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "impartial_access",
+    "purposes": {
+     "kind": "all_with_evidence"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "All users have equal access to statistical releases at the same time. Any privileged pre-release access to any outside user is limited, well-justified, controlled and publicised."
+   },
+   {
+    "effect": "permit",
+    "rule": "pre_release_access_commission",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "preparing_answers_to_media_requests"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "the Coordinator of the President's media and social media activities",
+      "the Spokesperson for Eurostat",
+      "the Communication Adviser to the Commissioner responsible for Eurostat",
+      "the Member of the Cabinet of the Commissioner responsible for Eurostat",
+      "the Head of the Communication unit of the Directorate-General responsible for the policy area concerned by the release",
+      "the Head of Unit for forecasts and economic situation of DG ECFIN",
+      "the Head of Unit for macroeconomics of the euro area, monetary policy and euro convergence of DG ECFIN"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "the Head of the Communication unit of the Directorate-General responsible for the policy area concerned by the release..."
+   },
+   {
+    "effect": "permit",
+    "rule": "pre_release_access_ecb",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "responding_to_questions",
+      "carrying_out_tasks_under_the_treaty"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "pre-release access is given to a limited number of designated recipients to enable the ECB to carry out its tasks under the Treaty and to respond fully when questions arise at the time of release."
+   },
+   {
+    "effect": "permit",
+    "rule": "pre_release_access_nsis",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "preparing_news_releases",
+      "translating_data"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "the Heads of the Communication units of the national statistical institutes in the European Statistical System"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Eurostat gives access to statistical data...to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "confidentiality",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "authorised_prerelease"
+    },
+    "active_until": "release",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation does not specify when the recipient first holds the record.",
+   "evidence_quote": null
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "commercial_use_restriction",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "business",
+      "commercial"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us..."
+   },
+   {
+    "effect": "permit",
+    "rule": "personal_use_permission",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "personal",
+      "non-commercial"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans."
+   },
+   {
+    "effect": "permit",
+    "rule": "view_entitlement_instructions",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "subscriber",
+     "values": []
+    },
+    "active_until": "release",
+    "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "the documentation does not specify when the recipient first holds the record",
+   "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for business/commercial purposes, please contact us and we will walk you through the data onboarding process."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "legal_compliance",
+    "purposes": {
+     "kind": "all_with_evidence",
+     "values": [
+      "trading_decision",
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": [
+      "subscriber",
+      "registered_api_user"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Realtime and 15-minute delayed US stock market data is regulated by the stock exchanges...Alpha Vantage is a Nasdaq-licensed provider..."
+   },
+   {
+    "effect": "permit",
+    "rule": "personal_non_commercial_use",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "subscriber",
+     "values": [
+      "subscriber"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "For personal, non-commercial use → subscribe here"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "illegal_redistribution",
+    "purposes": {
+     "kind": "unspecified",
+     "values": []
+    },
+    "recipients": {
+     "kind": "all_with_evidence",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "If you find a data provider that offers ‘free’ realtime US market data...please be vigilant and ensure they are properly licensed..."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

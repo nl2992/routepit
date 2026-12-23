@@ -1,0 +1,16 @@
+{"stage": "R6", "split": "heldout", "unit": "tic_press_release", "repeat": 0, "wall_s": 651.8, "prompt_chars": 19931, "reply_chars": 996}
+{"stage": "R6", "split": "heldout", "unit": "tic_data_files", "repeat": 0, "wall_s": 105.5, "prompt_chars": 19930, "reply_chars": 1204}
+{"stage": "R6", "split": "heldout", "unit": "census_website", "repeat": 0, "wall_s": 93.21, "prompt_chars": 26926, "reply_chars": 407}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_website", "repeat": 0, "wall_s": 127.36, "prompt_chars": 24726, "reply_chars": 2425}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_prerelease_ecb", "repeat": 0, "wall_s": 112.51, "prompt_chars": 24788, "reply_chars": 1645}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_prerelease_nsi", "repeat": 0, "wall_s": 87.04, "prompt_chars": 24805, "reply_chars": 613}
+{"stage": "R6", "split": "heldout", "unit": "av_realtime", "repeat": 0, "wall_s": 93.47, "prompt_chars": 10195, "reply_chars": 1050}
+{"stage": "R6", "split": "heldout", "unit": "av_delayed15", "repeat": 0, "wall_s": 83.96, "prompt_chars": 10204, "reply_chars": 1056}
+{"stage": "R6", "split": "heldout", "unit": "tic_press_release", "repeat": 1, "wall_s": 102.98, "prompt_chars": 19940, "reply_chars": 1250}
+{"stage": "R6", "split": "heldout", "unit": "tic_data_files", "repeat": 1, "wall_s": 88.08, "prompt_chars": 19939, "reply_chars": 697}
+{"stage": "R6", "split": "heldout", "unit": "census_website", "repeat": 1, "wall_s": 84.72, "prompt_chars": 26935, "reply_chars": 408}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_website", "repeat": 1, "wall_s": 101.02, "prompt_chars": 24735, "reply_chars": 1747}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_prerelease_ecb", "repeat": 1, "wall_s": 80.54, "prompt_chars": 24797, "reply_chars": 824}
+{"stage": "R6", "split": "heldout", "unit": "eurostat_prerelease_nsi", "repeat": 1, "wall_s": 133.62, "prompt_chars": 24814, "reply_chars": 2889}
+{"stage": "R6", "split": "heldout", "unit": "av_realtime", "repeat": 1, "wall_s": 95.87, "prompt_chars": 10204, "reply_chars": 1447}
+{"stage": "R6", "split": "heldout", "unit": "av_delayed15", "repeat": 1, "wall_s": 98.21, "prompt_chars": 10213, "reply_chars": 1537}

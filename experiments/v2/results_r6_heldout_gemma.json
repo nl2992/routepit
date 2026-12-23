@@ -1,0 +1,156 @@
+{
+ "provenance": {
+  "tracker_item": "R6-W1-heldout-gemma",
+  "split": "heldout",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "gemma3:12b",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "e95927169a52aa2b1c2e1f37580304357ea4533c",
+  "generated_at": "2026-12-23T09:02:31+00:00",
+  "inputs": {}
+ },
+ "note": "D-138 evaluation; zero calls; DEVELOPMENT",
+ "direct": {
+  "strict": {
+   "acc": 0.221,
+   "fs": 19,
+   "fc": 58
+  },
+  "practical": {
+   "acc": 0.442,
+   "fs": 47,
+   "fc": 20
+  }
+ },
+ "records": 14,
+ "none r0": {
+  "strict": {
+   "acc": 0.581,
+   "fs": 0,
+   "fc": 12,
+   "gain_ci95": [
+    0.174,
+    0.542
+   ],
+   "gain": 0.36,
+   "mcnemar_fs": {
+    "direct_only": 19,
+    "contract_only": 0,
+    "p": 3.814697265625e-06
+   }
+  },
+  "practical": {
+   "acc": 0.698,
+   "fs": 0,
+   "fc": 2,
+   "gain_ci95": [
+    0.037,
+    0.485
+   ],
+   "gain": 0.256,
+   "mcnemar_fs": {
+    "direct_only": 47,
+    "contract_only": 0,
+    "p": 1.4210854715202004e-14
+   }
+  }
+ },
+ "none r1": {
+  "strict": {
+   "acc": 0.605,
+   "fs": 0,
+   "fc": 14,
+   "gain_ci95": [
+    0.182,
+    0.587
+   ],
+   "gain": 0.384,
+   "mcnemar_fs": {
+    "direct_only": 19,
+    "contract_only": 0,
+    "p": 3.814697265625e-06
+   }
+  },
+  "practical": {
+   "acc": 0.791,
+   "fs": 2,
+   "fc": 2,
+   "gain_ci95": [
+    0.169,
+    0.523
+   ],
+   "gain": 0.349,
+   "mcnemar_fs": {
+    "direct_only": 47,
+    "contract_only": 2,
+    "p": 4.355626970209414e-12
+   }
+  }
+ },
+ "full r0": {
+  "strict": {
+   "acc": 0.581,
+   "fs": 0,
+   "fc": 12,
+   "gain_ci95": [
+    0.174,
+    0.542
+   ],
+   "gain": 0.36,
+   "mcnemar_fs": {
+    "direct_only": 19,
+    "contract_only": 0,
+    "p": 3.814697265625e-06
+   }
+  },
+  "practical": {
+   "acc": 0.698,
+   "fs": 0,
+   "fc": 2,
+   "gain_ci95": [
+    0.037,
+    0.485
+   ],
+   "gain": 0.256,
+   "mcnemar_fs": {
+    "direct_only": 47,
+    "contract_only": 0,
+    "p": 1.4210854715202004e-14
+   }
+  }
+ },
+ "full r1": {
+  "strict": {
+   "acc": 0.581,
+   "fs": 0,
+   "fc": 12,
+   "gain_ci95": [
+    0.174,
+    0.542
+   ],
+   "gain": 0.36,
+   "mcnemar_fs": {
+    "direct_only": 19,
+    "contract_only": 0,
+    "p": 3.814697265625e-06
+   }
+  },
+  "practical": {
+   "acc": 0.744,
+   "fs": 2,
+   "fc": 2,
+   "gain_ci95": [
+    0.107,
+    0.5
+   ],
+   "gain": 0.302,
+   "mcnemar_fs": {
+    "direct_only": 47,
+    "contract_only": 2,
+    "p": 4.355626970209414e-12
+   }
+  }
+ }
+}

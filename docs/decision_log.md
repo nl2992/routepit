@@ -596,3 +596,6 @@ Declared in D-119; 111 of 115 calls used (16 compile, 95 direct), cap not hit. C
 
 ## D-127 (2026-12-22) ARIS Opus R2 W8 and part of W7
 W8: the theory appendix now states that direct answers use the provider's default sampling settings, and that 2 of the 3 strict and both practical backward steps fall on questions whose three answers at the cutoff agree (zero-call from raw_t3b_grid_deepseek-flash.json), so same-time sampling noise does not explain them. W7: "v2.1" replaced by "v2" in the two appendix places it remained. W6: no change; the abstract already leads safety with practical labels and the bounds are in 7.3. Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-128 (2026-12-22) ARIS Opus R2 W7: reject arm summarised in the text
+Section 6 now states that the reject arm has the same false-safe counts as repair in every stored run and is within 0.02 of its accuracy on all but three runs (gpt-6-luna transfer r0, gemma3:12b modality r0 and r1, where repair is 0.05-0.12 higher), replacing "reject is in the released results". Zero-call check over results_b7_specs_v21*.json. All R2 items done except W5 (needs a human reading). Checks: page 8, 0 undefined, 99 tests, no em-dashes.

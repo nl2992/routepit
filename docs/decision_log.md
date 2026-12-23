@@ -646,3 +646,6 @@ qwen3:8b direct answers on the transfer split already exist (D-033, frozen QA_DO
 
 ## D-142 (2026-12-23) ARIS Opus R7 (5.5/10, almost): corrections and Set A
 Listed in the R7 Status. New zero-call outputs: results_r7_mcnemar_fs.json (both runs, gemma held-out added), results_r4_pooled_fs.json regenerated with gemma held-out, results_r7_sign_test.json. Checks: Discussion ends on page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-143 (2026-12-23) DECLARATION (to run once Codex quota returns, 2026-12-26 17:00 or later): gpt-6-luna v2.1 on the held-out split
+Advised (R7 path, cheapest same-model comparison on a stronger model than gemma). gpt-6-luna's held-out direct answers are already stored (experiments/heldout/preds_heldout_llm_qa_docs.json, L5), so only the contracts are new: experiments/v2/run_v2_compiler.py --stage R8 --splits heldout --repeats 2 --prompt COMPILER_V2_1 (default model gpt-6-luna, low effort), 16 calls, hard cap 18. Labels untouched. Pre-stated reading: report both runs and all arms against gpt-6-luna's stored direct answers (paired record bootstrap, exact McNemar on false-safe calls), the null contract (0.72 / 0.88) and always UNRESOLVED, whatever they show. If Codex returns a usage limit, log it and stop. A cap hit is logged and not analysed.

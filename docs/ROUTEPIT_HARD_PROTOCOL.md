@@ -53,15 +53,15 @@ Adding paraphrased questions from existing records does not count toward these t
 
 Research targets, registered before scoring. Each is reported with its 95% cluster bootstrap interval; "met" is read from the interval, not from a rounded point estimate.
 
-| Metric | Development result | Hard target |
+| Metric | Development result (adjudicated labels, D-110) | Hard target |
 |---|---|---|
-| Strict accuracy | 0.85-0.89 | >= 0.80 |
-| Practical accuracy | 0.77-0.87 | >= 0.85 |
+| Strict accuracy | 0.84-0.88 | >= 0.80 |
+| Practical accuracy | 0.76-0.86 | >= 0.85 |
 | Strict false-safe rate | 0 | <= 0.03 |
-| Strict pair accuracy | 0.62-0.69 | >= 0.65 |
+| Strict pair accuracy | 0.69 | >= 0.65 |
 | Purpose pair accuracy | 0.50 | >= 0.65 |
 | Weekly recurrence | 1.00 | >= 0.90 |
-| Inter-annotator agreement | not measured | kappa >= 0.80 |
+| Inter-annotator agreement | kappa 0.65 strict, 0.85 practical (119-item sample, before adjudication) | kappa >= 0.80 |
 
 D-053's reading for Arm B (strict >= 0.80, false-safe < 0.05, more gold-differing route pairs than deepseek-flash direct QA) stays the primary test of the method claim; the table above is reported beside it and does not replace it.
 

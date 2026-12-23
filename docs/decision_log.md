@@ -606,3 +606,6 @@ DECLARATION (R3 W1, W4, W10; "+1" item d): model deepseek-flash (DeepSeek API, k
 
 ## D-130 (2026-12-22) ARIS Opus R3 consistency 10 and 11
 Abstract: "Deterministic checks match each quote to the documentation" (was "test each claim against its quote", which implied a time check the verifier does not make). Table 2 caption: the no-false-safe statement holds with the original document headers (the neutral-header rerun of set 2 has 2, Appendix F). Checks: page 8, 0 undefined, 99 tests, no em-dashes. R3 direct runs (D-129) still running.
+
+## D-131 (2026-12-22) ARIS Opus R3 W8: always-UNRESOLVED floor
+Table 1 caption: always UNRESOLVED scores 0.48 strict and 0.16 practical on transfer; held-out paragraph: 0.67 strict (gold label counts, benchmarks/*/cases.jsonl). The documentation-first numbers in Finding 4 now point to Table 1 instead of being repeated; "0.70 for v1" dropped from the held-out paragraph (in Appendix G). Partial R3 run result: plain_r1 (D-129) done, 95 answers (81 live, 14 from the cache of an identical earlier request): 76 strict and 83 practical correct, 0 strict and 4 practical false-safe calls. Remaining two runs in progress. Checks: page 8, 0 undefined, 99 tests, no em-dashes.

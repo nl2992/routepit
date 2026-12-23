@@ -1,0 +1,53 @@
+{
+ "provenance": {
+  "tracker_item": "R8-pair-counts",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "2895e9c44f8136aab3bcec9b7aee4ebd6029f3f5",
+  "generated_at": "2026-12-23T11:10:28+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "experiments/v2/results_p13b_docs_first_qa.json": "8da1b171e23e01bf95797882af032906382a507c4d68df9c62d3aca55bbc5fe9"
+  }
+ },
+ "note": "R8; zero calls; DEVELOPMENT",
+ "n_items": 95,
+ "pairs": {
+  "route": {
+   "pairs": 14,
+   "gold_differs": {
+    "strict": 12,
+    "practical": 12
+   },
+   "same_pairs_differ_in_both_regimes": true
+  },
+  "purpose": {
+   "pairs": 12,
+   "gold_differs": {
+    "strict": 12,
+    "practical": 12
+   },
+   "same_pairs_differ_in_both_regimes": true
+  }
+ },
+ "docs_first_available": {
+  "strict": {
+   "pred": 3,
+   "gold": 4,
+   "true_pos": 1,
+   "precision": 0.333,
+   "recall": 0.25
+  },
+  "practical": {
+   "pred": 32,
+   "gold": 35,
+   "true_pos": 32,
+   "precision": 1.0,
+   "recall": 0.914
+  }
+ }
+}

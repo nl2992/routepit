@@ -44,7 +44,7 @@ Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
 A deterministic verifier then checks each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
-In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the verifier downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified.
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the verifier downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
 The verifier's cue lists were adjusted on development data and frozen with the rest of the system.
 
 \paragraph{Compiler.}
@@ -52,4 +52,3 @@ The compiler is one prompt per route and document set.
 It asks the model, in order, for the possession modality and its bounds, then the scoped policies, then any validation step, each with a quote, and returns JSON.
 Fields that come from record metadata (route identity, recipient class, anchor, publication clock) are not asked of the model.
 A missing or malformed field becomes the safe default (modality none, scope unspecified); the conversion step repairs nothing.
-The prompt was revised once using development errors and then frozen; both versions are reported.

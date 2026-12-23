@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Experiment 1: Generalisation to new providers}
+\subsection{Experiment 1: Real documentation from new providers}
 \label{sec:v2transfer}\label{sec:rq1}
 \textbf{Finding 1:} on new providers' real documentation, verified contracts make no false-safe call with any model; deepseek-flash contracts beat a one-timestamp gate by 0.33--0.43 and are level with the same model's direct answers.
 
@@ -46,7 +46,7 @@ Table~\ref{tab:v2transfer} gives the results on the transfer split, real documen
 
 \paragraph{Accuracy.} With deepseek-flash and no verifier, contracts score 0.84 and 0.88 strict, against 0.45 for the scalar gate and 0.80 for direct answers with the same documents. Paired over the 14 records, the gains over direct answers are 0.04 [$-$0.09, 0.16] and 0.08 [$-$0.02, 0.19] strict and $-$0.09 and 0.01 practical (Appendix~\ref{app:stats}), so the two are level, and the decomposed and documentation-first prompts are as accurate or more; under practical labels the contracts avoid the direct answers' false-safe calls (0.00 against 0.04). gpt-6-luna and gemma3:12b contracts beat their own direct answers (gpt-6-luna strict gain 0.12 [0.01, 0.21], gemma3:12b practical gains 0.14--0.24), gpt-6-luna staying below v1 under practical labels (0.68 against 0.75--0.76).
 
-\paragraph{Held-out split.} The frozen v2 compiler was run twice with deepseek-flash on the 86 held-out items. Its contracts score 0.84 and 0.80 strict without the verifier and with repair, against 0.72 for the null contract and 0.70 for v1, with no false-safe call; under practical labels they score 0.84--0.87 against 0.88 for the null contract, which makes 2 false-safe calls where the contracts make none.
+\paragraph{Held-out split.} The frozen v2 compiler was run twice with deepseek-flash on the 86 held-out items. Its contracts score 0.84 and 0.80 strict without the verifier and with repair, against 0.72 for the null contract and 0.70 for v1, with no false-safe call; under practical labels they score 0.84--0.87 against 0.88 for the null contract, which makes 2 false-safe calls where the contracts make none; its practical assumptions already state each route's documented time.
 \paragraph{Pairs.} With deepseek-flash, compiled contracts get both members right on 18 of 26 pairs under strict labels and 16--18 under practical labels, against 16 and 17 for its direct answers and 21 and 22 for the documentation-first prompt, at the price of 2 strict false-safe calls; gpt-6-luna and gemma3:12b compilers get at most 8. On the 14 route pairs, untouched by the contested purpose labels, deepseek-flash contracts get 10--12 of the 12 pairs whose gold answers differ in every run and arm, against 7 and 8 for its direct answers and 10 and 11 for the documentation-first prompt (a post-hoc subset). Of the 12 purpose pairs, deepseek-flash contracts without the verifier get 6 and its direct answers 7; every other compiler run gets none (\S\ref{sec:purpose}).
 
 \subsection{Experiment 2: Timing modality and scope}

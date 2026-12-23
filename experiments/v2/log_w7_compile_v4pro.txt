@@ -1,0 +1,4 @@
+16 compile calls planned (cap 18)
+r0 transfer: 8 units, parse errors 0
+r1 transfer: 8 units, parse errors 0
+{'model': 'deepseek-v4-pro', 'effort': 'deepseek max_tokens=16000', 'max_calls': 18, 'live_calls': 16, 'cache_hits': 0, 'tokens': {'prompt': 68928, 'completion': 103790}}

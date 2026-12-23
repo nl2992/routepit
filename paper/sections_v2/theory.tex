@@ -17,16 +17,16 @@ Table~\ref{tab:blind} gives it for the gold labels of every split (\path|experim
 \begin{table}[t]
 \centering\small
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-Split & route+recipient & purpose & documentation \\
+Split & route+recipient & purpose & documentation & cutoff \\
 \midrule
-Pilot (strict / practical) & 0.94 / 0.86 & 0.97 / 0.97 & -- \\
-Held-out & 0.93 / 0.88 & 0.98 / 0.98 & -- \\
-Transfer & 0.87 / 0.87 & 0.94 / 0.94 & -- \\
-Perturbation set 1 & 1.00 & 0.92 & 0.80 \\
-Perturbation set 2 & 1.00 & 0.91 & 0.78 \\
-Modality set & 1.00 & 1.00 & 0.57 \\
+Pilot (strict / practical) & 0.94 / 0.86 & 0.97 / 0.97 & -- & 0.79 / 0.72 \\
+Held-out & 0.93 / 0.88 & 0.98 / 0.98 & -- & 0.77 / 0.56 \\
+Transfer & 0.87 / 0.87 & 0.94 / 0.94 & -- & 0.64 / 0.64 \\
+Perturbation set 1 & 1.00 & 0.92 & 0.80 & 0.70 \\
+Perturbation set 2 & 1.00 & 0.91 & 0.78 & 0.76 \\
+Modality set & 1.00 & 1.00 & 0.57 & 0.71 \\
 \bottomrule
 \end{tabular}}
 \caption{Highest accuracy any system blind to the column variable can reach (Proposition 1), from gold labels. 1.00 means no equivalence class contains conflicting gold answers.}

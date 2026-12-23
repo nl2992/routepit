@@ -74,7 +74,8 @@ details summary{cursor:pointer;color:var(--acc);font-size:12px}
 <script>
 const DATA = /*__DATA__*/null;
 const ADJ = !!(DATA.adj&&DATA.adj.length);
-const KEY = ADJ ? 'routepit_adjudication_v1' : 'routepit_human_tasks_v1';
+const GRID = !!DATA.grid;
+const KEY = ADJ ? 'routepit_adjudication_v1' : GRID ? 'routepit_grid_check_v1' : 'routepit_human_tasks_v1';
 const LAB3 = ['AVAILABLE','UNAVAILABLE','UNRESOLVED'];
 const YN = ['YES','NO','UNKNOWN'];
 const YNV = ['YES','NO','UNKNOWN','NOT_REQUIRED'];
@@ -89,7 +90,7 @@ function save(){S._tab=tab;localStorage.setItem(KEY,JSON.stringify(S));document.
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function pj(s){try{return JSON.parse(s)}catch(e){return null}}
 
-const TABS = ADJ ? [['start','Start'],['adj','5 · Adjudication',()=>`${countAdj()}/${DATA.adj.length}`]] : [
+const TABS = ADJ ? [['start','Start'],['adj','5 · Adjudication',()=>`${countAdj()}/${DATA.adj.length}`]] : GRID ? [['start','Start'],['second','Labels',()=>`${countSecond()}/${DATA.second.length}`]] : [
  ['start','Start'],
  ['second','1 · Labels',()=>`${countSecond()}/${DATA.second.length}`],
  ['pairs','2 · Pairs + evidence',()=>`${countPairs()}/${DATA.pairs.length}`],
@@ -142,7 +143,7 @@ function startHTML(){return `<div class="card"><h2>Instructions</h2>
 <p>Answers save automatically in this browser. Press <b>Export answers</b> when you finish.</p>
 <label>Initials</label><input type="text" value="${esc(S.annotator)}" oninput="S.annotator=this.value;save()" style="max-width:200px">
 ${ADJ?`<p><b>5 · Adjudication</b> ${bar(countAdj(),DATA.adj.length)}</p>`:`<p><b>1 · Labels</b> ${bar(countSecond(),DATA.second.length)}</p>
-<p><b>2 · Pairs + evidence</b> ${bar(countPairs(),DATA.pairs.length)}</p>`}</div>`}
+${GRID?'':`<p><b>2 · Pairs + evidence</b> ${bar(countPairs(),DATA.pairs.length)}</p>`}`}</div>`}
 
 function filt(){return `<div class="tools"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" ${onlyOpen?'checked':''} onchange="onlyOpen=this.checked;render()"> Show only unfinished</label></div>`}
 

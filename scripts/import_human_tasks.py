@@ -3,6 +3,7 @@
 python scripts/import_human_tasks.py <export.json> [--write]
 Without --write it prints what it would change. Writes:
   benchmarks/second_annotator/sheet.csv      label_* / annotator / comment
+  benchmarks/grid_check/sheet.csv            label_* / annotator / comment (from grid_check.html)
   benchmarks/pair_adjudication/sheet.csv     annotator columns (sheet_<initials>.csv if a second annotator file is imported)
   benchmarks/rp2_purpose/sheet.csv           appended items (one row per item and annotator)
   benchmarks/routepit_hard/authoring_<initials>.jsonl   raw authored cases (snapshot + validate come after)
@@ -32,20 +33,23 @@ def main():
     ini = (o.get("annotator") or "").strip()
     assert ini, "export has no annotator initials"
 
-    # 1. second annotator
-    p = ROOT / "benchmarks/second_annotator/sheet.csv"
-    rows = list(csv.DictReader(open(p, encoding="utf-8")))
-    n = 0
-    for r in rows:
-        a = o["second"].get(r["id"]) or {}
-        vals = {k: a.get(k, "") for k in ("label_strict", "label_practical", "label_doc", "comment")}
-        if any(vals.values()):
-            if r["annotator"] and r["annotator"] != ini:
-                raise SystemExit(f"{r['id']} already labelled by {r['annotator']}; refusing to overwrite")
-            r.update(vals, annotator=ini)
-            n += 1
-    rw(p, rows, list(rows[0].keys()), write and n > 0)
-    print(f"second_annotator: {n} rows")
+    # 1. second annotator, and the dense-grid check sheet (human_tasks/grid_check.html; same columns)
+    for name in ("second_annotator", "grid_check"):
+        p = ROOT / f"benchmarks/{name}/sheet.csv"
+        if not p.exists():
+            continue
+        rows = list(csv.DictReader(open(p, encoding="utf-8")))
+        n = 0
+        for r in rows:
+            a = o["second"].get(r["id"]) or {}
+            vals = {k: a.get(k, "") for k in ("label_strict", "label_practical", "label_doc", "comment")}
+            if any(vals.values()):
+                if r["annotator"] and r["annotator"] != ini:
+                    raise SystemExit(f"{r['id']} already labelled by {r['annotator']}; refusing to overwrite")
+                r.update(vals, annotator=ini)
+                n += 1
+        rw(p, rows, list(rows[0].keys()), write and n > 0)
+        print(f"{name}: {n} rows")
 
     # 2. pairs
     p = ROOT / "benchmarks/pair_adjudication/sheet.csv"

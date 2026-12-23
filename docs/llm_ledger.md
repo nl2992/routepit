@@ -70,3 +70,5 @@
 | 2026-12-22 | ARIS-R3 transfer direct plain_r1 | deepseek-flash API | 97 | 81 (+14 cache) | D-129; complete |
 | 2026-12-22 | ARIS-R3 transfer direct docsfirst_r1 | deepseek-flash API | 97 | 95 | D-129; 19 HTTP 402 (account balance); incomplete, not analysed |
 | 2026-12-22 | ARIS-R3 transfer direct plain_conv | deepseek-flash API | 97 | 95 | D-129; 91 HTTP 402 (account balance); incomplete, not analysed |
+| ARIS-R6 held-out compile (v2.1, frozen) | gemma3:12b local Ollama | 18 | pending | D-138 |
+| ARIS-R6 held-out direct QA_DOCS | gemma3:12b local Ollama | 88 | pending | D-138 |

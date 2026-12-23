@@ -1,0 +1,4 @@
+16 compile calls planned (cap 18)
+r0 heldout: 8 units, parse errors 0
+r1 heldout: 8 units, parse errors 0
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 18, 'live_calls': 16, 'cache_hits': 0, 'tokens': {'prompt': 73410, 'completion': 53508}}

@@ -1,0 +1,283 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Date: All data releases occur at 4 p.m. Washington, D.C. time*"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "typical",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The record is posted with or soon after the press release; the exact delay is not specified.",
+   "evidence_quote": "* Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "unknown_reason": null,
+   "evidence_quote": "US Census Bureau: 2026 Economic Indicator Release Schedule: List View Select: Quick View | Print Indicator Release Date Time Period Covered"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "11:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "publish Eurostat first data releases at 11 am CET."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "free use of data and publications",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Eurostat's copyright policy permits the free use of Eurostat's data and publications, promoting transparency and accessibility."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "use without attribution or change indication",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "public"
+     ]
+    },
+    "active_until": null,
+    "evidence_quote": "Users are required to attribute the source appropriately and indicate any changes made to the original material."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "previous_business_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "maintain security and embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "must, ahead of their release, keep the statistics secure and under embargo and abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure of statistics or publication content",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics"
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no indication of trend or magnitude",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "they should not provide any indication of any trend or magnitude revealed by the statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": "release",
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Pre-release access to Eurostat’s euro indicators is also given to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "keep secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "those institutions and those persons who are given pre-release access to Eurostat’s first-time statistics releases must, ahead of their release, keep the statistics secure and under embargo and abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure or indication of results",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Pre-release access is subject to a signed agreement laying down the rules for dealing with data accessed prior to official release."
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation says only that after subscription the subscriber can immediately view entitlement instructions; it does not state when the subscriber first holds a realtime trade record relative to the trade print.",
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The documentation states only that subscribers can view entitlement instructions upon subscription; it gives no time when a subscriber first holds a 15-minute delayed trade record.",
+   "evidence_quote": null
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

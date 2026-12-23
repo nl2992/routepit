@@ -1,0 +1,103 @@
+{
+ "provenance": {
+  "tracker_item": "B7b",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "COMPILER_V2",
+  "model_calls": 0,
+  "git_commit": "4d38efd2b078e75581058fb1840b7ade95d151f8",
+  "generated_at": "2026-12-23T01:47:58+00:00",
+  "inputs": {
+   "experiments/v2/specs_v21_heldout_deepseek-flash_r0.json": "57133e42e5469d9e43df8627e147501196647c7c55ff63747cc97440d400bfa9",
+   "experiments/v2/specs_v21_heldout_deepseek-flash_r1.json": "84cce1771a9ad391725e23219ca46a85da142ac04d9051fd29bc46d1c32b19f2"
+  }
+ },
+ "note": "DEVELOPMENT numbers (D-040); zero model calls; metrics fixed in D-043",
+ "runs": {
+  "heldout/r0": {
+   "parse_errors": 0,
+   "units": 8,
+   "score": {
+    "strict:none": {
+     "acc": 0.837,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.605
+    },
+    "strict:reject": {
+     "acc": 0.791,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.651
+    },
+    "strict:repair": {
+     "acc": 0.837,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.605
+    },
+    "practical:none": {
+     "acc": 0.872,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.302
+    },
+    "practical:reject": {
+     "acc": 0.872,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.302
+    },
+    "practical:repair": {
+     "acc": 0.872,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.302
+    }
+   },
+   "verifier_findings": {
+    "no_restriction_wording": 8,
+    "unsupported_guarantee": 2
+   },
+   "model_repair_fields": 0,
+   "modality": null
+  },
+  "heldout/r1": {
+   "parse_errors": 0,
+   "units": 8,
+   "score": {
+    "strict:none": {
+     "acc": 0.802,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.663
+    },
+    "strict:reject": {
+     "acc": 0.802,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.663
+    },
+    "strict:repair": {
+     "acc": 0.802,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.663
+    },
+    "practical:none": {
+     "acc": 0.837,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.349
+    },
+    "practical:reject": {
+     "acc": 0.837,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.349
+    },
+    "practical:repair": {
+     "acc": 0.837,
+     "false_safe": 0.0,
+     "unresolved_rate": 0.349
+    }
+   },
+   "verifier_findings": {
+    "no_restriction_wording": 12
+   },
+   "model_repair_fields": 0,
+   "modality": null
+  }
+ }
+}

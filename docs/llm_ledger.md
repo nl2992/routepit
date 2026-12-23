@@ -64,3 +64,4 @@
 | 2026-12-22 | W3 anti-defensive writing reviewer | gpt-6.1-sol / medium | 1 | 1 (failed) | D-102; usage limit hit, no output; REVIEW_UNAVAILABLE |
 | 2026-12-22 | W3b anti-defensive writing reviewer (retry after reset) | gpt-6.1-sol / medium | 1 | 1 | D-103, D-106; 21 accepted, 1 partly, 1 declined |
 | 2026-12-22 | ARIS-R1 manuscript-only review (loop) | gpt-6.1-sol / medium | 1 | 1 (failed) | D-113; usage limit until 2026-12-26 17:00, no output, REVIEW_UNAVAILABLE; PDF text inlined; trace .aris/traces/auto-review-loop/2026-12-22_run04 |
+| 2026-12-22 | ARIS-W1 frozen v2.1 compiler on held-out split, 8 units x 2 | deepseek-flash API | 18 | 16 | D-116; 0 parse errors; 73,410 prompt + 53,508 completion tokens |

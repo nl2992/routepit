@@ -1,0 +1,270 @@
+{
+ "tic_press_release": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "All data releases occur at 4 p.m. Washington, D.C. time*"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "tic_data_files": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Data are posted with or soon after the press release."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "census_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "offset",
+    "minutes": 0
+   },
+   "unknown_reason": null,
+   "evidence_quote": "Full Report - Manufacturers' Shipments, Inventories and Orders January 7, 2026 10:00 AM October 2025"
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_website": {
+  "possession": {
+   "modality": "scheduled",
+   "lower": null,
+   "upper": null,
+   "at": {
+    "op": "clock",
+    "time": "11:00",
+    "day": "anchor_day"
+   },
+   "unknown_reason": null,
+   "evidence_quote": "publish Eurostat first data releases at 11 am CET."
+  },
+  "policies": [
+   {
+    "effect": "permit",
+    "rule": "free use subject to attribution and indication of changes",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "unspecified"
+    },
+    "active_until": null,
+    "evidence_quote": "Eurostat's copyright policy permits the free use of Eurostat's data and publications, promoting transparency and accessibility. Users are required to attribute the source appropriately and indicate any changes made to the original material."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_ecb": {
+  "possession": {
+   "modality": "no_earlier_than",
+   "lower": {
+    "op": "clock",
+    "time": "16:00",
+    "day": "previous_business_day"
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "It is given after 4 pm CET on the working day before publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "secure embargoed handling",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "The agreements specify that those institutions and those persons who are given pre-release access to Eurostat’s first-time statistics releases must, ahead of their release, keep the statistics secure and under embargo and abide by certain conditions of access."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no disclosure or indication of results before release",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "no personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   }
+  ],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ },
+ "eurostat_prerelease_nsi": {
+  "possession": {
+   "modality": "guaranteed_window",
+   "lower": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "upper": {
+    "op": "clock",
+    "time": "10:00",
+    "day": "anchor_day"
+   },
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Pre-release access to Eurostat’s euro indicators is also given to the Heads of the Communication units of the national statistical institutes in the European Statistical System at 10 am CET on the day of publication."
+  },
+  "policies": [
+   {
+    "effect": "prohibit",
+    "rule": "Disclose or indicate embargoed statistics",
+    "purposes": {
+     "kind": "listed",
+     "values": [
+      "publication"
+     ]
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "They should not disclose the statistics, or any part of a publication containing those statistics, and they should not provide any indication of any trend or magnitude revealed by the statistics."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Use pre-release access for personal gain or political advantage",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "Pre-release access should not be used for personal gain or for taking any action for political advantage."
+   },
+   {
+    "effect": "prohibit",
+    "rule": "Keep statistics secure and under embargo",
+    "purposes": {
+     "kind": "unspecified"
+    },
+    "recipients": {
+     "kind": "listed",
+     "values": [
+      "authorised_prerelease"
+     ]
+    },
+    "active_until": "release",
+    "evidence_quote": "those institutions and those persons who are given pre-release access to Eurostat’s first-time statistics releases must, ahead of their release, keep the statistics secure and under embargo"
+   }
+  ],
+  "validation": {
+   "required": true,
+   "complete": null,
+   "evidence_quote": "Pre-release access is subject to a signed agreement laying down the rules for dealing with data accessed prior to official release."
+  }
+ },
+ "av_realtime": {
+  "possession": {
+   "modality": "none",
+   "lower": null,
+   "upper": null,
+   "at": null,
+   "unknown_reason": "The text states only when a subscriber can view entitlement instructions; it does not state when the trade record itself is first held through this route.",
+   "evidence_quote": "Upon subscription, you will be able to immediately view the entitlement instructions for realtime and 15-minute delayed US market data via our Alpha X Terminal © display portal."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": "If you would like to use realtime or 15-minute delayed US market data for personal, non-commercial use, you can simply subscribe to one of our premium membership plans ."
+  }
+ },
+ "av_delayed15": {
+  "possession": {
+   "modality": "typical",
+   "lower": {
+    "op": "offset",
+    "minutes": 15
+   },
+   "upper": null,
+   "at": null,
+   "unknown_reason": null,
+   "evidence_quote": "Alpha Vantage is a Nasdaq-licensed provider of realtime and 15-minute delayed US market data."
+  },
+  "policies": [],
+  "validation": {
+   "required": false,
+   "complete": null,
+   "evidence_quote": null
+  }
+ }
+}

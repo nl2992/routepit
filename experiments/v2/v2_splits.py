@@ -105,6 +105,48 @@ class Transfer(Split):
         return BT.assumption_for(i) if reg == "practical" else None
 
 
+class HeldOut(Split):
+    """86-item held-out split (four providers in no other split), never run with v2 before ARIS-W1 (D-116).
+    Built like Transfer from experiments/heldout/run_heldout.py's route table; Eurostat uses a weekends-only calendar."""
+    name = "heldout"
+    regimes = ("strict", "practical")
+    CALS = {"TREASURY_TIC": "us_federal", "CENSUS": "us_federal", "EUROSTAT": None, "ALPHAVANTAGE": "us_federal"}
+
+    def __init__(self):
+        sys.path.insert(0, str(ROOT / "experiments/heldout"))
+        _a, sys.argv = sys.argv, [sys.argv[0]]
+        import run_heldout as RH
+        from build_heldout import assumption_for
+        sys.argv = _a
+        self.RH, self._asm = RH, assumption_for
+        self.items = _items("heldout")
+        self.store = DocStore(ROOT / "data/heldout_documents/manifest.jsonl", ROOT)
+
+    def tz(self, fam):
+        return "Europe/Luxembourg" if fam == "EUROSTAT" else "America/New_York"
+
+    def units(self):
+        out = []
+        for route, (fam, docs, _ch, recip, desc) in self.RH.ROUTES.items():
+            block = "\n\n".join(f"=== {d} ===\n{self.RH.doc_text(d)}" for d in docs)
+            out.append({"unit_id": route, "docs": docs,
+                        "prompt_kw": dict(provider=fam, route_desc=desc, recipient=recip, anchor_desc=self.RH.ANCHOR[fam], tz=self.tz(fam),
+                                          calendar=self.CALS[fam] or "weekends only", docs=block)})
+        return out
+
+    def item_unit(self, i):
+        return i["query"]["route"]
+
+    def base(self, i):
+        return from_v1(self.RH.build_contract(i, {"state": "unknown", "unknown_reason": "null contract"}, [], "v2-base")), False
+
+    def ctx(self, i):
+        return self.tz(i["family"]), self.CALS[i["family"]]
+
+    def assumption(self, i, reg):
+        return self._asm(i) if reg == "practical" else None
+
+
 class Perturb(Split):
     regimes = ("doc",)
 
@@ -186,4 +228,4 @@ def get(name):
     if name == "routepit_hard":  # ROADMAP_V4 P0.4d: locked split; scoring it is C3 only
         import hard_split
         return hard_split.Hard()
-    return {"pilot": Pilot, "transfer": Transfer, "modality": Modality}.get(name, lambda: Perturb(name))() if name not in ("perturb", "perturb2") else Perturb(name)
+    return {"pilot": Pilot, "transfer": Transfer, "modality": Modality, "heldout": HeldOut}.get(name, lambda: Perturb(name))() if name not in ("perturb", "perturb2") else Perturb(name)

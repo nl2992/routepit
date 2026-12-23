@@ -6,8 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/v2"))
 import s1_salvage as S, v2_splits  # noqa: E402
-sys.argv = [sys.argv[0]]
-from r4_pooled_fs import DIRECT  # noqa: E402
+DIRECT = {("luna v2.1", "pilot"): "experiments/llm/preds_pilot_llm_qa_docs.json",
+          ("luna v2.1", "heldout"): "experiments/heldout/preds_heldout_llm_qa_docs.json",
+          ("luna v2.1", "transfer"): "experiments/transfer/preds_transfer_llm_qa_docs.json",
+          ("deepseek v2.1", "transfer"): "experiments/transfer/preds_transfer_llm_qa_docs_deepseek-flash.json",
+          ("gemma v2.1", "transfer"): "experiments/transfer/preds_transfer_llm_qa_docs_gemma3-12b.json"}  # as in r4_pooled_fs.py
 from routepit.v2.provenance import stamp, write_result  # noqa: E402
 
 

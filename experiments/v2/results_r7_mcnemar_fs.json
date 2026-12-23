@@ -7,8 +7,8 @@
   "model": "mixed",
   "prompt_id": "COMPILER_V2_1",
   "model_calls": 0,
-  "git_commit": "ca094a921e60167eb14f1d85e67e99e6fe28a2cf",
-  "generated_at": "2026-12-23T08:45:28+00:00",
+  "git_commit": "f2a686b8958d6f3d2b4ebfa88d0b093aeaae1d15",
+  "generated_at": "2026-12-23T08:46:30+00:00",
   "inputs": {}
  },
  "note": "zero calls, DEVELOPMENT; exact McNemar on false-safe, verified contracts (full arm, run 0) vs direct",

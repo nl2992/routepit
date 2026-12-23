@@ -575,3 +575,6 @@ Prescribed by the Opus R1 review (W7: "one frontier model on the transfer split,
 
 ## D-120 (2026-12-22) ARIS Opus R1 W9 and consistency item 6
 W9: Text2Policy (Xiao et al., FSE 2012; DOI verified on Crossref, BibTeX from doi.org) and PAL (Gao et al., ICML 2023; verified on arXiv 2211.10435 and the PMLR v202 page, BibTeX from PMLR) added to related work in one clause. Consistency 6: the label-sensitivity paragraph now gives where the 34 adjudicated labels fall (pilot 16, 12 of them strict; held-out 8; transfer 10), which explains the pilot null contract's move from 0.84 to 0.77 strict. Length paid by shortening the related-work positioning sentence, the BuySideFlow sentence, the Discussion wording and the Arm B clause in 7.3 (Arm B is defined in section 5). Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-121 (2026-12-22) ARIS Opus R1 W8, W10 and consistency item 7
+W8: the "four providers only" caveat now appears once in Metrics and once in Limitations; two appendix repeats removed. Pair units checked: every pair result is a count (of 26, 14 or 12), with shares only next to counts. W10: no result is called a guarantee; "guaranteed" appears only as a timing-modality name and in the strict-label definition. Checks: page 8, 0 undefined, 99 tests, no em-dashes. W7 (D-119) still running.

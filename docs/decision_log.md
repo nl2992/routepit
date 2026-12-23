@@ -587,3 +587,6 @@ Section 7.1 retitled "Real documentation from new providers" (was "Generalisatio
 
 ## D-124 (2026-12-22) ARIS Opus R2 consistency 7 and 11; W3 decision
 A5 (FRED/ALFRED date) marked as restating the documentation and used by strict labels too; checked: all 26 ALFRED pilot items have identical strict and practical labels. Table 1 caption names the decomposed v3 prompt and adds gpt-6-luna's v2 prompt (14 strict and 3 practical pairs), rescored zero-call on current labels from preds_transfer_llm_qa_decomposed*.json. W3: section 7.3 already attributes safety to the typed format; no headline change. W5 needs a human reading (next human form). Length paid by trimming the Table 1 error footnote, the Discussion's last clause and the dense-grid sentence. Checks: page 8, 0 undefined, 99 tests, no em-dashes.
+
+## D-125 (2026-12-22) ARIS Opus R2 W4: purpose embargoes as a labelling and semantics question
+Abstract: "isolates the open question: embargoes that name no purpose" (was "purpose-scoped embargoes as the open problem"). Finding 2: "embargoes that name no purpose are where labels and format part". Section 7.2 already reports the relabelled reading; under it purpose pairs have identical gold, so no second pair column. Checks: page 8, 0 undefined, 99 tests, no em-dashes.

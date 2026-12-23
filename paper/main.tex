@@ -74,7 +74,7 @@ On real documentation from four new providers (a development split for v2), no v
 It takes availability semantics as given; RoutePIT supplies them, and its contracts can feed such a checker.
 OpenPM gates every record on an availability timestamp and stamps filings by acceptance time and macro series by ALFRED vintage \citep{cai2026openpm}.
 This scalar gate is the natural design when route-level evidence is not modelled, and we use it as a baseline.
-BuySideFlow finds PIT violations in 193 of 380 investment-research runs that passed result checks \citep{bo2026buysideflow}.
+BuySideFlow finds PIT violations in 193 of 380 runs that passed result checks \citep{bo2026buysideflow}.
 RoutePIT addresses one upstream source of such errors, the temporal assumptions given to the pipeline.
 
 \paragraph{Sourcing, traceability and history-aware data access.}
@@ -89,8 +89,8 @@ SituatedQA shows that many open-domain questions change their answer depending o
 In both, time is a property of the world being asked about. In RoutePIT it is a property of access: the same fact, at the same moment, can be usable through one route and not through another. Our temporal language is a small target for temporal semantic parsing \citep{lee2014context}, with a modality on every bound.
 
 \paragraph{From documents to executable specifications.}
-nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
-ContractNLI and ConditionalQA test document-level inference and answers that hold only under stated conditions \citep{koreeda2021contractnli,sun2022conditionalqa}. We sit between these (Table~\ref{tab:compare}): the input is operational documentation with scoped policies and exceptions, but the output is a typed contract that a deterministic resolver evaluates, as in specification translation.
+nl2spec translates natural-language requirements into temporal logic with LLMs \citep{cosler2023nl2spec}, Text2Policy and PAL turn text into executable access policies and programs \citep{xiao2012text2policy,gao2023pal}, and PolicyQA asks reading-comprehension questions over privacy policies \citep{ahmad2020policyqa}.
+ContractNLI and ConditionalQA test document-level inference and answers that hold only under stated conditions \citep{koreeda2021contractnli,sun2022conditionalqa}. We sit between these (Table~\ref{tab:compare}): the input is operational documentation with scoped policies and exceptions, the output a typed contract that a deterministic resolver evaluates.
 
 \paragraph{Evidence and abstention.}
 Unlike learned fact verification and attribution \citep{thorne2018fever,rashkin2023ais}, our verifier is deterministic: a quote must occur in a hashed snapshot and its wording must support the claimed modality and scope. Selective QA lets a model decline when it is likely to be wrong \citep{kamath2020selective}. Our third value, \emph{unresolved}, is different: it is a correct answer when the documentation does not settle the question, and answering definitively there is scored as an error.
@@ -153,7 +153,7 @@ We report accuracy, false-safe rate, and pair accuracy: of the 26 route or purpo
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Verified contracts gave no false-safe call on new providers with three model families, against up to 62\% for direct answers under practical labels. deepseek-flash contracts beat a one-timestamp gate by 0.33--0.43 strict, were level with direct answers, and held up where v2 had never run (0.80--0.84 against 0.72). A PIT pipeline can keep one contract per route and document version, not one timestamp per record; purpose-scoped embargoes remain open.
+Verified contracts from three model families gave no false-safe call, against up to 62\% for direct answers under practical labels. deepseek-flash contracts beat a one-timestamp gate by 0.33--0.43 strict, were level with direct answers, and held up where v2 had never run (0.80--0.84 against 0.72). A PIT pipeline can keep one contract per route and document version, not one timestamp per record; purpose scopes remain open.
 
 \section{Limitations}
 \label{sec:limitations}

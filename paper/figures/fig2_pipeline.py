@@ -6,7 +6,7 @@ tinted background lanes instead of divider lines).
 Top lane, once per route and document version: documentation snapshot -> compiler (the only LLM call) -> contract
 -> deterministic verifier. Bottom lane, every question: question -> resolver (A, P, V combined into U) -> answer.
 The contract text is the deepseek-flash USDA WASDE contract of Appendix app:contract (field names verbatim).
-Stage titles match the Method paragraph headings (Compiler, Contracts, Verifier, Resolver).
+Stage titles match the Method paragraph headings (Compiler, Contracts, Checker, Resolver).
 Drawn at the final width (textwidth = 6.3 in); body text 7-7.5 pt, titles 8.5 pt."""
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ txt(tx, ty + 0.01, "possession:\n  modality: date_only\n  at: anchor_day\npolici
     size=MONO_SZ, family="monospace", linespacing=1.13)
 
 gap_arrow("con", "ver", "teal")
-tx, ty = stage("ver", "Verifier", "teal")
+tx, ty = stage("ver", "Checker", "teal")
 txt(tx, ty, "code, no model", color=TINTS["teal"][2], style="italic", size=7)
 txt(tx, ty - 0.15, "quote found?\nguarantee wording?\nscope wording?\nexpression valid?\n\u2192 reject or repair")
 
@@ -107,12 +107,12 @@ AX, AW = 4.88, 1.37
 for i, (lab, t) in enumerate([("available", "green"), ("unresolved", "yellow"), ("unavailable", "red")]):
     box(ax, AX, QY + QH - 0.22 - i * 0.25, AW, 0.20, lab, tint=t, fontsize=7, round_=0.04, lw=1.0)
 
-# verified contract feeds every question
+# checked contract feeds every question
 vx = X["ver"][0] + X["ver"][1] / 2
 line_arrow(ax, vx, BY - 0.02, vx, YC, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, vx, YC, RX + RW - 0.35, YC, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, RX + RW - 0.35, YC, RX + RW - 0.35, QY + QH + 0.02, color=TINTS["blue"][1], lw=1.1)
-ax.text(RX + RW - 0.30, YC - 0.02, "verified contract, reused", ha="left", va="top", fontsize=7, style="italic", color=BLUE_T)
+ax.text(RX + RW - 0.30, YC - 0.02, "checked contract, reused", ha="left", va="top", fontsize=7, style="italic", color=BLUE_T)
 
 # fit check: no text may cross the right or bottom edge of its box
 fig.canvas.draw()

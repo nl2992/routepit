@@ -1,10 +1,10 @@
-\section{Verified Route-Conditioned Contracts}
+\section{Typed Route-Conditioned Contracts}
 \label{sec:method}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.97\textwidth]{fig2_pipeline.pdf}
-\caption{Each route's documentation is compiled once into a typed contract (top), and code alone answers every later question from the verified contract (bottom); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before verification, abridged (Appendix~\ref{app:contract}).}
+\caption{Each route's documentation is compiled once into a typed contract (top), and code alone answers every later question from the stored contract (bottom); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before checking, abridged (Appendix~\ref{app:contract}).}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -32,20 +32,20 @@ Times are resolved in the source time zone; a local time that does not exist bec
 
 \paragraph{Resolver.}
 The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
-It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts, which reproduce every development label as it stood before adjudication.
+It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts.
 
 \paragraph{Conventions.}
-Three conventions are modelling choices rather than documented facts: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; and a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound.
-Route and view mode are separate fields: FRED's current view and ALFRED's vintage view serve the same provider through the same API, and the contract for a question is built for its view mode and record version.
-Figure~\ref{fig:routes} shows one contract resolved at one cutoff.
+Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
+The fourth produces the off-grid points of \S\ref{sec:rq4}; a post hoc stricter rule removes them but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
+A contract is built for one view mode (FRED current or ALFRED vintage) and record version; Figure~\ref{fig:routes} shows one resolved at one cutoff.
 
-\paragraph{Verifier.}
+\paragraph{Consistency checker.}
 Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
-A deterministic verifier then checks each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
+A deterministic checker then tests each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
-In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the verifier downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
-The verifier's cue lists were adjusted on development data and frozen with the rest of the system.
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
+The checker's cue lists were adjusted on development data and frozen with the rest of the system.
 
 \paragraph{Compiler.}
 The compiler is one prompt per route and document set.

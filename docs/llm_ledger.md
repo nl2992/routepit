@@ -75,3 +75,8 @@
 | R7 registered replication (compile v2.1 + direct, transfer and held-out) | qwen3:8b, qwen3.5:4b, phi4-mini, llama3.2:3b local Ollama | 884 | done: 852 (128 compile, 380 transfer direct incl. 95 from the qwen3:8b rerun that failed at write and is not analysed, 344 held-out direct); no cap hit | D-140, D-146 |
 | (result) ARIS-R6 held-out compile + direct | gemma3:12b local | 16/18 + 86/88 used | done | D-141 |
 | R8 held-out compile v2.1 (after 2026-12-26 17:00) | gpt-6-luna low | 18 | pending | D-143 |
+| 2026-12-23 | K-H1 held-out direct, documentation-first | deepseek-flash API | 90 | 86 | D-161, D-162; 0 errors, 0 cache hits; 336,314 prompt + 58,462 completion tokens |
+| 2026-12-23 | K-H2 held-out direct, plain QA_DOCS | deepseek-flash API | 90 | 86 | D-161, D-162; 0 errors, 0 cache hits; 336,400 prompt + 76,490 completion tokens |
+| 2026-12-23 | K-T2 transfer direct, documentation-first run 2 | deepseek-flash API | 99 | 95 | D-161, D-162; 1 connection reset scored INVALID; 0 cache hits; 316,586 prompt + 130,771 completion tokens |
+| 2026-12-23 | K-M1 modality direct, documentation-first | deepseek-flash API | 130 | 126 | D-161, D-162; 0 errors, 0 cache hits; 52,326 prompt + 48,570 completion tokens |
+| 2026-12-23 | K-M2 modality clause-level NLI | deepseek-flash API | 130 | 126 | D-161, D-162; 0 errors, 0 cache hits; 59,100 prompt + 91,252 completion tokens |

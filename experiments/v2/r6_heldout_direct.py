@@ -45,6 +45,8 @@ def main():
             print("CAP OR USAGE LIMIT HIT: partial run, not analysed", flush=True)
             raise
         except Exception as e:  # recorded, not retried
+            if "HTTP 402" in str(e):
+                sys.exit("STOP: HTTP 402 (balance); stage incomplete, not analysed")
             raw[i["id"]] = {"error": f"{type(e).__name__}: {e}"[:300]}
         if n % 10 == 0:
             print(f"{n}/{len(todo)}", flush=True)
@@ -52,7 +54,7 @@ def main():
     lab = {i["id"]: i["labels"] for i in items}
     score = {reg: {"correct": sum(p[k] == lab[k][reg] for k in p), "false_safe": sum(p[k] == "AVAILABLE" and lab[k][reg] != "AVAILABLE" for k in p),
                    "invalid": sum(v == "INVALID" for v in p.values())} for reg, p in preds.items()}
-    out = {"note": f"D-138; DEVELOPMENT; held-out direct QA_DOCS {a.model}", "budget": cx.summary(), "score_of_86": score, "raw": raw, "preds": preds}
+    out = {"note": f"D-138 script (D-161 for deepseek); DEVELOPMENT; held-out direct QA_DOCS {a.model}", "budget": cx.summary(), "score_of_86": score, "raw": raw, "preds": preds}
     (ROOT / f"experiments/v2/results_r6_heldout_direct{tag(a.model)}.json").write_text(json.dumps(out, indent=0, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("note", "budget", "score_of_86")}), flush=True)
 

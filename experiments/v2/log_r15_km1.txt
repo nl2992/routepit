@@ -1,0 +1,46 @@
+126 calls planned (cap 130); first prompt starts: 'Documentation:\n=== m1_bulletin__by ===\nBulletins are guarant'
+10/126 live=10
+20/126 live=20
+30/126 live=30
+40/126 live=40
+50/126 live=50
+60/126 live=60
+70/126 live=70
+80/126 live=80
+90/126 live=90
+100/126 live=100
+110/126 live=110
+120/126 live=120
+{
+ "note": "D-161; DEVELOPMENT; docs-first QA_DOCS on modality",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 130,
+  "live_calls": 126,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 52326,
+   "completion": 48570
+  }
+ },
+ "score_of_126": {
+  "strict": {
+   "correct": 111,
+   "false_safe": 8,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 111,
+   "false_safe": 8,
+   "invalid": 0
+  }
+ },
+ "tokens_per_question": {
+  "prompt_tokens": 415,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 415,
+  "completion_tokens": 385
+ },
+ "usage_found": 126
+}

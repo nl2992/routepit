@@ -1,0 +1,10 @@
+86 calls planned (cap 90); longest prompt chars 23117
+10/86
+20/86
+30/86
+40/86
+50/86
+60/86
+70/86
+80/86
+{"note": "D-138 script (D-161 for deepseek); DEVELOPMENT; held-out direct QA_DOCS deepseek:deepseek-flash", "budget": {"model": "deepseek-flash", "effort": "deepseek max_tokens=16000", "max_calls": 90, "live_calls": 86, "cache_hits": 0, "tokens": {"prompt": 336400, "completion": 76490}}, "score_of_86": {"strict": {"correct": 77, "false_safe": 1, "invalid": 0}, "practical": {"correct": 81, "false_safe": 2, "invalid": 0}}}

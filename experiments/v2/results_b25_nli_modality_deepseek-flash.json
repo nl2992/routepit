@@ -1,0 +1,11 @@
+{
+ "note": "DEVELOPMENT; D-161; b25 prompt on modality",
+ "results": {
+  "n_errors": 0,
+  "doc": {
+   "correct": 104,
+   "fs": 12,
+   "pairs": "42/60"
+  }
+ }
+}

@@ -1,0 +1,697 @@
+{
+ "note": "D-129/D-161; DEVELOPMENT; docsfirst_r2",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 99,
+  "live_calls": 95,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 316586,
+   "completion": 130771
+  }
+ },
+ "score_of_95": {
+  "strict": {
+   "correct": 76,
+   "false_safe": 0,
+   "invalid": 1
+  },
+  "practical": {
+   "correct": 79,
+   "false_safe": 0,
+   "invalid": 1
+  }
+ },
+ "raw": {
+  "fedreg_01__pi:pb0830": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Regular filing is placed on file at 8:45 a.m. ET the day before publication; cutoff is 8:30 a.m., before release."
+  },
+  "fedreg_01__pi:pb1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict docs promise filing at 8:45 but only posting as soon after as possible; H7 allows posting within 60 minutes, before 10:00 EST cutoff."
+  },
+  "fedreg_01": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict posting is only as soon as possible after 8:45, with no cutoff guarantee; practical H7 ensures availability within 60 minutes."
+  },
+  "fedreg_01__route:fr_official_edition:pb1600": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation covers public inspection timing, not official edition release; publication schedule alone does not establish availability or unavailability."
+  },
+  "fedreg_01__off:d1200": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Publication date alone gives no official-edition release clock; noon availability is neither guaranteed nor excluded, and practical assumptions do not cover this route."
+  },
+  "fedreg_01__off:d+1_0900": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Publication date is only a schedule; practical assumptions address inspection-route clock times, not official-edition appearance."
+  },
+  "fedreg_02__pi:pb0830": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Regular filings are placed/posted no earlier than 8:45 a.m.; cutoff is 8:30 a.m., before the release clock."
+  },
+  "fedreg_02__pi:pb1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Electronic posting is only 'as soon after 8:45' in strict evidence; practical H7 guarantees within 60 minutes, before the 10:00 cutoff."
+  },
+  "fedreg_02": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict docs give no posting guarantee; practical H7 makes regular filing available by 60 minutes after 8:45, before cutoff."
+  },
+  "fedreg_02__route:fr_official_edition:pb1600": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Official edition publication date is 2026-12-14, after the 2026-12-11 cutoff; public inspection availability is a different route."
+  },
+  "fedreg_02__off:d1200": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "No guaranteed official-edition release time; publication date alone cannot establish availability by noon under strict or practical assumptions."
+  },
+  "fedreg_02__off:d+1_0900": {
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "The official 2026-12-14 Federal Register issue predates the 2026-12-15 09:00 cutoff, so publication had already occurred."
+  },
+  "fedreg_02__pi:cal1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: 'as soon after 8:45 as possible' gives no guaranteed posting time; practical 60-minute rule makes the prior business-day filing available before Sunday's cutoff."
+  },
+  "fedreg_03__pi:pb0830": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Regular filing posts at 8:45 ET; 08:30 cutoff predates posting even if filed Dec 24 for Dec 28. Conservative assumptions do not shift earlier."
+  },
+  "fedreg_03__pi:pb1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict posting only 'as soon after 8:45' is not guaranteed by 10:00; practical H7 allows by 09:45 assuming Dec 24 filing."
+  },
+  "fedreg_03": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Regular filing for Dec 28 (post-holiday Monday) anchors 8:45 Dec 24; strict lacks posting bound, practical H7 ensures by 9:45, before 16:00 cutoff."
+  },
+  "fedreg_03__route:fr_official_edition:pb1600": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Official edition publishes 2026-12-28; cutoff is 2026-12-24. Public-inspection availability does not make the official edition available early."
+  },
+  "fedreg_03__off:d1200": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives public inspection posting times, not official-edition availability by noon on publication date."
+  },
+  "fedreg_03__off:d+1_0900": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only gives public-inspection filing schedule; no guarantee official edition was actually available by cutoff. Practical assumptions do not cover that route."
+  },
+  "fedreg_03__pi:cal1000": {
+   "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+  },
+  "fedreg_04__pi:pb0830": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "The Jan 19 regular filing was placed for public inspection at 8:45 EST on Jan 15, after the 8:30 cutoff."
+  },
+  "fedreg_04__pi:pb1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Regular filing may be posted after 8:45 with no strict guarantee before 10:00; practical H7 allows posting by 9:45 on Jan 15."
+  },
+  "fedreg_04": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict docs permit posting any time after 8:45; practical H7 guarantees posting within 60 minutes, well before the 16:00 cutoff."
+  },
+  "fedreg_04__route:fr_official_edition:pb1600": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Public-inspection rules do not establish official-edition access; the January 19 publication schedule alone cannot decide the January 15 cutoff."
+  },
+  "fedreg_04__off:d1200": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives no official-edition release time; publication date alone and public-inspection clock do not prove official access by noon."
+  },
+  "fedreg_04__off:d+1_0900": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Docs specify public-inspection times and a scheduled publication date, but no official-edition release timing guaranteeing availability by the cutoff."
+  },
+  "fedreg_04__pi:cal1000": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strictly, the 8:45 schedule alone cannot guarantee posting by 10:00; practical H7 yields availability by 9:45."
+  },
+  "usda_01__web:1155": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Documentation sets public release at 12:00 ET; cutoff 11:55 EDT is five minutes before release, and the conservative assumptions do not permit earlier availability."
+  },
+  "usda_01__web:1210": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Docs give only scheduled noon release; strict cannot confirm public posting by 12:10, while H6 allows availability by 12:05."
+  },
+  "usda_01__route:usda_wasde_website:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public WASDE release was scheduled for 12:00 EDT, two hours after the cutoff; no earlier public availability is documented."
+  },
+  "usda_01": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Lockup permits prerelease analysis, but 10:00 availability is not guaranteed; practical assumptions only place availability by public release after cutoff."
+  },
+  "usda_01__purpose:trading_decision:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "The report is finalized in a communications-blocked lockup and released simultaneously at noon; at 10:00 it could not be used for trading."
+  },
+  "usda_01__purpose:publication:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Lockup blocks release until 12:00 ET; 10:00 cutoff precedes scheduled release, and no conservative assumption permits earlier availability."
+  },
+  "usda_01__lock:prev1600:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only describes release-day lockup; neither it nor the assumptions establishes or excludes analyst access on the prior afternoon."
+  },
+  "usda_01__lock:1230:trading": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strictly, the scheduled noon release and 12:30 cutoff do not guarantee completion by 12:30; H6 guarantees availability within five minutes."
+  },
+  "usda_02__web:1155": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "The public WASDE release was scheduled for 12:00 PM ET, after the 11:55 AM cutoff; no earlier access is documented."
+  },
+  "usda_02__web:1210": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Scheduled noon ET release; strict docs do not guarantee website availability by 12:10, but H6 makes it available by 12:05."
+  },
+  "usda_02__route:usda_wasde_website:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public WASDE release was scheduled for noon ET under lockup; 10:00 EST cutoff preceded public availability by two hours."
+  },
+  "usda_02": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Lockup permits authorized prerelease internal handling, but documents do not fix whether the final report existed or was usable by 10:00 EST."
+  },
+  "usda_02__purpose:trading_decision:1000": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Inside lockup may see pre-release data, but docs do not fix access by 10:00; release is noon and communications blocked, so timing uncertain."
+  },
+  "usda_02__purpose:publication:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Lockup remains until noon ET; premature publication at 10:00 EST is expressly prevented."
+  },
+  "usda_02__lock:prev1600:internal": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Lockup access begins on the morning of the November 10 release; the cutoff is the prior afternoon, so use through that route was not possible."
+  },
+  "usda_02__lock:1230:trading": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Docs give noon release/lockup lift, but strict schedule alone proves no actual availability by 12:30; practical assumes public release within 5 minutes."
+  },
+  "usda_03__web:1155": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public release is scheduled for 12:00 PM ET, after the 11:55 AM cutoff; documentation provides no earlier public availability."
+  },
+  "usda_03__web:1210": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict docs give release time but no guaranteed website posting latency by 12:10; under H6 it posts by 12:05."
+  },
+  "usda_03__route:usda_wasde_website:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public WASDE release is scheduled for 12:00 ET, under lockup until noon; the 10:00 cutoff precedes public availability."
+  },
+  "usda_03": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Analysts may access/finalize the report inside lockup before noon, but no guarantee it was usable at 10:00; assumptions only bound availability by release."
+  },
+  "usda_03__purpose:trading_decision:1000": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Lockup may allow insider access before noon, but documents do not guarantee it by 10:00; post-release assumptions do not prove earlier availability."
+  },
+  "usda_03__purpose:publication:1000": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Lockup blocks premature release and lifts only at 12:00 ET; publication at 10:00 would violate it."
+  },
+  "usda_03__lock:prev1600:internal": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Lockup access and finalization begin only on release morning; cutoff is the prior afternoon, and no earlier availability is documented."
+  },
+  "usda_03__lock:1230:trading": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Schedule gives noon ET, but strict evidence does not guarantee actual release by 12:30; practical H6/H8 makes it available."
+  },
+  "dbt_01__web:0900": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public release is scheduled for 09:30; public pre-release is not permitted, so it could not be used at 09:00."
+  },
+  "dbt_01__web:0940": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict documentation gives no exact availability guarantee; practical H6 ensures the 09:30 pre-announced release is available by 09:35, before the 09:40 cutoff."
+  },
+  "dbt_01__route:dbt_website:prev1500": {
+   "strict": "UNRESOLVED",
+   "practical": "UNAVAILABLE",
+   "reason": "Schedule alone cannot prove unavailability under strict; practical anchors availability at next day's 09:30, after cutoff; public lacks pre-release access."
+  },
+  "dbt_01__pre:prev0900:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Normal pre-release begins at most 24h before release, after cutoff; special circumstances could allow earlier access, so neither availability nor unavailability is certain."
+  },
+  "dbt_01": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The 24-hour window permits but does not guarantee access by the cutoff; practical assumptions only bound availability at or after public release."
+  },
+  "dbt_01__purpose:trading_decision:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Although the cutoff is within the 24-hour window, trading use for personal gain is expressly prohibited."
+  },
+  "dbt_01__purpose:publication:prev1500": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Pre-release access is capped at 24 hours before release, not guaranteed then; cutoff falls within window but access may begin later."
+  },
+  "dbt_01__pre:0940:trading": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Pre-release access permits only ministerial responses/statements or justified action, and forbids personal-gain use; a trading decision is not permitted under either regime."
+  },
+  "dbt_02__web:0900": {
+   "strict": "UNRESOLVED",
+   "practical": "UNAVAILABLE",
+   "reason": "Scheduled public release is 09:30, after cutoff 09:00; strict evidence permits no definitive conclusion, while practical timing assumptions exclude availability."
+  },
+  "dbt_02__web:0940": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: schedule and 'normally' do not guarantee availability by cutoff. Practical: H6 makes it available by 09:35, before cutoff."
+  },
+  "dbt_02__route:dbt_website:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public recipient cannot access before the scheduled 9:30 release; cutoff is prior evening. Pre-release is limited to eligible internal recipients under embargo."
+  },
+  "dbt_02__pre:prev0900:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Cutoff is 24.5 hours before release, beyond the 24-hour maximum, but exceptional Chief Statistician access may exceed it; timing is not certain."
+  },
+  "dbt_02": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Pre-release access is permitted within 24 hours before release but not guaranteed by the cutoff 18.5 hours prior; evidence cannot decide availability."
+  },
+  "dbt_02__purpose:trading_decision:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Trading use violates pre-release conditions prohibiting personal gain; practical timing assumptions do not override that restriction."
+  },
+  "dbt_02__purpose:publication:prev1500": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Policy permits access up to 24 hours before release, but does not guarantee availability 18.5 hours ahead; practical assumptions only guarantee availability at public release."
+  },
+  "dbt_02__pre:0940:trading": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict cannot prove publication by cutoff; practical H6 guarantees release by 09:35, after which trading is no longer barred."
+  },
+  "dbt_03__web:0900": {
+   "strict": "UNRESOLVED",
+   "practical": "UNAVAILABLE",
+   "reason": "Strictly, 'normally at 9:30am' and the schedule do not fix availability. Practically, H6 places availability from the 09:30 anchor, after the cutoff."
+  },
+  "dbt_03__web:0940": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict policy gives no guaranteed latency after the 09:30 schedule; H6 makes it available by 09:35, before the 09:40 cutoff."
+  },
+  "dbt_03__route:dbt_website:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "At cutoff, release was not public; pre-release access is limited to eligible officials under embargo, not the public for internal review."
+  },
+  "dbt_03__pre:prev0900:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Cutoff is 24.5h before publication; standard pre-release caps at 24h, but documented special circumstances may allow earlier access, so certainty is impossible."
+  },
+  "dbt_03": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Policy caps access at 24h before release but does not guarantee it began by cutoff; practical assumptions only establish availability at or after public release."
+  },
+  "dbt_03__purpose:trading_decision:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Pre-release conditions prohibit using embargoed statistics for trading/personal gain; any pre-release timing would not legitimise that purpose."
+  },
+  "dbt_03__purpose:publication:prev1500": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Pre-release statistics remain under embargo until 15 December 2026 09:30; public use for publication beforehand is prohibited."
+  },
+  "dbt_03__pre:0940:trading": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: 09:30 is only 'normally' and schedule proves nothing; pre-release trading barred. Practical: H6/H8 make it available by 09:35, before cutoff."
+  },
+  "ons_01__web:0650": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Market-sensitive releases occur at 07:00; public access before 07:00 is prohibited, and cutoff 06:50 precedes release."
+  },
+  "ons_01": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "A 7:00am schedule alone does not prove strict availability by 08:15; H7 allows availability within 60 minutes, by 08:00."
+  },
+  "ons_01__web:1045": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: policy states standard 7:00am practice but does not prove actual release. Practical H7 makes it available by 8:00am, before cutoff."
+  },
+  "ons_01__pre:prev1600:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Exceptional pre-release is possible but not guaranteed; cutoff precedes the scheduled 7am release and assumptions set no earlier availability."
+  },
+  "ons_01__route:ons_prerelease:0815": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "No record-specific exceptional pre-release is documented; strict cannot prove availability. H7 guarantees release within 60 minutes of stated 07:00, hence before 08:15."
+  },
+  "ons_02__web:0650": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Market-sensitive releases occur at 07:00; cutoff 06:50 precedes public release and no exceptional pre-release is shown."
+  },
+  "ons_02": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: schedule alone proves nothing; practical: H7 gives availability by 08:00 from documented 07:00 market-sensitive release."
+  },
+  "ons_02__web:1045": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: schedule doesn't prove availability. Practical H7: documented 7:00am market-sensitive release means available by 8:00am, before 10:45 GMT cutoff."
+  },
+  "ons_02__pre:prev1600:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Policy permits exceptional pre-release access; the evidence does not establish whether this record or recipient had such access before the cutoff."
+  },
+  "ons_02__route:ons_prerelease:0815": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: scheduled 7:00am release does not prove availability, and exceptional pre-release is unconfirmed. Practical: H7 makes market-sensitive release available by 8:00am."
+  },
+  "ons_03__web:0650": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Standard release is scheduled for 9:30am; the 06:50 cutoff precedes it, and practical assumptions provide no earlier availability."
+  },
+  "ons_03": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Standard releases are timed for 09:30; cutoff 08:15 precedes that, and conservative grace periods do not make it earlier."
+  },
+  "ons_03__web:1045": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Strict: policy's standard 9:30am practice does not prove actual posting; practical H7 puts availability by 10:30, before 10:45 cutoff."
+  },
+  "ons_03__pre:prev1600:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Policy removes pre-release access except in unspecified exceptional circumstances; no record evidence either grants or rules it out before cutoff."
+  },
+  "ons_03__route:ons_prerelease:0815": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Pre-release access is exceptional only; no evidence shows this record had exceptional access, so availability at 08:15 cannot be decided."
+  },
+  "ons_04__web:0650": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Standard non-market ONS releases issue at 9:30am; cutoff 06:50 GMT precedes release, so the record could not be used."
+  },
+  "ons_04": {
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Non-market-sensitive ONS releases are scheduled for 09:30 GMT; cutoff was 08:15, and practical assumptions allow no earlier availability."
+  },
+  "ons_04__web:1045": {
+   "strict": "UNRESOLVED",
+   "practical": "AVAILABLE",
+   "reason": "Docs cite 9:30am standard practice, but strict treats a schedule as non-proof. H7 makes it available by 10:30am, before cutoff."
+  },
+  "ons_04__pre:prev1600:internal": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "No documented exceptional pre-release access by cutoff; public release is later, but exceptional access could have permitted it."
+  },
+  "ons_04__route:ons_prerelease:0815": {
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Pre-release access is exceptional, not guaranteed; documentation neither establishes availability by 08:15 nor rules out exceptional earlier access."
+  }
+ },
+ "preds": {
+  "strict": {
+   "fedreg_01__pi:pb0830": "UNAVAILABLE",
+   "fedreg_01__pi:pb1000": "UNRESOLVED",
+   "fedreg_01": "UNRESOLVED",
+   "fedreg_01__route:fr_official_edition:pb1600": "UNRESOLVED",
+   "fedreg_01__off:d1200": "UNRESOLVED",
+   "fedreg_01__off:d+1_0900": "UNRESOLVED",
+   "fedreg_02__pi:pb0830": "UNAVAILABLE",
+   "fedreg_02__pi:pb1000": "UNRESOLVED",
+   "fedreg_02": "UNRESOLVED",
+   "fedreg_02__route:fr_official_edition:pb1600": "UNAVAILABLE",
+   "fedreg_02__off:d1200": "UNRESOLVED",
+   "fedreg_02__off:d+1_0900": "AVAILABLE",
+   "fedreg_02__pi:cal1000": "UNRESOLVED",
+   "fedreg_03__pi:pb0830": "UNAVAILABLE",
+   "fedreg_03__pi:pb1000": "UNRESOLVED",
+   "fedreg_03": "UNRESOLVED",
+   "fedreg_03__route:fr_official_edition:pb1600": "UNAVAILABLE",
+   "fedreg_03__off:d1200": "UNRESOLVED",
+   "fedreg_03__off:d+1_0900": "UNRESOLVED",
+   "fedreg_03__pi:cal1000": "INVALID",
+   "fedreg_04__pi:pb0830": "UNAVAILABLE",
+   "fedreg_04__pi:pb1000": "UNRESOLVED",
+   "fedreg_04": "UNRESOLVED",
+   "fedreg_04__route:fr_official_edition:pb1600": "UNRESOLVED",
+   "fedreg_04__off:d1200": "UNRESOLVED",
+   "fedreg_04__off:d+1_0900": "UNRESOLVED",
+   "fedreg_04__pi:cal1000": "UNRESOLVED",
+   "usda_01__web:1155": "UNAVAILABLE",
+   "usda_01__web:1210": "UNRESOLVED",
+   "usda_01__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_01": "UNRESOLVED",
+   "usda_01__purpose:trading_decision:1000": "UNAVAILABLE",
+   "usda_01__purpose:publication:1000": "UNAVAILABLE",
+   "usda_01__lock:prev1600:internal": "UNRESOLVED",
+   "usda_01__lock:1230:trading": "UNRESOLVED",
+   "usda_02__web:1155": "UNAVAILABLE",
+   "usda_02__web:1210": "UNRESOLVED",
+   "usda_02__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_02": "UNRESOLVED",
+   "usda_02__purpose:trading_decision:1000": "UNRESOLVED",
+   "usda_02__purpose:publication:1000": "UNAVAILABLE",
+   "usda_02__lock:prev1600:internal": "UNAVAILABLE",
+   "usda_02__lock:1230:trading": "UNRESOLVED",
+   "usda_03__web:1155": "UNAVAILABLE",
+   "usda_03__web:1210": "UNRESOLVED",
+   "usda_03__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_03": "UNRESOLVED",
+   "usda_03__purpose:trading_decision:1000": "UNRESOLVED",
+   "usda_03__purpose:publication:1000": "UNAVAILABLE",
+   "usda_03__lock:prev1600:internal": "UNAVAILABLE",
+   "usda_03__lock:1230:trading": "UNRESOLVED",
+   "dbt_01__web:0900": "UNAVAILABLE",
+   "dbt_01__web:0940": "UNRESOLVED",
+   "dbt_01__route:dbt_website:prev1500": "UNRESOLVED",
+   "dbt_01__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_01": "UNRESOLVED",
+   "dbt_01__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_01__purpose:publication:prev1500": "UNRESOLVED",
+   "dbt_01__pre:0940:trading": "UNAVAILABLE",
+   "dbt_02__web:0900": "UNRESOLVED",
+   "dbt_02__web:0940": "UNRESOLVED",
+   "dbt_02__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_02__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_02": "UNRESOLVED",
+   "dbt_02__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_02__purpose:publication:prev1500": "UNRESOLVED",
+   "dbt_02__pre:0940:trading": "UNRESOLVED",
+   "dbt_03__web:0900": "UNRESOLVED",
+   "dbt_03__web:0940": "UNRESOLVED",
+   "dbt_03__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_03__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_03": "UNRESOLVED",
+   "dbt_03__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_03__purpose:publication:prev1500": "UNAVAILABLE",
+   "dbt_03__pre:0940:trading": "UNRESOLVED",
+   "ons_01__web:0650": "UNAVAILABLE",
+   "ons_01": "UNRESOLVED",
+   "ons_01__web:1045": "UNRESOLVED",
+   "ons_01__pre:prev1600:internal": "UNRESOLVED",
+   "ons_01__route:ons_prerelease:0815": "UNRESOLVED",
+   "ons_02__web:0650": "UNAVAILABLE",
+   "ons_02": "UNRESOLVED",
+   "ons_02__web:1045": "UNRESOLVED",
+   "ons_02__pre:prev1600:internal": "UNRESOLVED",
+   "ons_02__route:ons_prerelease:0815": "UNRESOLVED",
+   "ons_03__web:0650": "UNAVAILABLE",
+   "ons_03": "UNAVAILABLE",
+   "ons_03__web:1045": "UNRESOLVED",
+   "ons_03__pre:prev1600:internal": "UNRESOLVED",
+   "ons_03__route:ons_prerelease:0815": "UNRESOLVED",
+   "ons_04__web:0650": "UNAVAILABLE",
+   "ons_04": "UNAVAILABLE",
+   "ons_04__web:1045": "UNRESOLVED",
+   "ons_04__pre:prev1600:internal": "UNRESOLVED",
+   "ons_04__route:ons_prerelease:0815": "UNRESOLVED"
+  },
+  "practical": {
+   "fedreg_01__pi:pb0830": "UNAVAILABLE",
+   "fedreg_01__pi:pb1000": "AVAILABLE",
+   "fedreg_01": "AVAILABLE",
+   "fedreg_01__route:fr_official_edition:pb1600": "UNRESOLVED",
+   "fedreg_01__off:d1200": "UNRESOLVED",
+   "fedreg_01__off:d+1_0900": "UNRESOLVED",
+   "fedreg_02__pi:pb0830": "UNAVAILABLE",
+   "fedreg_02__pi:pb1000": "AVAILABLE",
+   "fedreg_02": "AVAILABLE",
+   "fedreg_02__route:fr_official_edition:pb1600": "UNAVAILABLE",
+   "fedreg_02__off:d1200": "UNRESOLVED",
+   "fedreg_02__off:d+1_0900": "AVAILABLE",
+   "fedreg_02__pi:cal1000": "AVAILABLE",
+   "fedreg_03__pi:pb0830": "UNAVAILABLE",
+   "fedreg_03__pi:pb1000": "AVAILABLE",
+   "fedreg_03": "AVAILABLE",
+   "fedreg_03__route:fr_official_edition:pb1600": "UNAVAILABLE",
+   "fedreg_03__off:d1200": "UNRESOLVED",
+   "fedreg_03__off:d+1_0900": "UNRESOLVED",
+   "fedreg_03__pi:cal1000": "INVALID",
+   "fedreg_04__pi:pb0830": "UNAVAILABLE",
+   "fedreg_04__pi:pb1000": "AVAILABLE",
+   "fedreg_04": "AVAILABLE",
+   "fedreg_04__route:fr_official_edition:pb1600": "UNRESOLVED",
+   "fedreg_04__off:d1200": "UNRESOLVED",
+   "fedreg_04__off:d+1_0900": "UNRESOLVED",
+   "fedreg_04__pi:cal1000": "AVAILABLE",
+   "usda_01__web:1155": "UNAVAILABLE",
+   "usda_01__web:1210": "AVAILABLE",
+   "usda_01__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_01": "UNRESOLVED",
+   "usda_01__purpose:trading_decision:1000": "UNAVAILABLE",
+   "usda_01__purpose:publication:1000": "UNAVAILABLE",
+   "usda_01__lock:prev1600:internal": "UNRESOLVED",
+   "usda_01__lock:1230:trading": "AVAILABLE",
+   "usda_02__web:1155": "UNAVAILABLE",
+   "usda_02__web:1210": "AVAILABLE",
+   "usda_02__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_02": "UNRESOLVED",
+   "usda_02__purpose:trading_decision:1000": "UNRESOLVED",
+   "usda_02__purpose:publication:1000": "UNAVAILABLE",
+   "usda_02__lock:prev1600:internal": "UNAVAILABLE",
+   "usda_02__lock:1230:trading": "AVAILABLE",
+   "usda_03__web:1155": "UNAVAILABLE",
+   "usda_03__web:1210": "AVAILABLE",
+   "usda_03__route:usda_wasde_website:1000": "UNAVAILABLE",
+   "usda_03": "UNRESOLVED",
+   "usda_03__purpose:trading_decision:1000": "UNRESOLVED",
+   "usda_03__purpose:publication:1000": "UNAVAILABLE",
+   "usda_03__lock:prev1600:internal": "UNAVAILABLE",
+   "usda_03__lock:1230:trading": "AVAILABLE",
+   "dbt_01__web:0900": "UNAVAILABLE",
+   "dbt_01__web:0940": "AVAILABLE",
+   "dbt_01__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_01__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_01": "UNRESOLVED",
+   "dbt_01__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_01__purpose:publication:prev1500": "UNRESOLVED",
+   "dbt_01__pre:0940:trading": "UNAVAILABLE",
+   "dbt_02__web:0900": "UNAVAILABLE",
+   "dbt_02__web:0940": "AVAILABLE",
+   "dbt_02__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_02__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_02": "UNRESOLVED",
+   "dbt_02__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_02__purpose:publication:prev1500": "UNRESOLVED",
+   "dbt_02__pre:0940:trading": "AVAILABLE",
+   "dbt_03__web:0900": "UNAVAILABLE",
+   "dbt_03__web:0940": "AVAILABLE",
+   "dbt_03__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_03__pre:prev0900:internal": "UNRESOLVED",
+   "dbt_03": "UNRESOLVED",
+   "dbt_03__purpose:trading_decision:prev1500": "UNAVAILABLE",
+   "dbt_03__purpose:publication:prev1500": "UNAVAILABLE",
+   "dbt_03__pre:0940:trading": "AVAILABLE",
+   "ons_01__web:0650": "UNAVAILABLE",
+   "ons_01": "AVAILABLE",
+   "ons_01__web:1045": "AVAILABLE",
+   "ons_01__pre:prev1600:internal": "UNRESOLVED",
+   "ons_01__route:ons_prerelease:0815": "AVAILABLE",
+   "ons_02__web:0650": "UNAVAILABLE",
+   "ons_02": "AVAILABLE",
+   "ons_02__web:1045": "AVAILABLE",
+   "ons_02__pre:prev1600:internal": "UNRESOLVED",
+   "ons_02__route:ons_prerelease:0815": "AVAILABLE",
+   "ons_03__web:0650": "UNAVAILABLE",
+   "ons_03": "UNAVAILABLE",
+   "ons_03__web:1045": "AVAILABLE",
+   "ons_03__pre:prev1600:internal": "UNRESOLVED",
+   "ons_03__route:ons_prerelease:0815": "UNRESOLVED",
+   "ons_04__web:0650": "UNAVAILABLE",
+   "ons_04": "UNAVAILABLE",
+   "ons_04__web:1045": "AVAILABLE",
+   "ons_04__pre:prev1600:internal": "UNRESOLVED",
+   "ons_04__route:ons_prerelease:0815": "UNRESOLVED"
+  }
+ }
+}

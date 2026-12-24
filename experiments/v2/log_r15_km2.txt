@@ -1,0 +1,10 @@
+126 calls planned (cap 130); longest prompt 1533 chars
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 130, 'live_calls': 126, 'cache_hits': 0, 'tokens': {'prompt': 59100, 'completion': 91252}}
+{
+ "n_errors": 0,
+ "doc": {
+  "correct": 104,
+  "fs": 12,
+  "pairs": "42/60"
+ }
+}

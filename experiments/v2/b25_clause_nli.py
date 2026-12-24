@@ -43,10 +43,10 @@ Reply with only this JSON: {{"access": {{"entails": ["d1.s3", ...], "contradicts
 """
 
 
-def clauses(docs):
+def clauses(docs, doc_text=v2_splits.RT.doc_text):
     out = []
     for k, d in enumerate(docs, 1):
-        for j, sent in enumerate((x for x in re.split(r"(?<=[.!?])\s+", v2_splits.RT.doc_text(d)) if x.strip()), 1):
+        for j, sent in enumerate((x for x in re.split(r"(?<=[.!?])\s+", doc_text(d)) if x.strip()), 1):
             out.append((f"d{k}.s{j}", sent.strip()))
     return out
 
@@ -74,15 +74,17 @@ def main():
     ap.add_argument("--model", default=None)
     ap.add_argument("--max-calls", type=int, required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--split", choices=["transfer", "modality"], default="transfer")  # added D-161
     a = ap.parse_args()
-    s = v2_splits.get("transfer")
+    s = v2_splits.get(a.split)
+    doc_text = s.docs.__getitem__ if a.split == "modality" else v2_splits.RT.doc_text
     units = {u["unit_id"]: u for u in s.units()}
     t = tag(a.model)
-    out_f = ROOT / f"experiments/v2/raw_b25_nli_transfer{t}.json"
+    out_f = ROOT / f"experiments/v2/raw_b25_nli_{a.split}{t}.json"
 
     def prompt(i):
-        q, u = i["query"], units[i["query"]["route"]]
-        cl = clauses(u["docs"])
+        q, u = i["query"], units[s.item_unit(i)]
+        cl = clauses(u["docs"], doc_text)
         asm = s.assumption(i, "practical")
         lines = [f"[{cid}] {txt}" for cid, txt in cl] + ([f"[A1] (named practical assumption {asm.name}) {ASM[asm.name]}"] if asm else [])
         return PROMPT.format(record=json.dumps(i["record"], ensure_ascii=False), route_desc=u["prompt_kw"]["route_desc"], recipient=q["recipient"],
@@ -103,6 +105,8 @@ def main():
             except (BudgetExceeded, UsageLimit):
                 raise
             except Exception as e:
+                if "HTTP 402" in str(e):
+                    raise UsageLimit("HTTP 402 (balance); stage incomplete, not analysed") from None
                 raw[i["id"]] = {"error": f"{type(e).__name__}: {e}"[:300]}
             raw[i["id"]]["_wall_s"] = round(time.time() - t0, 1)
             out_f.write_text(json.dumps(raw, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -119,13 +123,18 @@ def main():
             r = raw[i["id"]]
             P[reg][i["id"]] = "INVALID" if "error" in r else kleene([agg(r.get(p) or {}, p, reg == "practical") for p in ("access", "permission", "validity")])
     from s1_salvage import E
-    pr = E.transfer_pairs(s, {f"{reg}:x": P[reg] for reg in s.regimes})
+    if a.split == "transfer":
+        pr = E.transfer_pairs(s, {f"{reg}:x": P[reg] for reg in s.regimes})
+    else:
+        pp = [json.loads(l) for l in (ROOT / "benchmarks/modality/pairs.jsonl").read_text(encoding="utf-8").splitlines()]
+        pr = {f"{reg}:x": "{}/{}".format(sum(P[reg][x["a"]] == lab[x["a"]][reg] and P[reg][x["b"]] == lab[x["b"]][reg] for x in pp if x["gold_differs"]),
+                                         sum(x["gold_differs"] for x in pp)) for reg in s.regimes}
     res = {"n_errors": sum("error" in r for r in raw.values())}
     for reg in s.regimes:
         res[reg] = {"correct": sum(P[reg][k] == lab[k][reg] for k in lab), "fs": sum(P[reg][k] == "AVAILABLE" and lab[k][reg] != "AVAILABLE" for k in lab),
                     "pairs": pr[f"{reg}:x"]}
-    (ROOT / f"experiments/v2/preds_b25_nli_transfer{t}.json").write_text(json.dumps(P, indent=0), encoding="utf-8")
-    (ROOT / f"experiments/v2/results_b25_nli_transfer{t}.json").write_text(json.dumps({"note": "DEVELOPMENT; D-063", "results": res}, indent=1), encoding="utf-8")
+    (ROOT / f"experiments/v2/preds_b25_nli_{a.split}{t}.json").write_text(json.dumps(P, indent=0), encoding="utf-8")
+    (ROOT / f"experiments/v2/results_b25_nli_{a.split}{t}.json").write_text(json.dumps({"note": "DEVELOPMENT; D-063" if a.split == "transfer" else "DEVELOPMENT; D-161; b25 prompt on modality", "results": res}, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
 

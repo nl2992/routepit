@@ -2,6 +2,7 @@
   plain_r1      frozen QA_DOCS with a run marker (second plain run)
   docsfirst_r1  the documentation-first prompt of p13b with a trailing run marker (second documentation-first run)
   plain_conv    QA_DOCS with the three modelling conventions (verbatim from QA_DECOMPOSED_V2) after the assumptions
+  docsfirst_r2  (D-161) as docsfirst_r1 with marker (run 2)
 Usage: r3_direct_runs.py --variant plain_r1 --max-calls 97 [--dry-run]"""
 import argparse
 import json
@@ -31,6 +32,8 @@ def prompt(variant, i, ablock):
         return prompts.QA_DOCS.format(**kw) + "\n(run 1)\n"
     if variant == "docsfirst_r1":
         return DF.DOCS_FIRST.format(**kw) + "(run 1)\n"
+    if variant == "docsfirst_r2":
+        return DF.DOCS_FIRST.format(**kw) + "(run 2)\n"
     if variant == "plain_conv":
         return prompts.QA_DOCS.format(**{**kw, "assumption_block": ablock + "\n\n" + CONV})
     raise ValueError(variant)
@@ -38,7 +41,7 @@ def prompt(variant, i, ablock):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", choices=["plain_r1", "docsfirst_r1", "plain_conv"], required=True)
+    ap.add_argument("--variant", choices=["plain_r1", "docsfirst_r1", "docsfirst_r2", "plain_conv"], required=True)
     ap.add_argument("--max-calls", type=int, required=True)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -52,6 +55,9 @@ def main():
         print(todo[0][1][-700:])
         return
     from routepit.llm.deepseek_chat import DeepSeek
+    out_path = ROOT / f"experiments/v2/results_r3_{a.variant}.json"
+    if out_path.exists():
+        sys.exit(f"refusing to overwrite {out_path}")
     cx = DeepSeek(max_calls=a.max_calls, model="deepseek-flash")
 
     def one(ip):
@@ -61,6 +67,8 @@ def main():
         except (BudgetExceeded, UsageLimit):
             raise
         except Exception as e:  # recorded, not retried
+            if "HTTP 402" in str(e):
+                raise UsageLimit("HTTP 402 (balance); stage incomplete, not analysed")
             return i["id"], {"error": f"{type(e).__name__}: {e}"[:300]}
     with ThreadPoolExecutor(4) as ex:
         raw = dict(ex.map(one, todo))
@@ -68,8 +76,8 @@ def main():
     lab = {i["id"]: i["labels"] for i in items}
     score = {reg: {"correct": sum(p[k] == lab[k][reg] for k in p), "false_safe": sum(p[k] == "AVAILABLE" and lab[k][reg] != "AVAILABLE" for k in p),
                    "invalid": sum(v == "INVALID" for v in p.values())} for reg, p in preds.items()}
-    out = {"note": f"D-129; DEVELOPMENT; {a.variant}", "budget": cx.summary(), "score_of_95": score, "raw": raw, "preds": preds}
-    (ROOT / f"experiments/v2/results_r3_{a.variant}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    out = {"note": f"D-129/D-161; DEVELOPMENT; {a.variant}", "budget": cx.summary(), "score_of_95": score, "raw": raw, "preds": preds}
+    out_path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k not in ("raw", "preds")}))
 
 

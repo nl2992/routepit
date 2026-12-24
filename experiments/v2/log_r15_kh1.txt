@@ -1,0 +1,42 @@
+86 calls planned (cap 90); first prompt starts: 'Documentation:\n=== alphavantage_realtime_policy ===\nMarket D'
+10/86 live=10
+20/86 live=20
+30/86 live=30
+40/86 live=40
+50/86 live=50
+60/86 live=60
+70/86 live=70
+80/86 live=80
+{
+ "note": "D-161; DEVELOPMENT; docs-first QA_DOCS on heldout",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 90,
+  "live_calls": 86,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 336314,
+   "completion": 58462
+  }
+ },
+ "score_of_86": {
+  "strict": {
+   "correct": 76,
+   "false_safe": 3,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 79,
+   "false_safe": 4,
+   "invalid": 0
+  }
+ },
+ "tokens_per_question": {
+  "prompt_tokens": 3911,
+  "prompt_cache_hit_tokens": 3139,
+  "prompt_cache_miss_tokens": 772,
+  "completion_tokens": 680
+ },
+ "usage_found": 86
+}

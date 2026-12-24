@@ -695,3 +695,6 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R12_2026-12-23.md). Set A presentation-on
 
 ## D-156 (2026-12-23) R12 Set A rewrite (Sonnet worker, lead-verified)
 Abstract on three claims (typed modalities; matched accuracy with zero labelled false-safe, recall vs null 27-31 vs 12, monotone, ~quarter cost; limits incl. held-out practical null and date-only dependence). Null contract leads safety comparison; McNemar kept with 48-of-58 caveat. Per-question extraction (86/79 of 95, results_b24) and reuse trade-off in main text. Date-only stated in label regimes; reference treats USDA lock-up as typical (scripts/build_transfer.py), compiled contracts as date_only, giving the 6 off-grid points. Route-pair vs all-pair metric (route-pair counts = 26-pair totals minus q4_purpose pairs_both_correct). Provider deltas in main text; checker as guarantee-wording filter; tables simplified with direct run named. Limitations slip fixed (shifted times 0 of 28). Checks pass.
+
+## D-157 (2026-12-23) ARIS Opus R13: 5.5/10, almost (unchanged from R12)
+Saved verbatim (docs/reviews/ARIS_OPUS_R13_2026-12-23.md). Zero-call Sets A and B open; C(a) modality-set baselines (~250 calls) blocked on DeepSeek balance or Codex quota; C(b) funded frontier; C(c) RoutePIT-Hard needs a person.

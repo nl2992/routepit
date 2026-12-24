@@ -704,3 +704,6 @@ experiments/v2/r13_setb.py -> results_r13_setb.json. B1: on all 40 strict (20 pr
 
 ## D-159 (2026-12-23) R13 Sets A and B in the paper (Sonnet worker, lead-verified)
 Abstract on safety vs NLI (0 vs 40, never AVAILABLE on the 40), reuse cost, monotonicity; accuracy matches best prompt strict, trails practical (14 and 4 of 95). Merged main table (transfer; rows verified against results_r10_risk_coverage.json; NLI coverage .85/.96 and recall 29 computed by lead from preds_b25 + benchmarks/transfer/cases.jsonl). Same-item NLI table, per-provider and rule-group appendix tables, off-grid agreement in 7.4, label-sensitivity paragraph, R13 inconsistencies fixed. Checks pass.
+
+## D-160 (2026-12-23) ARIS Opus R14: 5/10, almost
+Saved verbatim (docs/reviews/ARIS_OPUS_R14_2026-12-23.md). R10-R14 on text-only changes: 5, 4.5, 5.5, 5.5, 5 (plateau). Set 1(b) would make the purpose-silent relabelling primary: a gold-label decision for the human annotators, not the agent. Set 2 needs model calls (DeepSeek balance negative); Set 3 needs RoutePIT-Hard.

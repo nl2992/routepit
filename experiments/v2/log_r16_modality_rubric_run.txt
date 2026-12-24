@@ -1,0 +1,133 @@
+126 calls planned (cap 130)
+20/126 live=20
+40/126 live=40
+60/126 live=60
+80/126 live=80
+100/126 live=100
+120/126 live=120
+{
+ "note": "D-165; DEVELOPMENT; K-M1 prompt + v2.1 modality rubric",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 130,
+  "live_calls": 126,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 120492,
+   "completion": 51410
+  }
+ },
+ "score_of_126": {
+  "strict": {
+   "correct": 119,
+   "false_safe": 0,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 119,
+   "false_safe": 0,
+   "invalid": 0
+  }
+ },
+ "by_variant": {
+  "strict": {
+   "by": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "dateonly": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "nlt": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "sched": {
+    "n": 18,
+    "correct": 12,
+    "false_safe": 0
+   },
+   "typical": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window_para": {
+    "n": 18,
+    "correct": 17,
+    "false_safe": 0
+   }
+  },
+  "practical": {
+   "by": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "dateonly": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "nlt": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "sched": {
+    "n": 18,
+    "correct": 12,
+    "false_safe": 0
+   },
+   "typical": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window_para": {
+    "n": 18,
+    "correct": 17,
+    "false_safe": 0
+   }
+  }
+ },
+ "modality_label_agreement": 126,
+ "modality_pred_by_variant": {
+  "by": {
+   "guaranteed_by": 18
+  },
+  "dateonly": {
+   "date_only": 18
+  },
+  "nlt": {
+   "no_earlier_than": 18
+  },
+  "sched": {
+   "scheduled": 18
+  },
+  "typical": {
+   "typical": 18
+  },
+  "window": {
+   "guaranteed_window": 18
+  },
+  "window_para": {
+   "guaranteed_window": 18
+  }
+ }
+}

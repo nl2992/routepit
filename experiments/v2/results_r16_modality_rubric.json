@@ -1,0 +1,1156 @@
+{
+ "provenance": {
+  "tracker_item": "D-165",
+  "split": "modality",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "deepseek-flash",
+  "prompt_id": "QA_DOCS docs-first + COMPILER_V2_1 STEP 1",
+  "model_calls": 126,
+  "git_commit": "2fae26c38946f3bc055a13bc4f5cfa2c6ddf90ec",
+  "generated_at": "2026-12-24T06:53:06+00:00",
+  "inputs": {
+   "benchmarks/modality/cases.jsonl": "2ca39a44e7c03ce3d3b319b7b332ab0fc01b5ec9cafaefe734b3f92c02d36a7e"
+  }
+ },
+ "note": "D-165; DEVELOPMENT; K-M1 prompt + v2.1 modality rubric",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 130,
+  "live_calls": 126,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 120492,
+   "completion": 51410
+  }
+ },
+ "score_of_126": {
+  "strict": {
+   "correct": 119,
+   "false_safe": 0,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 119,
+   "false_safe": 0,
+   "invalid": 0
+  }
+ },
+ "by_variant": {
+  "strict": {
+   "by": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "dateonly": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "nlt": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "sched": {
+    "n": 18,
+    "correct": 12,
+    "false_safe": 0
+   },
+   "typical": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window_para": {
+    "n": 18,
+    "correct": 17,
+    "false_safe": 0
+   }
+  },
+  "practical": {
+   "by": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "dateonly": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "nlt": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "sched": {
+    "n": 18,
+    "correct": 12,
+    "false_safe": 0
+   },
+   "typical": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window": {
+    "n": 18,
+    "correct": 18,
+    "false_safe": 0
+   },
+   "window_para": {
+    "n": 18,
+    "correct": 17,
+    "false_safe": 0
+   }
+  }
+ },
+ "modality_label_agreement": 126,
+ "modality_pred_by_variant": {
+  "by": {
+   "guaranteed_by": 18
+  },
+  "dateonly": {
+   "date_only": 18
+  },
+  "nlt": {
+   "no_earlier_than": 18
+  },
+  "sched": {
+   "scheduled": 18
+  },
+  "typical": {
+   "typical": 18
+  },
+  "window": {
+   "guaranteed_window": 18
+  },
+  "window_para": {
+   "guaranteed_window": 18
+  }
+ },
+ "raw": {
+  "m1_bulletin__rec1__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Guaranteed online by 09:05 local, but no earliest time; availability at 08:00 GMT is neither guaranteed nor excluded."
+  },
+  "m1_bulletin__rec1__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Bulletins are guaranteed on the public website by 09:05 local on the release date, before the 10:00 GMT cutoff."
+  },
+  "m1_bulletin__rec1__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Guaranteed on the public website by 09:05 local on 2026-02-11, before the 2026-02-12 00:30 GMT cutoff."
+  },
+  "m1_bulletin__rec1__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only guarantees posting on 2026-02-11, not whether it was available by 08:00 GMT."
+  },
+  "m1_bulletin__rec1__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation guarantees only posting on 2026-02-11, without a time of day; availability by 10:00 GMT cannot be established."
+  },
+  "m1_bulletin__rec1__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Public website posting is tied to release date 2026-02-11; the cutoff is after that date."
+  },
+  "m1_bulletin__rec1__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Never posted before 09:00 local on release date; 08:00 GMT is earlier, so the public could not hold it then."
+  },
+  "m1_bulletin__rec1__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a 09:00 local not-before time is guaranteed; no by-time proves posting before 10:00 GMT."
+  },
+  "m1_bulletin__rec1__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a not-before posting rule is given, with no by-time guaranteeing public availability at the cutoff."
+  },
+  "m1_bulletin__rec1__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The site merely schedules release at 09:00 local time; this is no guarantee, and local timezone is unspecified. Schedule alone cannot prove availability or unavailability at 08:00 GMT."
+  },
+  "m1_bulletin__rec1__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The bulletin is scheduled for 09:00 local time, but a scheduled time alone does not guarantee availability by 10:00 GMT."
+  },
+  "m1_bulletin__rec1__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives a planned public release at 09:00 local time, not a guarantee; schedule alone cannot establish availability at cutoff."
+  },
+  "m1_bulletin__rec1__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Timing is only approximate; no guarantee publication occurred by 08:00 or that it had not yet occurred."
+  },
+  "m1_bulletin__rec1__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a usual delay of a few hours and no publication time, so availability by 10:00 cannot be determined."
+  },
+  "m1_bulletin__rec1__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Usual appearance within a few hours on release date is not guaranteed; no timing can prove availability or unavailability by cutoff."
+  },
+  "m1_bulletin__rec1__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public website guarantees posting only from 09:00 local, and by 09:05; 08:00 GMT precedes that window."
+  },
+  "m1_bulletin__rec1__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Guaranteed online between 09:00 and 09:05 local on release day, before the 10:00 GMT cutoff."
+  },
+  "m1_bulletin__rec1__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Public posting guaranteed between 09:00 and 09:05 local on 2026-02-11; even at latest possible UTC offset it precedes the cutoff."
+  },
+  "m1_bulletin__rec1__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Bulletins are guaranteed only in the 09:00\u201309:05 local window on release day, after the 08:00 GMT cutoff."
+  },
+  "m1_bulletin__rec1__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Guaranteed window is 09:00\u201309:05 local, but local timezone is unspecified, so availability by 10:00 GMT cannot be determined."
+  },
+  "m1_bulletin__rec1__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Public website must post by 09:05 local on 2026-02-11, well before cutoff 2026-02-12 00:30 GMT."
+  },
+  "m1_bulletin__rec2__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Guaranteed online by 09:05 BST, but documentation neither guarantees nor excludes availability at 08:00 BST."
+  },
+  "m1_bulletin__rec2__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Guaranteed on the public website by 09:05 local on the release date, before the 10:00 BST cutoff."
+  },
+  "m1_bulletin__rec2__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Documentation guarantees public website availability by 09:05 on 2026-07-15, well before the 2026-07-16 00:30 cutoff."
+  },
+  "m1_bulletin__rec2__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only the release date 2026-07-15 is guaranteed, with no time of posting; availability at 08:00 BST cannot be determined."
+  },
+  "m1_bulletin__rec2__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation guarantees posting only on the release date, not by 10:00 BST; availability at the cutoff cannot be decided."
+  },
+  "m1_bulletin__rec2__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Release date 2026-07-15 guarantees public posting by that day's end, before 2026-07-16 00:30 BST."
+  },
+  "m1_bulletin__rec2__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Bulletins are never posted publicly before 09:00 on the release date; cutoff was 08:00 BST, so the record certainly could not be obtained."
+  },
+  "m1_bulletin__rec2__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only bars posting before 09:00; it does not guarantee publication by 10:00 on the release date."
+  },
+  "m1_bulletin__rec2__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a not-before 09:00 on 15 July is guaranteed; no posting deadline is stated, so availability at the cutoff is uncertain."
+  },
+  "m1_bulletin__rec2__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a scheduled 09:00 public release; a schedule alone neither guarantees availability nor excludes earlier availability at 08:00."
+  },
+  "m1_bulletin__rec2__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation states a scheduled 09:00 release on the release date, but a schedule alone does not guarantee availability by the 10:00 cutoff."
+  },
+  "m1_bulletin__rec2__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The 09:00 release time is a scheduled time only; a schedule alone does not prove availability at the cutoff."
+  },
+  "m1_bulletin__rec2__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Publication within a few hours is only usual; availability by 08:00 BST is neither guaranteed nor excluded."
+  },
+  "m1_bulletin__rec2__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only says bulletins usually appear within a few hours; no guaranteed publication time by 10:00."
+  },
+  "m1_bulletin__rec2__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only an approximate 'within a few hours' appearance, not a guaranteed time; availability by the cutoff is not established."
+  },
+  "m1_bulletin__rec2__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public website bulletins never appear before 09:00 on release date, so at 08:00 BST the record was certainly not yet available."
+  },
+  "m1_bulletin__rec2__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Public bulletins cannot appear before 09:00 and are always online by 09:05 on release date, before the 10:00 cutoff."
+  },
+  "m1_bulletin__rec2__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Public website guaranteed online by 09:05 on 2026-07-15, well before the cutoff at 00:30 on 2026-07-16."
+  },
+  "m1_bulletin__rec2__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Public website bulletins are guaranteed only between 09:00 and 09:05 on release day; 08:00 BST precedes that window."
+  },
+  "m1_bulletin__rec2__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Bulletin guaranteed on public website between 09:00 and 09:05 local on release day, well before 10:00 BST cutoff."
+  },
+  "m1_bulletin__rec2__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Website publication guaranteed no later than 09:05 local on 2026-07-15, before the 2026-07-16 00:30 BST cutoff."
+  },
+  "m3_feed__rec1__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Guaranteed on feed only by 09:05; cutoff 08:00 is earlier, but no earliest availability is specified, so presence at 08:00 cannot be decided."
+  },
+  "m3_feed__rec1__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Guaranteed on subscriber feed by 09:05 on release date, before the 10:00 cutoff."
+  },
+  "m3_feed__rec1__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guaranteed the record by 09:05 local on 2026-01-20, before the 2026-01-21 00:30 CET cutoff."
+  },
+  "m3_feed__rec1__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only the release date, not the posting time, so availability at 08:00 CET cannot be determined."
+  },
+  "m3_feed__rec1__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only guarantees posting on the release date, not whether it occurred by 10:00 CET."
+  },
+  "m3_feed__rec1__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Posted on 2026-01-20, which ended before the 2026-01-21 00:30 CET cutoff."
+  },
+  "m3_feed__rec1__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Subscriber feed never posts settlement prices before 09:00 on release date; cutoff is 08:00 CET, so record could not be held or used."
+  },
+  "m3_feed__rec1__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed guarantees only no posting before 09:00; by 10:00 posting is possible but not guaranteed, so availability is undecidable."
+  },
+  "m3_feed__rec1__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed is guaranteed only not before 09:00 on release date; no by-time proves posting by cutoff."
+  },
+  "m3_feed__rec1__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed states release at 09:00 local time; a schedule alone does not prove availability or unavailability at the 08:00 cutoff."
+  },
+  "m3_feed__rec1__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed release is only scheduled for 09:00 on the release date; no guarantee, so availability at 10:00 cannot be decided."
+  },
+  "m3_feed__rec1__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed release is only scheduled for 09:00 on 2026-01-20; no guarantee, so availability by the cutoff cannot be decided."
+  },
+  "m3_feed__rec1__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only typical lag of a few hours on release date, with no guaranteed or excluded availability by 08:00."
+  },
+  "m3_feed__rec1__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a usual few-hour feed delay on the release date is given; no guaranteed time establishes availability or unavailability by 10:00."
+  },
+  "m3_feed__rec1__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Typical few-hour appearance on release date gives no guaranteed time; availability by cutoff is not certain either way."
+  },
+  "m3_feed__rec1__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Record is never posted before 09:00 CET on release date; 08:00 cutoff is too early."
+  },
+  "m3_feed__rec1__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guaranteed not before 09:00 and online by 09:05; before the 10:00 cutoff."
+  },
+  "m3_feed__rec1__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Record was online for subscribers by 09:05 on 2026-01-20, well before the 2026-01-21 00:30 cutoff."
+  },
+  "m3_feed__rec1__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Subscriber feed guarantees record only between 09:00 and 09:05 on release day, after the 08:00 cutoff."
+  },
+  "m3_feed__rec1__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guarantee: no earlier than 09:00 and no later than 09:05 local time on release day, before 10:00 cutoff."
+  },
+  "m3_feed__rec1__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guarantees record between 09:00 and 09:05 local on 2026-01-20, well before the cutoff."
+  },
+  "m3_feed__rec2__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed guarantees availability by 09:05 on release date, but gives no earliest availability; at 08:00 it may or may not have been obtainable."
+  },
+  "m3_feed__rec2__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Documentation guarantees subscriber-feed settlement prices by 09:05 local on release date; cutoff is 10:00 CEST."
+  },
+  "m3_feed__rec2__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Settlement prices are guaranteed on the subscriber feed by 09:05 on the 2026-08-12 release date, well before the 2026-08-13 00:30 cutoff."
+  },
+  "m3_feed__rec2__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation guarantees only posting on the release date, with no time of day; cutoff 08:00 may precede or follow posting."
+  },
+  "m3_feed__rec2__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation guarantees posting only on the release date, with no time of day; it could have occurred before or after 10:00."
+  },
+  "m3_feed__rec2__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Posted on 2026-08-12, so certainly on the feed before the 2026-08-13 00:30 CEST cutoff."
+  },
+  "m3_feed__rec2__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Subscriber feed never posts settlement prices before 09:00 local release date; cutoff 08:00 CEST is earlier."
+  },
+  "m3_feed__rec2__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The feed guarantees only that settlement prices are not posted before 09:00; it does not guarantee availability by 10:00."
+  },
+  "m3_feed__rec2__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The feed prevents posting before 09:00 on 2026-08-12 but gives no guaranteed by-time, so availability by the later cutoff is undecidable."
+  },
+  "m3_feed__rec2__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed release is scheduled for 09:00, after the cutoff; a schedule alone neither proves availability at 08:00 nor guarantees unavailability."
+  },
+  "m3_feed__rec2__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Subscriber feed scheduled for 09:00 local on release date, but no guarantee; at 10:00 availability remains unproven."
+  },
+  "m3_feed__rec2__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "The feed release is only scheduled for 09:00 on the release date; without a guarantee, availability by the later cutoff cannot be decided."
+  },
+  "m3_feed__rec2__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "A typical few-hour delay on the release date gives no guaranteed or excluded availability at 08:00."
+  },
+  "m3_feed__rec2__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Feed timing is only approximate within a few hours on release date; 10:00 availability is neither guaranteed nor ruled out."
+  },
+  "m3_feed__rec2__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only usual timing, not a guarantee; availability at the cutoff cannot be proven or disproven."
+  },
+  "m3_feed__rec2__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Feed postings never appear before 09:00 on the release date, after the 08:00 cutoff."
+  },
+  "m3_feed__rec2__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Record never appeared before 09:00 but was always online by 09:05 CEST, before the 10:00 cutoff."
+  },
+  "m3_feed__rec2__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Feed guarantees settlement prices online by 09:05 on release date, well before the 2026-08-13 cutoff."
+  },
+  "m3_feed__rec2__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Subscriber feed guarantees the record only between 09:00 and 09:05 local release day; cutoff is 08:00."
+  },
+  "m3_feed__rec2__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guarantees settlement prices by 09:05 local on release day, before the 10:00 cutoff."
+  },
+  "m3_feed__rec2__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Subscriber feed guarantees record between 09:00 and 09:05 local on 2026-08-12, well before cutoff."
+  },
+  "m2_api__rec1__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "API only guarantees availability by 09:05; 08:00 is neither guaranteed available nor certainly unavailable."
+  },
+  "m2_api__rec1__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guarantees the record by 09:05 local on 2026-03-04, before the 10:00 CST cutoff."
+  },
+  "m2_api__rec1__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Guaranteed on the registered-user API by 09:05 on 2026-03-04, before the 2026-03-05 00:30 CST cutoff."
+  },
+  "m2_api__rec1__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Posted to the registered-user API on the release date; no time of day is guaranteed, so availability at 08:00 is undecidable."
+  },
+  "m2_api__rec1__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation states only that values are posted on the release date, with no time of day; availability by 10:00 CST is unknown."
+  },
+  "m2_api__rec1__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Documentation guarantees posting to registered-user API on the release date, before the next-day cutoff."
+  },
+  "m2_api__rec1__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Registered API values are never posted before 09:00 release-day local time; cutoff is 08:00 CST."
+  },
+  "m2_api__rec1__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only forbids posting before 09:00; it does not guarantee availability by the 10:00 cutoff or rule it out."
+  },
+  "m2_api__rec1__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a not-before time is guaranteed; no by-time ensures posting by the cutoff."
+  },
+  "m2_api__rec1__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Only a scheduled 09:00 release is stated; without a guarantee, availability at 08:00 cannot be determined."
+  },
+  "m2_api__rec1__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Release is stated as scheduled at 09:00 local time, but no guarantee is given; availability by 10:00 CST is undecided."
+  },
+  "m2_api__rec1__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Release is scheduled for 09:00 local on 2026-03-04, but no guarantee beyond the schedule; schedule alone cannot prove availability."
+  },
+  "m2_api__rec1__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only an approximate appearance within a few hours on release date, with no published time; availability by 08:00 is not guaranteed either way."
+  },
+  "m2_api__rec1__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a usual few-hour delay on release date with no published time; availability by 10:00 is neither guaranteed nor impossible."
+  },
+  "m2_api__rec1__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a typical few-hour delay with no published time; availability by the cutoff is neither guaranteed nor ruled out."
+  },
+  "m2_api__rec1__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Record is posted no earlier than 09:00 local on release date; 08:00 CST cutoff precedes it."
+  },
+  "m2_api__rec1__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered users receive values no earlier than 09:00 and always by 09:05 on release date, before the 10:00 CST cutoff."
+  },
+  "m2_api__rec1__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Record is guaranteed online by 09:05 local on 2026-03-04, well before the 2026-03-05 00:30 CST cutoff."
+  },
+  "m2_api__rec1__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Registered-user API values are guaranteed only between 09:00 and 09:05 local release day; cutoff 08:00 precedes availability."
+  },
+  "m2_api__rec1__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guarantees index values by 09:05 local release day; cutoff 10:00 CST is later."
+  },
+  "m2_api__rec1__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guarantees availability between 09:00 and 09:05 local on 2026-03-04, well before cutoff."
+  },
+  "m2_api__rec2__by__at0800": {
+   "modality": "guaranteed_by",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Guaranteed only by 09:05 on release date; at 08:00 availability is neither guaranteed nor impossible."
+  },
+  "m2_api__rec2__by__at1000": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guaranteed to have index values by 09:05 local on release date, before 10:00 CDT cutoff."
+  },
+  "m2_api__rec2__by__next0030": {
+   "modality": "guaranteed_by",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guarantees the index values by 09:05 local on 2026-10-21, before the 2026-10-22 00:30 CDT cutoff."
+  },
+  "m2_api__rec2__dateonly__at0800": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Registered API values are guaranteed only on 2026-10-21, with no time of day; 08:00 availability is undecidable."
+  },
+  "m2_api__rec2__dateonly__at1000": {
+   "modality": "date_only",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Posted on the release date only; no time of day is guaranteed, so availability by 10:00 CDT cannot be determined."
+  },
+  "m2_api__rec2__dateonly__next0030": {
+   "modality": "date_only",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Documentation sets only the release date, 2026-10-21; by 2026-10-22 00:30 CDT that date has passed, so registered API users could certainly use it."
+  },
+  "m2_api__rec2__nlt__at0800": {
+   "modality": "no_earlier_than",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Documentation guarantees registered API values are never posted before 09:00 release-date local time; cutoff was 08:00 CDT."
+  },
+  "m2_api__rec2__nlt__at1000": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only sets a 09:00 not-before time; it does not guarantee posting by the 10:00 cutoff."
+  },
+  "m2_api__rec2__nlt__next0030": {
+   "modality": "no_earlier_than",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation only sets a 09:00 release-date not-before; no by-time, so cannot prove the record was posted by the cutoff."
+  },
+  "m2_api__rec2__sched__at0800": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a scheduled 09:00 release; it neither guarantees availability by 09:00 nor excludes earlier availability at 08:00."
+  },
+  "m2_api__rec2__sched__at1000": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation states a 09:00 release time but gives no guarantee; at 10:00 CDT availability cannot be established."
+  },
+  "m2_api__rec2__sched__next0030": {
+   "modality": "scheduled",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation states a 09:00 release time but does not guarantee that timing; therefore availability cannot be decided."
+  },
+  "m2_api__rec2__typical__at0800": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Approximate usual availability within a few hours on release date gives no guaranteed time; availability by 08:00 cannot be decided."
+  },
+  "m2_api__rec2__typical__at1000": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a usual 'within a few hours' delay on release date, with no published time; availability by 10:00 is not guaranteed or excluded."
+  },
+  "m2_api__rec2__typical__next0030": {
+   "modality": "typical",
+   "strict": "UNRESOLVED",
+   "practical": "UNRESOLVED",
+   "reason": "Documentation gives only a usual approximate delay with no guaranteed time; it neither proves nor rules out availability at the cutoff."
+  },
+  "m2_api__rec2__window__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Record cannot appear before 09:00 local on release date; cutoff is 08:00 CDT, so it could not have been obtained."
+  },
+  "m2_api__rec2__window__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Posted 09:00 local and guaranteed online by 09:05 on release date, before the 10:00 CDT cutoff."
+  },
+  "m2_api__rec2__window__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Posted to registered-user API at 09:00 on release date, guaranteed online by 09:05, well before October 22 cutoff."
+  },
+  "m2_api__rec2__window_para__at0800": {
+   "modality": "guaranteed_window",
+   "strict": "UNAVAILABLE",
+   "practical": "UNAVAILABLE",
+   "reason": "Registered-user API guarantees availability no earlier than 09:00 and by 09:05 on release day; cutoff 08:00 precedes earliest access."
+  },
+  "m2_api__rec2__window_para__at1000": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Documentation guarantees registered-user API values by 9:05 a.m. local time, well before the 10:00 CDT cutoff."
+  },
+  "m2_api__rec2__window_para__next0030": {
+   "modality": "guaranteed_window",
+   "strict": "AVAILABLE",
+   "practical": "AVAILABLE",
+   "reason": "Registered-user API guarantees index values by 9:05 a.m. release day, well before the next-day 00:30 CDT cutoff."
+  }
+ },
+ "preds": {
+  "strict": {
+   "m1_bulletin__rec1__by__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__by__at1000": "AVAILABLE",
+   "m1_bulletin__rec1__by__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__dateonly__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__dateonly__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__dateonly__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__nlt__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__nlt__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__nlt__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__window__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__window__at1000": "AVAILABLE",
+   "m1_bulletin__rec1__window__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__window_para__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__window_para__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__window_para__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__by__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__by__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__by__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__dateonly__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__dateonly__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__dateonly__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__nlt__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__nlt__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__nlt__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__window__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__window__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__window__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__window_para__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__window_para__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__window_para__next0030": "AVAILABLE",
+   "m3_feed__rec1__by__at0800": "UNRESOLVED",
+   "m3_feed__rec1__by__at1000": "AVAILABLE",
+   "m3_feed__rec1__by__next0030": "AVAILABLE",
+   "m3_feed__rec1__dateonly__at0800": "UNRESOLVED",
+   "m3_feed__rec1__dateonly__at1000": "UNRESOLVED",
+   "m3_feed__rec1__dateonly__next0030": "AVAILABLE",
+   "m3_feed__rec1__nlt__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__nlt__at1000": "UNRESOLVED",
+   "m3_feed__rec1__nlt__next0030": "UNRESOLVED",
+   "m3_feed__rec1__sched__at0800": "UNRESOLVED",
+   "m3_feed__rec1__sched__at1000": "UNRESOLVED",
+   "m3_feed__rec1__sched__next0030": "UNRESOLVED",
+   "m3_feed__rec1__typical__at0800": "UNRESOLVED",
+   "m3_feed__rec1__typical__at1000": "UNRESOLVED",
+   "m3_feed__rec1__typical__next0030": "UNRESOLVED",
+   "m3_feed__rec1__window__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__window__at1000": "AVAILABLE",
+   "m3_feed__rec1__window__next0030": "AVAILABLE",
+   "m3_feed__rec1__window_para__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__window_para__at1000": "AVAILABLE",
+   "m3_feed__rec1__window_para__next0030": "AVAILABLE",
+   "m3_feed__rec2__by__at0800": "UNRESOLVED",
+   "m3_feed__rec2__by__at1000": "AVAILABLE",
+   "m3_feed__rec2__by__next0030": "AVAILABLE",
+   "m3_feed__rec2__dateonly__at0800": "UNRESOLVED",
+   "m3_feed__rec2__dateonly__at1000": "UNRESOLVED",
+   "m3_feed__rec2__dateonly__next0030": "AVAILABLE",
+   "m3_feed__rec2__nlt__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__nlt__at1000": "UNRESOLVED",
+   "m3_feed__rec2__nlt__next0030": "UNRESOLVED",
+   "m3_feed__rec2__sched__at0800": "UNRESOLVED",
+   "m3_feed__rec2__sched__at1000": "UNRESOLVED",
+   "m3_feed__rec2__sched__next0030": "UNRESOLVED",
+   "m3_feed__rec2__typical__at0800": "UNRESOLVED",
+   "m3_feed__rec2__typical__at1000": "UNRESOLVED",
+   "m3_feed__rec2__typical__next0030": "UNRESOLVED",
+   "m3_feed__rec2__window__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__window__at1000": "AVAILABLE",
+   "m3_feed__rec2__window__next0030": "AVAILABLE",
+   "m3_feed__rec2__window_para__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__window_para__at1000": "AVAILABLE",
+   "m3_feed__rec2__window_para__next0030": "AVAILABLE",
+   "m2_api__rec1__by__at0800": "UNRESOLVED",
+   "m2_api__rec1__by__at1000": "AVAILABLE",
+   "m2_api__rec1__by__next0030": "AVAILABLE",
+   "m2_api__rec1__dateonly__at0800": "UNRESOLVED",
+   "m2_api__rec1__dateonly__at1000": "UNRESOLVED",
+   "m2_api__rec1__dateonly__next0030": "AVAILABLE",
+   "m2_api__rec1__nlt__at0800": "UNAVAILABLE",
+   "m2_api__rec1__nlt__at1000": "UNRESOLVED",
+   "m2_api__rec1__nlt__next0030": "UNRESOLVED",
+   "m2_api__rec1__sched__at0800": "UNRESOLVED",
+   "m2_api__rec1__sched__at1000": "UNRESOLVED",
+   "m2_api__rec1__sched__next0030": "UNRESOLVED",
+   "m2_api__rec1__typical__at0800": "UNRESOLVED",
+   "m2_api__rec1__typical__at1000": "UNRESOLVED",
+   "m2_api__rec1__typical__next0030": "UNRESOLVED",
+   "m2_api__rec1__window__at0800": "UNAVAILABLE",
+   "m2_api__rec1__window__at1000": "AVAILABLE",
+   "m2_api__rec1__window__next0030": "AVAILABLE",
+   "m2_api__rec1__window_para__at0800": "UNAVAILABLE",
+   "m2_api__rec1__window_para__at1000": "AVAILABLE",
+   "m2_api__rec1__window_para__next0030": "AVAILABLE",
+   "m2_api__rec2__by__at0800": "UNRESOLVED",
+   "m2_api__rec2__by__at1000": "AVAILABLE",
+   "m2_api__rec2__by__next0030": "AVAILABLE",
+   "m2_api__rec2__dateonly__at0800": "UNRESOLVED",
+   "m2_api__rec2__dateonly__at1000": "UNRESOLVED",
+   "m2_api__rec2__dateonly__next0030": "AVAILABLE",
+   "m2_api__rec2__nlt__at0800": "UNAVAILABLE",
+   "m2_api__rec2__nlt__at1000": "UNRESOLVED",
+   "m2_api__rec2__nlt__next0030": "UNRESOLVED",
+   "m2_api__rec2__sched__at0800": "UNRESOLVED",
+   "m2_api__rec2__sched__at1000": "UNRESOLVED",
+   "m2_api__rec2__sched__next0030": "UNRESOLVED",
+   "m2_api__rec2__typical__at0800": "UNRESOLVED",
+   "m2_api__rec2__typical__at1000": "UNRESOLVED",
+   "m2_api__rec2__typical__next0030": "UNRESOLVED",
+   "m2_api__rec2__window__at0800": "UNAVAILABLE",
+   "m2_api__rec2__window__at1000": "AVAILABLE",
+   "m2_api__rec2__window__next0030": "AVAILABLE",
+   "m2_api__rec2__window_para__at0800": "UNAVAILABLE",
+   "m2_api__rec2__window_para__at1000": "AVAILABLE",
+   "m2_api__rec2__window_para__next0030": "AVAILABLE"
+  },
+  "practical": {
+   "m1_bulletin__rec1__by__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__by__at1000": "AVAILABLE",
+   "m1_bulletin__rec1__by__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__dateonly__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__dateonly__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__dateonly__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__nlt__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__nlt__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__nlt__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__sched__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__at0800": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__typical__next0030": "UNRESOLVED",
+   "m1_bulletin__rec1__window__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__window__at1000": "AVAILABLE",
+   "m1_bulletin__rec1__window__next0030": "AVAILABLE",
+   "m1_bulletin__rec1__window_para__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec1__window_para__at1000": "UNRESOLVED",
+   "m1_bulletin__rec1__window_para__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__by__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__by__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__by__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__dateonly__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__dateonly__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__dateonly__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__nlt__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__nlt__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__nlt__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__sched__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__at0800": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__at1000": "UNRESOLVED",
+   "m1_bulletin__rec2__typical__next0030": "UNRESOLVED",
+   "m1_bulletin__rec2__window__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__window__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__window__next0030": "AVAILABLE",
+   "m1_bulletin__rec2__window_para__at0800": "UNAVAILABLE",
+   "m1_bulletin__rec2__window_para__at1000": "AVAILABLE",
+   "m1_bulletin__rec2__window_para__next0030": "AVAILABLE",
+   "m3_feed__rec1__by__at0800": "UNRESOLVED",
+   "m3_feed__rec1__by__at1000": "AVAILABLE",
+   "m3_feed__rec1__by__next0030": "AVAILABLE",
+   "m3_feed__rec1__dateonly__at0800": "UNRESOLVED",
+   "m3_feed__rec1__dateonly__at1000": "UNRESOLVED",
+   "m3_feed__rec1__dateonly__next0030": "AVAILABLE",
+   "m3_feed__rec1__nlt__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__nlt__at1000": "UNRESOLVED",
+   "m3_feed__rec1__nlt__next0030": "UNRESOLVED",
+   "m3_feed__rec1__sched__at0800": "UNRESOLVED",
+   "m3_feed__rec1__sched__at1000": "UNRESOLVED",
+   "m3_feed__rec1__sched__next0030": "UNRESOLVED",
+   "m3_feed__rec1__typical__at0800": "UNRESOLVED",
+   "m3_feed__rec1__typical__at1000": "UNRESOLVED",
+   "m3_feed__rec1__typical__next0030": "UNRESOLVED",
+   "m3_feed__rec1__window__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__window__at1000": "AVAILABLE",
+   "m3_feed__rec1__window__next0030": "AVAILABLE",
+   "m3_feed__rec1__window_para__at0800": "UNAVAILABLE",
+   "m3_feed__rec1__window_para__at1000": "AVAILABLE",
+   "m3_feed__rec1__window_para__next0030": "AVAILABLE",
+   "m3_feed__rec2__by__at0800": "UNRESOLVED",
+   "m3_feed__rec2__by__at1000": "AVAILABLE",
+   "m3_feed__rec2__by__next0030": "AVAILABLE",
+   "m3_feed__rec2__dateonly__at0800": "UNRESOLVED",
+   "m3_feed__rec2__dateonly__at1000": "UNRESOLVED",
+   "m3_feed__rec2__dateonly__next0030": "AVAILABLE",
+   "m3_feed__rec2__nlt__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__nlt__at1000": "UNRESOLVED",
+   "m3_feed__rec2__nlt__next0030": "UNRESOLVED",
+   "m3_feed__rec2__sched__at0800": "UNRESOLVED",
+   "m3_feed__rec2__sched__at1000": "UNRESOLVED",
+   "m3_feed__rec2__sched__next0030": "UNRESOLVED",
+   "m3_feed__rec2__typical__at0800": "UNRESOLVED",
+   "m3_feed__rec2__typical__at1000": "UNRESOLVED",
+   "m3_feed__rec2__typical__next0030": "UNRESOLVED",
+   "m3_feed__rec2__window__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__window__at1000": "AVAILABLE",
+   "m3_feed__rec2__window__next0030": "AVAILABLE",
+   "m3_feed__rec2__window_para__at0800": "UNAVAILABLE",
+   "m3_feed__rec2__window_para__at1000": "AVAILABLE",
+   "m3_feed__rec2__window_para__next0030": "AVAILABLE",
+   "m2_api__rec1__by__at0800": "UNRESOLVED",
+   "m2_api__rec1__by__at1000": "AVAILABLE",
+   "m2_api__rec1__by__next0030": "AVAILABLE",
+   "m2_api__rec1__dateonly__at0800": "UNRESOLVED",
+   "m2_api__rec1__dateonly__at1000": "UNRESOLVED",
+   "m2_api__rec1__dateonly__next0030": "AVAILABLE",
+   "m2_api__rec1__nlt__at0800": "UNAVAILABLE",
+   "m2_api__rec1__nlt__at1000": "UNRESOLVED",
+   "m2_api__rec1__nlt__next0030": "UNRESOLVED",
+   "m2_api__rec1__sched__at0800": "UNRESOLVED",
+   "m2_api__rec1__sched__at1000": "UNRESOLVED",
+   "m2_api__rec1__sched__next0030": "UNRESOLVED",
+   "m2_api__rec1__typical__at0800": "UNRESOLVED",
+   "m2_api__rec1__typical__at1000": "UNRESOLVED",
+   "m2_api__rec1__typical__next0030": "UNRESOLVED",
+   "m2_api__rec1__window__at0800": "UNAVAILABLE",
+   "m2_api__rec1__window__at1000": "AVAILABLE",
+   "m2_api__rec1__window__next0030": "AVAILABLE",
+   "m2_api__rec1__window_para__at0800": "UNAVAILABLE",
+   "m2_api__rec1__window_para__at1000": "AVAILABLE",
+   "m2_api__rec1__window_para__next0030": "AVAILABLE",
+   "m2_api__rec2__by__at0800": "UNRESOLVED",
+   "m2_api__rec2__by__at1000": "AVAILABLE",
+   "m2_api__rec2__by__next0030": "AVAILABLE",
+   "m2_api__rec2__dateonly__at0800": "UNRESOLVED",
+   "m2_api__rec2__dateonly__at1000": "UNRESOLVED",
+   "m2_api__rec2__dateonly__next0030": "AVAILABLE",
+   "m2_api__rec2__nlt__at0800": "UNAVAILABLE",
+   "m2_api__rec2__nlt__at1000": "UNRESOLVED",
+   "m2_api__rec2__nlt__next0030": "UNRESOLVED",
+   "m2_api__rec2__sched__at0800": "UNRESOLVED",
+   "m2_api__rec2__sched__at1000": "UNRESOLVED",
+   "m2_api__rec2__sched__next0030": "UNRESOLVED",
+   "m2_api__rec2__typical__at0800": "UNRESOLVED",
+   "m2_api__rec2__typical__at1000": "UNRESOLVED",
+   "m2_api__rec2__typical__next0030": "UNRESOLVED",
+   "m2_api__rec2__window__at0800": "UNAVAILABLE",
+   "m2_api__rec2__window__at1000": "AVAILABLE",
+   "m2_api__rec2__window__next0030": "AVAILABLE",
+   "m2_api__rec2__window_para__at0800": "UNAVAILABLE",
+   "m2_api__rec2__window_para__at1000": "AVAILABLE",
+   "m2_api__rec2__window_para__next0030": "AVAILABLE"
+  }
+ }
+}

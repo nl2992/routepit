@@ -734,3 +734,14 @@ Abstract: modality set as same-item evidence (126 vs 111 and 104; 0 vs 8 and 12 
 
 ## D-164 (2026-12-23) ARIS Opus R15: 4/10, not ready
 Saved verbatim (docs/reviews/ARIS_OPUS_R15_2026-12-23.md). Drop from 5 follows the held-out direct-prompt result (D-162). Zero-person options: modality-rubric control (126 calls), Set 1 presentation. Person-gated: blind re-adjudication, second annotation, RoutePIT-Hard.
+
+## D-165 (2026-12-24) DECLARATION (registered before any call): modality-rubric control for the direct prompt (R15 W2)
+- Stage K-M3. Model deepseek-flash (same as K-M1). Hard --max-calls 130 for 126 items. Key from env only. Stops on HTTP 402; a cap stop is logged and not analysed.
+- Prompt: the K-M1 documentation-first QA_DOCS prompt with the frozen v2.1 compiler's STEP 1 modality rubric (COMPILER_V2_1, from "First choose \"modality\"" through the "Do NOT take the time a restriction ends..." sentence) inserted verbatim before the reply line, introduced by one sentence asking the model to classify possession first; the reply JSON gains a "modality" field. Nothing else changes. Gold and scoring identical to K-M1 (DRAFT gold, as in the paper).
+- Pre-stated reading: if the rubric prompt scores 126 of 126 with 0 false-safe calls, the modality gain is attributed to the rubric, not the typed artifact, and the paper says so. If it makes any false-safe call or scores below 126, the typed format adds value beyond the rubric. Either way we report correct, false-safe, the per-variant breakdown, and how many items use the "scheduled" (released ... at) template (18 of 126).
+
+## D-166 (2026-12-24) D-165 result: modality-rubric control (126 of 130 calls, no cap hit)
+- Rubric prompt: 119 of 126 correct in both regimes, 0 false-safe, 0 invalid; its modality label matches the gold modality on 126 of 126. K-M1 (no rubric) was 111 with 8 false-safe; contracts 126 with 0.
+- The 7 misses are all conservative UNRESOLVED answers: 6 "scheduled 09:00" items asked at 08:00 (gold UNAVAILABLE through convention 3, a usual release time is a lower bound, which the prompt is not given) and 1 window item where the model declined to map "local time" to GMT.
+- Reading, as declared: the score is below 126, so by the pre-stated rule the typed format adds accuracy beyond the rubric. Stated plainly: the rubric alone removes every false-safe call, so the modality safety result belongs to the modality taxonomy, which works in a prompt as well as in a contract; the remaining 7-item gap comes from the resolver applying convention 3 and the time zone, not from reading the wording.
+- Result file experiments/v2/results_r16_modality_rubric.json. Paper not yet changed.

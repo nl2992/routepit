@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcll}
+\toprule
+Sentence behind the NLI error & NLI FS & Contract modality & Right \\
+\midrule
+A route's usual time & 16 & scheduled 15, date 1 & 14--16 \\
+DBT's ``usually at 9:30am'' & 9 & no earlier than 9 & 4--6 \\
+Scheduled or calendar time & 7 & date 5, scheduled 2 & 6 \\
+A date only & 2 & date 2 & 2 \\
+Embargo or permission wording & 6 & date 3, no earlier 3 & 4 \\
+\midrule
+All & 40 & & 30--34 \\
+\bottomrule
+\end{tabular}}
+\caption{The 40 strict false-safe calls of clause-level NLI, and deepseek-flash contracts on the same items. Sentence types come from a keyword rule written after reading the sentences (post hoc). Right: correct contract answers over two runs and two arms; none is \textsc{available}.}
+\label{tab:nli}
+\end{table}

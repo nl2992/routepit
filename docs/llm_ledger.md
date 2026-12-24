@@ -81,3 +81,4 @@
 | 2026-12-23 | K-M1 modality direct, documentation-first | deepseek-flash API | 130 | 126 | D-161, D-162; 0 errors, 0 cache hits; 52,326 prompt + 48,570 completion tokens |
 | 2026-12-23 | K-M2 modality clause-level NLI | deepseek-flash API | 130 | 126 | D-161, D-162; 0 errors, 0 cache hits; 59,100 prompt + 91,252 completion tokens |
 | 2026-12-24 | K-M3 modality direct + compiler modality rubric | deepseek-flash API | 130 | 126 | D-165, D-166; 0 errors, 0 cache hits; 120,492 prompt + 51,410 completion tokens |
+| 2026-12-24 | K-RC transfer + held-out direct, modality rules + conventions | deepseek-flash API | 190 | (pending) | D-169 |

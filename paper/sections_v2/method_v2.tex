@@ -45,7 +45,7 @@ The quote is located in a hashed snapshot of the documentation, first exactly an
 A deterministic checker then tests each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
 In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
-The checker's cue lists were adjusted on development data and frozen with the rest of the system.
+The checker's cue lists were adjusted on development data and frozen with the rest of the system. In effect it is a guarantee-wording filter for weak compilers; its scope-wording rules help no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
 
 \paragraph{Compiler.}
 The compiler is one prompt per route and document set.

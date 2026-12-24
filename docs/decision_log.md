@@ -680,3 +680,6 @@ Abstract rebuilt around safety at useful recall (transfer, practical: deepseek-f
 
 ## D-151 (2026-12-23) ARIS Opus R10 (5/10, not ready): loop stopped
 Saved verbatim (docs/reviews/ARIS_OPUS_R10_2026-12-23.md). Stop rule (>= 7.5) not met; per the agreed plan no further round. Reviewer's Set 2 (zero calls) and Set 1 remain available; Set 3 needs a human-built RoutePIT-Hard or funded frontier-model calls.
+
+## D-152 (2026-12-23) ARIS Opus R11 on request (4.5/10, not ready), manuscript unchanged since R10
+Saved verbatim (docs/reviews/ARIS_OPUS_R11_2026-12-23.md). No changes made.

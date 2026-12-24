@@ -22,7 +22,7 @@ So the same clock time means different things under different modalities: a fili
 \paragraph{Scope.}
 Every policy has a purpose scope and a recipient scope, each of one of three kinds: listed (only the values the text names), all with evidence (the text itself says every use is covered), or unspecified (the text restricts something without saying what).
 An unspecified scope makes permission unknown rather than false.
-This separates ``we cannot tell which uses are covered'' from ``every use is covered'', which an empty list in our earlier format conflated.
+This separates ``we cannot tell which uses are covered'' from ``every use is covered'', which an empty list would conflate.
 Policies are prohibitions or permits; an applicable permit overrides a prohibition.
 
 \paragraph{Temporal expressions.}
@@ -35,7 +35,7 @@ The resolver computes access, permission and validity in strong Kleene logic, as
 It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts.
 
 \paragraph{Conventions.}
-Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer, and an anchor that is a publication clock rather than a schedule bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
+Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
 The fourth produces the off-grid points of \S\ref{sec:rq4}; a post hoc stricter rule removes them but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
 A contract is built for one view mode (FRED current or ALFRED vintage) and record version; Figure~\ref{fig:routes} shows one resolved at one cutoff.
 
@@ -45,7 +45,7 @@ The quote is located in a hashed snapshot of the documentation, first exactly an
 A deterministic checker then tests each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
 In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
-The checker's cue lists were adjusted on development data and frozen with the rest of the system. In effect it is a guarantee-wording filter for weak compilers; its scope-wording rules help no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
+The checker's cue lists were adjusted on development data and frozen with the rest of the system. In effect it is a guarantee-wording filter that helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
 
 \paragraph{Compiler.}
 The compiler is one prompt per route and document set.

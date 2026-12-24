@@ -22,10 +22,10 @@ With 20 to 27 questions per provider, the strict gain comes from the Federal Reg
 
 \paragraph{Held-out answers that assumptions decide.} Of the 86 held-out questions, the practical reference answer changes without H1--H5 on 46: the null contract gets all 46 from the assumptions and deepseek-flash contracts 41--42. On the other 40 (none an adjudicated cell), deepseek-flash contracts get 34 and 30 right with strict answers, the null contract 24 without assumptions and 30 with them, always \textsc{unresolved} 20, gemma3:12b contracts 22--26 and direct answers 26 (gpt-6-luna) and 11 (gemma3:12b). Over all 86, gemma3:12b contracts trail the null contract (0.58--0.60 strict, 0.70--0.79 practical) and beat its direct answers (0.22 and 0.44, with 19 strict and 47 practical false-safe calls to the contracts' 0 and at most 2).
 
-\paragraph{Pooling of the paired test.} The 168 practical questions of \S\ref{sec:diagnosis} are deepseek-flash 4 of 95, gpt-6-luna 58 of 276 and gemma3:12b 106 of 181. Each model is pooled over the splits where it has both contracts and direct answers: pilot and transfer for gpt-6-luna, held-out and transfer for gemma3:12b, transfer for deepseek-flash. For deepseek-flash, abstention does not explain the gap (strict coverage 0.42 and 0.51, plain prompt 0.33); it explains part of gpt-6-luna's and much of gemma3:12b's (Table~\ref{tab:risk}).
+\paragraph{Pooling of the paired test.} The 168 practical questions of \S\ref{sec:diagnosis} are deepseek-flash 4 of 95, gpt-6-luna 58 of 276 and gemma3:12b 106 of 181. Each model is pooled over the splits where it has both contracts and direct answers: pilot and transfer for gpt-6-luna, held-out and transfer for gemma3:12b, transfer for deepseek-flash. For deepseek-flash, abstention does not explain the gap (strict coverage 0.42 and 0.51, plain prompt 0.33); it explains part of gpt-6-luna's and much of gemma3:12b's (Table~\ref{tab:main}).
 
 \paragraph{Per-class precision and recall.}
-Only 4 of the 95 strict gold answers are \textsc{available}. deepseek-flash contracts give \textsc{available} exactly on those 4 in every arm and run (precision and recall 1.00); its plain direct answers find 1. Under practical labels (35 gold \textsc{available}) the precision of \textsc{available} is 1.00 for the contracts and 0.89 for plain direct answers, with recall 0.77 to 0.89 and 0.97 (documentation-first: 1.00 and 0.91) (\path|experiments/v2/m1_class_metrics.py|, \path|experiments/v2/r8_pair_counts.py|).
+Only 4 of the 95 strict gold answers are \textsc{available}. deepseek-flash contracts give \textsc{available} exactly on those 4 in every arm and run (precision and recall 1.00); its plain direct answers find 1. Under practical labels (35 gold \textsc{available}) the precision of \textsc{available} is 1.00 for the contracts and 0.89 for plain direct answers, with recall 0.77 to 0.89 and 0.97 (documentation-first: 1.00 and 0.91) (\path|experiments/v2/m1_class_metrics.py|, \path|experiments/v2/r8_pair_counts.py|). The other contracts' practical precision is also 1.00; direct answers reach 0.69 (gpt-6-luna) and 0.37 (gemma3:12b). The scalar gate has practical precision 0.67 and recall 0.69.
 
 \paragraph{Accuracy, false-safe calls and coverage together.}
 The contracts make no false-safe call under either label set. They give a definitive answer on 0.42 and 0.51 of strict questions (0.36 and 0.44 with repair), against 0.33 for direct answers (31 of 95; one output is invalid), and are right on 0.93 and 0.90 of the questions they answer definitively, against 1.00 for plain direct answers; every definitive error of the contracts is an \textsc{unavailable} answer on a UK ONS item labelled unresolved, mostly the pre-release questions changed by adjudication. Per class, the contracts find all 4 strict \textsc{available} items in every run (direct answers 1) and 0.73 and 0.87 of the 45 strict \textsc{unavailable} items (direct answers 0.67), with 0.89--0.94 recall on \textsc{unresolved} (direct answers 0.98); under practical labels direct answers lead on \textsc{available} (0.97 against 0.77--0.89; \path|experiments/v2/results_m1_class_metrics.json|).
@@ -39,28 +39,26 @@ The strict gain is positive on two of four providers in both runs, as above. On 
 
 The paired record-bootstrap gains of gemma3:12b contracts over its direct answers on the held-out split are 0.36 [0.17, 0.54] strict and 0.26--0.35 practical.
 
-\paragraph{Risk and coverage.} Zero false-safe calls can be had by abstaining, so Table~\ref{tab:risk} reports them beside coverage and \textsc{available} recall (\path|experiments/v2/results_r10_risk_coverage.json|). On 5 of the 10 transfer questions where gpt-6-luna's direct answer is false-safe under practical labels, its contracts give a correct \textsc{unavailable}. gemma3:12b contracts answer far fewer questions than its direct answers and find 9--15 of the 35 \textsc{available} against 34. The held-out split has 33 \textsc{available} answers: the null contract gets 31 with 2 false-safe calls, deepseek-flash contracts 26--27 with none, and gemma3:12b direct answers 32 with 47.
+\paragraph{Risk and coverage.} Zero false-safe calls can be had by abstaining, so Table~\ref{tab:main} reports them beside coverage and \textsc{available} recall, and Table~\ref{tab:perprov} by provider (\path|experiments/v2/results_r10_risk_coverage.json|, \path|results_r13_setb.json|). On 5 of the 10 transfer questions where gpt-6-luna's direct answer is false-safe under practical labels, its contracts give a correct \textsc{unavailable}. gemma3:12b contracts answer far fewer questions than its direct answers. Of the 35 \textsc{available} answers they find 9--12 with repair (no false-safe call; 56--63 definitive answers) and 12--15 unchecked (0--2 false-safe; 63--68), against 34 for direct answers. All 4 practical false-safe calls of deepseek-flash's plain prompt are on the Federal Register. On held-out, the null contract gets 31 of 33 \textsc{available} with 2 false-safe calls, deepseek-flash contracts 26--27 with none, and gemma3:12b direct answers 32 with 47; deepseek-flash contracts are right on none of their 6 definitive strict answers on Census.
 
 \begin{table}[ht]
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccc}
+\begin{tabular}{lccccc}
 \toprule
-System (transfer, practical) & \textsc{avail.} correct (of 35) & False-safe & Definitive (of 95) \\
+Provider (items, \textsc{avail.}) & Null & Contracts & luna, repair & Docs first & Plain \\
 \midrule
-Null contract & 12 & 0 & 47 \\
-deepseek-flash contracts & 27--31 & 0 & 57--75 \\
-gpt-6-luna contracts, repair & 27 & 0 & 58 \\
-gemma3:12b contracts & 9--12 & 0 & 56--68 \\
-deepseek-flash, documentation first & 32 & 0 & 71 \\
-deepseek-flash direct, plain & 34 & 4 & 74 \\
-gpt-6-luna direct, plain & 22 & 10 & 61 \\
-gemma3:12b direct, plain & 34 & 59 & 95 \\
+Federal Register (27, 15) & 0 / 19 & 15 / 23 & 11 / 15 & 12 / 19 & 14 / 23 \\
+UK DBT (24, 6) & 6 / 12 & 6 / 15--18 & 6 / 15 & 6 / 20 & 6 / 17 \\
+UK ONS (20, 8) & 0 / 4 & 0--4 / 4--16 & 4 / 16 & 8 / 14 & 8 / 15 \\
+USDA (24, 6) & 6 / 12 & 6 / 15--18 & 6 / 12 & 6 / 18 & 6 / 19 \\
+\midrule
+All (95, 35) & 12 / 47 & 27--31 / 57--75 & 27 / 58 & 32 / 71 & 34 / 74 \\
 \bottomrule
 \end{tabular}}
-\caption{Risk and coverage under practical labels on transfer (development). Ranges span two runs (coverage also checker arms); definitive: \textsc{available} or \textsc{unavailable}. Direct rows are one run each: the first plain run, or the documentation-first run. gpt-6-luna contracts are in-sample; gemma3:12b's \textsc{available} and false-safe counts are with repair.}
-\label{tab:risk}
+\caption{Transfer, practical labels, by provider: correct \textsc{available} answers / definitive answers. Contracts, docs first and plain are deepseek-flash (contracts: two runs, both arms; plain: first run); gpt-6-luna contracts are in-sample. False-safe calls: 4, all plain on the Federal Register.}
+\label{tab:perprov}
 \end{table}
 
 \begin{table}[ht]

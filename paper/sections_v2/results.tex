@@ -3,77 +3,92 @@
 
 \subsection{Experiment 1: Real documentation (development for v2)}
 \label{sec:v2transfer}\label{sec:rq1}
-\textbf{Finding 1:} on the transfer split, no contract set of the three main model families with reject or repair makes a false-safe call, and deepseek-flash's unchecked contracts, which make none either, are not distinguishable in accuracy from that model's best direct prompt at 14 records.
+\textbf{Finding 1:} on the transfer split, deepseek-flash contracts make no false-safe call at a labelled time where clause-level entailment on the same documentation makes 40 strict ones; unchecked, their accuracy matches the best direct prompt under strict labels and trails it under practical labels.
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lccccccc}
 \toprule
- & \multicolumn{3}{c}{Strict} & \multicolumn{5}{c}{Practical} \\
-System & Acc & FS & FC & Acc & FS & FC & P & R \\
+ & \multicolumn{3}{c}{Strict} & \multicolumn{4}{c}{Practical} \\
+System & Acc & FS & Cov & Acc & FS & Cov & Rec \\
 \midrule
-Scalar gate & 0.45 & 32 & 46 & 0.66 & 12 & 15 & 0.67 & 0.69 \\
-Null contract & 0.43 & 0 & 14 & 0.47 & 0 & 3 & 1.00 & 0.34 \\
-Always \textsc{unresolved} & 0.48 & 0 & 0 & 0.16 & 0 & 0 & -- & 0.00 \\
+Null contract & .43 & 0 & .24 & .47 & 0 & .49 & 12 \\
+Always \textsc{unresolved} & .48 & 0 & 0 & .16 & 0 & 0 & 0 \\
 \midrule
-\multicolumn{9}{l}{\textit{deepseek-flash} (no checker; best prompt: docs first)} \\
-Contracts & 0.84--0.88 & 0 & 3--5 & 0.76--0.86 & 0 & 3 & 1.00 & 0.77--0.89 \\
-Best direct & 0.84 & 2 & 2 & 0.91 & 0 & 0 & 1.00 & 0.91 \\
+\multicolumn{8}{l}{\textit{deepseek-flash}} \\
+Direct, plain & .80 & 0 & .33--.34 & .85--.87 & 4 & .78 & 32--34 \\
+Direct, documentation first & .84 & 2 & .40 & .91 & 0 & .75 & 32 \\
+Clause-level NLI & .40 & 40 & .85 & .65 & 20 & .96 & 29 \\
+Contracts, no checker & .84--.88 & 0 & .42--.51 & .76--.86 & 0 & .66--.79 & 27--31 \\
+Contracts, repair & .78--.82 & 0 & .36--.44 & .69--.80 & 0 & .60--.73 & 27--31 \\
 \midrule
-\multicolumn{9}{l}{\textit{gpt-6-luna} (repair; best prompt: plain)} \\
-Contracts & 0.71 & 0 & 5 & 0.68 & 0 & 3 & 1.00 & 0.77 \\
-Best direct & 0.59 & 2 & 11 & 0.55 & 10 & 6 & 0.69 & 0.63 \\
+\multicolumn{8}{l}{\textit{gpt-6-luna}} \\
+Direct, plain & .59 & 2 & .34 & .55 & 10 & .64 & 22 \\
+Contracts, repair & .71 & 0 & .33 & .68 & 0 & .61 & 27 \\
 \midrule
-\multicolumn{9}{l}{\textit{gemma3:12b} (repair; best prompt: plain)} \\
-Contracts & 0.56--0.60 & 0 & 17 & 0.51--0.58 & 0 & 6 & 1.00 & 0.26--0.34 \\
-Best direct & 0.48 & 5 & 45 & 0.37 & 59 & 15 & 0.37 & 0.97 \\
-\midrule
-\multicolumn{9}{l}{\textit{deepseek-v4-pro} (no checker; best prompt: plain)} \\
-Contracts & 0.81--0.82 & 0 & 3--5 & 0.69--0.77 & 0 & 3 & 1.00 & 0.69--0.80 \\
-Best direct & 0.84 & 2 & 10 & 0.83 & 3 & 8 & 0.91 & 0.86 \\
+\multicolumn{8}{l}{\textit{gemma3:12b}} \\
+Direct, plain & .48 & 5 & .98 & .37 & 59 & 1.00 & 34 \\
+Contracts, repair & .56--.60 & 0 & .43--.47 & .51--.58 & 0 & .59--.66 & 9--12 \\
 \bottomrule
 \end{tabular}}
-\caption{Transfer split (95 items; development): contracts (checker arm as marked) and each model's best direct prompt, the one with most correct answers over both regimes (gpt-6-luna: plain; its first decomposed prompt scores 0.63 strict, 0.47 practical, later versions 0.58 and 0.51--0.52). Always \textsc{unavailable}: 0.47 in both regimes. FS: false-safe calls; FC: definitive answers on \textsc{unresolved} gold; P, R: precision and recall of \textsc{available} (practical; 35 gold, strict 4). Arms and prompts were chosen on these results (all in Table~\ref{tab:v2transfer}). Ranges: two runs. Each best-direct row is one run: deepseek-flash's is the documentation-first run, after the freeze, as is deepseek-v4-pro; gpt-6-luna contracts are in-sample.}
-\label{tab:permodel}
+\caption{Transfer split: 95 items, four providers used as v2 development data. FS: false-safe calls; Cov: share answered \textsc{available} or \textsc{unavailable}; Rec: correct \textsc{available} answers of 35 (practical). Ranges span two runs; documentation first and NLI are one run each, after the freeze. Unchecked gemma3:12b contracts make 4 strict and 2 practical false-safe calls in one run. gpt-6-luna contracts are in-sample. All arms and models: Table~\ref{tab:v2transfer}.}
+\label{tab:main}
 \end{table}
 
-Table~\ref{tab:permodel} gives the transfer split (\S\ref{sec:transfer}), and Table~\ref{tab:v2transfer} all arms. Systems blind to route and recipient are capped at 0.87 on our labels (Proposition~1).
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcll}
+\toprule
+Sentence behind the NLI error & NLI FS & Contract modality & Right \\
+\midrule
+A route's usual time & 16 & scheduled 15, date 1 & 14--16 \\
+DBT's ``usually at 9:30am'' & 9 & no earlier than 9 & 4--6 \\
+Scheduled or calendar time & 7 & date 5, scheduled 2 & 6 \\
+A date only & 2 & date 2 & 2 \\
+Embargo or permission wording & 6 & date 3, no earlier 3 & 4 \\
+\midrule
+All & 40 & & 30--34 \\
+\bottomrule
+\end{tabular}}
+\caption{The 40 strict false-safe calls of clause-level NLI, and deepseek-flash contracts on the same items. Sentence types come from a keyword rule written after reading the sentences (post hoc). Right: correct contract answers over two runs and two arms; none is \textsc{available}.}
+\label{tab:nli}
+\end{table}
 
-\paragraph{Accuracy.} Contracts (deepseek-flash, unchecked) and the documentation-first prompt are not distinguishable at 14 records. Both have \textsc{available} precision 1.00, with recall 0.77--0.89 against 0.91. Paired over records, the contracts' gains over that prompt are 0.00 [$-$0.13, 0.10] and 0.04 [$-$0.04, 0.12] strict and $-$0.15 [$-$0.34, 0.01] and $-$0.04 [$-$0.14, 0.05] practical, all intervals including zero, as under strict labels for the decomposed prompt (Appendix~\ref{app:stats}). gpt-6-luna and gemma3:12b contracts beat their direct answers (gpt-6-luna strict gain 0.12 [0.01, 0.21], in-sample for its prompt; gemma3:12b practical gains 0.14--0.24). deepseek-v4-pro contracts trail its direct answers.
+Table~\ref{tab:main} gives the transfer split (\S\ref{sec:transfer}). A system blind to route and recipient can reach at most 0.87 accuracy on our labels (Proposition~1).
 
-\paragraph{Per-question extraction.} One contract per transfer question, not per route (one deepseek-flash run after the freeze, unchecked), is right on 86 of 95 strict and 79 practical answers, with no false-safe call (Appendix~\ref{app:systems}). The trade-off: per-question extraction is more accurate on strict labels (86 against 80--84 per route; practical 79 lies within 72--82), while per-route contracts are compiled once and reused for every question at lower cost (64,457 tokens a pass against 736,667). The typed format is common to both.
+\paragraph{Safety on the same items.} Clause-level NLI (deepseek-flash, Appendix~\ref{app:systems}) asks which documentation sentences entail access, permission and validity. On all 40 of its strict and all 20 of its practical false-safe items, deepseek-flash contracts never answer \textsc{available}, in either arm or run, and they are correct on 30--34 of the 40 and 12--14 of the 20 (Table~\ref{tab:nli}). Contracts type 29 of the 40 items as scheduled or no earlier than, including 24 of the 25 usual-time ones; neither has an upper bound, so access is never provable. The other 11 are typed date only, whose bound, the end of the day, is not reached at the cutoff. Typing the modality prevents the NLI error. Plain direct answers also make no strict false-safe call and documentation first makes 2, so the large contrast is with NLI. Under practical labels documentation first makes none and finds 32 of 35 \textsc{available} answers, more than the contracts' 27--31.
 
-\paragraph{Strict labels.} Only 12 of the 362 strict gold answers on the real splits are \textsc{available} (pilot 6, held-out 2, transfer 4). deepseek-flash contracts find 10 of the 12 (6, 0, 4), all through the date-only convention; gpt-6-luna's, gemma3:12b's and the null contract find none (Table~\ref{tab:perclass}).
+\paragraph{Accuracy.} Unchecked deepseek-flash contracts and the documentation-first prompt, the model's best, are not distinguishable in strict accuracy at 14 records (paired gains 0.00 [$-$0.13, 0.10] and 0.04 [$-$0.04, 0.12]). Under practical labels the prompt leads by 14 and 4 of 95 ($-$0.15 [$-$0.34, 0.01] and $-$0.04 [$-$0.14, 0.05]). gpt-6-luna and gemma3:12b contracts beat their direct answers (gpt-6-luna strict gain 0.12 [0.01, 0.21], in-sample for its prompt; gemma3:12b practical gains 0.14--0.24); deepseek-v4-pro contracts trail its direct answers. One contract per question instead of per route is more accurate under strict labels (86 of 95 against 80--84) at 11 times the compile tokens (Appendix~\ref{app:systems}).
 
-\paragraph{Held-out split.} With deepseek-flash (two runs), contracts score 0.84 and 0.80 strict on adjudicated labels (72 and 69 of 86) against 0.72 (62) for the null contract and 58 correct for always \textsc{unresolved}, with no false-safe call. This gain rests on 8 labels that adjudication moved from \textsc{unresolved} to \textsc{unavailable}: without them the contracts get 64 and 61 of 78 against 62, and on pre-adjudication labels 64 and 61 of 86 against 70. Practical labels show no gain (0.84--0.87 against 0.88) and are dominated by the assumptions (Appendix~\ref{app:labelsens}).
+\paragraph{Recall, pairs and providers.} The deepseek-flash recall gain over the null contract is concentrated in one or two providers: the Federal Register (0 to 15 of 15) and, in one run, ONS (0 to 4 of 8), while DBT and USDA are already 6 of 6 for the null contract (Table~\ref{tab:perprov}). deepseek-flash contracts get 12 of the 14 route pairs strict and 10--12 practical (documentation first 12 and 13). Their strict gains over plain direct answers are $+0.22$ (Federal Register), $+0.21$ (UK DBT), $-0.04$ (USDA) and $-0.30$ and $-0.10$ (UK ONS), so we claim no generalisation across providers. Only 12 of the 362 strict gold answers on the real splits are \textsc{available}; deepseek-flash contracts find 10, all through the date-only convention, and gpt-6-luna's and gemma3:12b's none (Table~\ref{tab:perclass}).
 
-\paragraph{Pairs and providers.} Without the checker, deepseek-flash contracts get 12 of the 14 route pairs strict and 10--12 practical, against 9 and 10--11 for plain direct answers and 12 and 13 for documentation first. Over all 26 pairs, which add the 12 purpose pairs, they get 18 and 16--18 (documentation first 21 and 22; \S\ref{sec:purpose}). By provider, their strict gains over plain direct answers are $+0.22$ (Federal Register), $+0.21$ (UK DBT), $-0.04$ (USDA) and $-0.30$ and $-0.10$ (UK ONS), so we claim no generalisation across providers.
+\paragraph{Sensitivity to labels.}\label{sec:purpose} On held-out, deepseek-flash contracts score 0.84 and 0.80 strict (72 and 69 of 86) against 0.72 (62) for the null contract, with no false-safe call. This gain rests on 8 adjudicated labels and reverses before adjudication (64 and 61 against 70); practical labels show no gain (0.84--0.87 against 0.88; Appendix~\ref{app:labelsens}). On transfer, all 12 items where our label denies permission for a purpose rest on a quote that names none, such as a duty to keep statistics ``secure and under embargo''. Both annotators read it as a denial; the format leaves permission unknown. Under our labels, deepseek-flash contracts get 6 of the 12 purpose pairs unchecked and none with repair, and documentation first 9. With those items relabelled \textsc{unresolved}, contracts with repair get all 12 (and 0.91--0.95 strict), unchecked ones stay at 6, and documentation first falls to 3. No pair then differs in gold (the null contract also gets 12), so purpose pairs do not measure a capability; we keep the labels.
 
 \subsection{Experiment 2: Timing modality and scope}
 \label{sec:mechanism}
-\textbf{Finding 2:} contracts keep timing modalities apart; timing and policy scope explain the remaining error; embargoes that name no purpose are where labels and format part.
+\textbf{Finding 2:} contracts keep timing modalities apart; timing and policy scope explain the remaining error.
 
-On the modality set (synthetic splits: Table~\ref{tab:v2other}), where pairs differ only in how one stated time is worded, gpt-6-luna and deepseek-flash contracts are right on all 126 items and all 60 pairs; gemma3:12b misreads scheduled times as guarantees (12 false-safe calls in each run) until repair downgrades them. On the weekly-batch template, which v1 could not express, v2 contracts from gpt-6-luna and deepseek-flash make no false-safe call (deepseek-flash 20 of 20 correct in both runs); gemma3:12b writes the batch as a one-off window on the registration day and fails as v1 did, which no checker rule catches. Oracle swaps locate the gap: reference timing helps gemma3:12b most (to 0.82 strict), reference policies deepseek-flash (to 0.91--0.95, unchecked or with repair).
-
-\paragraph{Purpose pairs and our labels.}\label{sec:purpose} All 12 transfer items where our label denies permission for a purpose rest on a quote that names none, such as a duty to keep statistics ``secure and under embargo''. Both annotators read such a quote as denying permission; the contract format, with no default for such restrictions, leaves permission unknown. Relabelled that way, deepseek-flash contracts with repair get all 12 purpose pairs and 0.91--0.95 strict, unchecked ones stay at 6 and 0.84--0.88, and the documentation-first prompt falls from 9 to 3. No pair then differs in gold (the null contract also gets 12), so purpose pairs do not measure a capability; we keep the labels.
+On the modality set, where pairs differ only in how one stated time is worded (Table~\ref{tab:v2other}), gpt-6-luna and deepseek-flash contracts are right on all 126 items and 60 pairs; gemma3:12b misreads scheduled times as guarantees (12 false-safe calls per run) until repair downgrades them. On a weekly-batch template, gpt-6-luna and deepseek-flash contracts make no false-safe call (deepseek-flash 20 of 20 correct in both runs, on cutoffs chosen after seeing compiled contracts, so not a fresh test); gemma3:12b writes the batch as a one-off window, which no checker rule catches. Oracle swaps locate the gap: reference timing helps gemma3:12b most (to 0.82 strict), reference policies deepseek-flash (to 0.91--0.95).
 
 \subsection{Experiment 3: Safety and the checker}
 \label{sec:diagnosis}
-\textbf{Finding 3:} the checker's guarantee-wording rule protects weak compilers that state wrong clauses (not compilers that state almost nothing), while its scope-wording rules cost strong ones accuracy.
-\paragraph{Safety against the null contract.} The null contract makes no practical false-safe call on transfer and finds 12 of the 35 \textsc{available} answers. Contracts that also make none find 27--31 (deepseek-flash, unchecked), 27 (gpt-6-luna, repair), 24--28 (deepseek-v4-pro, after the freeze) and 9--12 (gemma3:12b, repair, so no recall gain there). Direct answers make 4 false-safe calls and find 34 (deepseek-flash, plain prompt), 0 and 32 (documentation first), 10 and 22 (gpt-6-luna), 3 and 30 (deepseek-v4-pro) and 59 and 34 (gemma3:12b). On held-out, the null contract finds 31 of 33 with 2 false-safe calls, from its permissive no-policy default, and deepseek-flash contracts 26--27 with none (Table~\ref{tab:risk}).
-
-Paired on the same questions of the real splits, direct answers are false-safe where the checked contract is not on 168 practical questions, and the reverse holds for at most 2 (exact McNemar $p<10^{-17}$ for gpt-6-luna and gemma3:12b; pooling in Appendix~\ref{app:stats}). But of gpt-6-luna's 58 of 276, 48 are pilot questions where its repair contracts answer as the null contract does: format defaults, not reading.
+\textbf{Finding 3:} the checker's guarantee-wording rule protects weak compilers that state wrong clauses, not compilers that state almost nothing; its scope-wording rules cost accuracy under our labels.
+\paragraph{Against the null contract.} It makes no practical false-safe call on transfer and finds 12 of 35 \textsc{available} answers. Contracts that also make none find 27--31 (deepseek-flash), 27 (gpt-6-luna, repair), 24--28 (deepseek-v4-pro, after the freeze) and 9--12 (gemma3:12b, repair; no recall gain there). On held-out, the null contract finds 31 of 33 with 2 false-safe calls, from its permissive no-policy default, and deepseek-flash contracts 26--27 with none. Paired on the same questions of the real splits, direct answers are false-safe where the checked contract is not on 168 practical questions, the reverse on at most 2 (exact McNemar $p<10^{-17}$ for gpt-6-luna and gemma3:12b; Appendix~\ref{app:stats}); 48 of gpt-6-luna's 58 are pilot questions where its contracts answer as the null contract does: format defaults, not reading.
 
 \paragraph{Registered replication.} On four local open-weight models (Appendix~\ref{app:replication}), direct answers are false-safe on 12--21 of 95 practical transfer questions, checked contracts on 0--2 per run (exact McNemar $p<10^{-3}$ for every model and run). Two registered checker predictions hold only for qwen3.5:4b; post hoc, omitted clauses cause the failures.
 
-\paragraph{What the checker does.} Switching rule groups off (post hoc, Appendix~\ref{app:verifier-ablation}) shows that the guarantee-wording check removes gemma3:12b's false-safe calls on the pilot and modality set and gives gpt-6-luna's first transfer run its gain (0.59 to 0.71); on transfer, quote and expression checks remove gemma3:12b's, at some accuracy cost. It misses shifted times (Appendix~\ref{app:verifier-ablation}). Scope rules help no model (hence Arm B).
+\paragraph{What the checker does.} Switching rule groups off (post hoc, Table~\ref{tab:rules}) shows that the guarantee-wording check removes gemma3:12b's false-safe calls on the pilot and modality set and lifts gpt-6-luna's first transfer run from 0.59 to 0.71. It misses shifted times. The scope-wording rules improve accuracy under our labels for no model (hence Arm B).
 
 \subsection{Experiment 4: Cost amortisation and temporal consistency}
 \label{sec:rq4}
-\textbf{Finding 4:} reuse makes compiling cheaper than answering after a few questions per route and, under the condition of Property~3(b), keeps answers monotone in time, but a stale contract is unsafe until recompiled. With deepseek-flash, a compile call used 8{,}057 tokens and a direct question 5{,}360 on the transfer split, so one compile pass cost 0.13 of answering its questions directly and pays off after 1.5 questions per route. Against the documentation-first prompt with cached tokens at 0.1--0.25 of the uncached price, a compile pass costs about a quarter of answering directly and pays off after 3--3.4 questions per route.
+\textbf{Finding 4:} reuse makes compiling cheaper than answering after a few questions per route and, under the condition of Property~3(b), keeps answers monotone in time, but a stale contract is unsafe until recompiled. With deepseek-flash, a compile call used 8{,}057 tokens and a direct question 5{,}360 on the transfer split, so one compile pass cost 0.13 of answering its questions with the plain prompt and pays off after 1.5 questions per route. Against the documentation-first prompt with cached tokens at 0.1--0.25 of the uncached price, a compile pass costs about a quarter of answering directly and pays off after 3--3.4 questions per route.
 
 \paragraph{Change detection.} On the perturbation sets, contracts compiled from a sibling document version made 28--40 false-safe calls in about 300 question pairs, recompiled ones none (about 2{,}450 tokens per version).
 
-\paragraph{Monotonicity.} Under that condition the format guarantees what direct answering lacks: on the 14 transfer base questions at nine times ($\pm$48\,h), deepseek-flash's direct answers move backwards on 3 strict and 2 practical of them, its contracts on none (Appendix~\ref{app:theory}). Against reference contracts, direct answers agree at 118 of 126 strict points, contracts at 110--114, with 6 potential off-grid false-safe calls (direct 0) on USDA lock-ups after release, where the compiled contract reads the lock-up's morning as a date (Appendix~\ref{app:stats}).
+\paragraph{Monotonicity.} On the 14 transfer base questions at nine times ($\pm$48\,h), deepseek-flash's plain direct answers move backwards on 3 strict and 2 practical sequences, its contracts on none (Appendix~\ref{app:theory}).
+
+\paragraph{Unlabelled times.} At labelled times, unchecked deepseek-flash contracts are right on 80 and 84 of 95 strict items, plain direct answers on 76. Against reference contracts at the 126 points of that grid, plain direct answers agree at 118 strict points with no false-safe answer, deepseek-flash contracts at 110 and 114, and gpt-6-luna repair contracts at 114 with none. Each deepseek-flash run has 6 false-safe points, all on USDA lock-ups one and two days after release: the compiler types ``on the morning of release'' as a date, and the date-only convention makes that a guarantee, a limitation of the format. Its other disagreements are on ONS, in opposite directions in the two runs. Under practical labels, direct answers agree at 123 points (no false-safe on the grid, 4 at labelled times), deepseek-flash contracts at 100 and 120 and gpt-6-luna at 114, with no false-safe.

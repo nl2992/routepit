@@ -23,9 +23,12 @@
 \begin{abstract}
 Data documentation says in prose when a record can be obtained, through which route, by whom and for what purpose. Point-in-time pipelines reduce this to one timestamp, which cannot express a typical latency, access without permission to use, or an embargo on one purpose.
 We compile documentation, once per document version, into a typed contract that a deterministic resolver queries at any decision time, answering \textsc{available}, \textsc{unavailable} or \textsc{unresolved}.
-First, typed modalities keep timing statements of different strength apart: gpt-6-luna and deepseek-flash contracts are right on all 126 items and 60 pairs of a synthetic modality set, while clause-level entailment without a typed modality, run by deepseek-flash on real documentation, makes 40 strict false-safe calls.
-Second, on that real documentation (the transfer split), unchecked deepseek-flash contracts are not distinguishable in accuracy from the model's best direct prompt, make no false-safe call at a labelled time and, under practical labels, correctly find 27--31 of the available answers against 12 for a contract that reads no documentation. Their answers are monotone in time under a stated condition, and one compile pass costs about a quarter of the best direct prompt's cost with caching.
-Third, the limits: all results on RoutePIT, our benchmark, are development results, the held-out split shows no practical-label gain over the no-documentation contract, and both the strict available answers and the contracts' disagreements with our reference at unlabelled times on USDA lock-ups depend on reading a date alone as a guarantee.
+On real documentation from four providers used as development data, with deepseek-flash, three results stand out.
+First, safety: contracts make 0 strict false-safe calls where clause-level entailment on the same split makes 40, and on all 40 they never answer \textsc{available}.
+Second, reuse: one compile pass costs about a quarter of answering with the best direct prompt under prompt caching, and 0.13 of answering with the plain prompt uncached.
+Third, monotonicity: plain direct answers move backwards in time on 3 of 14 strict sequences, contracts on none, under a stated condition.
+Accuracy of the unchecked contracts is not distinguishable from the best direct prompt under strict labels at 14 records, and trails it by 14 and 4 of 95 answers under practical labels.
+All results on RoutePIT, our benchmark, are development results. The contracts make no false-safe call at a labelled time but 6 against our reference at unlabelled times, from reading a date alone as a guarantee, which also carries every strict \textsc{available} answer; on held-out providers, practical labels show no gain over a contract that reads no documentation.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -50,22 +53,23 @@ One filing therefore has several availability times, one per route, and most of 
 BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}; for them the data are accessible but not usable for most purposes.
 ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
 
-Reading such documentation is hard in three ways, and our own earlier compilers failed on each (\S\ref{sec:earlier}).
-Timing statements differ in strength: a typical latency or a published schedule is not a guarantee, yet the compilers read a schedule as one.
-Possession and permission separate: a lock-up gives access without permission to act, yet the compilers took the end of a lock-up for the moment analysts first hold the data.
-Policies have scope: an embargo may cover publication and not other uses, yet the compilers widened it into a ban on every use.
+Reading such documentation is hard in three ways.
+Timing statements differ in strength: a typical latency or a published schedule is not a guarantee.
+Possession and permission separate: a lock-up gives access without permission to act, and its end is not the moment analysts first hold the data.
+Policies have scope: an embargo may cover publication and not other uses.
 
 We frame reading documentation as semantic compilation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; a consistency checker then tests each claim against the wording of the quote it cites, chiefly a guarantee-wording filter for weak compilers and not a proof that the quote states the claim.
 Unlike translation of requirements into temporal logic \citep{cosler2023nl2spec}, the input mixes timing statements of different strength with scoped policies; unlike document-level inference over contracts or conditional QA \citep{koreeda2021contractnli,sun2022conditionalqa}, the output is reused for every later question; and it supplies the availability semantics that look-ahead-freedom checkers assume \citep{fonseca2026laf}.
 
-Three results follow, all on development data.
-First, typed modalities keep timing strengths apart: gpt-6-luna and deepseek-flash contracts are right on all 126 items and 60 pairs of the modality set, while clause-level entailment without a typed modality makes 40 strict false-safe calls on real documentation.
-Second, on four providers new to the earlier formats (the transfer split), unchecked deepseek-flash contracts are not distinguishable in accuracy at 14 records from the model's best direct prompt (documentation first) and make no false-safe call at a labelled time; that prompt also makes none under practical labels. Under those labels the contracts answer 27--31 of 35 \textsc{available} questions correctly, against 12 for a null contract that reads no documentation. Their answers are monotone in time under a stated condition, and reuse makes compiling cheaper than answering after a few questions per route.
-Third, the limits: on the held-out split practical labels show no gain over the null contract, and the strict \textsc{available} answers and the off-grid disagreements with our reference on USDA lock-ups (\S\ref{sec:rq4}) rest on reading a date alone as a guarantee.
+Three results follow on the transfer split, four providers used as v2 development data.
+First, safety: deepseek-flash contracts make no false-safe call at a labelled time, where clause-level entailment without a typed modality makes 40 strict ones (the plain and documentation-first direct prompts make 0 and 2).
+Second, reuse: one compile pass costs about a quarter of answering with the documentation-first prompt under caching, and 0.13 of the plain prompt.
+Third, consistency: under a stated condition contract answers are monotone in time, while plain direct answers move backwards on 3 of 14 strict sequences.
+Unchecked, the contracts match the best direct prompt's accuracy under strict labels and trail it by 14 and 4 of 95 under practical labels; reading a date alone as a guarantee gives 6 false-safe points at unlabelled times; held-out providers show no practical gain.
 
 \paragraph{Contributions.}
-(1) A typed format for executable temporal contracts: timing modalities, scoped policies, business-day calendars and quotes located in hashed snapshots, with a consistency checker that serves as a guarantee-wording filter for weak compilers (\S\ref{sec:method}).
+(1) A typed format for executable temporal contracts: timing modalities, scoped policies, business-day calendars and quotes located in hashed snapshots, with a consistency checker, a guarantee-wording filter that helps weak compilers (\S\ref{sec:method}).
 (2) Reuse: contracts compiled once per route and document version, with costs and staleness risk (\S\ref{sec:rq4}).
 (3) RoutePIT, 718 questions in six splits, mostly in minimal pairs, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
 (4) An evaluation across three model families against direct answers, with oracle and checker ablations (\S\ref{sec:results}).
@@ -109,8 +113,8 @@ Usability is $U = A \wedge P \wedge V$, evaluated in strong Kleene logic over ev
 Availability through a route is an interval $(\ell, u]$.
 An exact observed time $u$ puts $\ell$ just below $u$, so the record is available from $u$ on (a guaranteed window of zero width holds only after $u$); observed polling gives last-absent and first-seen bounds; a date-only value spans the whole day in the source time zone, and by convention bounds availability above at its end.
 A typical latency yields no upper bound, and a schedule never yields one.
-When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), on the premise that no public route serves a record before its source publishes it. A release time that appears only in a calendar gives no strict bound and enters only through practical assumptions; a usual release time that the route's own documentation states is by convention a lower bound under both label regimes, and nothing more (\S\ref{sec:method}). Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
-An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}.
+When documentation gives no lower bound for a public route, the record's publication clock does, where it has one (EDGAR acceptance, a publication date, an ALFRED vintage date), as part of the anchor-clock convention (\S\ref{sec:method}): no public route serves a record before its source publishes it. A release time that appears only in a calendar gives no strict bound and enters only through practical assumptions; a usual release time that the route's own documentation states is by convention a lower bound under both label regimes, and nothing more (\S\ref{sec:method}). Pre-release routes, such as BEA's lock-up for designated officials, take the window their policy states.
+An error that admits data that were not provably usable is \emph{false-safe}; a definitive answer where the gold is \textsc{unresolved} is a \emph{false certification}. An \textsc{available} answer on \textsc{unresolved} gold counts as both; on transfer, deepseek-flash contracts have none, documentation first 2 strict, and clause-level NLI 29 strict and 9 practical.
 
 \input{sections_v2/method_v2}
 
@@ -125,31 +129,11 @@ Records come from public endpoints. They are SEC submissions data for five issue
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change one of these, the view mode, or the precision of the stamp a scalar pipeline would use (some route variants also change the recipient or purpose, Appendix~\ref{app:splits}).
-The benchmark has six splits and 718 items (Table~\ref{tab:status}; labels in Table~\ref{tab:splits}). The pilot covers SEC, BLS, BEA and ALFRED; the held-out split Treasury TIC, Census, Eurostat and a market-data vendor; the transfer split (14 constructed records, 26 route or purpose pairs) the Office of the Federal Register, USDA, UK DBT and UK ONS, with selection criteria recorded before any page was fetched. The perturbation sets use fictional providers (\S\ref{sec:perturb}).
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrll}
-\toprule
-Split & $n$ & Built & Formats run on it before v2 froze \\
-\midrule
-Pilot & 181 & before v0 & v0, v1, v2 \\
-Held-out & 86 & after v0 froze & v0, v1 (no v2) \\
-Perturbation 1 & 120 & after v0 froze & v0, v1, v2 \\
-Perturbation 2 & 110 & after v1 froze & v0, v1, v2 \\
-Transfer & 95 & after v1 froze & v0, v1, v2 \\
-Modality & 126 & during v2 design & v2 \\
-\bottomrule
-\end{tabular}}
-\caption{Split status. v0 and v1 are the earlier formats (\S\ref{sec:earlier}); perturbation set 1 was development data for v1.}
-\label{tab:status}
-\end{table}
+The benchmark has six splits and 718 items (Tables~\ref{tab:status} and~\ref{tab:splits}). The pilot covers SEC, BLS, BEA and ALFRED; the held-out split Treasury TIC, Census, Eurostat and a market-data vendor; the transfer split (14 constructed records, 26 route or purpose pairs) the Office of the Federal Register, USDA, UK DBT and UK ONS, with selection criteria recorded before any page was fetched; it served as v2 development data. The perturbation sets use fictional providers (\S\ref{sec:perturb}).
 
 \paragraph{Two label regimes.}
 Taken literally, documentation rarely guarantees availability, so a guarantees-only benchmark would be almost entirely \textsc{unresolved}.
-Each item therefore has two labels, both conditional on the four modelling conventions of \S\ref{sec:method} (permissive default, anchor clock, usual release time as a lower bound, date alone as a guarantee for that day); adjudication later moved some cells between \textsc{unavailable} and \textsc{unresolved}, which the reference contracts do not follow. The strict label uses documented guarantees plus these conventions. The practical label adds a fixed list of named, conservative assumptions for each split (six for the pilot), such as ``SEC website availability is at most 24 hours after acceptance''.
+Each item therefore has two labels, both conditional on the four modelling conventions of \S\ref{sec:method} (permissive default, anchor clock with its publication-time lower bound, usual release time as a lower bound, date alone as a guarantee for that day); adjudication later moved some cells between \textsc{unavailable} and \textsc{unresolved}, which the reference contracts do not follow. The strict label uses documented guarantees plus these conventions. The practical label adds a fixed list of named, conservative assumptions for each split (six for the pilot), such as ``SEC website availability is at most 24 hours after acceptance''.
 The list was frozen before any system was run.
 All 12 strict \textsc{available} gold answers on the real splits rest on the fourth convention: each follows from a date with no time (an ALFRED vintage, or a Eurostat or Federal Register publication date) read as covering that day.
 The reference contracts do not apply it to USDA's scheduled lock-up: they read ``on the morning of release'' as the time analysts enter, with no upper bound, while a compiled contract may write it as a date and so bound it by the end of the day.
@@ -161,7 +145,7 @@ Labels are drafted from explicit rules or hand-built contracts with cited eviden
 A sixth split of 126 items over synthetic route documents changes only how one stated time is worded: guaranteed by, no earlier than, scheduled, typical, date only, or a paraphrase that keeps the meaning. Its 60 pairs test whether a system keeps the modality apart from the time itself. Gold answers come from hand-written contracts through the shared resolver. Document headers in the synthetic sets encode the variant; neutral headers change no modality answer (Appendix~\ref{app:stats}).
 
 \paragraph{Development status and a locked test.}
-We designed the v2 format after seeing earlier formats' errors, so every number in this paper is a development result. The closest to a test is the held-out split (Table~\ref{tab:status}). The v2 prompt was revised once using gpt-6-luna's errors, then frozen for deepseek-flash and gemma3:12b (both versions are reported). As a locked test we specify RoutePIT-Hard: providers and documents chosen by a person other than the system's author, cases double-annotated, and one evaluation of two system arms fixed before any case exists. Arm A is the frozen v2 with gpt-6-luna and repair; Arm B is deepseek-flash with the frozen prompt and the checker's scope-wording rules switched off, chosen from the analysis in \S\ref{sec:diagnosis}; its answers equal the unchecked contracts' on every stored deepseek-flash run.
+We designed the format after seeing errors on these splits, so every number in this paper is a development result. The closest to a test is the held-out split, on which v2 first ran after the freeze (Table~\ref{tab:status}). The v2 prompt was revised once using gpt-6-luna's errors, then frozen for deepseek-flash and gemma3:12b (both versions are reported). As a locked test we specify RoutePIT-Hard: providers and documents chosen by a person other than the system's author, cases double-annotated, and one evaluation of two system arms fixed before any case exists. Arm A is the frozen v2 with gpt-6-luna and repair; Arm B is deepseek-flash with the frozen prompt and the checker's scope-wording rules switched off, chosen from the analysis in \S\ref{sec:diagnosis}; its answers equal the unchecked contracts' on every stored deepseek-flash run.
 
 \section{Experiments}
 \label{sec:experiments}
@@ -176,7 +160,7 @@ We report accuracy, false-safe rate, and pair accuracy, the number of pairs with
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-Typed modalities keep timing strengths apart (development data). deepseek-flash contracts are not distinguishable in accuracy from the best direct prompt, which is ahead in practical point estimates (by 14 and 4 of 95), and neither makes a practical false-safe call on transfer. The contracts add reuse, answers monotone in time under Property~3(b) and more \textsc{available} answers than the no-documentation contract. Held out, the strict gain rests on adjudication and practical labels show none. Compile when routes are reused or monotone answers matter.
+deepseek-flash contracts avoid the errors clause-level entailment makes on the same items (0 against 40 strict false-safe calls). Against the best direct prompt they add reuse, at about a quarter of its cost with caching, and answers monotone in time under Property~3(b). Unchecked, they match its accuracy under strict labels and trail it under practical ones (by 14 and 4 of 95), and neither makes a practical false-safe call on transfer. Per-question extraction is more accurate under strict labels (86 against 80--84 of 95) but uses 11 times the compile tokens. Compile per route when routes are reused or monotone answers matter. These are development results. Held-out providers show no practical gain over the null contract, and the strict gain there rests on adjudication.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -253,6 +237,26 @@ Modality & 126 & synthetic & document & 42 / 24 / 60 \\
 \end{tabular}}
 \caption{Size and gold label distribution per split (718 items).}
 \label{tab:splits}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrll}
+\toprule
+Split & $n$ & Built & Formats run on it before v2 froze \\
+\midrule
+Pilot & 181 & before v0 & v0, v1, v2 \\
+Held-out & 86 & after v0 froze & v0, v1 (v2 only after the freeze) \\
+Perturbation 1 & 120 & after v0 froze & v0, v1, v2 \\
+Perturbation 2 & 110 & after v1 froze & v0, v1, v2 \\
+Transfer & 95 & after v1 froze & v0, v1, v2 \\
+Modality & 126 & during v2 design & v2 \\
+\bottomrule
+\end{tabular}}
+\caption{Split status. v0 and v1 are the earlier formats (\S\ref{sec:earlier}); perturbation set 1 was development data for v1.}
+\label{tab:status}
 \end{table}
 
 \begin{table}[h]
@@ -345,7 +349,7 @@ v2, no checker & 0.60--0.62 & 0.00--0.04 & 17--21 & 0.58--0.61 & 0.00--0.02 & 6 
 v2 + repair & 0.56--0.60 & 0.00 & 17 & 0.51--0.58 & 0.00 & 6 \\
 \bottomrule
 \end{tabular}}
-\caption{Transfer split: 95 items from four providers in no other split (development). FS: false-safe rate. FC: definitive answers where the gold is \textsc{unresolved}. Ranges span two runs. Direct rows are one run each, except deepseek-flash's plain prompt, which spans its first run and a second one after the freeze (Appendix~\ref{app:systems}). Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: access, permission and validity judged separately first (v3 prompt; $^*$4 replies are errors). $^\ddagger$Documentation placed first for prompt caching; after the freeze. gpt-6-luna v2 rows are in-sample. Earlier v1 compiler: Table~\ref{tab:transfer}.}
+\caption{Transfer split: 95 items, four providers used as v2 development data. FS: false-safe rate. FC: definitive answers where the gold is \textsc{unresolved}. Ranges span two runs. Direct rows are one run each, except deepseek-flash's plain prompt, which spans its first run and a second one after the freeze (Appendix~\ref{app:systems}). Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: access, permission and validity judged separately first (v3 prompt; $^*$4 replies are errors). $^\ddagger$Documentation placed first for prompt caching; after the freeze. gpt-6-luna v2 rows are in-sample. Earlier v1 compiler: Table~\ref{tab:transfer}.}
 \label{tab:v2transfer}
 \end{table}
 
@@ -410,11 +414,31 @@ gemma v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 & 12 \\
 \label{tab:v2other}
 \end{table}
 
-\paragraph{Checker rule groups.}\label{app:verifier-ablation} Switching checker rule groups off on the cached contracts (post hoc) shows three effects. The guarantee check removes gemma3:12b's false-safe calls on the pilot (strict 0.11 to 0) and the modality set (0.10 to 0) and gives gpt-6-luna's first transfer run its gain (0.59 to 0.71), at no accuracy cost on these splits. The quote and expression checks remove gemma3:12b's transfer false-safe calls at some accuracy cost (first run 0.62 to 0.56 strict). The three scope-wording rules help no model; with deepseek-flash they flag 15 genuine restrictions worded as forbidden acts and cost 6 of 95 transfer items and all 6 of its purpose pairs (hence Arm B, \S\ref{sec:benchmark}). On the 28 hand-written transfer contracts, it detects no shifted time (0 of 28) and flags 20 unmutated ones (8 without the scope-wording rules; \path|experiments/v2/results_rp1_mutation.json|).
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Transfer strict accuracy} & \multicolumn{2}{c}{gemma3:12b FS rate} \\
+Checks on & gpt-6-luna & deepseek & gemma3:12b & pilot & modality \\
+\midrule
+None & .59/.71 & .84/.88 & .62/.60 & .11/0 & .10/.10 \\
+Quote, expression & .59/.71 & .84/.88 & .56/.60 & .11/0 & .10/.10 \\
+\quad + guarantee & .71/.71 & .84/.88 & .56/.60 & 0/0 & 0/0 \\
+\quad + scope & .59/.71 & .78/.82 & .56/.60 & .11/0 & .10/.10 \\
+All & .71/.71 & .78/.82 & .56/.60 & 0/0 & 0/0 \\
+\bottomrule
+\end{tabular}}
+\caption{Checker rule groups on cached contracts (post hoc; runs 1/2; strict). Output: \texttt{results\_s1\_salvage.json}.}
+\label{tab:rules}
+\end{table}
+
+\paragraph{Checker rule groups.}\label{app:verifier-ablation} Switching checker rule groups off on the cached contracts (post hoc, Table~\ref{tab:rules}) shows three effects. The guarantee check removes gemma3:12b's false-safe calls on the pilot (strict 0.11 to 0) and the modality set (0.10 to 0) and gives gpt-6-luna's first transfer run its gain (0.59 to 0.71), at no accuracy cost on these splits. The quote and expression checks remove gemma3:12b's transfer false-safe calls at some accuracy cost (first run 0.62 to 0.56 strict). The three scope-wording rules improve accuracy under our labels for no model; with deepseek-flash they flag 15 genuine restrictions worded as forbidden acts and cost 6 of 95 transfer items and all 6 of its purpose pairs (hence Arm B, \S\ref{sec:benchmark}). On the 28 hand-written transfer contracts, it detects no shifted time (0 of 28) and flags 20 unmutated ones (8 without the scope-wording rules; \path|experiments/v2/results_rp1_mutation.json|).
 
 \paragraph{An omission check.} Post hoc and not adopted, we turned a possession claim with no quote, and a validation marked not required with no quote, into unknown. This removes every false-safe call of the checked replication contracts but blocks nearly all correct \textsc{available} answers (deepseek-flash transfer practical 27--31 to 0), because the prompt's normal reply for no validation has no quote, so it is not a usable rule.
 
-\paragraph{A stronger model.}\label{app:v4pro} After the freeze we ran deepseek-v4-pro on the transfer split under a declared cap of 115 calls (111 used): two compile runs with the frozen prompt and one direct-answer run with the same prompt as the deepseek-flash direct row. Its contracts score 0.82 and 0.81 strict without the checker and 0.78--0.79 with reject or repair, 0.69--0.77 practical, with no false-safe call in any arm or run, and get both members of 15 of 26 pairs right under strict labels (13--15 practical). Its direct answers score 0.84 strict and 0.83 practical (80 and 79 of 95, two unparseable) with 2 strict and 3 practical false-safe calls and 13 and 10 pairs. A compile run used 86{,}359 tokens and the direct run 669{,}969, so one compile pass cost 0.13 of answering directly (\path|experiments/v2/results_w7_transfer_v21_deepseek-v4-pro.json|, \path|experiments/transfer/results_transfer_llm_qa_docs_deepseek-v4-pro.json|).
+\paragraph{A stronger model.}\label{app:v4pro} After the freeze we ran deepseek-v4-pro on the transfer split under a declared cap of 115 calls (111 used): two compile runs with the frozen prompt and one direct-answer run with the same prompt as the deepseek-flash direct row. Its contracts score 0.82 and 0.81 strict without the checker and 0.78--0.79 with reject or repair, 0.69--0.77 practical, with no false-safe call in any arm or run, and get both members of 15 of 26 pairs right under strict labels (13--15 practical). Its direct answers score 0.84 strict and 0.83 practical (80 and 79 of 95, two unparseable) with 2 strict and 3 practical false-safe calls and 13 and 10 pairs. Under practical labels its \textsc{available} precision is 0.91 and recall 0.86 (contracts 1.00 and 0.69--0.80). A compile run used 86{,}359 tokens and the direct run 669{,}969, so one compile pass cost 0.13 of answering directly (\path|experiments/v2/results_w7_transfer_v21_deepseek-v4-pro.json|, \path|experiments/transfer/results_transfer_llm_qa_docs_deepseek-v4-pro.json|).
 
 \paragraph{Registered open-weight replication.}\label{app:replication} We ran the frozen v2.1 compiler prompt and checker with four local open-weight models, qwen3:8b, qwen3.5:4b, phi4-mini and llama3.2:3b (Qwen, Phi and Llama families), in two compile runs each on the transfer split (95 questions, 14 records) and the held-out split (86 questions), and collected each model's direct answers to the frozen plain direct prompt (Table~\ref{tab:replication}). Three predictions were registered before any output, except that qwen3:8b's transfer direct answers were stored by an earlier run, so P2 was not pre-registered for that model.
 
@@ -460,7 +484,7 @@ llama3.2:3b unchecked, repair & 0.43 & 0 & 0.47 & 0 & 0.72 & 0 & 0.88 & 2 \\
 
 \paragraph{Prompt caching.} In the documentation-first run, 2{,}594 of its 3{,}349 prompt tokens per question were cached, with 1{,}339 completion tokens; the cost ratio of \S\ref{sec:rq4} prices cached tokens at 0.1--0.25 of uncached ones.
 
-\paragraph{v2 runs.} The v2 stages used 757 calls against 760 declared: 142 for the first prompt and 142 for the frozen revision with gpt-6-luna, and 473 for deepseek-flash and gemma3:12b (two smoke tests, two compile runs over five splits each, and one direct-answer run on the transfer split each), plus, under separate caps, 16 for two post-freeze deepseek-flash compile runs on the held-out split and 111 for deepseek-v4-pro. Two compile calls were served from the smoke-test cache. One deepseek-flash direct answer on the transfer split was unparseable; it is scored as wrong and never as false-safe, and invalid outputs are excluded from false-certification counts. The first, unrevised v2 prompt scored 0.66/0.64 (strict/practical) on the transfer split and 0.70--0.76/0.78--0.84 on the pilot with gpt-6-luna (ranges over runs and checker arms), with no false-safe call on these two splits; the revision added the guaranteed-window reading of stated ranges and recurring windows, and day offsets relative to the record anchor. Outputs: \path|experiments/v2/results_b7_specs_v2*.json|, \path|experiments/v2/results_d1_d4.json|. gpt-6-luna's two transfer runs without the checker differ by 0.12 under strict labels, mostly in whether a stated release time is written as a guaranteed window, which repair downgrades.
+\paragraph{v2 runs.} The v2 stages used 757 calls against 760 declared: 142 for the first prompt and 142 for the frozen revision with gpt-6-luna, and 473 for deepseek-flash and gemma3:12b (two smoke tests, two compile runs over five splits each, and one direct-answer run on the transfer split each), plus, under separate caps, 16 for two post-freeze deepseek-flash compile runs on the held-out split, 16 compile and 86 direct-answer calls of gemma3:12b on the held-out split (caps 18 and 88) and 111 for deepseek-v4-pro. Two compile calls were served from the smoke-test cache. One deepseek-flash direct answer on the transfer split was unparseable; it is scored as wrong and never as false-safe, and invalid outputs are excluded from false-certification counts. The first, unrevised v2 prompt scored 0.66/0.64 (strict/practical) on the transfer split and 0.70--0.76/0.78--0.84 on the pilot with gpt-6-luna (ranges over runs and checker arms), with no false-safe call on these two splits; the revision added the guaranteed-window reading of stated ranges and recurring windows, and day offsets relative to the record anchor. Outputs: \path|experiments/v2/results_b7_specs_v2*.json|, \path|experiments/v2/results_d1_d4.json|. gpt-6-luna's two transfer runs without the checker differ by 0.12 under strict labels, mostly in whether a stated release time is written as a guaranteed window, which repair downgrades.
 
 \paragraph{Model repair after the freeze.} The checker asks for a new model reading when a quote is not found in the documentation, a time expression cannot be evaluated or a window is inverted; the reported arms instead set such fields to none. We later ran this step once per flagged field, in one round, on the cached v2 contracts of all five development splits: the model gets the compile prompt, its earlier value and the reason, and returns only that field, which the deterministic checker then tests again. deepseek-flash had no flagged field. gpt-6-luna had 4 (3 fixed): set 2 gains 6 items in each run (98 and 96 of 110) and the pilot run whose field was fixed gains 5 strict and loses 5 practical items. gemma3:12b had 25 (10 fixed; 25 calls, one reply unparseable): accuracy rises in 4 of its 10 split-run cells (pilot strict 141 to 151, transfer 53 to 57 strict and 48 to 58 practical, set 1 64 to 70, set 2 81 to 87) and falls in none, but the repaired contracts add false-safe calls on two cells (transfer practical 0 to 2, set 1 4 to 6). Output: \path|experiments/v2/results_r21_model_repair.json|.
 
@@ -483,7 +507,7 @@ The three further contested items are the DBT trading-decision variants (\path|d
 
 Weekly-window diagnostic (Appendix~\ref{app:revised}). For each of the two records and the two batch documents (the original and its paraphrase) we added cutoffs at 19:00 on the registration day, 12:00 the next day, and 17:00, 19:00 and 20:30 on the Friday of the intended batch. Gold labels come from the hand contract used to build set 2 (\textsc{unavailable} at the first three, \textsc{unresolved} at 19:00 Friday, \textsc{available} at 20:30). These cutoffs were chosen after we saw the compiled contracts, so the diagnostic shows a failure the frozen test missed and is not a fresh test. Correct answers of 20: 4 for every run (v0, v1, Qwen3-8B v1); false-safe answers: v0 0 and 0, v1 12 and 10, Qwen3-8B v1 12 and 12; of these, 4 per run fall inside the Friday window (gold \textsc{unresolved}) and the rest before it. Output: \path|experiments/analysis/results_weekly_diagnostic.json|.
 
-The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation. The decomposed variants receive the same inputs and must return, for strict and practical labels separately, YES, NO or UNKNOWN for access through the route, permission for the purpose and validity of the record, with a quote and, for access, earliest and latest times, followed by the final answer; available requires three YES answers. Its first version's two strict false-safe calls are \path|usda_02__lock:1230:trading| and \path|dbt_03|. The second version (v2) adds the three modelling conventions, says that authorised pre-release access counts as access, and defines validity as completion of an explicitly required validation step (YES if none is required); it was run on the transfer split and on the 92 set-2 items outside the weekly-window template. Its validity question is worded with reversed polarity (``did a required step remain incomplete'', answered YES when none is required); every one of its answers gives validity YES, so the wording blocked no item. Combining its three parts mechanically by the stated rule would be worse than its final answers (transfer 55 and 39 correct of 95, with 6 and 29 false-safe; set 2 54 of 92, 10 false-safe), so its final answers override parts that it often marks UNKNOWN even when it quotes an exact time. A third version (v3), run after the v2 freeze with gpt-6-luna and deepseek-flash on the transfer split only, changes just the validity line to the polarity of the other two parts (YES if every required step is complete or none is required, NO if one is still incomplete); otherwise it is v2. Output: \path|experiments/analysis/results_pair_accuracy.json|, \path|experiments/v2/results_e07_decomposed_v3.json|.
+The direct-answer baseline receives the question, the record, the same assumptions and (in the with-docs condition) the same documentation, and must answer \textsc{available}, \textsc{unavailable} or \textsc{unresolved}. Unparseable outputs are counted as errors, never as false-safe answers. The closed-book condition receives everything except the documentation. The decomposed variants receive the same inputs and must return, for strict and practical labels separately, YES, NO or UNKNOWN for access through the route, permission for the purpose and validity of the record, with a quote and, for access, earliest and latest times, followed by the final answer; available requires three YES answers. Its first version's two strict false-safe calls are \path|usda_02__lock:1230:trading| and \path|dbt_03|. The second version (v2) adds three of the four conventions of \S\ref{sec:method} (permissive default, anchor clock with its publication-time bound, usual release time), says that authorised pre-release access counts as access, and defines validity as completion of an explicitly required validation step (YES if none is required); it was run on the transfer split and on the 92 set-2 items outside the weekly-window template. Its validity question is worded with reversed polarity (``did a required step remain incomplete'', answered YES when none is required); every one of its answers gives validity YES, so the wording blocked no item. Combining its three parts mechanically by the stated rule would be worse than its final answers (transfer 55 and 39 correct of 95, with 6 and 29 false-safe; set 2 54 of 92, 10 false-safe), so its final answers override parts that it often marks UNKNOWN even when it quotes an exact time. A third version (v3), run after the v2 freeze with gpt-6-luna and deepseek-flash on the transfer split only, changes just the validity line to the polarity of the other two parts (YES if every required step is complete or none is required, NO if one is still incomplete); otherwise it is v2. Output: \path|experiments/analysis/results_pair_accuracy.json|, \path|experiments/v2/results_e07_decomposed_v3.json|.
 
 \input{sections_v2/theory}
 

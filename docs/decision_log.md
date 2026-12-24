@@ -763,3 +763,6 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R16_2026-12-24.md). Up from 4. Agent-doab
 - Contracts (unchecked, two runs) minus K-RC is negative in all eight paired record bootstraps; intervals exclude zero for held-out r1 strict -0.058 [-0.113,-0.012], practical -0.116 [-0.203,-0.027], transfer r0 practical -0.158 [-0.345,-0.019] (results_r17_score.json).
 - Reading, as declared: one false-safe call, so formally the contract keeps a safety edge beyond the taxonomy (0 against 1 of 362 regime answers). Accuracy: the typed semantics given to a prompt beats compiled contracts on real text; compiling adds reuse, monotonicity and inspectable quotes, not accuracy.
 - Paper (with Set A reframe by the Sonnet worker, lead-verified; unverified "annotator also chose the conventions" clause removed): new title, abstract, Section 7.2 paragraph and Discussion report this; "Recall, pairs and providers" and "What the checker does" moved to Appendix (stat_checks). Discussion ends on page 8; 0 undefined, 0 em-dashes, 103 passed.
+
+## D-171 (2026-12-24) ARIS Opus R17: 4.5/10, not ready
+Saved verbatim (docs/reviews/ARIS_OPUS_R17_2026-12-24.md). Down from 5: the semantics-in-prompt result makes the compiler a delivery mechanism; reviewer asks for Arm C (semantics prompt) in RoutePIT-Hard. IC1 is a lead error (most-accurate claim ignores per-question extraction strict 86).

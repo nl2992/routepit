@@ -748,3 +748,6 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R15_2026-12-23.md). Drop from 5 follows t
 
 ## D-167 (2026-12-24) Paper: modality claim rewritten after D-166
 Abstract, introduction, Section 7.2 and conclusion now credit the modality safety gain to the typed modality categories (no false-safe call in contracts or in the direct prompt given the rules; 8 and 12 without), with contracts 126 against the rubric prompt 119 through the conventions. Dropped the zone-forgiveness sentence (116) for page fit; Limitations keeps the time-zone caveat. Checks: page 9 starts Limitations, 0 undefined, 0 em-dashes, 103 passed.
+
+## D-168 (2026-12-24) ARIS Opus R16: 5/10, not ready
+Saved verbatim (docs/reviews/ARIS_OPUS_R16_2026-12-24.md). Up from 4. Agent-doable: Set A reframe; Set B modality-rules-plus-conventions prompt on transfer and held-out (~181 calls). Person-gated: full blind second annotation, guarantee items, RoutePIT-Hard.

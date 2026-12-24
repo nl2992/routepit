@@ -689,3 +689,6 @@ experiments/v2/r11_analyses.py -> results_r11_analyses.json: per-class strict/pr
 
 ## D-154 (2026-12-23) R10/R11 Set 1 rewrite plus D-153 analyses in the paper (Sonnet worker, lead-verified)
 Abstract rebuilt on three claims; verifier renamed checker (text and Figure 2); split-status table; strict regime scoped to 12 AVAILABLE items with per-class recall; held-out 40-question assumption-independent result (null 24, or 30 with assumptions, in the abstract); conventions made consistent (date-only as fourth convention); null-contract safety split-qualified; purpose pairs under both labelings; omission check as negative appendix result; R10 items 1-4 and R11 items 1,2,5,6,7 fixed. Checks: page 9 starts Limitations, 0 undefined, 0 em-dashes, pytest 99.
+
+## D-155 (2026-12-23) ARIS Opus R12: 5.5/10, almost (first "almost")
+Saved verbatim (docs/reviews/ARIS_OPUS_R12_2026-12-23.md). Set A presentation-only; Set B off-grid labels need a person, frontier baseline needs funded calls; Set C needs RoutePIT-Hard.

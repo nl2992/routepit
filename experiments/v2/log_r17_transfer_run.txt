@@ -1,0 +1,6 @@
+95 calls planned (cap 99)
+20/95 live=20
+40/95 live=40
+60/95 live=60
+80/95 live=80
+{"model": "deepseek-flash", "effort": "deepseek max_tokens=16000", "max_calls": 99, "live_calls": 95, "cache_hits": 0, "tokens": {"prompt": 381981, "completion": 185540}}

@@ -731,3 +731,6 @@ Calls: K-H1 86/90, K-H2 86/90, K-T2 95/99, K-M1 126/130, K-M2 126/130; 1 connect
 
 ## D-163 (2026-12-23) Paper updated with D-161/D-162 DeepSeek results (Sonnet worker, lead-verified)
 Abstract: modality set as same-item evidence (126 vs 111 and 104; 0 vs 8 and 12 false-safe; caveats: one wording, time-zone asymmetry, DRAFT gold); contract as reusable artifact; accuracy split-dependent: transfer not distinguishable from documentation-first over two runs each, held-out direct prompts more accurate (79/81 vs 72/75 practical) with contracts making no false-safe call (not significant). Pre-stated held-out parity reading reported as not met. Docs-first run-2 per-provider/pair counts derived from results_r3_docsfirst_r2.json. Checks pass.
+
+## D-164 (2026-12-23) ARIS Opus R15: 4/10, not ready
+Saved verbatim (docs/reviews/ARIS_OPUS_R15_2026-12-23.md). Drop from 5 follows the held-out direct-prompt result (D-162). Zero-person options: modality-rubric control (126 calls), Set 1 presentation. Person-gated: blind re-adjudication, second annotation, RoutePIT-Hard.

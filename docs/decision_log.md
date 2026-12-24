@@ -683,3 +683,6 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R10_2026-12-23.md). Stop rule (>= 7.5) no
 
 ## D-152 (2026-12-23) ARIS Opus R11 on request (4.5/10, not ready), manuscript unchanged since R10
 Saved verbatim (docs/reviews/ARIS_OPUS_R11_2026-12-23.md). No changes made.
+
+## D-153 (2026-12-23) R10/R11 zero-call analyses (Sonnet-built, lead spot-checked)
+experiments/v2/r11_analyses.py -> results_r11_analyses.json: per-class strict/practical results (strict gold AVAILABLE 12 in total; deepseek-flash contracts find 10); held-out items whose reference answer depends on no named assumption (40, via build_heldout reference resolved with and without H1-H5; excludes the 8 adjudicated TIC cells): deepseek-flash 34/30, null 24 without assumptions (30 with); omission check (post hoc) not usable as a rule (validation rule fires on normal no-validation replies); purpose pairs under both labelings; the two 0.91-0.95 figures equal only with repair; gemma unverified FS per split 20/5 pilot, 0/0 held-out, 4/2 transfer; pre/post adjudication gains vs plain prompt reproduced. Blind relabel form (34 cells incl. 10 controls) built: scripts/make_blind_relabel_html.py, scorer scripts/score_blind_relabel.py.

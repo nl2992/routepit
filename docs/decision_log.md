@@ -698,3 +698,6 @@ Abstract on three claims (typed modalities; matched accuracy with zero labelled 
 
 ## D-157 (2026-12-23) ARIS Opus R13: 5.5/10, almost (unchanged from R12)
 Saved verbatim (docs/reviews/ARIS_OPUS_R13_2026-12-23.md). Zero-call Sets A and B open; C(a) modality-set baselines (~250 calls) blocked on DeepSeek balance or Codex quota; C(b) funded frontier; C(c) RoutePIT-Hard needs a person.
+
+## D-158 (2026-12-23) R13 Set B analyses (Sonnet-built, lead spot-checked)
+experiments/v2/r13_setb.py -> results_r13_setb.json. B1: on all 40 strict (20 practical) NLI false-safe items, deepseek-flash contracts never answer AVAILABLE in any arm or run (access never YES); usual-time sentences compiled as scheduled or no_earlier_than (no upper bound); cue rule is a keyword rule written after seeing the sentences (post hoc, disclosed). B2: off-grid agreement reproduced (direct 118, contracts 110/114, luna 114 of 126 strict; contract disagreements 6 USDA date-reading + ONS in opposite directions per run). B3: per-provider risk-coverage; practical recall gain over null is mostly Federal Register (and ONS in r1). B4: tab:risk gemma row mixed arms (repair alone 9-12/0/56-63); conventions = four plus publication-clock lower bound folded into item 2; held-out v2 specs all committed after the freeze; FS and FC overlap counts.

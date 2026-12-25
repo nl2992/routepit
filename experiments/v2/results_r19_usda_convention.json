@@ -1,0 +1,289 @@
+{
+ "provenance": {
+  "tracker_item": "R19-usda-convention",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "d4ebd2bd8ffd3c7cb8acfa83f1c0c9c3d2e110a0",
+  "generated_at": "2026-12-25T04:27:08+00:00",
+  "inputs": {
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "experiments/v2/raw_t3b_grid_deepseek-flash.json": "07bd174c85baefd1b1a1386acd37da2f8c7e04b3a5fdda0191bc9f25b8d67b94"
+  }
+ },
+ "note": "zero calls; DEVELOPMENT; see module docstring",
+ "labelled_transfer": {
+  "strict": {
+   "reference_A_matches_adjudicated": 90,
+   "reference_B_matches_adjudicated": 90,
+   "n": 95,
+   "flips_A_to_B": [],
+   "reference_mismatches": [
+    {
+     "id": "ons_02__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_03__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_03__route:ons_prerelease:0815",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_04__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_04__route:ons_prerelease:0815",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    }
+   ]
+  },
+  "practical": {
+   "reference_A_matches_adjudicated": 90,
+   "reference_B_matches_adjudicated": 90,
+   "n": 95,
+   "flips_A_to_B": [],
+   "reference_mismatches": [
+    {
+     "id": "ons_02__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_03__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_03__route:ons_prerelease:0815",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_04__pre:prev1600:internal",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    },
+    {
+     "id": "ons_04__route:ons_prerelease:0815",
+     "base_item": false,
+     "reference": "UNAVAILABLE",
+     "label": "UNRESOLVED"
+    }
+   ]
+  }
+ },
+ "grid": {
+  "strict": {
+   "points": 126,
+   "reference_points_changed_A_to_B": [
+    "usda_01|24",
+    "usda_01|48",
+    "usda_02|24",
+    "usda_02|48",
+    "usda_03|24",
+    "usda_03|48"
+   ],
+   "A": {
+    "direct plain": {
+     "agreement": 118,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r0": {
+     "agreement": 110,
+     "false_safe": 6,
+     "false_safe_points": [
+      "usda_01|24",
+      "usda_01|48",
+      "usda_02|24",
+      "usda_02|48",
+      "usda_03|24",
+      "usda_03|48"
+     ]
+    },
+    "deepseek-flash contracts none r1": {
+     "agreement": 114,
+     "false_safe": 6,
+     "false_safe_points": [
+      "usda_01|24",
+      "usda_01|48",
+      "usda_02|24",
+      "usda_02|48",
+      "usda_03|24",
+      "usda_03|48"
+     ]
+    },
+    "deepseek-flash contracts repair r0": {
+     "agreement": 110,
+     "false_safe": 6,
+     "false_safe_points": [
+      "usda_01|24",
+      "usda_01|48",
+      "usda_02|24",
+      "usda_02|48",
+      "usda_03|24",
+      "usda_03|48"
+     ]
+    },
+    "deepseek-flash contracts repair r1": {
+     "agreement": 114,
+     "false_safe": 6,
+     "false_safe_points": [
+      "usda_01|24",
+      "usda_01|48",
+      "usda_02|24",
+      "usda_02|48",
+      "usda_03|24",
+      "usda_03|48"
+     ]
+    },
+    "gpt-6-luna contracts repair r0": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r1": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    }
+   },
+   "B": {
+    "direct plain": {
+     "agreement": 112,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r0": {
+     "agreement": 116,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r0": {
+     "agreement": 116,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r0": {
+     "agreement": 108,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r1": {
+     "agreement": 108,
+     "false_safe": 0,
+     "false_safe_points": []
+    }
+   }
+  },
+  "practical": {
+   "points": 126,
+   "reference_points_changed_A_to_B": [],
+   "A": {
+    "direct plain": {
+     "agreement": 123,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r0": {
+     "agreement": 100,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r0": {
+     "agreement": 100,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r0": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r1": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    }
+   },
+   "B": {
+    "direct plain": {
+     "agreement": 123,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r0": {
+     "agreement": 100,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts none r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r0": {
+     "agreement": 100,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "deepseek-flash contracts repair r1": {
+     "agreement": 120,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r0": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    },
+    "gpt-6-luna contracts repair r1": {
+     "agreement": 114,
+     "false_safe": 0,
+     "false_safe_points": []
+    }
+   }
+  }
+ }
+}

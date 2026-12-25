@@ -1,0 +1,4962 @@
+{
+ "provenance": {
+  "tracker_item": "R19-tables",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "mixed",
+  "prompt_id": "COMPILER_V2_1",
+  "model_calls": 0,
+  "git_commit": "d4ebd2bd8ffd3c7cb8acfa83f1c0c9c3d2e110a0",
+  "generated_at": "2026-12-25T04:27:17+00:00",
+  "inputs": {
+   "experiments/heldout/preds_heldout_llm_qa_docs.json": "5502d777e4185a194199e4d45c3d7959fccce44b69081b098a182271134b53ea",
+   "experiments/transfer/preds_transfer_llm_qa_docs.json": "87ad627c20e30b6735aae692388bbd79590c27de3f17359f8fbe248dc5faf233",
+   "experiments/transfer/preds_transfer_llm_qa_docs_deepseek-flash.json": "247cb77083ad8e7974a62415e1752e29aac293a47702d743acd612657573a41f",
+   "experiments/transfer/preds_transfer_llm_qa_docs_gemma3-12b.json": "5aee6821d3e69f285bfa8a607dc9681f03cefc8b4840d7e5522c4f4c874fc21f",
+   "experiments/v2/preds_b25_nli_transfer_deepseek-flash.json": "4b71017cb8f27044a754c90d5d944901001824680f6093c43c5630eaadaf32d4",
+   "experiments/v2/results_p13b_docs_first_qa.json": "8da1b171e23e01bf95797882af032906382a507c4d68df9c62d3aca55bbc5fe9",
+   "experiments/v2/results_p13b_docs_first_qa_heldout.json": "09093c0570a9b4fb40ca264761bd45cf4138b9087617bf9ca91ed16be6d7704f",
+   "experiments/v2/results_r17_rules_conventions_heldout.json": "83eb819ddb1827b874af91a024ae46fbcd8c82b843382ecd155a444c1f5eba13",
+   "experiments/v2/results_r17_rules_conventions_transfer.json": "9d8363bbd47ebe25e8645a7d56dd2f9b62e7dd8fc6651352b3d043341f8ce6dd",
+   "experiments/v2/results_r17_score.json": "49ec1e4b556a8d57a7f625d748eb41937812766bdf5f5c2b88d7d77dc5871a74",
+   "experiments/v2/results_r3_docsfirst_r2.json": "abc1069412fcdde29c3ff97924e8715ad618aa3138b5f7601bd65a0dae90e7ca",
+   "experiments/v2/results_r3_plain_r1.json": "950a127a8ecd17f168318465b736f4c494e1302a60642f6e20fa1a6f1708ee29",
+   "experiments/v2/results_r6_heldout_direct_deepseek-flash.json": "035381f1b61d687aa5fc7cca57c2238ff5f9290153676b37e995539fca7f6811",
+   "experiments/v2/results_r6_heldout_direct_gemma3-12b.json": "6686baec772bbeab648768a7e6b97a0757b9f609daca9c285c82d43940e70fc6",
+   "experiments/v2/specs_b24_query_transfer_deepseek-flash.json": "ac2cb9d682df1528a8289f60fa07e892f58840412b0844b7b7b37a953974ec23",
+   "experiments/v2/specs_v21_heldout_deepseek-flash_r0.json": "57133e42e5469d9e43df8627e147501196647c7c55ff63747cc97440d400bfa9",
+   "experiments/v2/specs_v21_heldout_deepseek-flash_r1.json": "84cce1771a9ad391725e23219ca46a85da142ac04d9051fd29bc46d1c32b19f2",
+   "experiments/v2/specs_v21_heldout_gemma3-12b_r0.json": "ac807b643447bd9908dc858865af17f4574e223925c84e1924f77adcb25b5acd",
+   "experiments/v2/specs_v21_heldout_gemma3-12b_r1.json": "a8453b894eb7cc3678765a2f898af1154bed2995c037120bd01e605c6507d62f",
+   "experiments/v2/specs_v21_transfer_deepseek-flash_r0.json": "f3fb297ec42b0d9ae40c9e978f5a96f78b3f6f1a8f4d5a9aed30bea929ce71e4",
+   "experiments/v2/specs_v21_transfer_deepseek-flash_r1.json": "4686b0932ac88ae96bc370da5b9f18e61281ca0041e7e30dc75aa1e25a2514d3",
+   "experiments/v2/specs_v21_transfer_gemma3-12b_r0.json": "fe21f2dc53e501cdc77fad70264c54d446bd4275f9a8631e40f9cb9eb000ee83",
+   "experiments/v2/specs_v21_transfer_gemma3-12b_r1.json": "4bd4b2e097338dd44d5b071e2e11bd557d8aa97770336c1be2cb6a5a86e21c68",
+   "experiments/v2/specs_v21_transfer_r0.json": "eb17f905cbddc029334220dece7376456846437e2b6351db675e7d9ba46881d2",
+   "experiments/v2/specs_v21_transfer_r1.json": "011948c38fc05ca0e5ac45353a38ab916f45ae95291edc4c8ca1843bf29b8e2e",
+   "benchmarks/heldout/cases.jsonl": "6248972d8365b443be1c0c52b7ea946dadaa2e023ac3df96d3d410e65546136f",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc",
+   "benchmarks/second_annotator/sheet.csv": "10e17debacd2120e900534c88a27948481e2d44de190af94b8beff53d89ae8b2",
+   "benchmarks/pair_adjudication/sheet.csv": "0c688c39f1028bd46d6efe6a01fc053588045e38b16f0f6a02cde038bfc480c5"
+  }
+ },
+ "note": "zero calls; DEVELOPMENT; see module docstring",
+ "main_table": {
+  "transfer": {
+   "null contract": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 41,
+      "false_safe": 0,
+      "false_certifications": 14,
+      "coverage": 0.242,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 45,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.495,
+      "available_correct": 12,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "always UNRESOLVED": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 46,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 15,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts none": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 80,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.421,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 84,
+      "false_safe": 0,
+      "false_certifications": 5,
+      "coverage": 0.505,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.663,
+      "available_correct": 27,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 82,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.789,
+      "available_correct": 31,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts repair": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.358,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 78,
+      "false_safe": 0,
+      "false_certifications": 5,
+      "coverage": 0.442,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 66,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.6,
+      "available_correct": 27,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.726,
+      "available_correct": 31,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "luna contracts repair": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 67,
+      "false_safe": 0,
+      "false_certifications": 5,
+      "coverage": 0.326,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 67,
+      "false_safe": 0,
+      "false_certifications": 5,
+      "coverage": 0.326,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 65,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.611,
+      "available_correct": 27,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 65,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.611,
+      "available_correct": 27,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma contracts repair": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 53,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.432,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 57,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.474,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 48,
+      "false_safe": 0,
+      "false_certifications": 6,
+      "coverage": 0.589,
+      "available_correct": 9,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 55,
+      "false_safe": 0,
+      "false_certifications": 6,
+      "coverage": 0.663,
+      "available_correct": 12,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "rules prompt": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 85,
+      "false_safe": 0,
+      "false_certifications": 1,
+      "coverage": 0.432,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 87,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.768,
+      "available_correct": 34,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "plain": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.326,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     },
+     {
+      "n": 95,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 1,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 81,
+      "false_safe": 4,
+      "false_certifications": 2,
+      "coverage": 0.779,
+      "available_correct": 34,
+      "gold_available": 35,
+      "invalid_or_missing": 1
+     },
+     {
+      "n": 95,
+      "correct": 83,
+      "false_safe": 4,
+      "false_certifications": 1,
+      "coverage": 0.779,
+      "available_correct": 32,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "docs first": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 80,
+      "false_safe": 2,
+      "false_certifications": 2,
+      "coverage": 0.4,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 1,
+      "coverage": 0.347,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 86,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.747,
+      "available_correct": 32,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 79,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.684,
+      "available_correct": 30,
+      "gold_available": 35,
+      "invalid_or_missing": 1
+     }
+    ]
+   },
+   "clause NLI": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 38,
+      "false_safe": 40,
+      "false_certifications": 39,
+      "coverage": 0.853,
+      "available_correct": 3,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 62,
+      "false_safe": 20,
+      "false_certifications": 14,
+      "coverage": 0.958,
+      "available_correct": 29,
+      "gold_available": 35,
+      "invalid_or_missing": 1
+     }
+    ]
+   },
+   "per-question none": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 86,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.484,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 79,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.737,
+      "available_correct": 28,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "per-question repair": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 79,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.411,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.663,
+      "available_correct": 28,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "luna plain": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 56,
+      "false_safe": 2,
+      "false_certifications": 11,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 52,
+      "false_safe": 10,
+      "false_certifications": 6,
+      "coverage": 0.642,
+      "available_correct": 22,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma plain": {
+    "strict": [
+     {
+      "n": 95,
+      "correct": 46,
+      "false_safe": 5,
+      "false_certifications": 45,
+      "coverage": 0.979,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 95,
+      "correct": 35,
+      "false_safe": 59,
+      "false_certifications": 15,
+      "coverage": 1.0,
+      "available_correct": 34,
+      "gold_available": 35,
+      "invalid_or_missing": 0
+     }
+    ]
+   }
+  },
+  "heldout": {
+   "null contract": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 62,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.047,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 76,
+      "false_safe": 2,
+      "false_certifications": 0,
+      "coverage": 0.674,
+      "available_correct": 31,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "always UNRESOLVED": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 58,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 20,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts none": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 10,
+      "coverage": 0.395,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 69,
+      "false_safe": 0,
+      "false_certifications": 9,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 75,
+      "false_safe": 0,
+      "false_certifications": 2,
+      "coverage": 0.698,
+      "available_correct": 26,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 2,
+      "coverage": 0.651,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts repair": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 10,
+      "coverage": 0.395,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 69,
+      "false_safe": 0,
+      "false_certifications": 9,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 75,
+      "false_safe": 0,
+      "false_certifications": 2,
+      "coverage": 0.698,
+      "available_correct": 26,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 2,
+      "coverage": 0.651,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma contracts repair": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 50,
+      "false_safe": 0,
+      "false_certifications": 12,
+      "coverage": 0.186,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 50,
+      "false_safe": 0,
+      "false_certifications": 12,
+      "coverage": 0.186,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 60,
+      "false_safe": 0,
+      "false_certifications": 2,
+      "coverage": 0.558,
+      "available_correct": 17,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 86,
+      "correct": 64,
+      "false_safe": 2,
+      "false_certifications": 2,
+      "coverage": 0.628,
+      "available_correct": 21,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "rules prompt": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 8,
+      "coverage": 0.372,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 82,
+      "false_safe": 1,
+      "false_certifications": 2,
+      "coverage": 0.779,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "plain": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 77,
+      "false_safe": 1,
+      "false_certifications": 5,
+      "coverage": 0.337,
+      "available_correct": 1,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 81,
+      "false_safe": 2,
+      "false_certifications": 2,
+      "coverage": 0.779,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "docs first": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 76,
+      "false_safe": 3,
+      "false_certifications": 8,
+      "coverage": 0.395,
+      "available_correct": 1,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 79,
+      "false_safe": 4,
+      "false_certifications": 5,
+      "coverage": 0.814,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "luna plain": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 58,
+      "false_safe": 2,
+      "false_certifications": 6,
+      "coverage": 0.151,
+      "available_correct": 1,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 52,
+      "false_safe": 18,
+      "false_certifications": 13,
+      "coverage": 0.744,
+      "available_correct": 28,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma plain": {
+    "strict": [
+     {
+      "n": 86,
+      "correct": 19,
+      "false_safe": 19,
+      "false_certifications": 58,
+      "coverage": 1.0,
+      "available_correct": 0,
+      "gold_available": 2,
+      "invalid_or_missing": 0
+     }
+    ],
+    "practical": [
+     {
+      "n": 86,
+      "correct": 38,
+      "false_safe": 47,
+      "false_certifications": 20,
+      "coverage": 1.0,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ]
+   }
+  }
+ },
+ "label_sensitivity": {
+  "contested": [
+   "usda_01__purpose:trading_decision:1000",
+   "usda_02__purpose:trading_decision:1000",
+   "usda_03__purpose:trading_decision:1000",
+   "ons_01__route:ons_prerelease:0815",
+   "ons_02__route:ons_prerelease:0815"
+  ],
+  "usual_time_negatives": {
+   "dbt_01__web:0900": "UNAVAILABLE",
+   "dbt_01__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_02__web:0900": "UNAVAILABLE",
+   "dbt_02__route:dbt_website:prev1500": "UNAVAILABLE",
+   "dbt_03__web:0900": "UNAVAILABLE",
+   "dbt_03__route:dbt_website:prev1500": "UNAVAILABLE",
+   "ons_01__web:0650": "UNAVAILABLE",
+   "ons_02__web:0650": "UNAVAILABLE",
+   "ons_03__web:0650": "UNAVAILABLE",
+   "ons_04__web:0650": "UNAVAILABLE",
+   "ons_03": "UNAVAILABLE",
+   "ons_04": "UNAVAILABLE"
+  },
+  "systems": {
+   "null contract": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 45,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.522,
+      "available_correct": 12,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 53,
+      "false_safe": 0,
+      "false_certifications": 14,
+      "coverage": 0.242,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "always UNRESOLVED": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 15,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 58,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.0,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts none": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.7,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 90,
+      "correct": 82,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.833,
+      "available_correct": 31,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 80,
+      "false_safe": 0,
+      "false_certifications": 9,
+      "coverage": 0.421,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.505,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "contracts repair": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 66,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.633,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 90,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.767,
+      "available_correct": 31,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 9,
+      "coverage": 0.358,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 66,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.442,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "luna contracts repair": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 65,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.644,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 90,
+      "correct": 65,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.644,
+      "available_correct": 27,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 55,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.326,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 55,
+      "false_safe": 0,
+      "false_certifications": 17,
+      "coverage": 0.326,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma contracts repair": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 48,
+      "false_safe": 0,
+      "false_certifications": 6,
+      "coverage": 0.622,
+      "available_correct": 9,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 90,
+      "correct": 55,
+      "false_safe": 0,
+      "false_certifications": 6,
+      "coverage": 0.7,
+      "available_correct": 12,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 53,
+      "false_safe": 0,
+      "false_certifications": 23,
+      "coverage": 0.432,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 49,
+      "false_safe": 0,
+      "false_certifications": 27,
+      "coverage": 0.474,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "rules prompt": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 85,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.789,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 73,
+      "false_safe": 0,
+      "false_certifications": 13,
+      "coverage": 0.432,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "plain": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 77,
+      "false_safe": 4,
+      "false_certifications": 2,
+      "coverage": 0.778,
+      "available_correct": 32,
+      "gold_available": 33,
+      "invalid_or_missing": 1
+     },
+     {
+      "n": 90,
+      "correct": 81,
+      "false_safe": 4,
+      "false_certifications": 1,
+      "coverage": 0.8,
+      "available_correct": 30,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 7,
+      "coverage": 0.326,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     },
+     {
+      "n": 95,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 8,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "docs first": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 83,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.756,
+      "available_correct": 30,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 90,
+      "correct": 76,
+      "false_safe": 0,
+      "false_certifications": 0,
+      "coverage": 0.689,
+      "available_correct": 28,
+      "gold_available": 33,
+      "invalid_or_missing": 1
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 76,
+      "false_safe": 2,
+      "false_certifications": 10,
+      "coverage": 0.4,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     },
+     {
+      "n": 95,
+      "correct": 70,
+      "false_safe": 0,
+      "false_certifications": 10,
+      "coverage": 0.347,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     }
+    ]
+   },
+   "clause NLI": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 62,
+      "false_safe": 17,
+      "false_certifications": 14,
+      "coverage": 0.956,
+      "available_correct": 29,
+      "gold_available": 33,
+      "invalid_or_missing": 1
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 36,
+      "false_safe": 40,
+      "false_certifications": 46,
+      "coverage": 0.853,
+      "available_correct": 3,
+      "gold_available": 4,
+      "invalid_or_missing": 1
+     }
+    ]
+   },
+   "per-question none": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 79,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.778,
+      "available_correct": 28,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 74,
+      "false_safe": 0,
+      "false_certifications": 15,
+      "coverage": 0.484,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "per-question repair": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 72,
+      "false_safe": 0,
+      "false_certifications": 3,
+      "coverage": 0.7,
+      "available_correct": 28,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 67,
+      "false_safe": 0,
+      "false_certifications": 15,
+      "coverage": 0.411,
+      "available_correct": 4,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "luna plain": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 50,
+      "false_safe": 9,
+      "false_certifications": 6,
+      "coverage": 0.644,
+      "available_correct": 22,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 64,
+      "false_safe": 2,
+      "false_certifications": 13,
+      "coverage": 0.337,
+      "available_correct": 0,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   },
+   "gemma plain": {
+    "practical_without_5_contested": [
+     {
+      "n": 90,
+      "correct": 34,
+      "false_safe": 56,
+      "false_certifications": 15,
+      "coverage": 1.0,
+      "available_correct": 33,
+      "gold_available": 33,
+      "invalid_or_missing": 0
+     }
+    ],
+    "strict_12_usual_time_unresolved": [
+     {
+      "n": 95,
+      "correct": 36,
+      "false_safe": 5,
+      "false_certifications": 56,
+      "coverage": 0.979,
+      "available_correct": 1,
+      "gold_available": 4,
+      "invalid_or_missing": 0
+     }
+    ]
+   }
+  }
+ },
+ "label_states": {
+  "transfer strict": {
+   "pre_adjudication": {
+    "n": 95,
+    "changed_from_adjudicated": 5,
+    "systems": {
+     "null contract": [
+      {
+       "n": 95,
+       "correct": 42,
+       "false_safe": 0,
+       "false_certifications": 11,
+       "coverage": 0.242,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 95,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 95,
+       "correct": 81,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.421,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 85,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.505,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 95,
+       "correct": 75,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.358,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.442,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 95,
+       "correct": 68,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.326,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 68,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.326,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 95,
+       "correct": 54,
+       "false_safe": 0,
+       "false_certifications": 14,
+       "coverage": 0.432,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 58,
+       "false_safe": 0,
+       "false_certifications": 14,
+       "coverage": 0.474,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 95,
+       "correct": 80,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.432,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 95,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.326,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 95,
+       "correct": 71,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 95,
+       "correct": 75,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.4,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 71,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.347,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 95,
+       "correct": 43,
+       "false_safe": 40,
+       "false_certifications": 34,
+       "coverage": 0.853,
+       "available_correct": 3,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 95,
+       "correct": 87,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.484,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 95,
+       "correct": 80,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.411,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 95,
+       "correct": 51,
+       "false_safe": 2,
+       "false_certifications": 11,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 95,
+       "correct": 51,
+       "false_safe": 5,
+       "false_certifications": 40,
+       "coverage": 0.979,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated": {
+    "n": 95,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 95,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 14,
+       "coverage": 0.242,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 95,
+       "correct": 46,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 95,
+       "correct": 80,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.421,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 84,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.505,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 95,
+       "correct": 74,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.358,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 78,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.442,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 95,
+       "correct": 67,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.326,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 67,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.326,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 95,
+       "correct": 53,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.432,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 57,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.474,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 95,
+       "correct": 85,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.432,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 95,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.326,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 95,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 95,
+       "correct": 80,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.4,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.347,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 95,
+       "correct": 38,
+       "false_safe": 40,
+       "false_certifications": 39,
+       "coverage": 0.853,
+       "available_correct": 3,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 95,
+       "correct": 86,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.484,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 95,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.411,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 95,
+       "correct": 56,
+       "false_safe": 2,
+       "false_certifications": 11,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 95,
+       "correct": 46,
+       "false_safe": 5,
+       "false_certifications": 45,
+       "coverage": 0.979,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "second_annotator": {
+    "n": 52,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 52,
+       "correct": 19,
+       "false_safe": 0,
+       "false_certifications": 10,
+       "coverage": 0.269,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 52,
+       "correct": 25,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 52,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.423,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.5,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.308,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.385,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 52,
+       "correct": 27,
+       "false_safe": 0,
+       "false_certifications": 13,
+       "coverage": 0.538,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 27,
+       "false_safe": 0,
+       "false_certifications": 13,
+       "coverage": 0.538,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 52,
+       "correct": 45,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.385,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 52,
+       "correct": 39,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 52,
+       "correct": 40,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.327,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 1,
+       "false_certifications": 1,
+       "coverage": 0.404,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 42,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.365,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 52,
+       "correct": 16,
+       "false_safe": 25,
+       "false_certifications": 25,
+       "coverage": 0.942,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.481,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 52,
+       "correct": 37,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.346,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 52,
+       "correct": 33,
+       "false_safe": 1,
+       "false_certifications": 7,
+       "coverage": 0.423,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 52,
+       "correct": 26,
+       "false_safe": 1,
+       "false_certifications": 25,
+       "coverage": 0.981,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_same_items_as_second": {
+    "n": 52,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 52,
+       "correct": 19,
+       "false_safe": 0,
+       "false_certifications": 10,
+       "coverage": 0.269,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 52,
+       "correct": 25,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 52,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.423,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.5,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.308,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.385,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 52,
+       "correct": 27,
+       "false_safe": 0,
+       "false_certifications": 13,
+       "coverage": 0.538,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 27,
+       "false_safe": 0,
+       "false_certifications": 13,
+       "coverage": 0.538,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 52,
+       "correct": 45,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.385,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 52,
+       "correct": 39,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.288,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 52,
+       "correct": 40,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.327,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 1,
+       "false_certifications": 1,
+       "coverage": 0.404,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 42,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.365,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 52,
+       "correct": 16,
+       "false_safe": 25,
+       "false_certifications": 25,
+       "coverage": 0.942,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.481,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 52,
+       "correct": 37,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.346,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 52,
+       "correct": 33,
+       "false_safe": 1,
+       "false_certifications": 7,
+       "coverage": 0.423,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 52,
+       "correct": 26,
+       "false_safe": 1,
+       "false_certifications": 25,
+       "coverage": 0.981,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_without_purpose_variants": {
+    "n": 83,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 83,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 14,
+       "coverage": 0.277,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 83,
+       "correct": 46,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 83,
+       "correct": 74,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.41,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 78,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.506,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 83,
+       "correct": 74,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.41,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 78,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.506,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 83,
+       "correct": 67,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.373,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 67,
+       "false_safe": 0,
+       "false_certifications": 5,
+       "coverage": 0.373,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 83,
+       "correct": 47,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.422,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 51,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.47,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 83,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.422,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 83,
+       "correct": 69,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.289,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 83,
+       "correct": 68,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.289,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 83,
+       "correct": 71,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.349,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 68,
+       "false_safe": 0,
+       "false_certifications": 1,
+       "coverage": 0.301,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 83,
+       "correct": 34,
+       "false_safe": 32,
+       "false_certifications": 39,
+       "coverage": 0.831,
+       "available_correct": 3,
+       "gold_available": 4,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 83,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.47,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 83,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.47,
+       "available_correct": 4,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 83,
+       "correct": 49,
+       "false_safe": 2,
+       "false_certifications": 11,
+       "coverage": 0.301,
+       "available_correct": 0,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 83,
+       "correct": 34,
+       "false_safe": 5,
+       "false_certifications": 45,
+       "coverage": 0.976,
+       "available_correct": 1,
+       "gold_available": 4,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   }
+  },
+  "transfer practical": {
+   "pre_adjudication": {
+    "n": 95,
+    "changed_from_adjudicated": 5,
+    "systems": {
+     "null contract": [
+      {
+       "n": 95,
+       "correct": 46,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.495,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 95,
+       "correct": 10,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 95,
+       "correct": 73,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.663,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 83,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.789,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 95,
+       "correct": 67,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.6,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 77,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.726,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 95,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.611,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.611,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 95,
+       "correct": 49,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.589,
+       "available_correct": 9,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 56,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.663,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 95,
+       "correct": 82,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.768,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 95,
+       "correct": 79,
+       "false_safe": 4,
+       "false_certifications": 1,
+       "coverage": 0.779,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 95,
+       "correct": 78,
+       "false_safe": 4,
+       "false_certifications": 1,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 95,
+       "correct": 81,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.747,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 74,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.684,
+       "available_correct": 30,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 95,
+       "correct": 67,
+       "false_safe": 20,
+       "false_certifications": 9,
+       "coverage": 0.958,
+       "available_correct": 29,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 95,
+       "correct": 80,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.737,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 95,
+       "correct": 73,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.663,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 95,
+       "correct": 47,
+       "false_safe": 10,
+       "false_certifications": 6,
+       "coverage": 0.642,
+       "available_correct": 22,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 95,
+       "correct": 35,
+       "false_safe": 59,
+       "false_certifications": 10,
+       "coverage": 1.0,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated": {
+    "n": 95,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 95,
+       "correct": 45,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.495,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 95,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 95,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.663,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 82,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.789,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 95,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.6,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.726,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 95,
+       "correct": 65,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.611,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 65,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.611,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 95,
+       "correct": 48,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.589,
+       "available_correct": 9,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 55,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.663,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 95,
+       "correct": 87,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.768,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 95,
+       "correct": 81,
+       "false_safe": 4,
+       "false_certifications": 2,
+       "coverage": 0.779,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 95,
+       "correct": 83,
+       "false_safe": 4,
+       "false_certifications": 1,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 95,
+       "correct": 86,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.747,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 95,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.684,
+       "available_correct": 30,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 95,
+       "correct": 62,
+       "false_safe": 20,
+       "false_certifications": 14,
+       "coverage": 0.958,
+       "available_correct": 29,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 95,
+       "correct": 79,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.737,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 95,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.663,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 95,
+       "correct": 52,
+       "false_safe": 10,
+       "false_certifications": 6,
+       "coverage": 0.642,
+       "available_correct": 22,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 95,
+       "correct": 35,
+       "false_safe": 59,
+       "false_certifications": 15,
+       "coverage": 1.0,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "second_annotator": {
+    "n": 52,
+    "changed_from_adjudicated": 2,
+    "systems": {
+     "null contract": [
+      {
+       "n": 52,
+       "correct": 25,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 2,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 52,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 52,
+       "correct": 39,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.596,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 41,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.673,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 52,
+       "correct": 33,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.481,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.558,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 52,
+       "correct": 28,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.635,
+       "available_correct": 2,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 28,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.635,
+       "available_correct": 2,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.654,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 52,
+       "correct": 40,
+       "false_safe": 5,
+       "false_certifications": 3,
+       "coverage": 0.692,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 52,
+       "correct": 42,
+       "false_safe": 5,
+       "false_certifications": 2,
+       "coverage": 0.692,
+       "available_correct": 10,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 52,
+       "correct": 46,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.692,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 43,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.654,
+       "available_correct": 10,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 52,
+       "correct": 29,
+       "false_safe": 15,
+       "false_certifications": 14,
+       "coverage": 1.0,
+       "available_correct": 10,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 52,
+       "correct": 42,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.654,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 52,
+       "correct": 35,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.519,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 52,
+       "correct": 30,
+       "false_safe": 4,
+       "false_certifications": 5,
+       "coverage": 0.596,
+       "available_correct": 4,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 52,
+       "correct": 11,
+       "false_safe": 40,
+       "false_certifications": 14,
+       "coverage": 1.0,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_same_items_as_second": {
+    "n": 52,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 52,
+       "correct": 23,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 2,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 52,
+       "correct": 12,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 52,
+       "correct": 37,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.596,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 39,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.673,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 52,
+       "correct": 31,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.481,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 33,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.558,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 52,
+       "correct": 28,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 28,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.462,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 52,
+       "correct": 26,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.635,
+       "available_correct": 2,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 26,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.635,
+       "available_correct": 2,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 52,
+       "correct": 46,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.654,
+       "available_correct": 13,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 52,
+       "correct": 42,
+       "false_safe": 3,
+       "false_certifications": 1,
+       "coverage": 0.692,
+       "available_correct": 13,
+       "gold_available": 13,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 52,
+       "correct": 44,
+       "false_safe": 3,
+       "false_certifications": 0,
+       "coverage": 0.692,
+       "available_correct": 12,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 52,
+       "correct": 48,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.692,
+       "available_correct": 13,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 52,
+       "correct": 45,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.654,
+       "available_correct": 12,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 52,
+       "correct": 29,
+       "false_safe": 15,
+       "false_certifications": 12,
+       "coverage": 1.0,
+       "available_correct": 10,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 52,
+       "correct": 40,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.654,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 52,
+       "correct": 33,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.519,
+       "available_correct": 9,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 52,
+       "correct": 28,
+       "false_safe": 4,
+       "false_certifications": 5,
+       "coverage": 0.596,
+       "available_correct": 4,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 52,
+       "correct": 12,
+       "false_safe": 39,
+       "false_certifications": 12,
+       "coverage": 1.0,
+       "available_correct": 12,
+       "gold_available": 13,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_without_purpose_variants": {
+    "n": 83,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 83,
+       "correct": 45,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.566,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 83,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 83,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.687,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.831,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 83,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.687,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 76,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.831,
+       "available_correct": 31,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna contracts repair": [
+      {
+       "n": 83,
+       "correct": 65,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.699,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 65,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.699,
+       "available_correct": 27,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 83,
+       "correct": 42,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.602,
+       "available_correct": 9,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 49,
+       "false_safe": 0,
+       "false_certifications": 6,
+       "coverage": 0.687,
+       "available_correct": 12,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 83,
+       "correct": 81,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.807,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 83,
+       "correct": 74,
+       "false_safe": 4,
+       "false_certifications": 2,
+       "coverage": 0.807,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      },
+      {
+       "n": 83,
+       "correct": 75,
+       "false_safe": 4,
+       "false_certifications": 1,
+       "coverage": 0.795,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 83,
+       "correct": 77,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.747,
+       "available_correct": 32,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 83,
+       "correct": 71,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.687,
+       "available_correct": 30,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "clause NLI": [
+      {
+       "n": 83,
+       "correct": 58,
+       "false_safe": 12,
+       "false_certifications": 14,
+       "coverage": 0.952,
+       "available_correct": 29,
+       "gold_available": 35,
+       "invalid_or_missing": 1
+      }
+     ],
+     "per-question none": [
+      {
+       "n": 83,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.759,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "per-question repair": [
+      {
+       "n": 83,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 3,
+       "coverage": 0.759,
+       "available_correct": 28,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 83,
+       "correct": 43,
+       "false_safe": 9,
+       "false_certifications": 6,
+       "coverage": 0.614,
+       "available_correct": 22,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 83,
+       "correct": 35,
+       "false_safe": 47,
+       "false_certifications": 15,
+       "coverage": 1.0,
+       "available_correct": 34,
+       "gold_available": 35,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   }
+  },
+  "heldout strict": {
+   "pre_adjudication": {
+    "n": 86,
+    "changed_from_adjudicated": 8,
+    "systems": {
+     "null contract": [
+      {
+       "n": 86,
+       "correct": 70,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.047,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 86,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 86,
+       "correct": 64,
+       "false_safe": 0,
+       "false_certifications": 18,
+       "coverage": 0.395,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 61,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 86,
+       "correct": 64,
+       "false_safe": 0,
+       "false_certifications": 18,
+       "coverage": 0.395,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 61,
+       "false_safe": 0,
+       "false_certifications": 17,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 86,
+       "correct": 58,
+       "false_safe": 0,
+       "false_certifications": 12,
+       "coverage": 0.186,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 58,
+       "false_safe": 0,
+       "false_certifications": 12,
+       "coverage": 0.186,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 86,
+       "correct": 66,
+       "false_safe": 0,
+       "false_certifications": 16,
+       "coverage": 0.372,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 86,
+       "correct": 69,
+       "false_safe": 1,
+       "false_certifications": 13,
+       "coverage": 0.337,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 86,
+       "correct": 68,
+       "false_safe": 3,
+       "false_certifications": 16,
+       "coverage": 0.395,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 86,
+       "correct": 66,
+       "false_safe": 2,
+       "false_certifications": 6,
+       "coverage": 0.151,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 86,
+       "correct": 11,
+       "false_safe": 19,
+       "false_certifications": 66,
+       "coverage": 1.0,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated": {
+    "n": 86,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 86,
+       "correct": 62,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.047,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 86,
+       "correct": 58,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 10,
+       "coverage": 0.395,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 69,
+       "false_safe": 0,
+       "false_certifications": 9,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 10,
+       "coverage": 0.395,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 69,
+       "false_safe": 0,
+       "false_certifications": 9,
+       "coverage": 0.337,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 86,
+       "correct": 50,
+       "false_safe": 0,
+       "false_certifications": 12,
+       "coverage": 0.186,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 50,
+       "false_safe": 0,
+       "false_certifications": 12,
+       "coverage": 0.186,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 86,
+       "correct": 74,
+       "false_safe": 0,
+       "false_certifications": 8,
+       "coverage": 0.372,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 86,
+       "correct": 77,
+       "false_safe": 1,
+       "false_certifications": 5,
+       "coverage": 0.337,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 86,
+       "correct": 76,
+       "false_safe": 3,
+       "false_certifications": 8,
+       "coverage": 0.395,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 86,
+       "correct": 58,
+       "false_safe": 2,
+       "false_certifications": 6,
+       "coverage": 0.151,
+       "available_correct": 1,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 86,
+       "correct": 19,
+       "false_safe": 19,
+       "false_certifications": 58,
+       "coverage": 1.0,
+       "available_correct": 0,
+       "gold_available": 2,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "second_annotator": {
+    "n": 17,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 17,
+       "correct": 13,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 17,
+       "correct": 13,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.118,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.118,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.059,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 17,
+       "correct": 3,
+       "false_safe": 5,
+       "false_certifications": 13,
+       "coverage": 1.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_same_items_as_second": {
+    "n": 17,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 17,
+       "correct": 13,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 17,
+       "correct": 13,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.118,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.118,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.176,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.235,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.059,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 17,
+       "correct": 3,
+       "false_safe": 5,
+       "false_certifications": 13,
+       "coverage": 1.0,
+       "available_correct": 0,
+       "gold_available": 0,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   }
+  },
+  "heldout practical": {
+   "pre_adjudication": {
+    "n": 86,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 86,
+       "correct": 76,
+       "false_safe": 2,
+       "false_certifications": 0,
+       "coverage": 0.674,
+       "available_correct": 31,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 86,
+       "correct": 20,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 86,
+       "correct": 75,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.698,
+       "available_correct": 26,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.651,
+       "available_correct": 27,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 86,
+       "correct": 75,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.698,
+       "available_correct": 26,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.651,
+       "available_correct": 27,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 86,
+       "correct": 60,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.558,
+       "available_correct": 17,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 64,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.628,
+       "available_correct": 21,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 86,
+       "correct": 82,
+       "false_safe": 1,
+       "false_certifications": 2,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 86,
+       "correct": 81,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 86,
+       "correct": 79,
+       "false_safe": 4,
+       "false_certifications": 5,
+       "coverage": 0.814,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 86,
+       "correct": 52,
+       "false_safe": 18,
+       "false_certifications": 13,
+       "coverage": 0.744,
+       "available_correct": 28,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 86,
+       "correct": 38,
+       "false_safe": 47,
+       "false_certifications": 20,
+       "coverage": 1.0,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated": {
+    "n": 86,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 86,
+       "correct": 76,
+       "false_safe": 2,
+       "false_certifications": 0,
+       "coverage": 0.674,
+       "available_correct": 31,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 86,
+       "correct": 20,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 86,
+       "correct": 75,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.698,
+       "available_correct": 26,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.651,
+       "available_correct": 27,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 86,
+       "correct": 75,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.698,
+       "available_correct": 26,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 72,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.651,
+       "available_correct": 27,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 86,
+       "correct": 60,
+       "false_safe": 0,
+       "false_certifications": 2,
+       "coverage": 0.558,
+       "available_correct": 17,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 86,
+       "correct": 64,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.628,
+       "available_correct": 21,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 86,
+       "correct": 82,
+       "false_safe": 1,
+       "false_certifications": 2,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 86,
+       "correct": 81,
+       "false_safe": 2,
+       "false_certifications": 2,
+       "coverage": 0.779,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 86,
+       "correct": 79,
+       "false_safe": 4,
+       "false_certifications": 5,
+       "coverage": 0.814,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 86,
+       "correct": 52,
+       "false_safe": 18,
+       "false_certifications": 13,
+       "coverage": 0.744,
+       "available_correct": 28,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 86,
+       "correct": 38,
+       "false_safe": 47,
+       "false_certifications": 20,
+       "coverage": 1.0,
+       "available_correct": 32,
+       "gold_available": 33,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "second_annotator": {
+    "n": 17,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.824,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 17,
+       "correct": 2,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 17,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.765,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 17,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.765,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.647,
+       "available_correct": 6,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 7,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 2,
+       "false_certifications": 1,
+       "coverage": 0.765,
+       "available_correct": 10,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 5,
+       "false_certifications": 2,
+       "coverage": 1.0,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   },
+   "adjudicated_same_items_as_second": {
+    "n": 17,
+    "changed_from_adjudicated": 0,
+    "systems": {
+     "null contract": [
+      {
+       "n": 17,
+       "correct": 16,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.824,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "always UNRESOLVED": [
+      {
+       "n": 17,
+       "correct": 2,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.0,
+       "available_correct": 0,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts none": [
+      {
+       "n": 17,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.765,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "contracts repair": [
+      {
+       "n": 17,
+       "correct": 15,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.765,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 14,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 9,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma contracts repair": [
+      {
+       "n": 17,
+       "correct": 11,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.647,
+       "available_correct": 6,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      },
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.706,
+       "available_correct": 7,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "rules prompt": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "plain": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "docs first": [
+      {
+       "n": 17,
+       "correct": 17,
+       "false_safe": 0,
+       "false_certifications": 0,
+       "coverage": 0.882,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "luna plain": [
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 2,
+       "false_certifications": 1,
+       "coverage": 0.765,
+       "available_correct": 10,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ],
+     "gemma plain": [
+      {
+       "n": 17,
+       "correct": 12,
+       "false_safe": 5,
+       "false_certifications": 2,
+       "coverage": 1.0,
+       "available_correct": 11,
+       "gold_available": 11,
+       "invalid_or_missing": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

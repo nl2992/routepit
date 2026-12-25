@@ -36,7 +36,7 @@ It is deterministic and shared by every system that produces a contract, includi
 
 \paragraph{Conventions.}
 Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
-The fourth produces the off-grid points of \S\ref{sec:rq4}, because our reference contracts do not apply it to USDA's lock-up; a post hoc stricter rule removes them but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
+Whether the fourth covers USDA's lock-up is a modelling choice that moves only the unlabelled grid of \S\ref{sec:rq4}; a post hoc stricter rule on date readings removes the grid disagreements but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
 A contract is built for one view mode (FRED current or ALFRED vintage) and record version.
 
 \paragraph{Consistency checker.}

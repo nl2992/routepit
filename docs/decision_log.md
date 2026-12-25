@@ -769,3 +769,8 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R17_2026-12-24.md). Down from 5: the sema
 
 ## D-172 (2026-12-24) Arm C registered for RoutePIT-Hard (R17 W1), before any Hard case exists
 Arm C = deepseek-flash direct prompt with the typed semantics (D-169 K-RC prompt, frozen at tag v2-arm-c). Pre-stated reading and budget in docs/ROUTEPIT_HARD_PROTOCOL.md: the compiler-matches-semantics claim holds if Arm B is within 0.03 of Arm C on strict and practical accuracy with no more false-safe calls. No Hard case exists; zero calls made.
+
+## D-173 (2026-12-24) DECLARATION (registered before any call): Arm C prompt with time zones on the modality set (R17 W8)
+- Stage K-M4. deepseek-flash, 126 items, hard --max-calls 130. Key from env only; stop on HTTP 402; a cap stop is logged and not analysed.
+- Prompt: the D-169 rules-and-conventions prompt (Arm C, tag v2-arm-c) on the modality split, plus one line giving each synthetic provider's time zone ("Time zone for clock times in the documentation: <tz>"), the same value the compiler received. Gold and scoring as D-165.
+- Pre-stated reading: if it scores 126 of 126 with no false-safe call, the contracts' modality advantage over a prompt is fully accounted for by the semantics and the time zone, and the paper says so. Any shortfall or false-safe call is reported with its variant breakdown as what the compiled contract adds on this set.

@@ -1,0 +1,28 @@
+126 calls planned (cap 130); zones: Counter({'Europe/London': 42, 'Europe/Prague': 42, 'America/Chicago': 42})
+{
+ "note": "D-173; DEVELOPMENT; Arm C prompt + time zone on modality",
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 130,
+  "live_calls": 126,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 138636,
+   "completion": 45429
+  }
+ },
+ "score_of_126": {
+  "strict": {
+   "correct": 126,
+   "false_safe": 0,
+   "invalid": 0
+  },
+  "practical": {
+   "correct": 126,
+   "false_safe": 0,
+   "invalid": 0
+  }
+ },
+ "wrong": {}
+}

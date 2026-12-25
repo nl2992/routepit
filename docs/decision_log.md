@@ -774,3 +774,6 @@ Arm C = deepseek-flash direct prompt with the typed semantics (D-169 K-RC prompt
 - Stage K-M4. deepseek-flash, 126 items, hard --max-calls 130. Key from env only; stop on HTTP 402; a cap stop is logged and not analysed.
 - Prompt: the D-169 rules-and-conventions prompt (Arm C, tag v2-arm-c) on the modality split, plus one line giving each synthetic provider's time zone ("Time zone for clock times in the documentation: <tz>"), the same value the compiler received. Gold and scoring as D-165.
 - Pre-stated reading: if it scores 126 of 126 with no false-safe call, the contracts' modality advantage over a prompt is fully accounted for by the semantics and the time zone, and the paper says so. Any shortfall or false-safe call is reported with its variant breakdown as what the compiled contract adds on this set.
+
+## D-174 (2026-12-24) D-173 result: Arm C prompt with time zones on modality (126 of 130 calls, no cap hit)
+126 of 126 in both regimes, 0 false-safe, 0 invalid. Reading, as declared: the contracts' modality advantage over a prompt (126 against 119 in D-166) is fully accounted for by the typed semantics (conventions) and the time zone. On this set the semantics, delivered by a compiler or by a prompt, reaches the hand-contract gold exactly.

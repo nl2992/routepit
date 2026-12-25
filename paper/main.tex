@@ -12,6 +12,7 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{xurl}
+\usepackage{placeins}
 
 \title{RoutePIT: A Typed Semantics and Benchmark for\\Route-Conditioned Point-in-Time Availability}
 
@@ -25,14 +26,14 @@ Data documentation states when a record can be obtained, through which route, by
 We present RoutePIT: a typed semantics for route-conditioned availability, with three answers (\textsc{available}, \textsc{unavailable}, \textsc{unresolved}), and a benchmark of 718 items.
 The semantics types every stated time (such as guaranteed, scheduled or typical), states possession apart from permission and gives each policy a scope; it can go into a direct prompt or be compiled once per access route into a contract that code evaluates.
 First, on synthetic documents that vary only how a time is worded, the typed timing categories remove the false-safe calls (admitting a record that is not provably usable) of a strong API model, deepseek-flash.
-Second, on real documentation, a direct prompt carrying the semantics is at least as accurate as the same model's compiled contract.
-Third, compiling adds reuse, quotes located in the source and, when no prohibition has a start time and no permit has an end time, answers that stay \textsc{available} at every later time; it is faster than plain direct answering after about 1.5 questions per route.
+Second, on real documentation, the semantics works directly in a prompt, at least as accurate as the same model's compiled contract.
+Third, compiling buys reuse, quotes located in the source and, when no prohibition has a start time and no permit has an end time, answers that stay \textsc{available} at every later time; it is faster than plain direct answering after about 1.5 questions per route.
 \end{abstract}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.87\textwidth]{fig1_routes.pdf}
-\caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. The four SEC routes' windows are read from SEC documentation \citep{sec2026faq,sec2026apis,sec2026pds}; our local store's is our fetch time. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. Answers come from our hand-written contract under the practical labels (\S\ref{sec:benchmark}).}
+\caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. The four SEC routes' windows are read from SEC documentation \citep{sec2026apis,sec2026pds,sec2026faq}; our local store's is our fetch time. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. Answers come from our hand-written contract under the practical labels (\S\ref{sec:benchmark}).}
 \label{fig:routes}
 \end{figure*}
 
@@ -49,7 +50,7 @@ The data API is updated in real time, with a typical delay under a second. The b
 Since 2025 the SEC has ensured that filings reach the website before the paid Public Dissemination Service feed \citep{sec2026pds}.
 One filing therefore has several availability times, one per route, and most of them are known only as bounds (Figure~\ref{fig:routes}).
 BEA lets designated officials see some releases no earlier than 30 minutes before publication, inside a secure environment from which nothing may be communicated \citep{bea2025dissemination}; for them the data are accessible but not usable for most purposes.
-ALFRED records when each value became known, but only to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
+ALFRED records when each value became known, to the day \citep{fred2026realtime}, while the release itself happens at 8:30 a.m.\ ET.
 
 Reading such documentation is hard in three ways.
 Timing statements differ in strength: a typical latency or a published schedule is not a guarantee.
@@ -59,14 +60,14 @@ Policies have scope: an embargo may cover publication and not other uses.
 We give these questions a typed semantics and treat compilation as a way to reuse one reading of the documentation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; a \emph{checker}, deterministic code, tests each claim against its quote.
 
-When only the wording of a time changes, supplying the modality categories is enough to stop deepseek-flash, a DeepSeek API model, from admitting records on the strength of a schedule.
-With documentation from real providers, that model does as well with the semantics written into its prompt as with a contract.
-Compilation is therefore a choice about reuse: one reading per route serves every later question, with its quotes attached.
+Supplying the modality categories stops deepseek-flash, a DeepSeek API model, from admitting records on the strength of a schedule when only the wording of a time changes.
+With documentation from real providers, that model does at least as well with the semantics written into its prompt as with a contract.
+Compiling buys reuse: one reading per route serves every later question, with its quotes attached.
 
 \paragraph{Contributions.}
 (1) A typed, three-valued semantics of route-, recipient- and purpose-conditioned availability, with timing modalities, scoped policies and a shared resolver (\S\S\ref{sec:problem}--\ref{sec:method}).
 (2) RoutePIT, a benchmark of 718 questions in six splits, mostly in minimal pairs, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
-(3) Experiments showing that the typed timing categories, not compilation, remove a strong model's false-safe calls on synthetic timing wordings, and that compilation adds reuse, located quotes and, under a stated condition, monotone answers at low cost (\S\ref{sec:results}).
+(3) Experiments showing that the typed timing categories remove deepseek-flash's false-safe calls on synthetic timing wordings without compilation, and that compilation adds reuse, located quotes and, under a stated condition, monotone answers at low cost (\S\ref{sec:results}).
 
 \section{Related Work}
 
@@ -126,7 +127,7 @@ Records come from public endpoints. They are SEC submissions data for five issue
 
 \paragraph{Items and variants.}
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
-Variants change one of these, the view mode, or the precision of the stamp a scalar pipeline would use (some route variants also change the recipient or purpose, Appendix~\ref{app:splits}).
+Variants change one of these, the data view, or the precision of the stamp a scalar pipeline would use (some route variants also change the recipient or purpose; Appendix~\ref{app:splits}).
 Each question is labelled at one decision time, its cutoff (the \emph{labelled time}); we also probe unlabelled times up to 48 hours either side (\S\ref{sec:rq4}).
 The benchmark has six splits and 718 items (Tables~\ref{tab:status} and~\ref{tab:splits}).
 Three use real documentation: the \emph{pilot} (SEC, BLS, BEA and ALFRED), the \emph{held-out providers} (Treasury TIC, Census, Eurostat and a market-data vendor, Alpha Vantage) and the \emph{transfer providers} (the Office of the Federal Register, USDA, UK DBT and UK ONS; 14 constructed records, 26 route or purpose pairs).
@@ -155,48 +156,54 @@ We designed v2 after seeing errors on these splits, which makes them development
 
 \paragraph{Systems.}
 A \emph{null contract} keeps the record's anchor clock and named assumptions and reads no documentation; two constant baselines always answer \textsc{unresolved} or always \textsc{unavailable}.
-Route-blind baselines are a scalar gate on acceptance, release or vintage time and a route-agnostic contract with precision-aware three-valued output. Direct answers give a model the question, the record, the same assumptions and the documentation, and ask for one of the three answers (decomposed variants: Appendix~\ref{app:systems}). Direct prompts take three forms: plain; documentation first, which places the documentation before the question; and typed rules, which adds the compiler's modality rules and C1--C4 to documentation first. Clause-level NLI judges entailment sentence by sentence. The compiler has three checker arms: none, reject and repair; the last two (\S\ref{sec:method}) give \emph{checked} contracts. Table~\ref{tab:main} shows unchecked deepseek-flash contracts and repaired gpt-6-luna and gemma3:12b contracts, and Table~\ref{tab:moved} adds deepseek-flash repair. Hand-built reference contracts reproduce every pre-adjudication label, so they check consistency, not label validity; they reproduce 90 of the 95 adjudicated transfer labels (all five differences are UK ONS pre-release items, \textsc{unavailable} in the reference and \textsc{unresolved} in the label; Appendix~\ref{app:labelsens}). Models are gpt-6-luna at low reasoning effort through the Codex CLI, deepseek-flash through its API, and gemma3:12b served locally (4-bit, Ollama). Each compiler runs twice per route; we report the range. After the freeze we also ran deepseek-v4-pro (Appendix~\ref{app:v4pro}), and a registered replication used qwen3:8b, qwen3.5:4b, phi4-mini and llama3.2:3b (Appendix~\ref{app:replication}).
+Route-blind baselines are a scalar gate on acceptance, release or vintage time and a route-agnostic contract with precision-aware three-valued output. Direct answers give a model the question, the record, the same assumptions and the documentation, and ask for one of the three answers. Direct prompts take three forms: plain; documentation first, which places the documentation before the question; and typed rules, which adds the compiler's modality rules and C1--C4 to documentation first. Clause-level NLI judges entailment sentence by sentence. The compiler has three checker arms: none, reject and repair; the last two (\S\ref{sec:method}) give \emph{checked} contracts. Table~\ref{tab:main} shows unchecked deepseek-flash contracts and repaired gpt-6-luna and gemma3:12b contracts, and Table~\ref{tab:moved} adds deepseek-flash repair. Hand-built reference contracts reproduce every pre-adjudication label, so they check consistency, not label validity; they reproduce 90 of the 95 adjudicated transfer labels (all five differences are UK ONS pre-release items, \textsc{unavailable} in the reference and \textsc{unresolved} in the label; Appendix~\ref{app:labelsens}). Models are gpt-6-luna at low reasoning effort through the Codex CLI, deepseek-flash through its API, and gemma3:12b served locally (4-bit, Ollama). Each compiler runs twice per route; we report the range. After the freeze we also ran deepseek-v4-pro (Appendix~\ref{app:v4pro}), and a registered replication used qwen3:8b, qwen3.5:4b, phi4-mini and llama3.2:3b (Appendix~\ref{app:replication}).
 
 \paragraph{Metrics.}
-We report accuracy, false-safe rate, and pair accuracy, the number of pairs with both members right, over the transfer split's 14 route pairs and over all 26 pairs; the other 12 are purpose pairs whose documentation names no purpose (Appendix~\ref{sec:purpose}). On the perturbation sets we count flip pairs, whose changed fact flips the gold answer. Intervals come from a paired bootstrap over records (base cases) and describe only the four providers of a split.
+We report accuracy, false-safe rate, and pair accuracy, the number of pairs with both members right, over the transfer split's 14 route pairs and over all 26 pairs; the other 12 are purpose pairs whose documentation names no purpose (Appendix~\ref{sec:purpose}). Intervals come from a paired bootstrap over records (base cases) and describe only the four providers of a split.
 
 \input{sections_v2/results}
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-In the typed semantics, the modality decides which bound a stated time carries: a schedule gives only a lower bound and a typical delay at most one.
 RoutePIT makes route-, recipient- and purpose-conditioned reading testable: minimal pairs change one field, and code scores each three-valued answer.
-For one-off questions, put the typed rules in a direct prompt; when questions repeat, compile per route, which for deepseek-flash breaks even with plain direct answering after about 1.5 questions (wall time).
 The next step is RoutePIT-Hard, the locked test on providers chosen and annotated by other people.
+For one-off questions, put the typed rules in a direct prompt; when questions repeat, compile once per route, which for deepseek-flash breaks even with plain direct answering after about 1.5 questions (wall time).
 
 \section{Limitations}
 \label{sec:limitations}
-All results are development results (\S\ref{sec:benchmark}), and RoutePIT-Hard, the locked test, needs people other than the authors and has not been built.
-The real splits are small (30, 14 and 14 base cases, four providers each), and intervals resample records within those providers.
+All results are development results (\S\ref{sec:benchmark}), and the locked test, RoutePIT-Hard, is not yet built and awaits providers chosen and annotated by other people.
+The real splits have 30, 14 and 14 base cases from four providers each, and intervals resample records within those providers.
 Authors who knew the contract format wrote the perturbation and modality sets.
-The modality comparison uses synthetic items with draft gold from hand contracts and one run per baseline, its direct false-safe calls all come from one wording, only the compiler received time zones in the baseline comparison, and the modality-rules arm saw variant-coded headers.
-The gpt-6-luna contract results are in-sample, and the other models, though run on a frozen prompt, are scored on the same splits.
+The modality comparison uses synthetic items with draft gold from hand contracts and one run per baseline, and its direct false-safe calls all come from one wording.
+Its arms differ in inputs: only the compiler received time zones in the baseline comparison, and the modality-rules arm saw variant-coded headers.
+The gpt-6-luna contract results are in-sample, and the other models, run on a frozen prompt, are scored on the same splits.
 
-The checker's cue lists were tuned on development data, and its rule-by-rule analysis is post hoc.
-It tests quoted wording, not entailment: shifted times, unit errors, deleted possession quotes and missing validation steps pass it, as does a permit copied over a prohibition once the scope-wording rules are off (Table~\ref{tab:mutation}).
-On a weekly-batch template, gemma3:12b writes the batch as a one-off window, which no checker rule catches (12 false-safe calls of 20, also with repair).
-We do not measure whether stored quotes help a person find errors.
+The checker, with cue lists tuned on development data and a post hoc rule-by-rule analysis, tests quoted wording: shifted times, unit errors, deleted possession quotes and missing validation steps pass it, as does a permit copied over a prohibition once the scope-wording rules are off (Table~\ref{tab:mutation}).
+Whether stored quotes help a person find errors is unmeasured.
+It also passes a weekly batch that gemma3:12b writes as a one-off window (12 false-safe calls of 20, also with repair).
 At labelled times, weak compilers' safety comes mostly from defaults the null contract shares.
 
-One author checked the labels of the five main splits, agreement is measured only on samples, and adjudicated labels rest on one more reading than the rest (\S\ref{sec:benchmark}).
+One author checked the labels of the five main splits, agreement is measured on samples, and adjudicated labels rest on one more reading than the rest (\S\ref{sec:benchmark}).
 The held-out strict gain over the null contract and the order of the deepseek-flash arms depend on the label state (before adjudication, after it or the second annotator's own; Appendix~\ref{app:labelsens}; Table~\ref{tab:labelstates}).
 The transfer split's purpose labels conflict with the format's unspecified-scope semantics (Appendix~\ref{sec:purpose}).
 
-The contract format composes policies as a flat list, so conditions outside route, recipient, purpose and active period, nested exceptions, precedence and disjunctions can only be marked unsupported, which leaves the question \textsc{unresolved}.
-Paid or restricted routes are inferred from public policy, and the practical regime depends on named assumptions a reader may reject.
+The contract format composes policies as a flat list, so conditions outside route, recipient, purpose and active period, nested exceptions, precedence and disjunctions are marked unsupported, which leaves the question \textsc{unresolved}.
+Paid or restricted routes are inferred from public policy, and the practical labels rest on named assumptions (Appendix~\ref{app:assumptions}).
 
 \section*{Ethical Considerations}
 The benchmark is built from public data documentation and public records: corporate filings, statistical release times, series vintages, and fictional providers in the perturbation sets. It contains no personal data. US federal pages are works of the US government, the UK pages are published under the Open Government Licence v3.0, and Eurostat allows reuse with acknowledgement; pages and vintage files from FRED/ALFRED, whose terms require permission to redistribute, and pages from Alpha Vantage are released only as URL and hash, with a fetch script. Annotation is described in \S\ref{sec:benchmark}. The main risk we see is that a reader treats a compiled contract or a benchmark answer as a compliance decision. The answers describe what the documentation states, under named conventions, on the date it was fetched, and false-safe rates are reported separately because those errors matter most in practice. AI assistants were used to write code, to draft benchmark items for human checking, and to draft and review the text; every gold label in the other five splits was checked by a person, and the modality set's labels come from hand-written contracts. The deepseek-flash runs sent only public documentation and questions to its API.
 
 \bibliography{references}
 
+\FloatBarrier
 \appendix
+\raggedbottom
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\dblfloatpagefraction}{0.7}
 
+\FloatBarrier
 \section{Named assumptions}
 \label{app:assumptions}
 Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run, and H6--H8 before any transfer system was run. Unlike H1--H5, none of H6--H8 states a route time taken from the documentation, so the null contract cannot inherit one. Perturbation items use no assumptions.
@@ -229,6 +236,7 @@ H8 & A recipient whose documented access starts before the public release holds 
 \label{tab:assumptions}
 \end{table*}
 
+\FloatBarrier
 \section{Split statistics and related tasks}
 \label{app:splits}
 \begin{figure*}[t]
@@ -237,12 +245,11 @@ H8 & A recipient whose documented access starts before the public release holds 
 \caption{The RoutePIT process. (a) Hashed documentation and public records give base cases, and minimal pairs change one field to form six splits. (b) People write every label: drafts from rules or hand contracts are checked by one annotator, relabelled blind by a second on a sample and adjudicated by a third. (c) Every system's three-valued answer is scored by code against those labels; RoutePIT-Hard fixes its arms before any case exists.}
 \label{fig:workflow}
 \end{figure*}
-Figure~\ref{fig:workflow} summarises how the benchmark is built, labelled and scored. Table~\ref{tab:splits} gives the size and gold label distribution of each split. Strict labels are mostly \textsc{unavailable} or \textsc{unresolved}, so strict accuracy and the false-safe bounds of \S\ref{sec:diagnosis} rest on few \textsc{available} cases. Of the 55 pilot pairs that change the route, 30 also change the recipient (10 also the purpose). Table~\ref{tab:compare} sets RoutePIT beside the tasks discussed in the related work.
+Figure~\ref{fig:workflow} summarises how the benchmark is built, labelled and scored. Table~\ref{tab:splits} gives the size and gold label distribution of each split. Strict labels are mostly \textsc{unavailable} or \textsc{unresolved}, so strict accuracy and the false-safe bounds of \S\ref{sec:diagnosis} rest on few \textsc{available} cases. A change of data view switches between the two view modes, FRED current and ALFRED vintage. Of the 55 pilot pairs that change the route, 30 also change the recipient (10 also the purpose). Table~\ref{tab:compare} sets RoutePIT beside the tasks discussed in the related work.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrlcc}
 \toprule
 Split & Items & Documentation & Regime & \textsc{avail.} / \textsc{unavail.} / \textsc{unres.} \\
@@ -257,15 +264,14 @@ Perturbation 1 & 120 & synthetic & document & 60 / 38 / 22 \\
 Perturbation 2 & 110 & synthetic & document & 52 / 46 / 12 \\
 Modality & 126 & synthetic & document & 42 / 24 / 60 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Size and gold label distribution per split (718 items).}
 \label{tab:splits}
-\end{table}
+\end{table*}
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrll}
 \toprule
 Split & $n$ & Built & Formats run on it before v2 froze \\
@@ -277,15 +283,14 @@ Perturbation 2 & 110 & after v1 froze & v0, v1, v2 \\
 Transfer & 95 & after v1 froze & v0, v1, v2 \\
 Modality & 126 & during v2 design & v2 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Split status. v0 and v1 are the earlier formats (Appendix~\ref{sec:earlier}); perturbation set 1 was development data for v1.}
 \label{tab:status}
-\end{table}
+\end{table*}
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lll}
 \toprule
 Task & Output & The answer varies with \\
@@ -300,15 +305,17 @@ Scalar PIT gate & admit or exclude & the decision time \\
 RoutePIT & executable contract, & route, recipient, purpose, \\
  & then a three-valued answer & decision time, document version \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{RoutePIT beside related tasks \citep{zhang2021situatedqa,chen2021timeqa,koreeda2021contractnli,sun2022conditionalqa,ahmad2020policyqa,cosler2023nl2spec,cai2026openpm}.}
 \label{tab:compare}
-\end{table}
+\end{table*}
 
+\FloatBarrier
 \section{A compiled contract}
 \label{app:contract}
 Below is deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any checker rule runs (quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
 
+\noindent\begin{minipage}{\columnwidth}
 {\scriptsize
 \begin{verbatim}
 possession:
@@ -331,14 +338,15 @@ policies:
       prematurely to any one,"
 validation: {required: false}
 \end{verbatim}}
+\end{minipage}
 
+\FloatBarrier
 \section{Systems and budget}
 \label{app:systems}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
@@ -371,15 +379,14 @@ Direct, plain & 0.48 & 0.05 & 45 & 0.37 & 0.62 & 15 \\
 v2, no checker & 0.60--0.62 & 0.00--0.04 & 17--21 & 0.58--0.61 & 0.00--0.02 & 6 \\
 v2 + repair & 0.56--0.60 & 0.00 & 17 & 0.51--0.58 & 0.00 & 6 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Transfer split: 95 items, four providers used as v2 development data. FS: false-safe rate. FC: definitive answers where the gold is \textsc{unresolved}. Ranges span two runs. Direct rows are one run each, except deepseek-flash's plain and documentation-first prompts, which span two runs (Appendix~\ref{app:systems}; the second documentation-first run has one invalid reply, scored wrong). Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: access, permission and validity judged separately first (v3 prompt; $^*$4 replies are errors). $^\ddagger$Documentation placed first for prompt caching; after the freeze. The gpt-6-luna v2 rows are in-sample. Earlier v1 compiler: Table~\ref{tab:transfer}.}
 \label{tab:v2transfer}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Route pairs (14)} & \multicolumn{2}{c}{All pairs (26)} \\
@@ -407,16 +414,15 @@ gemma3:12b direct, plain & 0 & 1 & 0 & 1 \\
 gemma3:12b v2, no checker & 2--5 & 3 & 2--5 & 3 \\
 gemma3:12b v2 + repair & 2 & 3 & 2 & 3 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Pairs with both members right, without and with the 12 purpose pairs, whose documentation names no purpose (Appendix~\ref{sec:purpose}). Twelve of the 14 route pairs differ in gold. Runs as in Table~\ref{tab:v2transfer}. The gpt-6-luna v2 prompt for decomposed answers gets 14 strict and 3 practical of 26.}
 \label{tab:pairs}
-\end{table}
-The released repository contains the predictions, compiled contracts and result files for the reported v2 runs. The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text; a second run adds a run marker to the prompt and is a fresh call. Every stage ran under a hard call cap declared before its first call, and none exceeded it. The second-family runs use qwen3:8b (4-bit, through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.
+\end{table*}
+The released repository contains the predictions, compiled contracts and result files for the reported v2 runs. The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text; a second run adds a run marker to the prompt and is a fresh call. Every stage ran under a hard call cap declared before its first call, and none exceeded it. The qwen3:8b runs use a 4-bit model (through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
  & & & & \multicolumn{2}{c}{Weekly (20)} \\
@@ -434,15 +440,14 @@ deepseek-flash v2 & 0.73--0.90 & 0.91--0.95 & 1.00 & 20 & 0 \\
 gemma3:12b v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 & 12 \\
 \quad + repair & 0.53--0.62$^*$ & 0.74--0.81 & 0.92--0.95 & 4 & 12 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Accuracy on the synthetic splits: documentation perturbation sets 1 and 2 (120 and 110 items) and the modality set (126). Weekly: 20 diagnostic questions on the weekly-batch template, with false-safe calls (FS). Ranges span two runs. $^*$Some false-safe calls: on set 1, gpt-6-luna 2--4 of 120 in every arm and gemma3:12b 6 without the checker and 4--6 with repair; on the modality set, gemma3:12b 12 of 126 without the checker, deepseek-flash documentation first 8 and clause NLI 12. Outside the weekly columns, other v2 cells have none. $^\dagger$Set 1 was development data for v1. The direct and NLI rows are one run each; documentation first is the neutral-header run (0.88 with variant headers, also 8 false-safe).}
 \label{tab:v2other}
-\end{table}
+\end{table*}
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{3}{c}{Transfer strict accuracy} & \multicolumn{2}{c}{gemma3:12b FS rate} \\
@@ -454,10 +459,10 @@ Quote, expression & 0.59--0.71 & 0.84--0.88 & 0.56--0.60 & 0.00--0.11 & 0.10 \\
 \quad + scope & 0.59--0.71 & 0.78--0.82 & 0.56--0.60 & 0.00--0.11 & 0.10 \\
 All & 0.71 & 0.78--0.82 & 0.56--0.60 & 0 & 0 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Checker rule groups on cached contracts (post hoc; strict; ranges span two runs).}
 \label{tab:rules}
-\end{table}
+\end{table*}
 
 \paragraph{RoutePIT-Hard arms.} The arms are fixed before any case exists and evaluated once. Arm A is the frozen system with gpt-6-luna and repair; Arm B is deepseek-flash with the frozen prompt and the checker's scope-wording rules switched off, chosen from the analysis in Appendix~\ref{app:verifier-ablation}; its answers equal the unchecked contracts' on every stored deepseek-flash run. Arm C, also registered in advance, is the typed-rules prompt; Arm B matches it if within 0.03 in both regimes with no more false-safe calls.
 
@@ -467,10 +472,9 @@ All & 0.71 & 0.78--0.82 & 0.56--0.60 & 0 & 0 \\
 
 \paragraph{Checker rule groups.}\label{app:verifier-ablation} Switching checker rule groups off on the cached contracts (post hoc, Table~\ref{tab:rules}) shows three effects. The guarantee check removes gemma3:12b's false-safe calls on the pilot (strict 0.11 to 0) and the modality set (0.10 to 0) and gives gpt-6-luna's first transfer run its gain (0.59 to 0.71), at no accuracy cost on these splits. The quote and expression checks remove gemma3:12b's transfer false-safe calls at some accuracy cost (first run 0.62 to 0.56 strict). The three scope-wording rules improve accuracy under our labels for no model; with deepseek-flash they flag 15 genuine restrictions worded as forbidden acts and cost 6 of 95 transfer items and all 6 of its purpose pairs (hence Arm B). On the 28 hand-written transfer contracts, it detects no shifted time (0 of 28) and flags 20 unmutated ones (8 without the scope-wording rules; Table~\ref{tab:mutation}).
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & & \multicolumn{2}{c}{Detected} & False-safe answers \\
@@ -484,10 +488,10 @@ Inverted bound & 4 & 4 & 4 & 0 / 0 \\
 Deleted possession quote & 28 & 0 & 0 & 0 / 0 \\
 Permit copied over a prohibition & 12 & 12 & 0 & 0 / 0 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Single errors injected into the 28 hand-written transfer contracts (zero model calls). Detected: mutants with a checker finding. False-safe answers are against the gold labels, summed over mutants.}
 \label{tab:mutation}
-\end{table}
+\end{table*}
 
 \paragraph{An omission check.} Post hoc and not adopted, we turned a possession claim with no quote, and a validation marked not required with no quote, into unknown. This removes every false-safe call of the checked replication contracts but blocks nearly all correct \textsc{available} answers (deepseek-flash transfer practical 27--31 to 0), because the prompt's normal reply for no validation has no quote, so it is not a usable rule.
 
@@ -558,10 +562,9 @@ Per-document gains on the perturbation sets are accuracy differences (compiler m
 
 Transfer label sensitivity (Appendix~\ref{sec:transfer}). The 5 contested items (a different set from the five ONS items where the reference contracts differ from the labels, \S\ref{sec:experiments}) are the three WASDE trading-decision items at 10:00 and the ONS pre-release items at 08:15 for the two market-sensitive records. The 12 strict negatives that rest only on a usual release time are the DBT website items at 09:00 and at 15:00 the day before, the ONS website items at 06:50, and the ONS website items at 08:15 for the two standard records. Correct answers, practical labels without the 5 items (of 90) and strict labels with the 12 rescored as \textsc{unresolved} (of 95): v1 68 and 72, 57 and 54; v0 54 and 59, 65 and 68; route-agnostic 58, 57; direct answers 50, 64; null contract 45, 53; always \textsc{unavailable} 42, 33. The v2 systems, rescored from stored outputs, are in Table~\ref{tab:sensv2}: under practical labels without the 5 items the typed-rules prompt leads (85 of 90); with the 12 negatives rescored it no longer leads (73, against 74 for plain direct answers and 72--80 for unchecked contracts), since it follows C3, which the rescoring removes.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Practical, without 5 (90)} & \multicolumn{2}{c}{Strict, 12 rescored (95)} \\
@@ -578,10 +581,10 @@ deepseek-flash, clause NLI & 62 & 17 & 36 & 40 \\
 gpt-6-luna contracts, repair & 65 & 0 & 55 & 0 \\
 gemma3:12b contracts, repair & 48--55 & 0 & 49--53 & 0 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Label sensitivity of the v2 systems and prompts. Ranges span two runs.}
 \label{tab:sensv2}
-\end{table}
+\end{table*}
 
 The three further contested items are the DBT trading-decision variants at 15:00 the day before. Correct answers under practical labels without all 8 (of 87): v1 65 and 69, v0 51 and 56, route-agnostic 55, direct answers 48, null contract 45; qwen3:8b v1 63 in both runs, v0 61 and 59, direct 39. Provider-macro practical accuracy: v1 0.75 in both runs, v0 0.59 and 0.63, route-agnostic 0.62, direct answers 0.54, null contract 0.46; qwen3:8b v1 0.72, direct 0.46. Leaving out one provider at a time (FR, USDA, DBT, ONS), practical accuracy is 0.81, 0.70, 0.70, 0.77 and 0.72, 0.80, 0.72, 0.79 for the two v1 runs, 0.66, 0.56, 0.56, 0.77 for the route-agnostic contract and 0.56, 0.52, 0.51, 0.60 for direct answers.
 
@@ -593,20 +596,20 @@ The direct-answer baseline receives the question, the record, the same assumptio
 
 \input{sections_v2/stat_checks}
 
+\FloatBarrier
 \section{Results for the earlier formats}
 \label{app:legacy}
 This appendix summarises the v0 and v1 formats, the decomposed direct prompts and qwen3:8b, as run before v2.
 
-\paragraph{Earlier formats.}\label{sec:earlier} v0 states bounds as offsets from the record's anchor clock; v1 adds wall-clock times, whole days and purpose-scoped embargoes. Three results shaped v2. On documentation pairs that differ in one stated fact, compiling beat direct answers (set 2: v0 0.79--0.83, v1 0.96--1.00, direct 0.51), but on a weekly batch v1 could not express, cutoffs added afterwards showed it calling records available on 10--12 of 20 questions where they were not. On the transfer split, v1 had the best practical accuracy of any system then (0.75--0.76) but called 15\% of items available under strict labels and got no purpose pair right. qwen3:8b repeated the pair failure with fewer false-safe calls.
+\paragraph{Earlier formats.}\label{sec:earlier} v0 states bounds as offsets from the record's anchor clock; v1 adds wall-clock times, whole days and purpose-scoped embargoes. Three results shaped v2. On documentation pairs that differ in one stated fact, compiling beat direct answers (set 2: v0 0.79--0.83, v1 0.96--1.00, direct 0.51), but on a weekly batch v1 could not express, cutoffs added afterwards showed it calling records available on 10--12 of 20 questions where they were not. On the transfer split, v1 had the best practical accuracy of any system then (0.75--0.76) but called 15\% of items available under strict labels and got no purpose pair right. The qwen3:8b compiler repeated the pair failure with fewer false-safe calls.
 
 \paragraph{The pilot.} Pilot numbers use the adjudicated labels. There deepseek-flash (0.88) and gpt-6-luna (0.81--0.83) v2 contracts are above a null contract under strict labels (0.77). Before adjudication gpt-6-luna with repair was below it (142 against 152 of 181; after, 0.81 against 0.77) and deepseek-flash barely above (0.86 against 0.84). Under practical labels no compiler is clearly above the null contract (0.87; deepseek-flash 0.90, gpt-6-luna 0.85--0.87), and gemma3:12b's contracts are well below it (0.62--0.68). Strict/practical accuracy of v2 (ranges over two runs): gpt-6-luna 0.83/0.85, with repair 0.81/0.87; deepseek-flash 0.88/0.90 with or without repair; gemma3:12b 0.74--0.83/0.62--0.68, with repair 0.78--0.85/0.65--0.68. On the pilot, only gemma3:12b's first unchecked run makes v2 false-safe calls (20 strict, 5 practical). With the earlier formats, the LLM compiler scored 0.85 practical against 0.87 for the null contract and 0.51 (false-safe rate 0.27) for direct answers with documents.
 
 \paragraph{Documentation perturbations.}\label{sec:perturb} Short documents for fictional providers form pairs that differ in one stated fact (a release time, whether a lag is guaranteed, a window length, an embargo's scope, a refresh cycle, whether a time is given), plus paraphrase pairs; no assumptions apply (Table~\ref{tab:perturb}). On set 1 the v0 compiler is more accurate than direct answers (0.68 against 0.57) by a small margin: it anchors a clock time to the release time, widens a publication embargo into a ban on all use, reads a date with no time as no timing, and cannot write a nightly refresh window.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{3}{c}{Set 2 (110)} \\
@@ -620,19 +623,18 @@ Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 1.00 & 
 qwen3:8b direct$^\ddagger$ & -- & -- & 0.11 & 0.11 & 0.00 \\
 qwen3:8b v1 & -- & -- & 0.84--0.89 & 0.80--0.87 & 0.75--0.92 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Documentation perturbations. Acc$_4$: set 2 without the weekly-window template. Flip: share of answer-flipping pairs right on both members. Ranges span two runs. No compiler is false-safe at the frozen set-2 cutoffs. $^\S$Post-freeze, on the 92 Acc$_4$ items. $^\dagger$Set 1 is development data for v1. $^\ddagger$Answers \textsc{unresolved} to every item.}
 \label{tab:perturb}
-\end{table}
+\end{table*}
 
 \paragraph{Held-out providers and a fresh set.}\label{app:revised} On the held-out split no earlier system beats the null contract under practical labels (0.88), and one strict compiler run edges past it on adjudicated labels (0.74 against 0.72). Set 2 (five fictional providers) was written after v1 froze, by authors who knew its format. There v1 is better than direct answers on 16 of 17 documents in both runs. Its weekly-batch score at the frozen cutoffs does not show correct compilation: one run places the window on the registration day. On 20 diagnostic cutoffs chosen afterwards, every run gets 4 right, and v1 answers \textsc{available} on 10--12, before the batch window opens or inside it where the gold is \textsc{unresolved} (Appendix~\ref{app:systems}). On real calendars v1 reads schedules as guarantees: pilot false-safe rate 0.03 (practical), held-out strict accuracy 0.70 with false-safe rate 0.16.
 
 \paragraph{Real documentation collected after freezing.}\label{sec:transfer} The transfer split was built after v1 froze, from providers in no other split whose documentation gives different times to different routes, recipients or purposes: the Federal Register's public inspection desk (8:45 a.m.\ on the business day before publication) and its official edition; USDA's WASDE lockup, where analysts hold the report from the morning but may not communicate until the noon release; the UK Department for Business and Trade, whose listed officials may see statistics up to 24 hours before release but may not trade on or disclose them; and the ONS, which releases at 7:00 or 9:30 and has withdrawn pre-release access. Assumptions H6--H8 state no route time. The documentation is the providers'; the records, questions and labels are ours.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
@@ -650,21 +652,21 @@ Compiler v1 & 0.57--0.58 & 0.15 & 0.00--0.19 & 0.75--0.76 & 0.00--0.02 & 0.00--0
 qwen3:8b direct$^\ddagger$ & 0.48 & 0.00 & 0.08 & 0.46 & 0.22 & 0.00 \\
 qwen3:8b v1 & 0.69 & 0.03 & 0.00 & 0.73 & 0.00 & 0.00 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Transfer split with the earlier formats (95 items). FS: false-safe rate. Pair: share of the 26 pairs right on both members. Ranges span two runs. $^\dagger$First decomposed version: judges access, permission and validity separately; post-freeze. $^\ddagger$Answers \textsc{unresolved} to every strict question.}
 \label{tab:transfer}
-\end{table}
+\end{table*}
 
 Under practical labels v1 is the most accurate earlier system (Table~\ref{tab:transfer}), better than direct answers on 12 and 11 of 14 records. Under strict labels its lead depends on the direct prompt. No compiler run gets a strict purpose pair right: every run puts internal use under the DBT embargo, and three of four read the end of the USDA lockup as first possession. Three labelling choices go beyond the text (the USDA and DBT trading bans, 6 items, and ONS delivery at public release, 2 items; the 6 publication denials of Appendix~\ref{sec:purpose} rest on explicit bans that name no purpose), and 12 strict negatives rest on a usual release time; sensitivity to both is in Appendix~\ref{app:systems}.
 
+\FloatBarrier
 \section{Per-template perturbation results}
 \label{app:templates}
 Table~\ref{tab:templates} gives the documentation-perturbation results of Table~\ref{tab:perturb} for each template.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccc}
 \toprule
 Set & Template (changed fact) & Direct & v0 & v1 \\
@@ -681,11 +683,12 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 2 & weekly batch window & 0.28 & 0.33 & 0.78--1.00 \\
 2 & noon release & 0.28 & 0.89 & 1.00 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Accuracy by template; ranges span two compiler runs. Set 1 is development data for v1. The weekly batch window is outside v1's format, and its v1 score is partly spurious (Appendix~\ref{app:revised}).}
 \label{tab:templates}
-\end{table}
+\end{table*}
 
+\FloatBarrier
 \section{Released materials}
 Outputs behind the results section: paired bootstrap, \path|experiments/v2/results_e1_paired_bootstrap.json|; oracles, \path|results_b6b_transfer_oracle.json| (earlier compilers) and \path|results_o1_oracles_v2.json| (v2); tokens, \path|results_d3_deepseek_tokens.json|; documentation-first direct prompt, \path|results_p13b_docs_first_qa.json|; recompilation, \path|results_p24_recompile.json|; decision-time replay, \path|results_p14_replay.json|; held-out direct, second documentation-first and modality baselines, \path|results_r15_deepseek_runs.json| (all under \path|experiments/v2/|).
 

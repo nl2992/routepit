@@ -77,7 +77,7 @@ ax.text(13.9, 5.42, "answer at cutoff", ha="center", fontsize=7.5, weight="bold"
 scalar = "AVAILABLE" if cut >= acc else "UNAVAILABLE"
 for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     y = 4.45 - k * 0.85
-    box(ax, 0.2, y, 2.5, 0.62, lab, tint="grey", fontsize=7.6)
+    box(ax, 0.2, y - 0.03, 2.5, 0.70, lab, tint="grey", fontsize=7.6)
     ax.plot([tx(0.4), tx(10)], [y + 0.31] * 2, color=PALETTE["neutral"], lw=0.6, zorder=1)
     for a, b, kind in segs:
         if kind == "exact":
@@ -103,12 +103,12 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     ax.text(tx(1.2) + 0.12, y + 0.49, wtxt.replace("\n", " "), fontsize=7.7, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
 ax.text(12.9, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
 ax.text(14.9, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
-ax.text(14.9, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])
+ax.text(14.9, 0.84, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])
 
 # legend: one entry per bar style used above
 from matplotlib.patches import Rectangle  # noqa: E402
-lx = 0.25
-for k, (yy, lab) in enumerate([(0.78, "documented window"), (0.49, "named assumption"), (0.20, "no timing published")]):
+lx = 11.95
+for k, (yy, lab) in enumerate([(0.58, "documented window"), (0.33, "named assumption"), (0.08, "no timing published")]):
     st = {0: dict(fc=TINTS["blue"][0], ec=TINTS["blue"][1]), 1: dict(fc="white", ec=TINTS["blue"][1], hatch="////", ls=(0, (3, 2))),
           2: dict(fc="white", ec=TINTS["blue"][1], hatch="..", ls=(0, (3, 2)))}[k]
     ax.add_patch(Rectangle((lx, yy - 0.08), 0.35, 0.16, lw=0.8, zorder=4, **st))

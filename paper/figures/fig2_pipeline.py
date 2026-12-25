@@ -166,7 +166,6 @@ trapezoid(VX, YA, VW, 0.56, 0.38, "teal", r"$\mathcal{V}$", sub="code", title="C
 BX, BW, BH = 5.20, 0.10, 0.50
 grad_arrow(VX + VW + 0.02, YA, BX - 0.03, YA, "blue")
 stacked_bar(BX, YA - BH / 2, BW, BH, ["violet", "yellow", "green"], ["V", "P", "A"])
-t(BX + BW / 2, YA + BH / 2 + 0.05, "stored", size=6.0, ha="center", va="bottom", style="italic", color=TINTS["blue"][2])
 
 # dashed group around compiler .. checker, label underneath
 GX0, GX1, GY0, GY1 = 1.97, 5.08, 1.52, 2.62

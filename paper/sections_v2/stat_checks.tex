@@ -1,3 +1,4 @@
+\FloatBarrier
 \section{Statistical checks}
 \label{app:stats}
 
@@ -17,37 +18,63 @@ The gpt-6-luna contracts make none at labelled times on 276 pilot and transfer q
 
 \begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{l ccccc @{\hspace{8pt}} cccc @{\hspace{10pt}} ccccc @{\hspace{8pt}} cccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l ccccc @{\hspace{8pt}} cccc}
 \toprule
- & \multicolumn{9}{c}{Transfer (95 questions)} & \multicolumn{9}{c}{Held-out (86 questions)} \\
-\cmidrule(lr){2-10}\cmidrule(lr){11-19}
- & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} \\
-System & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov \\
+ & \multicolumn{9}{c}{Transfer (95 questions)} \\
+\cmidrule(lr){2-10}
+ & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} \\
+System & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov \\
 \midrule
-Null contract & 45 & 0 & 3 & .49 & 12 & 41 & 0 & 14 & .24 & 76 & 2 & 0 & .67 & 31 & 62 & 0 & 0 & .05 \\
-Always \textsc{unresolved} & 15 & 0 & 0 & .00 & 0 & 46 & 0 & 0 & .00 & 20 & 0 & 0 & .00 & 0 & 58 & 0 & 0 & .00 \\
+Null contract & 45 & 0 & 3 & .49 & 12 & 41 & 0 & 14 & .24 \\
+Always \textsc{unresolved} & 15 & 0 & 0 & .00 & 0 & 46 & 0 & 0 & .00 \\
 \midrule
-\multicolumn{19}{l}{\textit{deepseek-flash}} \\
-Direct, plain & 81--83 & 4 & 1--2 & .78 & 32--34 & 76 & 0 & 0--1 & .33--.34 & 81 & 2 & 2 & .78 & 32 & 77 & 1 & 5 & .34 \\
-Direct, documentation first$^\dagger$ & 79--86 & 0 & 0 & .68--.75 & 30--32 & 76--80 & 0--2 & 1--2 & .35--.40 & 79 & 4 & 5 & .81 & 32 & 76 & 3 & 8 & .40 \\
-Direct, typed rules$^\dagger$ & 87 & 0 & 0 & .77 & 34 & 85 & 0 & 1 & .43 & 82 & 1 & 2 & .78 & 32 & 74 & 0 & 8 & .37 \\
-Clause-level NLI$^\dagger$ & 62 & 20 & 14 & .96 & 29 & 38 & 40 & 39 & .85 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
-Contracts, no checker & 72--82 & 0 & 3 & .66--.79 & 27--31 & 80--84 & 0 & 3--5 & .42--.51 & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
+\multicolumn{10}{l}{\textit{deepseek-flash}} \\
+Direct, plain & 81--83 & 4 & 1--2 & .78 & 32--34 & 76 & 0 & 0--1 & .33--.34 \\
+Direct, documentation first$^\dagger$ & 79--86 & 0 & 0 & .68--.75 & 30--32 & 76--80 & 0--2 & 1--2 & .35--.40 \\
+Direct, typed rules$^\dagger$ & 87 & 0 & 0 & .77 & 34 & 85 & 0 & 1 & .43 \\
+Clause-level NLI$^\dagger$ & 62 & 20 & 14 & .96 & 29 & 38 & 40 & 39 & .85 \\
+Contracts, no checker & 72--82 & 0 & 3 & .66--.79 & 27--31 & 80--84 & 0 & 3--5 & .42--.51 \\
 \midrule
-Contracts, repair & 66--76 & 0 & 3 & .60--.73 & 27--31 & 74--78 & 0 & 3--5 & .36--.44 & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
-Per-question extraction$^\dagger$ & 79 & 0 & 3 & .74 & 28 & 86 & 0 & 3 & .48 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Contracts, repair & 66--76 & 0 & 3 & .60--.73 & 27--31 & 74--78 & 0 & 3--5 & .36--.44 \\
+Per-question extraction$^\dagger$ & 79 & 0 & 3 & .74 & 28 & 86 & 0 & 3 & .48 \\
 \midrule
-\multicolumn{19}{l}{\textit{gpt-6-luna}} \\
-Direct, plain & 52 & 10 & 6 & .64 & 22 & 56 & 2 & 11 & .34 & 52 & 18 & 13 & .74 & 28 & 58 & 2 & 6 & .15 \\
-Contracts, repair & 65 & 0 & 3 & .61 & 27 & 67 & 0 & 5 & .33 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\multicolumn{10}{l}{\textit{gpt-6-luna}} \\
+Direct, plain & 52 & 10 & 6 & .64 & 22 & 56 & 2 & 11 & .34 \\
+Contracts, repair & 65 & 0 & 3 & .61 & 27 & 67 & 0 & 5 & .33 \\
 \midrule
-\multicolumn{19}{l}{\textit{gemma3:12b}} \\
-Direct, plain & 35 & 59 & 15 & 1.00 & 34 & 46 & 5 & 45 & .98 & 38 & 47 & 20 & 1.00 & 32 & 19 & 19 & 58 & 1.00 \\
-Contracts, repair & 48--55 & 0 & 6 & .59--.66 & 9--12 & 53--57 & 0 & 17 & .43--.47 & 60--64 & 0--2 & 2 & .56--.63 & 17--21 & 50 & 0 & 12 & .19 \\
+\multicolumn{10}{l}{\textit{gemma3:12b}} \\
+Direct, plain & 35 & 59 & 15 & 1.00 & 34 & 46 & 5 & 45 & .98 \\
+Contracts, repair & 48--55 & 0 & 6 & .59--.66 & 9--12 & 53--57 & 0 & 17 & .43--.47 \\
+\midrule
+\midrule
+ & \multicolumn{9}{c}{Held-out (86 questions)} \\
+\cmidrule(lr){2-10}
+ & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} \\
+System & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov \\
+\midrule
+Null contract & 76 & 2 & 0 & .67 & 31 & 62 & 0 & 0 & .05 \\
+Always \textsc{unresolved} & 20 & 0 & 0 & .00 & 0 & 58 & 0 & 0 & .00 \\
+\midrule
+\multicolumn{10}{l}{\textit{deepseek-flash}} \\
+Direct, plain & 81 & 2 & 2 & .78 & 32 & 77 & 1 & 5 & .34 \\
+Direct, documentation first$^\dagger$ & 79 & 4 & 5 & .81 & 32 & 76 & 3 & 8 & .40 \\
+Direct, typed rules$^\dagger$ & 82 & 1 & 2 & .78 & 32 & 74 & 0 & 8 & .37 \\
+Clause-level NLI$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Contracts, no checker & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
+\midrule
+Contracts, repair & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
+Per-question extraction$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{gpt-6-luna}} \\
+Direct, plain & 52 & 18 & 13 & .74 & 28 & 58 & 2 & 6 & .15 \\
+Contracts, repair & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{gemma3:12b}} \\
+Direct, plain & 38 & 47 & 20 & 1.00 & 32 & 19 & 19 & 58 & 1.00 \\
+Contracts, repair & 60--64 & 0--2 & 2 & .56--.63 & 17--21 & 50 & 0 & 12 & .19 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{The systems of Table~\ref{tab:main}, with clause-level NLI and further arms, with coverage and recall. Right: correct answers; FS: false-safe calls at labelled times; FC: definitive answers where the gold is \textsc{unresolved}; Cov: share answered \textsc{available} or \textsc{unavailable}; Rec: correct \textsc{available} answers, of 35 (transfer) and 33 (held-out). Two runs: deepseek-flash plain and documentation first (transfer only) and all contract rows (ranges; a single number means the runs agree); other rows are one run (--: not run). $^\dagger$Added after the freeze; per-question extraction ran once, on transfer. Reject has the same false-safe counts as repair and is within 0.02 of it on all but three runs. Contracts from gpt-6-luna on transfer are in-sample. Unchecked gemma3:12b contracts make 4 strict and 2 practical false-safe calls on transfer in one run.}
 \label{tab:moved}
 \end{table*}
@@ -121,10 +148,9 @@ The paired record-bootstrap gains of gemma3:12b contracts over its direct answer
 
 \paragraph{Risk and coverage.} Zero false-safe calls can be had by abstaining, so Table~\ref{tab:moved} reports them beside coverage and \textsc{available} recall, and Table~\ref{tab:perprov} by provider. On 5 of the 10 transfer questions where gpt-6-luna's direct answer is false-safe under practical labels, its contracts give a correct \textsc{unavailable}. The gemma3:12b contracts answer far fewer questions than its direct answers. Of the 35 \textsc{available} answers they find 9--12 with repair (no false-safe call at labelled times; 56--63 definitive answers) and 12--15 unchecked (0--2 false-safe; 63--68), against 34 for direct answers. All 4 practical false-safe calls of deepseek-flash's plain prompt are on the Federal Register. On held-out, the null contract gets 31 of 33 \textsc{available} with 2 false-safe calls, deepseek-flash contracts 26--27 with none at labelled times, its direct prompts 32 with 4 and 2 (documentation first, plain), and gemma3:12b direct answers 32 with 47; deepseek-flash contracts are right on none of their 6 definitive strict answers on Census.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
 Provider (items, \textsc{avail.}) & Null & Contracts & gpt-6-luna, repair & Doc. first & Direct, plain \\
@@ -136,15 +162,14 @@ USDA (24, 6) & 6 / 12 & 6 / 15--18 & 6 / 12 & 6 / 18 & 6 / 19 \\
 \midrule
 All (95, 35) & 12 / 47 & 27--31 / 57--75 & 27 / 58 & 30--32 / 65--71 & 34 / 74 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Transfer, practical labels, by provider: correct \textsc{available} answers / definitive answers. Contracts, documentation first (Doc. first) and Direct, plain are deepseek-flash (contracts: two runs, both arms; documentation first: two runs; plain: first run); gpt-6-luna contracts are in-sample. False-safe calls at labelled times: 4, all plain on the Federal Register.}
 \label{tab:perprov}
-\end{table}
+\end{table*}
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & Practical \\
@@ -163,15 +188,14 @@ deepseek-flash direct, plain & 0--1 & 30--31 & 45 & 0.85--0.89 \\
 gpt-6-luna direct, plain & 0 & 21 & 35 & 0.57 \\
 gemma3:12b direct, plain & 1 & 44 & 1 & 0.33 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Correct answers by gold class under strict labels, with practical recall averaged over the three classes. Ranges span two runs, including both deepseek-flash direct rows; other direct rows are one run.}
 \label{tab:perclass}
-\end{table}
+\end{table*}
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{4}{c}{Practical} & 40 q. \\
@@ -183,10 +207,10 @@ Contracts, run 2 & 69 & 0 & 9 & 72 & 0 & 2 & 27 & 30 / 30 \\
 Direct, documentation first & 76 & 3 & 8 & 79 & 4 & 5 & 32 & 36 / 33 \\
 Direct, plain & 77 & 1 & 5 & 81 & 2 & 2 & 32 & 34 / 35 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Held-out providers, deepseek-flash: correct answers of 86, false-safe calls (FS), false certifications (FC), correct \textsc{available} answers of 33 (Rec), and correct strict / practical answers on the 40 assumption-independent questions. Contract arms without and with repair are identical; direct prompts are one run each.}
 \label{tab:heldout}
-\end{table}
+\end{table*}
 
 \paragraph{Proposed gates.}
 Against target gates for a final evaluation, on development data deepseek-flash contracts without the checker (identical to Arm B on every item) meet strict accuracy at least 0.80 (0.84 to 0.88), strict false-safe rate at most 0.03 (0.00), strict pair accuracy at least 0.65 (18 of 26, 0.69) and weekly-batch accuracy at least 0.90 (20 of 20 in both runs, on cutoffs chosen after seeing compiled contracts, so not a fresh test); they meet practical accuracy at least 0.85 in one run of two (0.76 to 0.86) and do not yet meet purpose-pair accuracy at least 0.65 (6 of 12). Inter-annotator agreement is measured on samples only. The purpose-pair gate is scored on labels that conflict with the format's unspecified scope (Appendix~\ref{sec:purpose}). These criteria apply to RoutePIT-Hard.
@@ -207,7 +231,6 @@ Table~\ref{tab:labelstates} scores the headline systems under the labels before 
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{l ccccc @{\hspace{12pt}} ccc}
 \toprule
  & \multicolumn{5}{c}{Transfer} & \multicolumn{3}{c}{Held-out} \\
@@ -231,7 +254,7 @@ Typed rules & 82 & 87 & 44 & 46 & 81 & 82 & 82 & 17 \\
 Contracts, no checker & 73--83 & 72--82 & 39--41 & 37--39 & 66--76 & 72--75 & 72--75 & 14--15 \\
 Contracts, repair & 67--77 & 66--76 & 33--35 & 31--33 & 66--76 & 72--75 & 72--75 & 14--15 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Correct answers by label state (number of items in brackets). Direct, plain and contracts span two runs, and documentation first spans two on transfer. No purpose: adjudicated labels without the 12 purpose variants (Appendix~\ref{sec:purpose}). The two strict columns on the 52 items are identical because the second annotator's strict labels match the adjudicated ones there ($\kappa = 0.92$ before adjudication). The second annotator is not an independent check of the adjudicated labels, since adjudication sided with them on 19 of the 25 sample disagreements.}
 \label{tab:labelstates}
 \end{table*}
@@ -239,10 +262,9 @@ Contracts, repair & 67--77 & 66--76 & 33--35 & 31--33 & 66--76 & 72--75 & 72--75
 \paragraph{Two readings of the USDA lock-up.}\label{app:usda}
 Our label check records that analysts are in the lock-up from the morning but the FAQ gives no time at which they hold the data, so in the reference the lock-up possession has a lower bound only. This is the one exception to the conventions in the reference contracts. The sentence ``on the morning of release, doors in the lockup area are secured'' can also be read as a date with no time for possession, to which C4 applies (upper bound at the next midnight), and a compiled contract may write it so. This is a modelling choice, so we report both readings. We apply the second reading to a copy of the reference contracts. No reference answer changes at any labelled time on transfer (both readings reproduce 90 of the 95 adjudicated labels), and the pilot and held-out splits have no USDA item, so all labelled results are the same under both. On the unlabelled grid as written, the reference contracts agree strictly with plain direct answers on 118 points (no false-safe) and with the two deepseek-flash contract runs on 110 and 114, whose false-safe answers are all on USDA lock-ups one and two days after release, where the compiled contract applies C4 to ``on the morning of release''. Under the second reading 6 strict reference answers change and no practical one (Table~\ref{tab:usda}). The typed-rules prompt was not run on the grid.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Reference as written} & \multicolumn{2}{c}{C4 applied} \\
@@ -253,7 +275,7 @@ deepseek-flash contracts, run 1 & 110 & 6 & 116 & 0 \\
 deepseek-flash contracts, run 2 & 114 & 6 & 120 & 0 \\
 gpt-6-luna contracts, repair & 114 & 0 & 108 & 0 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Unlabelled grid under both readings. Agree: points agreeing with the reference answer; FS: \textsc{available} where the reference is not. The deepseek-flash contract counts are the same with and without repair.}
 \label{tab:usda}
-\end{table}
+\end{table*}

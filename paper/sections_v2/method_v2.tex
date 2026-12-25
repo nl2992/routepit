@@ -34,7 +34,7 @@ It has two properties by construction (Appendix~\ref{app:theory}): \textsc{avail
 
 \paragraph{Compilation (optional reuse).}
 Figure~\ref{fig:pipeline} shows how the semantics is compiled once per route into a contract that answers later questions.
-A contract holds the record anchor, the publication clock, one entry per access route (provider, channel, recipient classes and possession claim), a list of use policies and an optional validation requirement, for one view mode (FRED current or ALFRED vintage) and record version.
+A contract holds the record anchor, the publication clock, one entry per access route (provider, channel, recipient classes and possession claim), a list of use policies and an optional validation requirement, for one data view and record version.
 The compiler is one prompt per route and document set. It asks, in order, for the possession modality and its bounds, the scoped policies and any validation step, each with a verbatim quote, and returns JSON.
 Record metadata supply route identity, recipient class, anchor and publication clock.
 A missing or malformed field becomes the safe default (modality none, scope unspecified); the conversion step repairs nothing.

@@ -1,3 +1,4 @@
+\FloatBarrier
 \section{Formal properties}
 \label{app:theory}
 
@@ -14,9 +15,9 @@ and $f$ answers both members of an $X$-pair with different gold answers correctl
 
 Table~\ref{tab:blind} gives it for the gold labels of every split. Ignoring the route and recipient caps transfer accuracy at 0.87, and ignoring purpose caps it at 0.94; the penalty is concentrated on the 24 and 18 transfer questions whose class has more than one gold answer. Ignoring the documentation caps accuracy at 0.57 on the modality set and 0.78 to 0.80 on the perturbation sets. Ignoring the cutoff costs most on every split except the modality set (0.56 to 0.79), where ignoring the documentation costs more (0.57 against 0.71).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
-\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
 Split & route+recipient & purpose & documentation & cutoff \\
@@ -28,10 +29,10 @@ Perturbation set 1 & 1.00 & 0.92 & 0.80 & 0.70 \\
 Perturbation set 2 & 1.00 & 0.91 & 0.78 & 0.76 \\
 Modality set & 1.00 & 1.00 & 0.57 & 0.71 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Highest accuracy any system blind to the column variable can reach (Proposition 1), from gold labels. 1.00 means no equivalence class contains conflicting gold answers.}
 \label{tab:blind}
-\end{table}
+\end{table*}
 
 \paragraph{Property 2 (design invariant: conditional soundness of \textsc{available}).}
 This is a design invariant: if a contract is faithful to the documentation in the sense of F1--F5, so is every \textsc{available} answer resolved from it.

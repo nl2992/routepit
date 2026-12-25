@@ -21,12 +21,12 @@ from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
 apply_style(font_size=7)
 W, H = 6.3, 2.70
 fig, ax = canvas(W, H, figsize=(W, H))
-INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
+INK, GREY, RED = PALETTE["ink"], "#3A3A3A", PALETTE["red_strong"]
 BODY, SMALL, MONO, TITLE, LETTER = 7.0, 6.4, 5.8, 8.0, 11
 
 
 def t(x, y, s, size=BODY, va="center", ha="left", **kw):
-    size = max(size, 6.4)  # print-size floor
+    size = max(size, 7.0)  # print-size floor
     kw.setdefault("color", INK)
     kw.setdefault("linespacing", 1.2)
     return ax.text(x, y, s, fontsize=size, va=va, ha=ha, zorder=6, **kw)
@@ -127,7 +127,7 @@ letter(0.0, H, "a")
 strip(x, TOP, w, 0.22, "Build the benchmark")
 doc_icon(x + 0.05, 1.92, 0.26, 0.32)
 t(x + 0.38, 2.17, "Documentation", size=6.6, weight="bold")
-t(x + 0.38, 2.05, "SHA-256 snapshots, never overwritten", size=5.4, style="italic", color=GREY)
+t(x + 0.38, 2.05, "hashed snapshots", size=5.4, style="italic", color=GREY)
 t(x + 0.38, 1.95, "+ public records", size=5.4, style="italic", color=GREY)
 down(x + w / 2, 1.86, 1.74)
 t(x + w / 2, 1.66, "Base case: a record plus", size=6.6, ha="center", weight="bold")
@@ -137,7 +137,7 @@ for s_, cw in [("route", 0.36), ("recipient", 0.54), ("purpose", 0.48), ("cutoff
     cx_ += cw + 0.02
 down(x + w / 2, 1.38, 1.26)
 t(x + w / 2, 1.18, "Minimal pairs: change one field", size=6.4, ha="center", weight="bold")
-t(x + w / 2, 1.07, "or the view mode, or the stamp's precision", size=5.4, ha="center", style="italic", color=GREY)
+t(x + w / 2, 1.07, "or view mode, or stamp precision", size=5.4, ha="center", style="italic", color=GREY)
 down(x + w / 2, 1.00, 0.92)
 # six splits as a proportional stacked bar
 splits = [("pilot", 181, "green"), ("held-out", 86, "teal"), ("transfer", 95, "blue"),
@@ -170,14 +170,14 @@ letter(COLS[1][0] - 0.12, H, "b")
 strip(x, TOP, w, 0.22, "Label by people")
 node(x, 1.94, w, 0.40, "Draft", ["from explicit rules or hand contracts", "with cited evidence spans"], "grey")
 down(x + w / 2, 1.92, 1.82)
-node(x, 1.42, w, 0.38, "First annotator (author)", ["checks all 592 items on the real", "and perturbation splits"], "green")
+node(x, 1.42, w, 0.38, "First annotator (author)", ["checks all 592 real and", "perturbation items"], "green")
 down(x + w / 2, 1.40, 1.30)
-node(x, 0.90, w, 0.38, "Blind second annotator", [r"119 items: $\kappa$ = 0.65 strict, 0.85 practical", "+ the 52 transfer pair items"], "teal")
+node(x, 0.90, w, 0.38, "Blind second annotator", [r"119 items, $\kappa$ 0.65 strict,", "0.85 practical; + 52 pair items"], "teal")
 down(x + w / 2, 0.88, 0.78)
-node(x, 0.38, w, 0.38, "Third annotator adjudicates", ["disagreements + 15 items under", "the same rules"], "blue")
+node(x, 0.38, w, 0.38, "Third annotator adjudicates", ["disagreements + 15 items", "under the same rules"], "blue")
 # output labels chips
 t(x + w / 2, 0.26, "strict label  |  practical label", size=6.2, ha="center", weight="bold", color=TINTS["blue"][2])
-t(x + w / 2, 0.13, "named assumptions frozen before any system ran", size=5.2, ha="center", style="italic", color=GREY)
+t(x + w / 2, 0.13, "assumptions frozen before any run", size=5.2, ha="center", style="italic", color=GREY)
 
 grad_arrow(x + w + 0.01, 1.30, COLS[2][0] - 0.02, 1.30, "grey", width=0.06, head=0.13, head_len=0.07)
 
@@ -187,7 +187,7 @@ letter(COLS[2][0] - 0.12, H, "c")
 strip(x, TOP, w, 0.22, "Evaluate against the labels", tint="blue")
 systems = [("Route-blind", "scalar or route-agnostic", "grey"),
            ("Null contract", "reads no documentation", "grey"),
-           ("Direct prompts", "plain, docs-first, typed rules", "yellow"),
+           ("Direct prompts", "plain, docs-first, typed", "yellow"),
            ("Compiled contracts", "unchecked, reject, repair", "violet")]
 for i, (a_, b_, tn) in enumerate(systems):
     y = 2.12 - i * 0.215
@@ -208,13 +208,13 @@ t(x + w, 1.27, "contracts: via the shared resolver", size=4.9, ha="right", style
 down(x + 1.69, 1.22, 1.10, "blue")
 # metrics
 node(x, 0.62, w, 0.46, "Scores (code only, no LLM judge)",
-     ["accuracy, strict and practical", "false-safe and false-certification calls", "pair accuracy, bootstrap over records"], "green", lsize=5.5)
+     ["accuracy, strict and practical", "false-safe, false certification", "pair accuracy, bootstrap CIs"], "green", lsize=5.5)
 # locked test
 ax.add_patch(FancyBboxPatch((x, 0.10), w, 0.40, boxstyle="round,pad=0,rounding_size=0.04", fc="#F4F4F4", ec=RED,
                             lw=1.0, ls=(0, (3, 2)), zorder=2))
 t(x + 0.06, 0.40, "Locked test: RoutePIT-Hard", size=6.2, weight="bold", color=RED)
-t(x + 0.06, 0.27, "non-author providers, two annotators;", size=5.3, style="italic")
-t(x + 0.06, 0.16, "arms A, B, C fixed before any case", size=5.3, style="italic")
+t(x + 0.06, 0.27, "non-author providers,", size=5.3, style="italic")
+t(x + 0.06, 0.16, "arms fixed before any case", size=5.3, style="italic")
 
 fig.canvas.draw()
 r = fig.canvas.get_renderer()

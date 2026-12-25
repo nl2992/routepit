@@ -8,7 +8,7 @@ a: compile once per route and document version. Route documentation and the type
    validation, the four conventions) both feed the compiler (the only LLM call); its contract passes the checker
    (code) and is stored. A documentation change triggers recompilation.
 b: every question is code only. The stored contract's A, P and V parts are evaluated at (route, recipient, purpose,
-   t) and combined in strong Kleene logic. The same typed semantics can instead be given to a direct prompt
+   t) and combined by a strong Kleene AND node. The same typed semantics can instead be given to a direct prompt
    (one LLM call per question; Section 7.2).
 The contract text is the deepseek-flash USDA WASDE contract of Appendix app:contract (field names verbatim).
 Drawn at the final width (textwidth = 6.3 in)."""
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from figstyle import PALETTE, TINTS, apply_style, box, canvas, line_arrow, save  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
-from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
+from matplotlib.patches import Circle, FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
 
 apply_style(font_size=7)
 W, H = 6.3, 2.78
@@ -208,29 +208,17 @@ box(ax, RX, YB - RH / 2, RW, RH, tint="blue", round_=0.06, lw=1.2)
 t(RX + RW / 2, YB + RH / 2 + 0.05, "Resolver (code)", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
 preds = [("A", "green", "t in possession bound?"), ("P", "yellow", "use covered by a policy?"),
          ("V", "violet", "required checks done?")]
+NX = RX + 2.36  # strong Kleene AND node
 for i, (k, tn, q) in enumerate(preds):
-    y = YB + 0.25 - i * 0.25
+    y = YB + 0.27 - i * 0.27
     f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((RX + 0.08, y - 0.095), 1.56, 0.19, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
-    t(RX + 0.13, y, k, size=7.0, weight="bold", color=tc)
-    t(RX + 0.26, y, q, size=5.7, style="italic")
-    line_arrow(ax, RX + 1.65, y, RX + 1.84, YB - 0.07, lw=0.7, style="-")
-
-# strong Kleene AND as a 3x3 truth table (T, U, F)
-TX, TY, c = RX + 1.84, YB - 0.40, 0.155
-vals = ["T", "U", "F"]
-out = {("T", "T"): "T", ("T", "U"): "U", ("U", "T"): "U", ("U", "U"): "U"}
-col = {"T": TINTS["green"][0], "U": TINTS["yellow"][0], "F": TINTS["red"][0]}
-edge = {"T": TINTS["green"][1], "U": TINTS["yellow"][1], "F": TINTS["red"][1]}
-t(TX + 1.5 * c + c / 2, TY + 4 * c + 0.06, r"$\wedge$ (strong Kleene)", size=5.8, ha="center", style="italic")
-for j, v in enumerate(vals):
-    t(TX + (j + 1.5) * c, TY + 3.5 * c, v, size=5.8, ha="center", weight="bold", color=GREY)
-    t(TX + 0.5 * c, TY + (2 - j + 0.5) * c, v, size=5.8, ha="center", weight="bold", color=GREY)
-    for k, w_ in enumerate(vals):
-        o = out.get((v, w_), "F")
-        ax.add_patch(FancyBboxPatch((TX + (k + 1) * c, TY + (2 - j) * c), c, c, boxstyle="square,pad=0", fc=col[o],
-                                    ec=edge[o], lw=0.6, zorder=4))
-        t(TX + (k + 1.5) * c, TY + (2 - j + 0.5) * c, o, size=5.5, ha="center")
+    ax.add_patch(FancyBboxPatch((RX + 0.08, y - 0.11), 1.86, 0.22, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
+    t(RX + 0.14, y, k, size=8.4, weight="bold", color=tc)
+    t(RX + 0.30, y, q, size=8.0, style="italic")
+    line_arrow(ax, RX + 1.95, y, NX - 0.12, YB, lw=0.8, style="-")
+ax.add_patch(Circle((NX, YB), 0.12, fc="white", ec=TINTS["blue"][1], lw=1.2, zorder=5))
+t(NX, YB - 0.005, r"$\wedge$", size=11, ha="center", weight="bold", color=TINTS["blue"][2])
+t(NX + 0.02, YB + 0.16, "strong\nKleene", size=7.0, ha="center", va="bottom", style="italic", color=TINTS["blue"][2])
 
 # answers
 AX, AW = 4.86, 1.30

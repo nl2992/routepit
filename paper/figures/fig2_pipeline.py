@@ -29,7 +29,7 @@ apply_style(font_size=7)
 W, H = 6.3, 2.62
 fig, ax = canvas(W, H, figsize=(W, H))
 INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
-BODY, SMALL, MONO, TITLE, LETTER = 7.0, 6.4, 6.0, 8.0, 11
+BODY, SMALL, MONO, TITLE, LETTER = 7.2, 6.8, 6.2, 8.2, 11
 
 
 def t(x, y, s, size=BODY, va="center", ha="left", **kw):
@@ -111,18 +111,18 @@ YA = 1.86                                   # centre line of the compile row
 doc_icon(0.26, 2.00, 0.36, 0.42)
 t(0.70, 2.32, "Route documentation", size=BODY, weight="bold")
 t(0.70, 2.17, "hashed snapshot", size=SMALL, style="italic", color=GREY)
-chip(0.70, 1.99, 0.96, 0.12, "\u201cnot prematurely to any one\u201d", tint="grey", size=5.6, mono=False)
+chip(0.70, 1.99, 1.04, 0.12, "\u201cnot prematurely to any one\u201d", tint="grey", size=5.8, mono=False)
 
 SX, SY, SW, SH = 0.16, 1.30, 1.52, 0.58
 box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
 t(SX + 0.07, SY + SH - 0.09, "Typed semantics", size=BODY, weight="bold", color=TINTS["green"][2])
 for i, s in enumerate(["8 timing modalities", "scopes: listed, all, unspecified", "validation steps",
                        "4 conventions"]):
-    t(SX + 0.07, SY + SH - 0.21 - i * 0.095, r"$\blacktriangleright$ " + s, size=5.9, style="italic")
+    t(SX + 0.07, SY + SH - 0.21 - i * 0.095, r"$\blacktriangleright$ " + s, size=6.3, style="italic")
 
 # compiler (only LLM call)
 CX, CW = 2.08, 0.56
-grad_arrow(1.79, 2.05, CX - 0.03, YA + 0.12, "violet")
+grad_arrow(1.80, 2.05, CX - 0.03, YA + 0.12, "violet")
 grad_arrow(1.72, SY + SH / 2, CX - 0.03, YA - 0.13, "green")
 trapezoid(CX, YA, CW, 0.66, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="Compiler")
 
@@ -178,7 +178,7 @@ YB = 0.56
 QX, QW = 0.26, 1.30
 t(QX + QW / 2, YB + 0.38, "Question", size=TITLE, ha="center", va="bottom", weight="bold")
 for i, s in enumerate(["route: WASDE lock-up", "recipient: analyst inside", "purpose: trading decision", "t: 2026-10-09 10:00 ET"]):
-    chip(QX, YB + 0.22 - i * 0.15, QW, 0.12, s, tint="grey", size=5.6)
+    chip(QX, YB + 0.22 - i * 0.15, QW, 0.12, s, tint="grey", size=6.0)
 
 # resolver
 RX, RW, RH = 1.86, 2.52, 0.80
@@ -209,7 +209,7 @@ for i, (lab, tn) in enumerate([("available", "green"), ("unresolved", "yellow"),
 PX, PW, PH = 5.70, 0.58, 0.80
 ax.add_patch(FancyBboxPatch((PX, YB - PH / 2), PW, PH, boxstyle="round,pad=0,rounding_size=0.05", fc="#F4F4F4",
                             ec=GREY, lw=0.9, ls=(0, (3, 2)), zorder=2))
-t(PX + PW / 2, YB, "or: typed\nsemantics in\na direct\nprompt, one\nLLM call per\nquestion", size=5.6, ha="center",
+t(PX + PW / 2, YB, "or: typed\nsemantics in\na direct\nprompt, one\nLLM call per\nquestion", size=6.0, ha="center",
   style="italic", color=GREY, linespacing=1.15)
 
 # fit check: report any text that leaves the canvas

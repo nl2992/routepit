@@ -4,7 +4,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.87\textwidth]{fig2_pipeline.pdf}
-\caption{Each route's documentation is compiled once into a typed contract (a), and code alone answers every later question from the stored contract (b); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before checking, abridged (Appendix~\ref{app:contract}).}
+\caption{Each route's documentation is compiled once into a typed contract (a), and code alone answers every later question from the stored contract (b); on this path the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before checking, abridged (Appendix~\ref{app:contract}).}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -45,7 +45,7 @@ Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
 A deterministic guarantee-wording filter (below, the checker) then tests each claim's quote for consistency cues, with no model in the loop: it tests wording consistency, not timing correctness, and injected time shifts pass it (Table~\ref{tab:mutation}).
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
-In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze, so it is a post hoc arm, reported separately (Appendix~\ref{app:systems}).
 The checker's cue lists were adjusted on development data and frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
 
 \paragraph{Compiler.}

@@ -101,7 +101,7 @@ ax.text(13.175, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=
 ax.text(14.975, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
 
 # legend
-lx, ly = 12.35, 0.15
+lx, ly = 12.35, 0.36
 box(ax, lx, ly + 0.1, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8)
 ax.text(lx + 0.45, ly + 0.19, "documented typical window", fontsize=5.8, va="center")
 box(ax, lx, ly - 0.2, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8, dashed=True, fill=False)

@@ -16,7 +16,9 @@ INCLUDE = ["LICENSE", "README.md", "Makefile", "pyproject.toml", "uv.lock", "sch
            "data", "experiments", "docs/problem_definition.md", "docs/temporal_ontology.md", "docs/pilot_protocol.md",
            "docs/source_registry.md", "paper/RESPONSIBLE_NLP_CHECKLIST.md"]
 SKIP_DIRS = {"__pycache__", "llm_cache", ".venv"}
-SKIP_FILES = {"scripts/make_supplement.py"}
+SKIP_FILES = {"scripts/make_supplement.py",
+              # crash tracebacks with local paths; not cited by the paper
+              "experiments/v2/log_r7_transfer_direct_qwen3-8b.txt", "experiments/v2/log_b26.txt"}
 NOT_REDISTRIBUTED = (re.compile(r"^data/raw_documents/(alfred_|fred_)"), re.compile(r"^data/heldout_documents/alphavantage_"),
                      re.compile(r"^data/observed_events/alfred/"))
 TEXT = {".py", ".md", ".json", ".jsonl", ".yaml", ".yml", ".toml", ".txt", ".csv", ".tex", ".lock", ""}

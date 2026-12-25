@@ -116,7 +116,7 @@ chip(0.70, 1.99, 0.96, 0.12, "\u201cnot prematurely to any one\u201d", tint="gre
 SX, SY, SW, SH = 0.16, 1.30, 1.52, 0.58
 box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
 t(SX + 0.07, SY + SH - 0.09, "Typed semantics", size=BODY, weight="bold", color=TINTS["green"][2])
-for i, s in enumerate(["7 timing modalities", "scopes: listed, all, unspecified", "validation steps",
+for i, s in enumerate(["8 timing modalities", "scopes: listed, all, unspecified", "validation steps",
                        "4 conventions"]):
     t(SX + 0.07, SY + SH - 0.21 - i * 0.095, r"$\blacktriangleright$ " + s, size=5.9, style="italic")
 
@@ -177,7 +177,7 @@ YB = 0.56
 # question chip stack
 QX, QW = 0.26, 1.30
 t(QX + QW / 2, YB + 0.38, "Question", size=TITLE, ha="center", va="bottom", weight="bold")
-for i, s in enumerate(["route: sec.gov website", "recipient: public", "purpose: trading", "t: 08:05:45 ET"]):
+for i, s in enumerate(["route: WASDE lock-up", "recipient: analyst inside", "purpose: trading decision", "t: 2026-10-09 10:00 ET"]):
     chip(QX, YB + 0.22 - i * 0.15, QW, 0.12, s, tint="grey", size=5.6)
 
 # resolver

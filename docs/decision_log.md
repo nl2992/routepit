@@ -786,3 +786,6 @@ Saved verbatim in docs/reviews/ARIS_OPUS_R18_2026-12-24.md. Refused: relabelling
 
 ## D-177 (2026-12-24) R18 fixes: Set A + zero-call Set B
 Contributions reordered (semantics, benchmark, evaluation; compiler as amortisation and inspection; checker out of the list). Table 1 practical-first with FS, FC, coverage, recall and the rules prompt as a row. Zero-call scripts r19_tables.py and r19_usda_convention.py (rerun by the lead, exit 0): with convention 4 applied to the USDA lock-up, no labelled answer changes and deepseek-flash contracts reach 116/120 grid agreement with 0 FS (plain direct 112); both readings reported. Label-state table (pre-adjudication, adjudicated, second annotator, without purpose pairs) and v2 label sensitivity added in the appendix. Purpose labels not relabelled (agent rule). Checks: Discussion ends p8, Limitations top p9, 0 undefined, 0 em-dashes, 103 passed.
+
+## D-178 (2026-12-24) R19: 4.5/10; Figure 2 consistency fixes
+Saved verbatim in docs/reviews/ARIS_OPUS_R19_2026-12-24.md. Lead fixed IC1 (Figure 2 lists 8 timing modalities, matching §4) and IC2 (panel b shows the USDA WASDE lock-up trading-decision question, item usda_01__purpose:trading_decision:1000, matching the contract shown). Text-only scores have plateaued at 4 to 5.5 across R10 to R19; the reviewers' route to 7+ is RoutePIT-Hard, which needs humans.

@@ -26,6 +26,7 @@ BODY, SMALL, MONO, TITLE, LETTER = 7.0, 6.4, 5.8, 8.0, 11
 
 
 def t(x, y, s, size=BODY, va="center", ha="left", **kw):
+    size = max(size, 6.4)  # print-size floor
     kw.setdefault("color", INK)
     kw.setdefault("linespacing", 1.2)
     return ax.text(x, y, s, fontsize=size, va=va, ha=ha, zorder=6, **kw)
@@ -127,11 +128,11 @@ strip(x, TOP, w, 0.22, "Build the benchmark")
 doc_icon(x + 0.05, 1.92, 0.26, 0.32)
 t(x + 0.38, 2.17, "Documentation", size=6.6, weight="bold")
 t(x + 0.38, 2.05, "SHA-256 snapshots, never overwritten", size=5.4, style="italic", color=GREY)
-t(x + 0.38, 1.95, "+ public records (SEC, BLS, BEA, ALFRED)", size=5.4, style="italic", color=GREY)
+t(x + 0.38, 1.95, "+ public records", size=5.4, style="italic", color=GREY)
 down(x + w / 2, 1.86, 1.74)
-t(x + w / 2, 1.66, "Base case", size=6.6, ha="center", weight="bold")
-cx_ = x + 0.01
-for s_, cw in [("record", 0.36), ("route", 0.31), ("recipient", 0.47), ("purpose", 0.41), ("cutoff", 0.33)]:
+t(x + w / 2, 1.66, "Base case: one record and", size=6.6, ha="center", weight="bold")
+cx_ = x + 0.04
+for s_, cw in [("route", 0.36), ("recipient", 0.54), ("purpose", 0.48), ("cutoff", 0.43)]:
     chip(cx_, 1.43, cw, 0.13, s_, tint="blue", size=5.0)
     cx_ += cw + 0.02
 down(x + w / 2, 1.38, 1.26)
@@ -149,7 +150,7 @@ for lab, n, tn in splits:
     f, e, tc = TINTS[tn]
     ax.add_patch(FancyBboxPatch((cur, by), ww, bh, boxstyle="square,pad=0", fc=f, ec=e, lw=0.8, zorder=4))
     t(cur + ww / 2, by + bh / 2, str(n), size=5.4, ha="center", weight="bold", color=tc)
-    t(cur + ww / 2, by - (0.07 if lab != "held-out" else 0.15), lab, size=5.0, ha="center", color=GREY)
+    t(cur + ww / 2, by - (0.15 if lab in ("held-out", "pert. 1", "modality") else 0.07), lab, size=5.0, ha="center", color=GREY)
     cur += ww
 t(x + w + 0.0, by + bh + 0.10, "six splits, 718 items", size=6.4, ha="right", va="bottom", weight="bold")
 ax.plot([bx, bx + (w - 0.04) * 362 / tot], [0.27, 0.27], color=TINTS["green"][1], lw=1.0)
@@ -181,7 +182,7 @@ grad_arrow(x + w + 0.01, 1.30, COLS[2][0] - 0.02, 1.30, "grey", width=0.06, head
 x, w = COLS[2]
 letter(COLS[2][0] - 0.12, H, "c")
 strip(x, TOP, w, 0.22, "Evaluate against the labels", tint="blue")
-systems = [("Route-blind", "scalar gate, route-agnostic contract", "grey"),
+systems = [("Route-blind", "scalar or route-agnostic", "grey"),
            ("Null contract", "reads no documentation", "grey"),
            ("Direct prompts", "plain, docs-first, typed rules", "yellow"),
            ("Compiled contracts", "unchecked, reject, repair", "violet")]
@@ -209,8 +210,8 @@ node(x, 0.62, w, 0.46, "Scores (code only, no LLM judge)",
 ax.add_patch(FancyBboxPatch((x, 0.10), w, 0.40, boxstyle="round,pad=0,rounding_size=0.04", fc="#F4F4F4", ec=RED,
                             lw=1.0, ls=(0, (3, 2)), zorder=2))
 t(x + 0.06, 0.40, "Locked test: RoutePIT-Hard", size=6.2, weight="bold", color=RED)
-t(x + 0.06, 0.27, "providers chosen by a non-author, double-annotated;", size=5.3, style="italic")
-t(x + 0.06, 0.16, "arms A, B, C registered before any case exists", size=5.3, style="italic")
+t(x + 0.06, 0.27, "non-author providers, two annotators;", size=5.3, style="italic")
+t(x + 0.06, 0.16, "arms A, B, C fixed before any case", size=5.3, style="italic")
 
 fig.canvas.draw()
 r = fig.canvas.get_renderer()

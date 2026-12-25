@@ -56,12 +56,12 @@ def strip(x, y, w, h, parts, fc):
 
 INK_ = PALETTE["ink"]
 BLUE_ = PALETTE["blue_main"]
-strip(0.2, 5.75, 13.8, 0.62, [("RoutePIT:", "bold", BLUE_), (" one window per route, read from documentation", "normal", BLUE_)], "#DCE9F5")
-ax.add_patch(FancyBboxPatch((14.15, 5.75), 1.65, 0.62, boxstyle="round,pad=0,rounding_size=0.12", fc="#EBEBEB", ec="none", zorder=1))
-ax.text(14.975, 6.06, "Status quo:\none stamp", ha="center", va="center", fontsize=7.4, weight="bold", color=INK_, linespacing=1.05)
+strip(0.2, 5.75, 13.6, 0.62, [("RoutePIT:", "bold", BLUE_), (" one window per route, read from documentation", "normal", BLUE_)], "#DCE9F5")
+ax.add_patch(FancyBboxPatch((13.95, 5.75), 1.9, 0.62, boxstyle="round,pad=0,rounding_size=0.12", fc="#EBEBEB", ec="none", zorder=1))
+ax.text(14.9, 6.06, "Status quo:\none stamp", ha="center", va="center", fontsize=7.4, weight="bold", color=INK_, linespacing=1.05)
 
 # time axis (symbolic, not to scale)
-x0, x1 = 3.0, 12.0
+x0, x1 = 3.0, 11.6
 def tx(u):  # u in 0..10 symbolic units -> x
     return x0 + (x1 - x0) * u / 10
 ax.plot([tx(0.4), tx(10)], [0.55, 0.55], color=PALETTE["grey_dark"], lw=1.0)
@@ -73,7 +73,7 @@ ax.plot([tx(1.2)] * 2, [0.55, 5.2], color=PALETTE["red_strong"], lw=1.2, ls=(0, 
 ax.text(tx(1.2) + 0.08, 0.66, "cutoff: +30 s", ha="left", va="bottom", fontsize=7.5, color=PALETTE["red_strong"], weight="bold")
 
 ax.text(0.2, 5.35, "AAPL 10-K, accession 0000320193-26-000026", fontsize=7.5, weight="bold", color=PALETTE["ink"])
-ax.text(14.07, 5.42, "answer at cutoff", ha="center", fontsize=7.5, weight="bold", color=PALETTE["ink"])
+ax.text(13.9, 5.42, "answer at cutoff", ha="center", fontsize=7.5, weight="bold", color=PALETTE["ink"])
 scalar = "AVAILABLE" if cut >= acc else "UNAVAILABLE"
 for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     y = 4.45 - k * 0.85
@@ -92,20 +92,20 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
             ax.add_patch(Rectangle((tx(a), y + 0.16), tx(b) - tx(a), 0.3, fill=False, hatch=style["hatch"], ec=style["ec"], lw=0, alpha=0.5, zorder=2))
     ax.text(tx(10) + 0.05, y + 0.31, "", fontsize=6)
     lab_rp = resolve(c, rid, recip, "research_backtest", cut, ASSUMPTIONS.get(rid))
-    box(ax, 12.35, y + 0.06, 1.65, 0.5, lab_rp.lower(), tint=COL[lab_rp], fontsize=7.6, weight="bold")
-    box(ax, 14.15, y + 0.06, 1.65, 0.5, scalar.lower(), tint="red", fontsize=7.6)
+    box(ax, 11.95, y + 0.06, 1.9, 0.5, lab_rp, tint=COL[lab_rp], fontsize=7.2, weight="bold")
+    box(ax, 13.95, y + 0.06, 1.9, 0.5, scalar, tint="red", fontsize=7.2)
     if scalar == "AVAILABLE" and lab_rp != "AVAILABLE":  # the gate certifies what the documentation does not guarantee
-        ax.text(15.66, y + 0.27, r"$\times$", ha="center", va="center", fontsize=9, weight="bold", color=TINTS["red"][2], zorder=7)
+        ax.text(15.68, y + 0.27, r"$\times$", ha="center", va="center", fontsize=9, weight="bold", color=TINTS["red"][2], zorder=7)
     ax.text(tx(10.25), y + 0.31, "", fontsize=6)
     ax.text(tx(a if segs[0][2] != "exact" else 9.0) if False else tx(segs[-1][1]) + 0.08, y + 0.62, wtxt, fontsize=5.6, va="bottom", ha="left" if k != 4 else "right",
             color=PALETTE["grey_dark"]) if False else None
     ax.text(tx(1.2) + 0.12, y + 0.66, wtxt.replace("\n", " "), fontsize=7.2, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
-ax.text(13.175, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
-ax.text(14.975, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
-ax.text(14.975, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])
+ax.text(12.9, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
+ax.text(14.9, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
+ax.text(14.9, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])
 
 # legend
-lx, ly = 12.35, 0.36
+lx, ly = 11.95, 0.36
 box(ax, lx, ly + 0.1, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8)
 ax.text(lx + 0.45, ly + 0.19, "documented typical window", fontsize=7.0, va="center")
 box(ax, lx, ly - 0.2, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8, dashed=True, fill=False)

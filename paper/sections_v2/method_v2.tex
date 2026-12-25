@@ -3,8 +3,8 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.97\textwidth]{fig2_pipeline.pdf}
-\caption{Each route's documentation is compiled once into a typed contract (top), and code alone answers every later question from the stored contract (bottom); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before checking, abridged (Appendix~\ref{app:contract}).}
+\includegraphics[width=0.87\textwidth]{fig2_pipeline.pdf}
+\caption{Each route's documentation is compiled once into a typed contract (a), and code alone answers every later question from the stored contract (b); the compiler is the only model call. Contract: deepseek-flash's for USDA's WASDE lock-up before checking, abridged (Appendix~\ref{app:contract}).}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -36,8 +36,8 @@ It is deterministic and shared by every system that produces a contract, includi
 
 \paragraph{Conventions.}
 Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
-The fourth produces the off-grid points of \S\ref{sec:rq4}; a post hoc stricter rule removes them but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
-A contract is built for one view mode (FRED current or ALFRED vintage) and record version; Figure~\ref{fig:routes} shows one resolved at one cutoff.
+The fourth produces the off-grid points of \S\ref{sec:rq4}, because our reference contracts do not apply it to USDA's lock-up; a post hoc stricter rule removes them but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
+A contract is built for one view mode (FRED current or ALFRED vintage) and record version.
 
 \paragraph{Consistency checker.}
 Every claim cites a verbatim quote.

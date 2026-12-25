@@ -34,6 +34,7 @@ Modality set & 1.00 & 1.00 & 0.57 & 0.71 \\
 \end{table}
 
 \paragraph{Property 2 (conditional soundness of \textsc{available}).}
+This is a design invariant: if a contract is faithful to the documentation in the sense of F1--F5, so is every \textsc{available} answer resolved from it.
 Let $c$ be a contract and suppose:
 (F1) every upper bound in the possession claim of route $r$ comes from a guarantee the documentation states for $r$ and the recipient class (\emph{observed}, \emph{guaranteed\_window}, \emph{guaranteed\_by}, and by convention \emph{date\_only}); \emph{scheduled}, \emph{typical} and \emph{no\_earlier\_than} claims carry no upper bound by construction;
 (F2) a recipient scope says \emph{listed} or \emph{all\_with\_evidence} only where the documentation names those recipients or uses blanket wording;

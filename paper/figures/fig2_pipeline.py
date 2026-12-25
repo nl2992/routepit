@@ -27,7 +27,7 @@ from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
 
 apply_style(font_size=7)
 W, H = 6.3, 2.78
-Y0 = 0.18  # panel b sits higher; crop the empty strip below it
+Y0 = -0.17  # panel b sits higher; crop the empty strip below it
 fig, ax = canvas(W, H, figsize=(W, H - Y0))
 ax.set_ylim(Y0, H)
 INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
@@ -129,19 +129,19 @@ YA = 2.00
 doc_icon(0.20, 2.13, 0.34, 0.40)
 t(0.62, 2.46, "Route documentation", size=BODY, weight="bold")
 t(0.62, 2.33, "hashed snapshot", size=5.9, style="italic", color=GREY)
-qx, qy, qw, qh = 0.58, 1.95, 1.27, 0.25
+qx, qy, qw, qh = 0.44, 1.95, 1.43, 0.25
 ax.add_patch(FancyBboxPatch((qx, qy), qw, qh, boxstyle="round,pad=0,rounding_size=0.04", fc="#FBEDEB", ec=INK, lw=0.8, zorder=4))
 t(qx + 0.05, qy + qh / 2, "\u201creleased simultaneously\n to all end-users\u201d", size=6.6,
   style="italic", linespacing=1.1)
 
 # typed semantics: one chip (Section 4 spells it out)
-SX, SY, SW, SH = 0.10, 1.62, 1.76, 0.26
+SX, SY, SW, SH = 0.10, 1.53, 1.76, 0.36
 box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
-t(SX + SW / 2, SY + SH / 2, "Typed semantics (\u00a74)", size=BODY, ha="center", weight="bold", color=TINTS["green"][2])
+t(SX + SW / 2, SY + SH / 2, "Typed semantics (\u00a74)\nin the compiler prompt", size=BODY, ha="center", weight="bold", color=TINTS["green"][2])
 # compiler (only LLM call on this path)
 CX, CW = 2.06, 0.50
 grad_arrow(1.87, 2.08, CX - 0.03, YA + 0.11, "violet")
-grad_arrow(1.85, SY + SH / 2, CX - 0.03, YA - 0.11, "green")
+grad_arrow(1.88, SY + SH / 2, CX - 0.03, YA - 0.11, "green")
 trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="Compiler")
 
 # contract card: three typed field blocks, each answering one difficulty
@@ -244,7 +244,15 @@ cx = BX + BW / 2
 line_arrow(ax, cx, YA - BH / 2 - 0.02, cx, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, cx, 1.28, RX + RW - 0.40, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, RX + RW - 0.40, 1.28, RX + RW - 0.40, YB + RH / 2 + 0.01, color=TINTS["blue"][1], lw=1.1)
-t(cx - 0.06, 1.20, "reused for every question", size=6.0, ha="right", style="italic", color=TINTS["blue"][2])
+t(cx + 0.05, 1.42, "reused for\nevery question", size=6.0, ha="left", style="italic", color=TINTS["blue"][2])
+
+# the same semantics without compiling: a direct prompt, one LLM call per question
+f_, e_, tc_ = TINTS["violet"]
+ax.add_patch(FancyBboxPatch((0.06, -0.13), 6.18, 0.24, boxstyle="round,pad=0,rounding_size=0.05", fc="#F7F2F9", ec=e_,
+                            lw=1.0, ls=(0, (3, 2)), zorder=2))
+ax.add_patch(Polygon([(0.16, -0.06), (0.36, -0.03), (0.36, 0.03), (0.16, 0.06)], closed=True, fc=f_, ec=e_, lw=0.9, zorder=5))
+t(0.46, -0.01, "Without compiling: typed semantics + question + documentation in a direct prompt, one LLM call per question",
+  size=7.6, style="italic", color=tc_)
 
 fig.canvas.draw()
 r = fig.canvas.get_renderer()

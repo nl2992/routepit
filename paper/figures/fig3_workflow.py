@@ -130,7 +130,7 @@ t(x + 0.38, 2.17, "Documentation", size=6.6, weight="bold")
 t(x + 0.38, 2.05, "SHA-256 snapshots, never overwritten", size=5.4, style="italic", color=GREY)
 t(x + 0.38, 1.95, "+ public records", size=5.4, style="italic", color=GREY)
 down(x + w / 2, 1.86, 1.74)
-t(x + w / 2, 1.66, "Base case: one record and", size=6.6, ha="center", weight="bold")
+t(x + w / 2, 1.66, "Base case: a record plus", size=6.6, ha="center", weight="bold")
 cx_ = x + 0.04
 for s_, cw in [("route", 0.36), ("recipient", 0.54), ("purpose", 0.48), ("cutoff", 0.43)]:
     chip(cx_, 1.43, cw, 0.13, s_, tint="blue", size=5.0)
@@ -150,7 +150,10 @@ for lab, n, tn in splits:
     f, e, tc = TINTS[tn]
     ax.add_patch(FancyBboxPatch((cur, by), ww, bh, boxstyle="square,pad=0", fc=f, ec=e, lw=0.8, zorder=4))
     t(cur + ww / 2, by + bh / 2, str(n), size=5.4, ha="center", weight="bold", color=tc)
-    t(cur + ww / 2, by - (0.15 if lab in ("held-out", "pert. 1", "modality") else 0.07), lab, size=5.0, ha="center", color=GREY)
+    low = lab in ("held-out", "pert. 1", "modality")
+    if low:  # leader line so a lowered label stays attached to its bar
+        ax.plot([cur + ww / 2] * 2, [by - 0.01, by - 0.10], color=GREY, lw=0.5)
+    t(cur + ww / 2, by - (0.15 if low else 0.07), lab, size=5.0, ha="center", color=GREY)
     cur += ww
 t(x + w + 0.0, by + bh + 0.10, "six splits, 718 items", size=6.4, ha="right", va="bottom", weight="bold")
 ax.plot([bx, bx + (w - 0.04) * 362 / tot], [0.27, 0.27], color=TINTS["green"][1], lw=1.0)
@@ -169,7 +172,7 @@ node(x, 1.94, w, 0.40, "Draft", ["from explicit rules or hand contracts", "with 
 down(x + w / 2, 1.92, 1.82)
 node(x, 1.42, w, 0.38, "First annotator (author)", ["checks all 592 items on the real", "and perturbation splits"], "green")
 down(x + w / 2, 1.40, 1.30)
-node(x, 0.90, w, 0.38, "Blind second annotator", [r"119 items: $\kappa$ 0.65 strict, 0.85 practical", "+ the 52 transfer pair items"], "teal")
+node(x, 0.90, w, 0.38, "Blind second annotator", [r"119 items: $\kappa$ = 0.65 strict, 0.85 practical", "+ the 52 transfer pair items"], "teal")
 down(x + w / 2, 0.88, 0.78)
 node(x, 0.38, w, 0.38, "Third annotator adjudicates", ["disagreements + 15 items under", "the same rules"], "blue")
 # output labels chips

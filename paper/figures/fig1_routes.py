@@ -65,7 +65,7 @@ x0, x1 = 3.0, 11.6
 def tx(u):  # u in 0..10 symbolic units -> x
     return x0 + (x1 - x0) * u / 10
 ax.plot([tx(0.4), tx(10)], [0.55, 0.55], color=PALETTE["grey_dark"], lw=1.0)
-for u, lab in [(1.0, "acceptance\n08:05:15 ET"), (2.6, "+3 min"), (6.2, "+24 h"), (6.95, "next\n02:00"), (8.05, "next\n06:00"), (9.3, "Dec 17\n(fetched)")]:
+for u, lab in [(1.0, "acceptance\n08:05:15 ET"), (2.6, "+3 min"), (6.2, "+24 h"), (6.95, "02:00"), (8.05, "06:00"), (9.3, "Dec 17\n(fetched)")]:
     ax.plot([tx(u)] * 2, [0.5, 0.6], color=PALETTE["grey_dark"], lw=1.0)
     ax.text(tx(u) + (0.12 if lab == "+24 h" else 0), 0.42, lab, ha="right" if lab == "+24 h" else "center", va="top", fontsize=7.2, color=PALETTE["grey_dark"])
 ax.text(tx(10), 0.62, "time (not to scale)", ha="right", va="bottom", fontsize=7.2, style="italic", color=PALETTE["grey_dark"])
@@ -100,7 +100,7 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     ax.text(tx(10.25), y + 0.31, "", fontsize=6)
     ax.text(tx(a if segs[0][2] != "exact" else 9.0) if False else tx(segs[-1][1]) + 0.08, y + 0.62, wtxt, fontsize=5.6, va="bottom", ha="left" if k != 4 else "right",
             color=PALETTE["grey_dark"]) if False else None
-    ax.text(tx(1.2) + 0.12, y + 0.66, wtxt.replace("\n", " "), fontsize=7.2, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
+    ax.text(tx(1.2) + 0.12, y + 0.66, wtxt.replace("\n", " "), fontsize=7.7, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
 ax.text(12.9, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
 ax.text(14.9, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
 ax.text(14.9, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])

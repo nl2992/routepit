@@ -1,4 +1,4 @@
-\section{Typed Route-Conditioned Contracts}
+\section{Typed Semantics}
 \label{sec:method}
 
 \begin{figure*}[t]
@@ -8,13 +8,10 @@
 \label{fig:pipeline}
 \end{figure*}
 
-\paragraph{Contracts.}
-Figure~\ref{fig:pipeline} shows the process. A contract holds the record anchor, the publication clock, one entry per access route, a list of use policies and an optional validation requirement.
-A route entry names the provider, the channel, the recipient classes it serves and a possession claim: when a recipient of that class first holds the record through that route.
-Possession is stated separately from the end of any restriction, because the two are easy to confuse in prose (a lock-up that ends at release says nothing about when analysts inside it first see the data).
-
 \paragraph{Timing modality.}
-Each possession claim has a modality chosen before any time is written: observed, guaranteed window, guaranteed by, no earlier than, date only, scheduled, typical, or none.
+Each route and recipient class has a possession claim: when a recipient of that class first holds the record through that route.
+Possession is stated separately from the end of any restriction, because the two are easy to confuse in prose (a lock-up that ends at release says nothing about when analysts inside it first see the data).
+Each claim has a modality chosen before any time is written: observed, guaranteed window, guaranteed by, no earlier than, date only, scheduled, typical, or none.
 The modality fixes which bounds the claim may carry and how the resolver reads them.
 A guaranteed window gives a lower and an upper bound; ``guaranteed by'' gives only an upper bound; ``no earlier than'' and a scheduled time give only a lower bound; a typical delay gives at most a lower bound; a date gives the whole local day.
 So the same clock time means different things under different modalities: a filing ``always online by 10:05'' is available at 10:06, while one that ``goes live at 10:00'' is not provably available at any time.
@@ -35,21 +32,16 @@ The resolver computes access, permission and validity in strong Kleene logic, as
 It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts.
 It has two properties by construction (Appendix~\ref{app:theory}): \textsc{available} is sound if the contract is faithful, and, when no prohibition has a start time and no permit has an end time, a question \textsc{available} at $t$ stays \textsc{available} at every later time.
 
-\paragraph{Conventions.}
-Four modelling conventions apply: (C1)~a route with no applicable policy is permitted; (C2)~each source has an anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date), to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; (C3)~a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is a lower bound only; (C4)~a date with no time, stated for a route, is a guarantee for that day.
-Whether C4 covers USDA's lock-up moves only the unlabelled grid of \S\ref{sec:rq4}.
-A contract is built for one view mode (FRED current or ALFRED vintage) and record version.
-
-\paragraph{Checker.}
-Every claim cites a verbatim quote.
-The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
-The checker, deterministic code, then tests each claim's quote for wording consistency (Table~\ref{tab:mutation}).
-It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
-In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Re-reading of flagged fields by the model is reported as a separate post-freeze arm (Appendix~\ref{app:systems}).
-The checker's cue lists are frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why one of the two arms registered for a locked test (\S\ref{sec:benchmark}) switches them off.
-
-\paragraph{Compiler.}
-The compiler is one prompt per route and document set.
-It asks the model, in order, for the possession modality and its bounds, then the scoped policies, then any validation step, each with a quote, and returns JSON.
-Fields that come from record metadata (route identity, recipient class, anchor, publication clock) are not asked of the model.
+\paragraph{Compilation (optional reuse).}
+Figure~\ref{fig:pipeline} shows how the semantics is compiled once per route into a contract that answers later questions.
+A contract holds the record anchor, the publication clock, one entry per access route (provider, channel, recipient classes and possession claim), a list of use policies and an optional validation requirement, for one view mode (FRED current or ALFRED vintage) and record version.
+The compiler is one prompt per route and document set. It asks, in order, for the possession modality and its bounds, the scoped policies and any validation step, each with a verbatim quote, and returns JSON.
+Record metadata supply route identity, recipient class, anchor and publication clock.
 A missing or malformed field becomes the safe default (modality none, scope unspecified); the conversion step repairs nothing.
+For USDA's WASDE lock-up, deepseek-flash writes possession as the release day only (modality date only), so the resolver places it no more precisely than that day, and scopes the embargo to publication (Appendix~\ref{app:contract}).
+Each quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
+A \emph{checker}, deterministic code, then tests each claim's quote for wording consistency (Table~\ref{tab:mutation}).
+It reports a quote that is not in the document, a guaranteed modality without guarantee wording, an expression that does not evaluate, an inverted window, a listed scope naming values the quote does not, a blanket scope without blanket wording, a prohibition without restriction wording and an expression the language cannot represent.
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified.
+Model re-reading of flagged fields is a separate post-freeze arm (Appendix~\ref{app:systems}).
+The checker's cue lists are frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, so one arm registered for the locked test switches them off (Appendix~\ref{app:systems}).

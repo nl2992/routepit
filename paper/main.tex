@@ -203,7 +203,6 @@ The benchmark is built from public data documentation and public records: corpor
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\dblfloatpagefraction}{0.7}
 
-\FloatBarrier
 \section{Named assumptions}
 \label{app:assumptions}
 Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run, and H6--H8 before any transfer system was run. Unlike H1--H5, none of H6--H8 states a route time taken from the documentation, so the null contract cannot inherit one. Perturbation items use no assumptions.
@@ -236,7 +235,6 @@ H8 & A recipient whose documented access starts before the public release holds 
 \label{tab:assumptions}
 \end{table*}
 
-\FloatBarrier
 \section{Split statistics and related tasks}
 \label{app:splits}
 \begin{figure*}[t]
@@ -310,12 +308,11 @@ RoutePIT & executable contract, & route, recipient, purpose, \\
 \label{tab:compare}
 \end{table*}
 
-\FloatBarrier
 \section{A compiled contract}
 \label{app:contract}
 Below is deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any checker rule runs (quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
 
-\noindent\begin{minipage}{\columnwidth}
+
 {\scriptsize
 \begin{verbatim}
 possession:
@@ -338,9 +335,8 @@ policies:
       prematurely to any one,"
 validation: {required: false}
 \end{verbatim}}
-\end{minipage}
 
-\FloatBarrier
+
 \section{Systems and budget}
 \label{app:systems}
 
@@ -596,7 +592,6 @@ The direct-answer baseline receives the question, the record, the same assumptio
 
 \input{sections_v2/stat_checks}
 
-\FloatBarrier
 \section{Results for the earlier formats}
 \label{app:legacy}
 This appendix summarises the v0 and v1 formats, the decomposed direct prompts and qwen3:8b, as run before v2.
@@ -659,7 +654,6 @@ qwen3:8b v1 & 0.69 & 0.03 & 0.00 & 0.73 & 0.00 & 0.00 \\
 
 Under practical labels v1 is the most accurate earlier system (Table~\ref{tab:transfer}), better than direct answers on 12 and 11 of 14 records. Under strict labels its lead depends on the direct prompt. No compiler run gets a strict purpose pair right: every run puts internal use under the DBT embargo, and three of four read the end of the USDA lockup as first possession. Three labelling choices go beyond the text (the USDA and DBT trading bans, 6 items, and ONS delivery at public release, 2 items; the 6 publication denials of Appendix~\ref{sec:purpose} rest on explicit bans that name no purpose), and 12 strict negatives rest on a usual release time; sensitivity to both is in Appendix~\ref{app:systems}.
 
-\FloatBarrier
 \section{Per-template perturbation results}
 \label{app:templates}
 Table~\ref{tab:templates} gives the documentation-perturbation results of Table~\ref{tab:perturb} for each template.
@@ -688,7 +682,6 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 \label{tab:templates}
 \end{table*}
 
-\FloatBarrier
 \section{Released materials}
 Outputs behind the results section: paired bootstrap, \path|experiments/v2/results_e1_paired_bootstrap.json|; oracles, \path|results_b6b_transfer_oracle.json| (earlier compilers) and \path|results_o1_oracles_v2.json| (v2); tokens, \path|results_d3_deepseek_tokens.json|; documentation-first direct prompt, \path|results_p13b_docs_first_qa.json|; recompilation, \path|results_p24_recompile.json|; decision-time replay, \path|results_p14_replay.json|; held-out direct, second documentation-first and modality baselines, \path|results_r15_deepseek_runs.json| (all under \path|experiments/v2/|).
 

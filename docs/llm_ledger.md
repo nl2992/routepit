@@ -83,3 +83,5 @@
 | 2026-12-24 | K-M3 modality direct + compiler modality rubric | deepseek-flash API | 130 | 126 | D-165, D-166; 0 errors, 0 cache hits; 120,492 prompt + 51,410 completion tokens |
 | 2026-12-24 | K-RC transfer + held-out direct, modality rules + conventions | deepseek-flash API | 189 | 181 | D-169, D-170; 0 errors, 0 cache hits; 776,087 prompt + 313,715 completion tokens |
 | 2026-12-24 | K-M4 modality direct, Arm C prompt + time zone | deepseek-flash API | 130 | 126 | D-173, D-174; 0 errors, 0 cache hits; 138,636 prompt + 45,429 completion tokens |
+| 2026-12-24 | K-M5 modality direct, documentation-first, neutral headers | deepseek-flash API | 129 | 126 | D-181, D-182; 0 errors, 0 cache hits; 51,858 prompt + 57,942 completion tokens |
+| 2026-12-24 | K-M6 modality clause-level NLI, neutral headers | deepseek-flash API | 0 | 0 | D-181; not run: the prompts carry no document header (126/126 byte-identical to the sent prompts) |

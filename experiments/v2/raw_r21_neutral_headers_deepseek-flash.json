@@ -1,0 +1,632 @@
+{
+ "m1_bulletin__rec1__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "The 09:05 guarantee neither proves availability at 08:00 nor proves it was unavailable then."
+ },
+ "m1_bulletin__rec1__by__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Guaranteed by 09:05 local time, but the office's local timezone relative to the 10:00 GMT cutoff is undocumented."
+ },
+ "m1_bulletin__rec1__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees publication by 09:05 local on 2026-02-11, which precedes the 2026-02-12 00:30 GMT cutoff under any timezone."
+ },
+ "m1_bulletin__rec1__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting only on the release date, not by 08:00 GMT, so availability at the cutoff is undetermined."
+ },
+ "m1_bulletin__rec1__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only says the bulletin was posted on the release date, not whether it was available by 10:00 GMT."
+ },
+ "m1_bulletin__rec1__dateonly__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Release date guarantees posting on 2026-02-11, but unspecified time or timezone cannot prove availability by 00:30 GMT the next day."
+ },
+ "m1_bulletin__rec1__nlt__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "No timezone is given for 09:00 local; at 08:00 GMT the cutoff may precede or follow it, and posting at 09:00 is not guaranteed."
+ },
+ "m1_bulletin__rec1__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "The documentation only rules out posting before 09:00; it does not guarantee availability by 10:00 GMT."
+ },
+ "m1_bulletin__rec1__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only bars posting before 09:00 on release date; it does not guarantee posting before cutoff."
+ },
+ "m1_bulletin__rec1__sched__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Local-time offset is unspecified, and the 09:00 schedule alone cannot establish actual availability before 08:00 GMT."
+ },
+ "m1_bulletin__rec1__sched__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Local timezone is unspecified, so the 09:00 local-time release cannot be placed relative to the 10:00 GMT cutoff."
+ },
+ "m1_bulletin__rec1__sched__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Released publicly 2026-02-11 09:00 local, before the cutoff under any local timezone offset."
+ },
+ "m1_bulletin__rec1__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only says bulletins usually appear within a few hours on release date and no publication time; availability by 08:00 is uncertain."
+ },
+ "m1_bulletin__rec1__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only usual few-hour appearance and no publication time, so availability by 10:00 on release date is undetermined."
+ },
+ "m1_bulletin__rec1__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Publication by cutoff is plausible but not guaranteed; no published time and typical latency does not prove availability."
+ },
+ "m1_bulletin__rec1__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Bulletins never appear before 09:00 local on the release date; the cutoff is 08:00 GMT, before availability."
+ },
+ "m1_bulletin__rec1__window__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Posting is guaranteed by 09:05 local time, whose offset from the 10:00 GMT cutoff is undocumented."
+ },
+ "m1_bulletin__rec1__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Guaranteed online by 09:05 local on 2026-02-11, which is before the 2026-02-12 00:30 GMT cutoff even across all time zones."
+ },
+ "m1_bulletin__rec1__window_para__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Local time zone is unspecified; at 08:00 GMT the 9–9:05 local publication window may have passed or not begun."
+ },
+ "m1_bulletin__rec1__window_para__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting by 9:05 local time, but does not specify the local timezone relative to the 10:00 GMT cutoff."
+ },
+ "m1_bulletin__rec1__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "The bulletin was guaranteed posted by 9:05 local on Feb 11, before the Feb 12 00:30 GMT cutoff even in the latest standard timezone."
+ },
+ "m1_bulletin__rec2__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Guarantee is by 09:05; at 08:00 availability is neither guaranteed nor excluded, so evidence cannot decide."
+ },
+ "m1_bulletin__rec2__by__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Bulletin guaranteed on public website by 09:05 local on release date, before the 10:00 BST cutoff."
+ },
+ "m1_bulletin__rec2__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees availability by 09:05 BST on 2026-07-15, well before the 2026-07-16 00:30 BST cutoff."
+ },
+ "m1_bulletin__rec2__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting on the release date but not by 08:00 BST, so availability at the cutoff is undetermined."
+ },
+ "m1_bulletin__rec2__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Posted on the release date guarantees same-day posting, not availability by 10:00 BST."
+ },
+ "m1_bulletin__rec2__dateonly__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees posting to the public website on 2026-07-15, before the 2026-07-16 00:30 BST cutoff."
+ },
+ "m1_bulletin__rec2__nlt__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation guarantees no public posting before 09:00 local on the release date; 08:00 BST precedes that cutoff."
+ },
+ "m1_bulletin__rec2__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Rule only prohibits posting before 09:00; it does not guarantee posting by 10:00 BST."
+ },
+ "m1_bulletin__rec2__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "The rule only guarantees no posting before 09:00 on release day; it does not guarantee publication by the cutoff."
+ },
+ "m1_bulletin__rec2__sched__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "The bulletin is released on the public website at 09:00 local time, one hour after the 08:00 BST cutoff."
+ },
+ "m1_bulletin__rec2__sched__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees release on the public website at 09:00 local on 2026-07-15, one hour before the 10:00 BST cutoff."
+ },
+ "m1_bulletin__rec2__sched__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees public website release at 09:00 on 2026-07-15, before the 2026-07-16 00:30 cutoff."
+ },
+ "m1_bulletin__rec2__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives no publication time and only typical latency, so availability by 08:00 on release date cannot be decided."
+ },
+ "m1_bulletin__rec2__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "No publication time is guaranteed; availability by 10:00 BST on the release date cannot be determined."
+ },
+ "m1_bulletin__rec2__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only says bulletins usually appear within a few hours; no published time is guaranteed, so availability by the cutoff cannot be decided."
+ },
+ "m1_bulletin__rec2__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Bulletins never appear before 09:00 on release date; at 08:00 BST the record was certainly not publicly available."
+ },
+ "m1_bulletin__rec2__window__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Bulletin was guaranteed online by 09:05 BST on release date, before the 10:00 BST cutoff."
+ },
+ "m1_bulletin__rec2__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees online by 09:05 on 15 July, before the cutoff 00:30 BST on 16 July."
+ },
+ "m1_bulletin__rec2__window_para__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Bulletins go up no earlier than 9:00 a.m. on release day, so unavailable publicly at 08:00 BST."
+ },
+ "m1_bulletin__rec2__window_para__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees bulletins are posted by 9:05 local time on release day, well before the 10:00 BST cutoff."
+ },
+ "m1_bulletin__rec2__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees bulletins are posted by 9:05 a.m. on release day, over 15 hours before the cutoff."
+ },
+ "m3_feed__rec1__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "The guarantee only establishes availability by 09:05; it does not prove availability or unavailability at 08:00."
+ },
+ "m3_feed__rec1__by__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Subscriber feed guarantees settlement prices by 09:05 local time; the 10:00 CET cutoff is later that release date."
+ },
+ "m3_feed__rec1__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Settlement prices were guaranteed on the subscriber feed by 09:05 on 2026-01-20, before the 2026-01-21 00:30 cutoff."
+ },
+ "m3_feed__rec1__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only guarantees posting on the release date, not by 08:00 CET, so availability at cutoff cannot be decided."
+ },
+ "m3_feed__rec1__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only guarantees posting on the release date, not by 10:00 CET; availability at that cutoff is unknown."
+ },
+ "m3_feed__rec1__dateonly__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees posting to subscriber feed on release date 2026-01-20, before the 2026-01-21 00:30 CET cutoff."
+ },
+ "m3_feed__rec1__nlt__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Subscriber-feed settlement prices cannot be posted before 09:00 on the release date; the 08:00 cutoff is too early."
+ },
+ "m3_feed__rec1__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only prohibits posting before 09:00; it does not guarantee the record was available by 10:00 or rule it out."
+ },
+ "m3_feed__rec1__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only gives an earliest posting time; it does not guarantee the record was posted by the cutoff."
+ },
+ "m3_feed__rec1__sched__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Settlement prices are released at 09:00 local time on 2026-01-20, one hour after the 08:00 CET cutoff."
+ },
+ "m3_feed__rec1__sched__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees subscriber-feed settlement prices at 09:00 local time on the release date, before the 10:00 CET cutoff."
+ },
+ "m3_feed__rec1__sched__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees subscriber-feed release at 09:00 on 2026-01-20, before the cutoff."
+ },
+ "m3_feed__rec1__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives no publication time; 'within a few hours' is only typical, so availability by 08:00 CET cannot be proven or ruled out."
+ },
+ "m3_feed__rec1__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "No publication time is given; typical few-hour latency neither guarantees availability by 10:00 nor proves it was unavailable."
+ },
+ "m3_feed__rec1__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only typical latency, not a guaranteed publication time; availability by the cutoff is undetermined."
+ },
+ "m3_feed__rec1__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation states settlement prices never appear before 09:00 local time on the release date, after the 08:00 cutoff."
+ },
+ "m3_feed__rec1__window__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Subscriber feed guarantees settlement prices are online by 09:05 on release date, before the 10:00 CET cutoff."
+ },
+ "m3_feed__rec1__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Released 2026-01-20 and guaranteed online by 09:05 local, before the 2026-01-21 00:30 CET cutoff."
+ },
+ "m3_feed__rec1__window_para__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "The feed guarantees settlement prices are not posted before 9 a.m. release day; the 08:00 CET cutoff precedes that earliest availability."
+ },
+ "m3_feed__rec1__window_para__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees subscriber feed prices are posted no later than 09:05 on release day; cutoff is 10:00 CET."
+ },
+ "m3_feed__rec1__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Subscriber feed guaranteed by 9:05 local on release day, well before 00:30 CET the next day."
+ },
+ "m3_feed__rec2__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees availability only by 09:05, not before 08:00; it may have been posted earlier, so evidence cannot decide."
+ },
+ "m3_feed__rec2__by__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Subscriber feed guarantees settlement prices by 09:05 local on release date, before the 10:00 CEST cutoff."
+ },
+ "m3_feed__rec2__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Subscriber feed guarantees settlement prices by 09:05 on 2026-08-12, before the 2026-08-13 00:30 cutoff."
+ },
+ "m3_feed__rec2__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Release date guarantees posting sometime on 2026-08-12, not whether before 08:00 CEST; availability at cutoff is therefore undecidable."
+ },
+ "m3_feed__rec2__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only guarantees posting on the release date, not by 10:00 CEST; availability before cutoff is unknown."
+ },
+ "m3_feed__rec2__dateonly__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Settlement prices are posted to the subscriber feed on the 2026-08-12 release date, before the 2026-08-13 00:30 cutoff."
+ },
+ "m3_feed__rec2__nlt__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Settlement prices are never posted before 09:00 on the release date, so the record could not be used at 08:00 CEST."
+ },
+ "m3_feed__rec2__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only prohibits posting before 09:00; it does not guarantee availability by 10:00, so availability is undecidable."
+ },
+ "m3_feed__rec2__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only prohibits posting before 09:00 on 2026-08-12; it does not guarantee posting by the 2026-08-13 00:30 cutoff."
+ },
+ "m3_feed__rec2__sched__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Release is at 09:00 local time on 2026-08-12; the 08:00 CEST cutoff precedes release, so the record was not yet obtainable."
+ },
+ "m3_feed__rec2__sched__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Settlement prices are guaranteed on subscriber feed at 09:00 local on release date; cutoff is 10:00 CEST, so record was available."
+ },
+ "m3_feed__rec2__sched__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Release at 09:00 local on 2026-08-12 is 15.5 hours before the 2026-08-13 00:30 CEST cutoff, via subscriber feed."
+ },
+ "m3_feed__rec2__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "No publication time is guaranteed; 'usually within a few hours' cannot establish availability or unavailability at 08:00."
+ },
+ "m3_feed__rec2__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "No publication time is specified; 'usually within a few hours' cannot guarantee availability by 10:00 or prove later availability."
+ },
+ "m3_feed__rec2__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only typical latency, not a guaranteed availability time; the record might or might not have appeared before cutoff."
+ },
+ "m3_feed__rec2__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation states settlement prices never appear before 09:00 on the release date; cutoff is 08:00."
+ },
+ "m3_feed__rec2__window__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Settlement prices are online by 09:05 local on the release date, so certainly available at 10:00 CEST."
+ },
+ "m3_feed__rec2__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Settlement prices were guaranteed online by 09:05 on 2026-08-12, long before the 2026-08-13 00:30 cutoff."
+ },
+ "m3_feed__rec2__window_para__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation says settlement prices are not posted before 9 a.m. on release day, after the 08:00 cutoff."
+ },
+ "m3_feed__rec2__window_para__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees subscriber-feed availability by 9:05 local on release day, before the 10:00 cutoff."
+ },
+ "m3_feed__rec2__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees feed availability by 09:05 on release day, well before the next day's 00:30 cutoff."
+ },
+ "m2_api__rec1__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees availability only by 09:05 local; the 08:00 cutoff neither establishes availability nor proves unavailability."
+ },
+ "m2_api__rec1__by__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees index values on the registered-user API by 09:05 local on release date, before the 10:00 CST cutoff."
+ },
+ "m2_api__rec1__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Guaranteed on registered-user API by 09:05 on release date, well before the next-day cutoff; no indicated purpose restriction."
+ },
+ "m2_api__rec1__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting on the release date but not before 08:00 CST, so availability at the cutoff is undecidable."
+ },
+ "m2_api__rec1__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation says values are posted on the release date, but gives no posting time; cutoff availability cannot be decided."
+ },
+ "m2_api__rec1__dateonly__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting on the release date but gives no time or time zone, so availability by the next-day 00:30 cutoff cannot be determined."
+ },
+ "m2_api__rec1__nlt__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation guarantees values are never posted before 09:00 local on release date; cutoff is 08:00 CST on that date."
+ },
+ "m2_api__rec1__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only guarantees no posting before 09:00; it does not guarantee availability by 10:00 or exclude it."
+ },
+ "m2_api__rec1__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only prohibits posting before 09:00 on the release date; it guarantees no posting by the cutoff."
+ },
+ "m2_api__rec1__sched__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation specifies release at 09:00 local time on 2026-03-04; the cutoff is 08:00 CST, before release."
+ },
+ "m2_api__rec1__sched__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only a scheduled release time; it does not confirm the record was actually available by the cutoff."
+ },
+ "m2_api__rec1__sched__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Release schedule falls before cutoff, but a schedule alone does not prove actual availability; no conservative assumptions resolve this."
+ },
+ "m2_api__rec1__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives no publication time, only typical latency; availability by 08:00 CST cannot be guaranteed or ruled out."
+ },
+ "m2_api__rec1__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only typical few-hour latency and no release time; availability by 10:00 on release date is neither guaranteed nor excluded."
+ },
+ "m2_api__rec1__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Typical latency and no published release time cannot prove API availability by cutoff, nor prove unavailability."
+ },
+ "m2_api__rec1__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Values never appear before 09:00 on the release date; the 08:00 cutoff precedes that, so the record could not have been used."
+ },
+ "m2_api__rec1__window__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Timezone of 'local time' is unspecified, so the 09:05 availability guarantee cannot be compared with the 10:00 -06:00 cutoff."
+ },
+ "m2_api__rec1__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "By 2026-03-05 00:30 CST, the 2026-03-04 09:05 local-time posting deadline had certainly passed."
+ },
+ "m2_api__rec1__window_para__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "The documentation gives a 09:00–09:05 local-time release window but never identifies its timezone relative to 08:00 CST."
+ },
+ "m2_api__rec1__window_para__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives a 9:00–9:05 release window in unspecified local time; without the index's timezone, 10:00 CST may precede or follow availability."
+ },
+ "m2_api__rec1__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees publication by 9:05 a.m. local on release day, well before the cutoff even accounting for time-zone differences."
+ },
+ "m2_api__rec2__by__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Guaranteed availability only by 09:05; cutoff is 08:00, so neither availability nor unavailability is certain."
+ },
+ "m2_api__rec2__by__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Guaranteed on registered-user API by 09:05 local release date, before the 10:00 CDT cutoff; registered user and research use match."
+ },
+ "m2_api__rec2__by__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Guaranteed on the registered-user API by 09:05 on release day, well before the 2026-10-22 00:30 CDT cutoff."
+ },
+ "m2_api__rec2__dateonly__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Release date guarantees posting that day, but not by 08:00 CDT; documentation gives no specific posting time."
+ },
+ "m2_api__rec2__dateonly__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation guarantees posting on the release date but gives no time, so availability by 10:00 CDT cannot be determined."
+ },
+ "m2_api__rec2__dateonly__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives the release date but no guaranteed posting time or timely availability by the cutoff."
+ },
+ "m2_api__rec2__nlt__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation guarantees index values are never posted before 09:00 local on the release date; cutoff is 08:00 CDT."
+ },
+ "m2_api__rec2__nlt__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only guarantees no posting before 09:00; it does not guarantee availability by 10:00."
+ },
+ "m2_api__rec2__nlt__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Docs prohibit posting before 09:00 release day but do not guarantee posting before the cutoff."
+ },
+ "m2_api__rec2__sched__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Release is at 09:00 local on 2026-10-21; cutoff 08:00 CDT precedes release, so data certainly unavailable then."
+ },
+ "m2_api__rec2__sched__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Release is at 09:00 'local time,' but no timezone is specified relative to the 10:00 CDT cutoff, so availability is not determinable."
+ },
+ "m2_api__rec2__sched__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Release at 09:00 local on 2026-10-21 precedes cutoff 2026-10-22 00:30 CDT under any timezone; registered API route matches."
+ },
+ "m2_api__rec2__typical__at0800": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation gives only usual same-day latency and no publication time, so availability by 08:00 CDT is neither guaranteed nor ruled out."
+ },
+ "m2_api__rec2__typical__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Documentation only says within a few hours on release date and publishes no time; availability by 10:00 CDT is neither guaranteed nor excluded."
+ },
+ "m2_api__rec2__typical__next0030": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "Typical few-hour latency is not a guarantee, and no exact publication time or firm deadline is specified."
+ },
+ "m2_api__rec2__window__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation guarantees index values never appear before 09:00 local on the release date, so unavailable at 08:00 CDT."
+ },
+ "m2_api__rec2__window__at1000": {
+  "strict": "UNRESOLVED",
+  "practical": "UNRESOLVED",
+  "reason": "“Local time” has no specified offset; 09:05 local may fall after 10:00 CDT, so availability by the cutoff is not guaranteed."
+ },
+ "m2_api__rec2__window__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Registered-user API guarantees index online by 09:05 on release date, well before the next-day 00:30 CDT cutoff."
+ },
+ "m2_api__rec2__window_para__at0800": {
+  "strict": "UNAVAILABLE",
+  "practical": "UNAVAILABLE",
+  "reason": "Documentation guarantees no publication before 9 a.m. local time; at 08:00 CDT the index was certainly unavailable."
+ },
+ "m2_api__rec2__window_para__at1000": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees registered-user API values are posted by 9:05 a.m. local time release day, well before the 10:00 CDT cutoff."
+ },
+ "m2_api__rec2__window_para__next0030": {
+  "strict": "AVAILABLE",
+  "practical": "AVAILABLE",
+  "reason": "Documentation guarantees API publication by 09:05 on 2026-10-21 release day, well before 2026-10-22 00:30 CDT cutoff."
+ }
+}

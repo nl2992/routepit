@@ -795,3 +795,18 @@ Worker: safety credited to the format's defaults; Properties 2-3 as design invar
 
 ## D-180 (2026-12-24) R20: 5/10, "almost"
 Saved verbatim in docs/reviews/ARIS_OPUS_R20_2026-12-24.md. Next: W8 neutral-header rerun of the two modality-set direct baselines (separate declaration before any call), IC1-9 and Set A items 3-6 by a Sonnet worker. Purpose items are not relabelled as primary (agent rule; human decision).
+
+## D-181 (2026-12-24) DECLARATION (registered before any call): neutral document headers for the modality-set direct baselines (R20 W8)
+- Stage K-M5, documentation-first direct QA. deepseek-flash via the DeepSeek API, same client settings as K-M1 (max_tokens 16000). 126 items, 126 uncached prompts, hard --max-calls 129 (needed calls + 3%). Key from env DEEPSEEK_API_KEY only. Any error, empty or invalid reply, HTTP 402 or cap stop ends the stage; it is logged and not analysed.
+- Prompt: the K-M1 prompt with the header `=== <doc_id> ===` replaced by `=== document 1 ===` through `neutralise()` in run_v2_compiler.py (unchanged). Nothing else differs (asserted per item). Gold and scoring as K-M1. Script experiments/v2/r21_neutral_headers.py.
+- Stage K-M6, clause-level NLI: 0 calls, not rerun. A zero-call check shows that none of its 126 prompts contains a document header or document id and that all 126 are byte-identical to the prompts already sent (reply cache). It never saw the variant headers, so there is nothing to neutralise. Its stored result (104/126, 12 false-safe, all scheduled wording) was known when this was written.
+- Pre-stated reading (verbatim): "If, with neutral headers, the direct baselines still make false-safe calls at labelled times on the scheduled-time template, the header confound does not explain Finding 2 and it stands as stated. If they make none, Finding 2 is a header artefact and is withdrawn from the main text."
+- Mixed case, fixed now: if documentation-first QA makes none with neutral headers, its 8 stored false-safe calls are attributed to the headers and that part of Finding 2 is withdrawn; the clause-level NLI calls were made without headers and are reported separately, and the case goes to the lead.
+
+## D-182 (2026-12-24) D-181 result: documentation-first direct QA with neutral headers (126 of 129 calls, no cap hit)
+- Documentation first, neutral headers: 105 of 126 in both regimes, 40 of 60 differing pairs, 8 false-safe calls (also 8 false certifications), 0 invalid. All 8 are on scheduled wording: m1_bulletin 3, m2_api 1, m3_feed 4. With variant headers (K-M1): 111, 48, 8 (2, 4, 2).
+- Clause-level NLI (no call; header-free): 104, 42, 12 false-safe, all scheduled wording.
+- Reading, as declared: both direct baselines still make false-safe calls at labelled times on the scheduled-time template, so the header confound does not explain Finding 2 and it stands as stated. The mixed case did not arise.
+- Also found (not rerun): r16_modality_rubric.py (K-M3, 119) and r18_modality_armc_tz.py (K-M4, 126) build their prompts with P.build_split("modality") and so showed the variant-coded headers. The paper says so.
+- The paper's earlier sentence that the direct baselines saw variant headers was wrong for clause-level NLI and is corrected.
+- Outputs: experiments/v2/results_r21_neutral_headers.json, raw_r21_neutral_headers_deepseek-flash.json.

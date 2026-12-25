@@ -1,0 +1,1242 @@
+{
+ "provenance": {
+  "tracker_item": "R21-kappa",
+  "split": "transfer",
+  "number_status": "DEVELOPMENT (D-040)",
+  "schema_version": "v2.0",
+  "model": "none",
+  "prompt_id": "none",
+  "model_calls": 0,
+  "git_commit": "03144f76fef0dfe8dc31064785ce934ae958825e",
+  "generated_at": "2026-12-25T04:53:52+00:00",
+  "inputs": {
+   "benchmarks/second_annotator/key.csv": "e7157ba7dbd6a9841d2d0844484f019f27479aa6578fc02ddcc6e1c786ba1449",
+   "benchmarks/second_annotator/sheet.csv": "10e17debacd2120e900534c88a27948481e2d44de190af94b8beff53d89ae8b2",
+   "benchmarks/pilot/cases.jsonl": "d95b37aef3a485c6f16fa6022e7c97630703f48be86e64a1f17466a7a4a88f7e",
+   "benchmarks/heldout/cases.jsonl": "6248972d8365b443be1c0c52b7ea946dadaa2e023ac3df96d3d410e65546136f",
+   "benchmarks/transfer/cases.jsonl": "e3f60b587a169e4eadeb286ef1300ba5702cd45ef35f611d8950606989dfa1fc"
+  }
+ },
+ "note": "zero calls; DEVELOPMENT; real-document part of the 119-item blind sample, pre-adjudication",
+ "results": {
+  "strict": {
+   "all": {
+    "n": 72,
+    "agree": 60,
+    "agreement": 0.833,
+    "kappa": 0.646,
+    "gold_labels": {
+     "UNAVAILABLE": 25,
+     "UNRESOLVED": 47
+    }
+   },
+   "convention_dependent": {
+    "n": 18,
+    "agree": 14,
+    "agreement": 0.778,
+    "kappa": 0.0,
+    "gold_labels": {
+     "UNAVAILABLE": 18
+    }
+   },
+   "convention_independent": {
+    "n": 54,
+    "agree": 46,
+    "agreement": 0.852,
+    "kappa": 0.558,
+    "gold_labels": {
+     "UNRESOLVED": 47,
+     "UNAVAILABLE": 7
+    }
+   }
+  },
+  "practical": {
+   "all": {
+    "n": 72,
+    "agree": 65,
+    "agreement": 0.903,
+    "kappa": 0.85,
+    "gold_labels": {
+     "UNAVAILABLE": 30,
+     "UNRESOLVED": 15,
+     "AVAILABLE": 27
+    }
+   },
+   "convention_dependent": {
+    "n": 37,
+    "agree": 31,
+    "agreement": 0.838,
+    "kappa": 0.638,
+    "gold_labels": {
+     "AVAILABLE": 27,
+     "UNAVAILABLE": 10
+    }
+   },
+   "convention_independent": {
+    "n": 35,
+    "agree": 34,
+    "agreement": 0.971,
+    "kappa": 0.941,
+    "gold_labels": {
+     "UNAVAILABLE": 20,
+     "UNRESOLVED": 15
+    }
+   }
+  }
+ },
+ "reference_mismatches": [],
+ "rows": [
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel+1m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel+1m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q2_adv__cutoff:website:rel+1m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q2_adv__cutoff:website:rel+1m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q2_3rd__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q2_3rd__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_2nd__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_2nd__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_adv__route:prerelease:rel+2h:trading_decision",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q3_adv__route:prerelease:rel+2h:trading_decision",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q3_adv__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bea_gdp_q2_3rd",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bea_gdp_q2_3rd",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_11__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_11__cutoff:website:rel-45m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_10__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_10__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_11",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "bls_es_2026_11",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_09__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_09__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_11__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "bls_es_2026_11__cutoff:website:rel-10m:research_backtest",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_payems_2026_09__cutoff:rel+1m",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "alfred_payems_2026_09__cutoff:rel+1m",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel_day_08:00",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_gdpc1_2026_q2__cutoff:rel_day_08:00",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_payems_2026_10_v",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_payems_2026_10_v",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_payems_2026_09__cutoff:rel_day_08:00",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "alfred_payems_2026_09__cutoff:rel_day_08:00",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "alfred_gdpc1_2026_q2_v__view_mode:current",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "alfred_gdpc1_2026_q2_v__view_mode:current",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_04_jpm__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_04_jpm__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_08_msft__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_08_msft__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_09_nvda__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_09_nvda__route:sec_bulk_zip:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_03_nvda__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_03_nvda__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_05_tsla__cutoff:sec_website:after_local_receipt",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_05_tsla__cutoff:sec_website:after_local_receipt",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_02_msft__cutoff:sec_website:after_local_receipt",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_02_msft__cutoff:sec_website:after_local_receipt",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_02_msft__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_02_msft__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_10_jpm__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_10_jpm__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_05_tsla__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_05_tsla__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_07_aapl__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_07_aapl__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_08_msft__precision:filing_date_scalar",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_08_msft__precision:filing_date_scalar",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_06_tsla__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_06_tsla__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_07_aapl__cutoff:sec_website:acc+30s",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_07_aapl__cutoff:sec_website:acc+30s",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_05_tsla__route:sec_submissions_api:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_05_tsla__route:sec_submissions_api:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "sec_09_nvda__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_09_nvda__route:sec_pds:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "sec_10_jpm__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_10_jpm__cutoff:sec_website:acc-60s",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_03_nvda__precision:filing_date_scalar",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_03_nvda__precision:filing_date_scalar",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_08_msft__route:local_store:acc+26h",
+   "split": "pilot",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "sec_08_msft__route:local_store:acc+26h",
+   "split": "pilot",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "av_02__cutoff:av_delayed15:p+20m",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "av_02__cutoff:av_delayed15:p+20m",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "av_01__cutoff:av_delayed15:p+20m",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "av_01__cutoff:av_delayed15:p+20m",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "av_02__route:av_delayed15:p+5m",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "av_02__route:av_delayed15:p+5m",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "census_03",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "census_03",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "census_01",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "census_01",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "census_04",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "census_04",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "eurostat_02__cutoff:eurostat_prerelease_nsi:d1030",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "eurostat_02__cutoff:eurostat_prerelease_nsi:d1030",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "eurostat_01",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "eurostat_01",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "eurostat_01__route:eurostat_prerelease_nsi:pw17",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "eurostat_01__route:eurostat_prerelease_nsi:pw17",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "eurostat_02__route:eurostat_prerelease_nsi:pw17",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "eurostat_02__route:eurostat_prerelease_nsi:pw17",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "tic_01__cutoff:tic_press_release:rel-10m",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "tic_01__cutoff:tic_press_release:rel-10m",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "tic_04__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_04__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "tic_03__route:tic_data_files:rel+1h",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_03__route:tic_data_files:rel+1h",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_01__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_01__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "tic_03__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_03__cutoff:tic_data_files:rel+3h",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "tic_02__cutoff:tic_press_release:rel+3m",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_02__cutoff:tic_press_release:rel+3m",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_03__cutoff:tic_press_release:rel+3h",
+   "split": "heldout",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "tic_03__cutoff:tic_press_release:rel+3h",
+   "split": "heldout",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "fedreg_04",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_04",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "fedreg_04__pi:cal1000",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_04__pi:cal1000",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "fedreg_03__off:d1200",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_03__off:d1200",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_04__pi:pb1000",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_04__pi:pb1000",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "fedreg_02__pi:cal1000",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "fedreg_02__pi:cal1000",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "dbt_03__purpose:publication:prev1500",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_03__purpose:publication:prev1500",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_03__web:0900",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_03__web:0900",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_02__web:0900",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_02__web:0900",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_01__pre:0940:trading",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "dbt_01__pre:0940:trading",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "dbt_01__purpose:publication:prev1500",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "dbt_01__purpose:publication:prev1500",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "ons_04__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_04__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_03__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_03__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_02__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_02__pre:prev1600:internal",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_03__route:ons_prerelease:0815",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "ons_03__route:ons_prerelease:0815",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "usda_02__lock:1230:trading",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "usda_02__lock:1230:trading",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "AVAILABLE",
+   "second": "AVAILABLE"
+  },
+  {
+   "id": "usda_03__purpose:publication:1000",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_03__purpose:publication:1000",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_03__purpose:trading_decision:1000",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_03__purpose:trading_decision:1000",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_03__lock:prev1600:internal",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_03__lock:prev1600:internal",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": true,
+   "gold": "UNAVAILABLE",
+   "second": "UNAVAILABLE"
+  },
+  {
+   "id": "usda_02",
+   "split": "transfer",
+   "regime": "strict",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  },
+  {
+   "id": "usda_02",
+   "split": "transfer",
+   "regime": "practical",
+   "depends": false,
+   "gold": "UNRESOLVED",
+   "second": "UNRESOLVED"
+  }
+ ]
+}

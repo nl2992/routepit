@@ -1,0 +1,125 @@
+{
+ "docs_first_prompts": 126,
+ "unique": 126,
+ "already_cached": 0,
+ "nli": {
+  "prompts": 126,
+  "with_header_or_doc_id": 0,
+  "byte_identical_to_sent_prompt_in_cache": 126
+ }
+}
+20/126 live=20
+40/126 live=40
+60/126 live=60
+80/126 live=80
+100/126 live=100
+120/126 live=120
+{'model': 'deepseek-flash', 'effort': 'deepseek max_tokens=16000', 'max_calls': 129, 'live_calls': 126, 'cache_hits': 0, 'tokens': {'prompt': 51858, 'completion': 57942}}
+{
+ "note": "D-181; DEVELOPMENT; neutral document headers",
+ "check": {
+  "docs_first_prompts": 126,
+  "unique": 126,
+  "already_cached": 0,
+  "nli": {
+   "prompts": 126,
+   "with_header_or_doc_id": 0,
+   "byte_identical_to_sent_prompt_in_cache": 126
+  }
+ },
+ "budget": {
+  "model": "deepseek-flash",
+  "effort": "deepseek max_tokens=16000",
+  "max_calls": 129,
+  "live_calls": 126,
+  "cache_hits": 0,
+  "tokens": {
+   "prompt": 51858,
+   "completion": 57942
+  }
+ },
+ "docs_first_neutral": {
+  "score_of_126": {
+   "strict": {
+    "correct": 105,
+    "false_safe": 8,
+    "false_certifications": 8,
+    "invalid": 0
+   },
+   "practical": {
+    "correct": 105,
+    "false_safe": 8,
+    "false_certifications": 8,
+    "invalid": 0
+   }
+  },
+  "differing_pairs": {
+   "strict": "40/60",
+   "practical": "40/60"
+  },
+  "false_safe_by_cell": {
+   "strict": {
+    "m1_bulletin/sched": 3,
+    "m2_api/sched": 1,
+    "m3_feed/sched": 4
+   },
+   "practical": {
+    "m1_bulletin/sched": 3,
+    "m2_api/sched": 1,
+    "m3_feed/sched": 4
+   }
+  }
+ },
+ "docs_first_variant_headers": {
+  "score_of_126": {
+   "strict": {
+    "correct": 111,
+    "false_safe": 8,
+    "false_certifications": 8,
+    "invalid": 0
+   },
+   "practical": {
+    "correct": 111,
+    "false_safe": 8,
+    "false_certifications": 8,
+    "invalid": 0
+   }
+  },
+  "differing_pairs": {
+   "strict": "48/60",
+   "practical": "48/60"
+  },
+  "false_safe_by_cell": {
+   "strict": {
+    "m1_bulletin/sched": 2,
+    "m2_api/sched": 4,
+    "m3_feed/sched": 2
+   },
+   "practical": {
+    "m1_bulletin/sched": 2,
+    "m2_api/sched": 4,
+    "m3_feed/sched": 2
+   }
+  }
+ },
+ "clause_nli_header_free_stored": {
+  "score_of_126": {
+   "doc": {
+    "correct": 104,
+    "false_safe": 12,
+    "false_certifications": 12,
+    "invalid": 0
+   }
+  },
+  "differing_pairs": {
+   "doc": "42/60"
+  },
+  "false_safe_by_cell": {
+   "doc": {
+    "m1_bulletin/sched": 4,
+    "m2_api/sched": 4,
+    "m3_feed/sched": 4
+   }
+  }
+ }
+}

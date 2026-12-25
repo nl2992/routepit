@@ -100,17 +100,19 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     ax.text(tx(10.25), y + 0.31, "", fontsize=6)
     ax.text(tx(a if segs[0][2] != "exact" else 9.0) if False else tx(segs[-1][1]) + 0.08, y + 0.62, wtxt, fontsize=5.6, va="bottom", ha="left" if k != 4 else "right",
             color=PALETTE["grey_dark"]) if False else None
-    ax.text(tx(1.2) + 0.12, y + 0.66, wtxt.replace("\n", " "), fontsize=7.7, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
+    ax.text(tx(1.2) + 0.12, y + 0.49, wtxt.replace("\n", " "), fontsize=7.7, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
 ax.text(12.9, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
 ax.text(14.9, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
 ax.text(14.9, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=7.2, style="italic", color=TINTS["red"][2])
 
-# legend
-lx, ly = 11.95, 0.36
-box(ax, lx, ly + 0.1, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8)
-ax.text(lx + 0.45, ly + 0.19, "documented typical window", fontsize=7.0, va="center")
-box(ax, lx, ly - 0.2, 0.35, 0.18, tint="blue", round_=0.03, lw=0.8, dashed=True, fill=False)
-ax.text(lx + 0.45, ly - 0.11, "named assumption / unknown bound", fontsize=7.0, va="center")
+# legend: one entry per bar style used above
+from matplotlib.patches import Rectangle  # noqa: E402
+lx = 0.25
+for k, (yy, lab) in enumerate([(0.78, "documented window"), (0.49, "named assumption"), (0.20, "no timing published")]):
+    st = {0: dict(fc=TINTS["blue"][0], ec=TINTS["blue"][1]), 1: dict(fc="white", ec=TINTS["blue"][1], hatch="////", ls=(0, (3, 2))),
+          2: dict(fc="white", ec=TINTS["blue"][1], hatch="..", ls=(0, (3, 2)))}[k]
+    ax.add_patch(Rectangle((lx, yy - 0.08), 0.35, 0.16, lw=0.8, zorder=4, **st))
+    ax.text(lx + 0.45, yy, lab, fontsize=7.0, va="center")
 panel_letter(ax, 0.0, 6.6, "")
 save(fig, HERE / "fig1_routes")
 print("saved", HERE / "fig1_routes.pdf")

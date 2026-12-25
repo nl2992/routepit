@@ -154,7 +154,7 @@ rows = [("green", 2.15, 0.26, "modality: date_only", "possession: how firm?"),
 for tn, y0, h, txt_, q in rows:
     f, e, tc = TINTS[tn]
     ax.add_patch(FancyBboxPatch((KX, y0), KW, h, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=1.0, zorder=4))
-    t(KX + 0.05, y0 + h * 0.70, q, size=6.6, style="italic", color=tc)
+    t(KX + 0.05, y0 + h * 0.70, q, size=6.6, weight="bold", color=tc)
     t(KX + 0.05, y0 + h * 0.30, txt_, size=6.6, family="monospace")
 
 # checker (code): wording-consistency filter with its checks listed

@@ -43,5 +43,5 @@ Each quote is located in a hashed snapshot of the documentation, first exactly a
 A \emph{checker}, deterministic code, then tests each claim's quote for wording consistency (Table~\ref{tab:mutation}).
 It reports a quote that is not in the document, a guaranteed modality without guarantee wording, an expression that does not evaluate, an inverted window, a listed scope naming values the quote does not, a blanket scope without blanket wording, a prohibition without restriction wording and an expression the language cannot represent.
 In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified.
-Model re-reading of flagged fields is a separate post-freeze arm (Appendix~\ref{app:systems}).
-The checker's cue lists are frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, so one arm registered for the locked test switches them off (Appendix~\ref{app:systems}).
+Model re-reading of flagged fields is a separate arm, added later (Appendix~\ref{app:systems}).
+The checker's cue lists are fixed with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model (Appendix~\ref{app:verifier-ablation}).

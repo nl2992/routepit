@@ -780,3 +780,6 @@ Arm C = deepseek-flash direct prompt with the typed semantics (D-169 K-RC prompt
 
 ## D-175 (2026-12-24) R17 fixes integrated; figures restyled; K-M4 sentence
 Sonnet worker fixed R17 IC1-8 and fixes 2-8 (see its report; numbers checked against results JSONs; the reviewer's "never less safe than the null contract" was false for one qwen3:8b run and is stated with that exception). Figures redrawn in the figures4papers Misc style (two-panel workflow figure; Fig 1 header strips). results.tex now states D-174: the prompt with all four conventions and time zones scores 126/126, 0 false-safe. Checks: Discussion ends p8, Limitations top of p9, 0 undefined, 0 em-dashes, 103 passed.
+
+## D-176 (2026-12-24) R18: 5/10, not ready
+Saved verbatim in docs/reviews/ARIS_OPUS_R18_2026-12-24.md. Refused: relabelling purpose items (agent never changes labels); shown instead as a drop-purpose-pairs sensitivity view. Title kept (method framing, memory rule); contributions reordered semantics first. Set A plus zero-call Set B reanalyses (convention-4 both readings on grid and splits, v2/rules-prompt label sensitivity, pre-adjudication / adjudicated / second-annotator table) assigned to a Sonnet worker. Set C blocked on humans.

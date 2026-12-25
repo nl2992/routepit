@@ -33,19 +33,20 @@ Times are resolved in the source time zone; a local time that does not exist bec
 \paragraph{Resolver.}
 The resolver computes access, permission and validity in strong Kleene logic, as in \S\ref{sec:problem}, from the possession bounds, the scoped policies and the validation claim.
 It is deterministic and shared by every system that produces a contract, including the hand-written reference contracts.
+Two of its properties are design invariants rather than findings: \textsc{available} is sound if the contract is faithful, and answers are monotone in time under a condition on policy dates (Appendix~\ref{app:theory}).
 
 \paragraph{Conventions.}
 Four conventions are modelling choices rather than documented guarantees: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and a date with no time, stated for a route, is read as a guarantee for that day.
 Whether the fourth covers USDA's lock-up is a modelling choice that moves only the unlabelled grid of \S\ref{sec:rq4}; a post hoc stricter rule on date readings removes the grid disagreements but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
 A contract is built for one view mode (FRED current or ALFRED vintage) and record version.
 
-\paragraph{Consistency checker.}
+\paragraph{Guarantee-wording filter.}
 Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
-A deterministic checker then tests each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
+A deterministic guarantee-wording filter (below, the checker) then tests each claim's quote for consistency cues, with no model in the loop; it does not test that the quote states the claimed time.
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
 In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the freeze and is not a reported arm (Appendix~\ref{app:systems}).
-The checker's cue lists were adjusted on development data and frozen with the rest of the system. In effect it is a guarantee-wording filter that helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
+The checker's cue lists were adjusted on development data and frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why the second registered arm switches them off (\S\ref{sec:benchmark}).
 
 \paragraph{Compiler.}
 The compiler is one prompt per route and document set.

@@ -36,17 +36,17 @@ It is deterministic and shared by every system that produces a contract, includi
 It has two properties by construction (Appendix~\ref{app:theory}): \textsc{available} is sound if the contract is faithful, and, when no prohibition has a start time and no permit has an end time, a question \textsc{available} at $t$ stays \textsc{available} at every later time.
 
 \paragraph{Conventions.}
-Four modelling conventions apply: a route with no applicable policy is treated as permitted; each source has a designated anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date) to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; by the usual-release-time convention, a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is taken as a lower bound, so nothing is available on that route before it, while it gives no upper bound; and, by the date-as-guarantee convention, a date with no time, stated for a route, is read as a guarantee for that day.
-Whether the date-as-guarantee convention covers USDA's lock-up moves only the unlabelled grid of \S\ref{sec:rq4}.
+Four modelling conventions apply: (C1)~a route with no applicable policy is permitted; (C2)~each source has an anchor clock (EDGAR acceptance, scheduled release time, publication or vintage date), to which offsets and practical assumptions refer and which, where it is a publication clock, bounds public routes from below; (C3)~a stated usual release time (``normally at 9:30am'', ``releasing at 7:00am'') is a lower bound only; (C4)~a date with no time, stated for a route, is a guarantee for that day.
+Whether C4 covers USDA's lock-up moves only the unlabelled grid of \S\ref{sec:rq4}.
 A contract is built for one view mode (FRED current or ALFRED vintage) and record version.
 
-\paragraph{Guarantee-wording filter.}
+\paragraph{Checker.}
 Every claim cites a verbatim quote.
 The quote is located in a hashed snapshot of the documentation, first exactly and then after folding case and punctuation, and stored with its character offsets.
-A deterministic guarantee-wording filter (below, the checker) then tests each claim's quote for consistency cues, with no model in the loop: it tests wording consistency (Table~\ref{tab:mutation}).
+The checker, deterministic code, then tests each claim's quote for wording consistency (Table~\ref{tab:mutation}).
 It reports a quote that is not in the document, a guaranteed modality whose quote has no guarantee wording, an expression that does not evaluate, an inverted window, a listed scope that names values the quote does not, a blanket scope without blanket wording, a prohibition whose quote has no restriction wording, and an expression the language cannot represent.
-In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Asking the model to re-read a flagged field was run only after the format was frozen (\S\ref{sec:benchmark}), so it is a post hoc arm, reported separately (Appendix~\ref{app:systems}).
-The checker's cue lists were adjusted on development data and frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why one of the two arms registered for a locked test (\S\ref{sec:benchmark}) switches them off.
+In \emph{reject} mode any finding turns the affected part into unknown; in \emph{repair} mode the checker downgrades an unsupported guarantee to a scheduled or typical claim, narrows an over-extended scope and marks unsupported scopes unspecified. Re-reading of flagged fields by the model is reported as a separate post-freeze arm (Appendix~\ref{app:systems}).
+The checker's cue lists are frozen with the rest of the system. It helps weak compilers; its scope-wording rules improve accuracy under our labels for no model, which is why one of the two arms registered for a locked test (\S\ref{sec:benchmark}) switches them off.
 
 \paragraph{Compiler.}
 The compiler is one prompt per route and document set.

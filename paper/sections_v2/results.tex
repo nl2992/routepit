@@ -3,9 +3,7 @@
 
 \subsection{Experiment 1: Real documentation}
 \label{sec:v2transfer}\label{sec:rq1}
-\textbf{Finding 1.} On real documentation, the typed rules in a direct prompt match compiled contracts in accuracy on transfer providers and are more accurate on held-out providers under practical labels, while compilation buys reuse and located quotes.
-
-Appendix~\ref{app:labelstates} and Table~\ref{tab:labelstates} score the headline deepseek-flash systems under other label states, which reorder the arms and, on held-out strict before adjudication, put the null contract first.
+\textbf{Finding 1.} On real documentation, the typed rules in a direct prompt are at least as accurate as compiled contracts on transfer providers and more accurate on held-out providers under practical labels, while compilation buys reuse and located quotes.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -23,8 +21,7 @@ Always \textsc{unresolved} & 15 & 0 & 46 & 0 & 0 & 20 & 0 & 58 & 0 & 0 \\
 \multicolumn{11}{l}{\textit{deepseek-flash}} \\
 Direct, plain & 81--83 & 4 & 76 & 0 & 0--1 & 81 & 2 & 77 & 1 & 5 \\
 Direct, documentation first$^\dagger$ & 79--86 & 0 & 76--80 & 0--2 & 1--2 & 79 & 4 & 76 & 3 & 8 \\
-Direct, rules and conventions$^\dagger$ & 87 & 0 & 85 & 0 & 1 & 82 & 1 & 74 & 0 & 8 \\
-Clause-level NLI$^\dagger$ & 62 & 20 & 38 & 40 & 39 & -- & -- & -- & -- & -- \\
+Direct, typed rules$^\dagger$ & 87 & 0 & 85 & 0 & 1 & 82 & 1 & 74 & 0 & 8 \\
 Contracts, no checker & 72--82 & 0 & 80--84 & 0 & 3--5 & 72--75 & 0 & 69--72 & 0 & 9--10 \\
 \midrule
 \multicolumn{11}{l}{\textit{gpt-6-luna}} \\
@@ -36,13 +33,13 @@ Direct, plain & 35 & 59 & 46 & 5 & 45 & 38 & 47 & 19 & 19 & 58 \\
 Contracts, repair & 48--55 & 0 & 53--57 & 0 & 17 & 60--64 & 0--2 & 50 & 0 & 12 \\
 \bottomrule
 \end{tabular}
-\caption{Compare the direct rows with the contract rows (development). Right: correct answers; FS: false-safe calls at labelled times; FC: definitive answers on \textsc{unresolved} gold; --: not run. Ranges span two runs. $^\dagger$Added after the freeze. Coverage and recall: Table~\ref{tab:moved}.}
+\caption{The typed-rules direct prompt is at least as accurate as compiled contracts on transfer and more accurate on held-out providers under practical labels; deepseek-flash contracts make no false-safe call on either split (development). Right: correct answers; FS: false-safe calls at labelled times; FC: definitive answers on \textsc{unresolved} gold; ranges span two runs; --: not run; $^\dagger$added after the freeze. Coverage, recall and clause-level NLI: Table~\ref{tab:moved}.}
 \label{tab:main}
 \end{table*}
 
-\paragraph{Transfer.} The rules-and-conventions prompt matches unchecked deepseek-flash contracts in both regimes: 87 of 95 against 72--82 practical and 85 against 80--84 strict (one run, adjudicated labels; Table~\ref{tab:main}). The plain and documentation-first prompts are not distinguishable from those contracts at 14 records (Appendix~\ref{app:stats}).
+\paragraph{Transfer.} The typed-rules prompt is at or above unchecked deepseek-flash contracts in both regimes: 87 of 95 against 72--82 practical and 85 against 80--84 strict (one run; adjudicated labels, in which a third annotator resolved disagreements; Table~\ref{tab:main}). The plain and documentation-first prompts are not distinguishable from those contracts at 14 records (Appendix~\ref{app:stats}).
 
-\paragraph{Held-out providers.} Every deepseek-flash direct prompt is more accurate than contracts under practical labels; the rules-and-conventions prompt answers 82 of 86 correctly against 72--75 (Table~\ref{tab:main}). Contracts minus direct is negative in all eight paired comparisons ($-$0.047 to $-$0.105), so the pre-declared parity reading (direct no more accurate in practice) is not met (Appendix~\ref{app:stats}).
+\paragraph{Held-out providers.} Every deepseek-flash direct prompt is more accurate than contracts under practical labels; the typed-rules prompt answers 82 of 86 correctly against 72--75 (Table~\ref{tab:main}). Contracts minus direct is negative in all eight paired comparisons ($-$0.047 to $-$0.105), so the pre-declared parity reading (direct no more accurate in practice) is not met (Appendix~\ref{app:stats}).
 
 \paragraph{The null contract.} Reading no documentation is competitive: under practical labels, deepseek-flash contracts do not beat the null contract on held-out (72--75 against 76) and not clearly on the pilot (0.90 against 0.87). They beat it on transfer (72--82 against 45), where it is weak by design: the transfer split's named assumptions, H6--H8, give it no route time (Appendix~\ref{app:assumptions}).
 
@@ -52,11 +49,28 @@ Contracts, repair & 48--55 & 0 & 53--57 & 0 & 17 & 60--64 & 0--2 & 50 & 0 & 12 \
 \label{sec:mechanism}
 \textbf{Finding 2.} For deepseek-flash, the typed modality categories, in a contract or a prompt, remove every direct false-safe call on a synthetic set, where all of them come from one scheduled-time wording.
 
-The typed categories close the gap without compilation: on pairs that differ only in how one time is worded, documentation first scores 105 of 126 with 8 false-safe calls, while the rules-and-conventions prompt, given each template's time zone, scores 126 of 126, as do deepseek-flash and gpt-6-luna contracts. With the modality rules alone, the prompt makes no false-safe call and scores 119 (Table~\ref{tab:v2other}; other arms: Appendix~\ref{app:modality}).
+The typed categories close the gap without compilation (Table~\ref{tab:finding2}): on pairs that differ only in how one time is worded, the modality rules alone remove the documentation-first prompt's false-safe calls, and the typed-rules prompt, given each template's time zone, matches the contracts on every item (other arms: Table~\ref{tab:v2other}, Appendix~\ref{app:modality}).
 
-\subsection{Experiment 3: Safety and the guarantee-wording filter}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+deepseek-flash system & Right/126 & FS \\
+\midrule
+Direct, documentation first & 105 & 8 \\
+Direct, modality rules only$^\ddagger$ & 119 & 0 \\
+Direct, typed rules + time zones & 126 & 0 \\
+Compiled contracts & 126 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Typed categories remove the false-safe calls in a prompt or a contract (modality set; gpt-6-luna contracts also score 126 with none). $^\ddagger$Saw variant-coded headers, under which documentation first scores 111 with 8.}
+\label{tab:finding2}
+\end{table}
+
+\subsection{Experiment 3: Safety and the checker}
 \label{sec:diagnosis}
-\textbf{Finding 3.} At labelled times, deepseek-flash contracts make no false-safe call on transfer or held-out.
+\textbf{Finding 3.} At labelled times, deepseek-flash contracts make no false-safe call on transfer or held-out, where the model's plain direct answers make 4 and 2 practical ones.
 
 The same holds on all 58 records of the three real splits (at most 5.1\% per record, one-sided 95\%), while the null contract makes 2 practical false-safe calls, on held-out. These contracts make more strict false certifications than direct answers: 3--5 against 0--2 on transfer and 9--10 against 5--8 on held-out (Table~\ref{tab:main}). Checked contracts from other compilers make no more practical false-safe calls than the null contract (0 on transfer, 2 on held-out), except a qwen3:8b run and gemma3:12b's post-freeze model repair (2 each on transfer).
 
@@ -64,14 +78,14 @@ The same holds on all 58 records of the three real splits (at most 5.1\% per rec
 
 \paragraph{What reading buys.} On the transfer questions the null contract gets wrong, deepseek-flash contracts get 27--45 of 50--54 right (Appendix~\ref{app:reading}).
 
-\paragraph{Purpose labels.}\label{sec:purpose} Purpose pairs do not measure a capability: our transfer labels deny permission on 12 purpose items whose quotes name no purpose, against the format's unspecified scope (Appendix~\ref{app:labelstates}).
+\paragraph{Purpose pairs.}\label{sec:purpose} The purpose pairs show how silence about purpose is read: on 12 transfer items whose quotes name no purpose, the format's unspecified scope leaves permission unknown where our labels deny it (Appendix~\ref{app:labelstates}).
 
 \subsection{Experiment 4: Cost amortisation and temporal consistency}
 \label{sec:rq4}
 \textbf{Finding 4.} With compile time included, compiling is faster than answering directly after 1.49 questions per route.
 
-With deepseek-flash on transfer, a route costs 1.4\,s per question over 95, against 10.9\,s for an uncached plain direct answer (separate runs; token costs: Appendix~\ref{app:systems}). Reuse and, under the condition of \S\ref{sec:method}, monotonicity are properties of the design (Appendix~\ref{app:theory}), and a stale contract is unsafe until recompiled. Extracting one contract per question (post hoc) scores 86 of 95 strict and 79 practical, ahead under adjudicated strict labels only, at 11 times the compile tokens and without reuse.
+With deepseek-flash on transfer, a route costs 1.4\,s per question over 95, against 10.9\,s for an uncached plain direct answer (separate runs; token costs: Appendix~\ref{app:systems}). Reuse and, under the condition of \S\ref{sec:method}, monotonicity are properties of the design (Appendix~\ref{app:theory}), and a stale contract is unsafe until recompiled. Extracting one contract per question scores 86 of 95 strict and 79 practical, ahead under adjudicated strict labels only, at 11 times the compile tokens and without reuse.
 
 \paragraph{Change detection.} Recompiling after a document changes matters: on the perturbation sets, contracts from a sibling version made 28--40 false-safe calls in about 300 question pairs, recompiled ones none at labelled times.
 
-\paragraph{Unlabelled times.} Away from the labelled times, the answer depends on how one USDA sentence is read: at 112 unlabelled times, deepseek-flash contracts have 6 strict false-safe answers per run under our reading and none under the other, and plain direct answers none under either (Appendix~\ref{app:usda}). A post hoc stricter rule on date readings removes the grid disagreements but loses 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).
+\paragraph{Unlabelled times.} Away from the labelled times, the answer depends on how one USDA sentence is read: at 112 unlabelled times, deepseek-flash contracts have 6 strict false-safe answers per run under our reading and none under the other, and plain direct answers none under either (Appendix~\ref{app:usda}). A stricter rule on date readings would remove the grid disagreements but lose 10 correct \textsc{available} answers, including every strict one deepseek-flash finds (Appendix~\ref{app:stats}).

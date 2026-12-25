@@ -24,16 +24,16 @@ acc = datetime.fromisoformat(item["record"]["acceptance_utc"])
 cut = acc + timedelta(seconds=30)
 
 ROUTES = [  # (route id, recipient, label, window text, segments as (x0, x1, kind))
-    ("sec_website", "public", "sec.gov website\n(public)", "typically 1-3 min; not guaranteed;\nno timestamp kept", [(1.0, 2.6, "typ"), (2.6, 6.2, "assume")]),
-    ("sec_submissions_api", "public", "data.sec.gov API\n(public)", "typically < 1 s;\nmay be longer at peak", [(1.0, 1.5, "typ"), (1.5, 6.2, "assume")]),
-    ("sec_bulk_zip", "public", "nightly bulk ZIP\n(public)", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "assume"), (7.18, 7.32, "typ")]),
-    ("sec_pds", "subscriber", "PDS feed\n(subscriber)", "after the website;\nno timing published", [(1.6, 9.8, "unknown")]),
-    ("local_store", "internal_system", "our local store\n(internal)", "exact: when we\nfetched it", [(9.3, 9.3, "exact")]),
+    ("sec_website", "public", "sec.gov\nwebsite", "typically 1-3 min; not guaranteed;\nno timestamp kept", [(1.0, 2.6, "typ"), (2.6, 6.2, "assume")]),
+    ("sec_submissions_api", "public", "data.sec.gov\nAPI", "typically < 1 s;\nmay be longer at peak", [(1.0, 1.5, "typ"), (1.5, 6.2, "assume")]),
+    ("sec_bulk_zip", "public", "nightly\nbulk ZIP", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "assume"), (7.18, 7.32, "typ")]),
+    ("sec_pds", "subscriber", "PDS feed\n(subscribers)", "after the website;\nno timing published", [(1.6, 9.8, "unknown")]),
+    ("local_store", "internal_system", "our local\nstore", "exact: when we\nfetched it", [(9.3, 9.3, "exact")]),
 ]
 COL = {"AVAILABLE": "green", "UNAVAILABLE": "red", "UNRESOLVED": "yellow"}
 
 W, H = 16.0, 6.6
-fig, ax = canvas(W, H, figsize=(7.2, 7.2 * H / W))
+fig, ax = canvas(W, H, figsize=(6.0, 6.0 * H / W))  # drawn near print width so type prints near its nominal size
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 
@@ -67,12 +67,12 @@ def tx(u):  # u in 0..10 symbolic units -> x
 ax.plot([tx(0.4), tx(10)], [0.55, 0.55], color=PALETTE["grey_dark"], lw=1.0)
 for u, lab in [(1.0, "acceptance\n08:05:15 ET"), (2.6, "+3 min"), (6.2, "+24 h"), (6.95, "next\n02:00"), (8.05, "next\n06:00"), (9.3, "Dec 17\n(fetched)")]:
     ax.plot([tx(u)] * 2, [0.5, 0.6], color=PALETTE["grey_dark"], lw=1.0)
-    ax.text(tx(u), 0.42, lab, ha="center", va="top", fontsize=7.2, color=PALETTE["grey_dark"])
+    ax.text(tx(u) + (0.12 if lab == "+24 h" else 0), 0.42, lab, ha="right" if lab == "+24 h" else "center", va="top", fontsize=7.2, color=PALETTE["grey_dark"])
 ax.text(tx(10), 0.62, "time (not to scale)", ha="right", va="bottom", fontsize=7.2, style="italic", color=PALETTE["grey_dark"])
 ax.plot([tx(1.2)] * 2, [0.55, 5.2], color=PALETTE["red_strong"], lw=1.2, ls=(0, (3, 2)))
 ax.text(tx(1.2) + 0.08, 0.66, "cutoff: +30 s", ha="left", va="bottom", fontsize=7.5, color=PALETTE["red_strong"], weight="bold")
 
-ax.text(0.2, 5.35, "AAPL 10-K, accession 0000320193-26-000026", fontsize=7.5, weight="bold", color=PALETTE["ink"])
+ax.text(0.2, 5.35, "Apple 10-K filing", fontsize=7.5, weight="bold", color=PALETTE["ink"])
 ax.text(13.9, 5.42, "answer at cutoff", ha="center", fontsize=7.5, weight="bold", color=PALETTE["ink"])
 scalar = "AVAILABLE" if cut >= acc else "UNAVAILABLE"
 for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
@@ -92,10 +92,11 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
             ax.add_patch(Rectangle((tx(a), y + 0.16), tx(b) - tx(a), 0.3, fill=False, hatch=style["hatch"], ec=style["ec"], lw=0, alpha=0.5, zorder=2))
     ax.text(tx(10) + 0.05, y + 0.31, "", fontsize=6)
     lab_rp = resolve(c, rid, recip, "research_backtest", cut, ASSUMPTIONS.get(rid))
-    box(ax, 11.95, y + 0.06, 1.9, 0.5, lab_rp, tint=COL[lab_rp], fontsize=7.2, weight="bold")
-    box(ax, 13.95, y + 0.06, 1.9, 0.5, scalar, tint="red", fontsize=7.2)
+    box(ax, 11.95, y + 0.06, 1.9, 0.5, lab_rp, tint=COL[lab_rp], fontsize=6.8, weight="bold")
+    box(ax, 13.95, y + 0.06, 1.9, 0.5, "", tint="red")
+    ax.text(14.75, y + 0.31, scalar, ha="center", va="center", fontsize=6.8, color=PALETTE["ink"], zorder=6)
     if scalar == "AVAILABLE" and lab_rp != "AVAILABLE":  # the gate certifies what the documentation does not guarantee
-        ax.text(15.68, y + 0.27, r"$\times$", ha="center", va="center", fontsize=9, weight="bold", color=TINTS["red"][2], zorder=7)
+        ax.text(15.62, y + 0.27, r"$\times$", ha="center", va="center", fontsize=9, weight="bold", color=TINTS["red"][2], zorder=7)
     ax.text(tx(10.25), y + 0.31, "", fontsize=6)
     ax.text(tx(a if segs[0][2] != "exact" else 9.0) if False else tx(segs[-1][1]) + 0.08, y + 0.62, wtxt, fontsize=5.6, va="bottom", ha="left" if k != 4 else "right",
             color=PALETTE["grey_dark"]) if False else None

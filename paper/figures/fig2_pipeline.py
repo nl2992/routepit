@@ -27,12 +27,12 @@ from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
 
 apply_style(font_size=7)
 W, H = 6.3, 2.78
-Y0 = 0.25  # panel b sits higher; crop the empty strip below it
+Y0 = 0.18  # panel b sits higher; crop the empty strip below it
 fig, ax = canvas(W, H, figsize=(W, H - Y0))
 ax.set_ylim(Y0, H)
 INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
 BODY, SMALL, MONO, TITLE, LETTER = 7.6, 7.0, 6.8, 8.6, 11
-FLOOR = 7.2
+FLOOR = 8.0
 
 
 def t(x, y, s, size=BODY, va="center", ha="left", **kw):
@@ -129,22 +129,18 @@ YA = 2.00
 doc_icon(0.20, 2.13, 0.34, 0.40)
 t(0.62, 2.46, "Route documentation", size=BODY, weight="bold")
 t(0.62, 2.33, "hashed snapshot", size=5.9, style="italic", color=GREY)
-qx, qy, qw, qh = 0.62, 2.04, 1.24, 0.24
+qx, qy, qw, qh = 0.58, 1.95, 1.27, 0.25
 ax.add_patch(FancyBboxPatch((qx, qy), qw, qh, boxstyle="round,pad=0,rounding_size=0.04", fc="#FBEDEB", ec=INK, lw=0.8, zorder=4))
 t(qx + 0.05, qy + qh / 2, "\u201creleased simultaneously\n to all end-users\u201d", size=6.6,
   style="italic", linespacing=1.1)
 
-# typed semantics: what the compiler must decide (green box with bullets, ImmunoStruct)
-SX, SY, SW, SH = 0.10, 1.36, 1.76, 0.60
+# typed semantics: one chip (Section 4 spells it out)
+SX, SY, SW, SH = 0.10, 1.62, 1.76, 0.26
 box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
-t(SX + 0.07, SY + SH - 0.085, "Typed semantics", size=BODY, weight="bold", color=TINTS["green"][2])
-for i, s_ in enumerate(["8 timing modalities, first", "possession vs. permission",
-                        "policy scopes: listed, all, unspec.", r"4 conventions; A $\wedge$ P $\wedge$ V"]):
-    t(SX + 0.07, SY + SH - 0.20 - i * 0.092, r"$\blacktriangleright$ " + s_, size=6.0, style="italic")
-
+t(SX + SW / 2, SY + SH / 2, "Typed semantics (\u00a74)", size=BODY, ha="center", weight="bold", color=TINTS["green"][2])
 # compiler (only LLM call on this path)
 CX, CW = 2.06, 0.50
-grad_arrow(1.88, 2.14, CX - 0.03, YA + 0.11, "violet")
+grad_arrow(1.87, 2.08, CX - 0.03, YA + 0.11, "violet")
 grad_arrow(1.85, SY + SH / 2, CX - 0.03, YA - 0.11, "green")
 trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="Compiler")
 
@@ -152,8 +148,8 @@ trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="
 KX, KW = 2.76, 1.62
 grad_arrow(CX + CW + 0.02, YA, KX - 0.03, YA, "blue")
 t(KX + KW / 2, 2.43, "Typed contract", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-rows = [("green", 2.15, 0.26, "modality: date_only", "possession: how firm is the time?"),
-        ("yellow", 1.87, 0.26, "purposes: [publication]", "policy: for which use?"),
+rows = [("green", 2.15, 0.26, "modality: date_only", "possession: how firm?"),
+        ("yellow", 1.87, 0.26, "purposes: [publication]", "policy: which use?"),
         ("violet", 1.59, 0.26, "required: false", "validation: which checks?")]
 for tn, y0, h, txt_, q in rows:
     f, e, tc = TINTS[tn]
@@ -198,19 +194,19 @@ for i, (tn, lab) in enumerate([("violet", "LLM call"), ("teal", "code only")]):
     t(LGX + 0.25, yy, lab, size=6.0)
 
 # ================= panel b: every question, code only =================
-letter(0.0, 1.33, "b")
-YB = 0.73
+letter(0.0, 1.30, "b")
+YB = 0.66
 
 QX, QW = 0.06, 1.56
 t(QX + QW / 2, YB + 0.42, "Question", size=TITLE, ha="center", va="bottom", weight="bold")
-for i, s_ in enumerate(["route: WASDE lock-up", "recipient: analyst inside", "purpose: trading decision", "t: 2026-10-09 10:00 ET"]):
+for i, s_ in enumerate(["route: WASDE lock-up", "recipient: analyst", "purpose: trading", "t: 2026-10-09 10:00 ET"]):
     chip(QX, YB + 0.25 - i * 0.16, QW, 0.13, s_, tint="grey", size=5.8)
 
 RX, RW, RH = 1.80, 2.74, 0.88
 grad_arrow(QX + QW + 0.03, YB, RX - 0.03, YB, "blue")
 box(ax, RX, YB - RH / 2, RW, RH, tint="blue", round_=0.06, lw=1.2)
 t(RX + RW / 2, YB + RH / 2 + 0.05, "Resolver (code)", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-preds = [("A", "green", "t within possession bound?"), ("P", "yellow", "use covered by a policy?"),
+preds = [("A", "green", "t in possession bound?"), ("P", "yellow", "use covered by a policy?"),
          ("V", "violet", "required checks done?")]
 for i, (k, tn, q) in enumerate(preds):
     y = YB + 0.25 - i * 0.25
@@ -221,7 +217,7 @@ for i, (k, tn, q) in enumerate(preds):
     line_arrow(ax, RX + 1.65, y, RX + 1.84, YB - 0.07, lw=0.7, style="-")
 
 # strong Kleene AND as a 3x3 truth table (T, U, F)
-TX, TY, c = RX + 1.84, YB - 0.36, 0.155
+TX, TY, c = RX + 1.84, YB - 0.40, 0.155
 vals = ["T", "U", "F"]
 out = {("T", "T"): "T", ("T", "U"): "U", ("U", "T"): "U", ("U", "U"): "U"}
 col = {"T": TINTS["green"][0], "U": TINTS["yellow"][0], "F": TINTS["red"][0]}
@@ -248,7 +244,7 @@ cx = BX + BW / 2
 line_arrow(ax, cx, YA - BH / 2 - 0.02, cx, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, cx, 1.28, RX + RW - 0.40, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
 line_arrow(ax, RX + RW - 0.40, 1.28, RX + RW - 0.40, YB + RH / 2 + 0.01, color=TINTS["blue"][1], lw=1.1)
-t(RX + RW - 0.34, 1.345, "reused for every question", size=6.0, style="italic", color=TINTS["blue"][2])
+t(cx - 0.06, 1.20, "reused for every question", size=6.0, ha="right", style="italic", color=TINTS["blue"][2])
 
 fig.canvas.draw()
 r = fig.canvas.get_renderer()

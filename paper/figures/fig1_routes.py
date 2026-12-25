@@ -93,12 +93,15 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     lab_rp = resolve(c, rid, recip, "research_backtest", cut, ASSUMPTIONS.get(rid))
     box(ax, 12.35, y + 0.06, 1.65, 0.5, lab_rp.lower(), tint=COL[lab_rp], fontsize=6.8, weight="bold")
     box(ax, 14.15, y + 0.06, 1.65, 0.5, scalar.lower(), tint="red", fontsize=6.8)
+    if scalar == "AVAILABLE" and lab_rp != "AVAILABLE":  # the gate certifies what the documentation does not guarantee
+        ax.text(15.66, y + 0.27, r"$\times$", ha="center", va="center", fontsize=9, weight="bold", color=TINTS["red"][2], zorder=7)
     ax.text(tx(10.25), y + 0.31, "", fontsize=6)
     ax.text(tx(a if segs[0][2] != "exact" else 9.0) if False else tx(segs[-1][1]) + 0.08, y + 0.62, wtxt, fontsize=5.6, va="bottom", ha="left" if k != 4 else "right",
             color=PALETTE["grey_dark"]) if False else None
     ax.text(tx(1.2) + 0.12, y + 0.66, wtxt.replace("\n", " "), fontsize=5.8, va="bottom", ha="left", color=PALETTE["grey_dark"], style="italic")
 ax.text(13.175, 5.12, "RoutePIT", ha="center", fontsize=7, weight="bold", color=TINTS["blue"][2])
 ax.text(14.975, 5.12, "scalar gate", ha="center", fontsize=7, weight="bold", color=TINTS["red"][2])
+ax.text(14.975, 0.78, r"$\times$ = false-safe call", ha="center", fontsize=6.2, style="italic", color=TINTS["red"][2])
 
 # legend
 lx, ly = 12.35, 0.36

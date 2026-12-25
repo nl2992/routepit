@@ -31,10 +31,12 @@ Y0 = 0.25  # panel b sits higher; crop the empty strip below it
 fig, ax = canvas(W, H, figsize=(W, H - Y0))
 ax.set_ylim(Y0, H)
 INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
-BODY, SMALL, MONO, TITLE, LETTER = 7.2, 6.8, 6.2, 8.2, 11
+BODY, SMALL, MONO, TITLE, LETTER = 7.6, 7.0, 6.8, 8.6, 11
+FLOOR = 6.6
 
 
 def t(x, y, s, size=BODY, va="center", ha="left", **kw):
+    size = max(size, FLOOR)  # print-size floor: the figure is set at 0.87 textwidth
     kw.setdefault("color", INK)
     kw.setdefault("linespacing", 1.2)
     return ax.text(x, y, s, fontsize=size, va=va, ha=ha, zorder=6, **kw)
@@ -126,14 +128,14 @@ YA = 2.00
 # documentation: icon + speech-bubble quote in monospace (VIGIL)
 doc_icon(0.20, 2.13, 0.34, 0.40)
 t(0.62, 2.46, "Route documentation", size=BODY, weight="bold")
-t(0.62, 2.33, "hashed snapshot, USDA WASDE", size=5.9, style="italic", color=GREY)
-qx, qy, qw, qh = 0.62, 2.06, 1.20, 0.20
+t(0.62, 2.33, "hashed snapshot", size=5.9, style="italic", color=GREY)
+qx, qy, qw, qh = 0.62, 2.04, 1.24, 0.24
 ax.add_patch(FancyBboxPatch((qx, qy), qw, qh, boxstyle="round,pad=0,rounding_size=0.04", fc="#FBEDEB", ec=INK, lw=0.8, zorder=4))
-t(qx + 0.05, qy + qh / 2, "\u201c...released simultaneously\n to all end-users\u201d", size=5.4,
-  family="monospace", linespacing=1.1)
+t(qx + 0.05, qy + qh / 2, "\u201c...released simultaneously\n to all end-users\u201d", size=6.6,
+  style="italic", linespacing=1.1)
 
 # typed semantics: what the compiler must decide (green box with bullets, ImmunoStruct)
-SX, SY, SW, SH = 0.14, 1.36, 1.68, 0.60
+SX, SY, SW, SH = 0.10, 1.36, 1.76, 0.60
 box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
 t(SX + 0.07, SY + SH - 0.085, "Typed semantics", size=BODY, weight="bold", color=TINTS["green"][2])
 for i, s_ in enumerate(["8 timing modalities, chosen first", "possession apart from permission",
@@ -142,7 +144,7 @@ for i, s_ in enumerate(["8 timing modalities, chosen first", "possession apart f
 
 # compiler (only LLM call on this path)
 CX, CW = 2.06, 0.50
-grad_arrow(1.85, 2.12, CX - 0.03, YA + 0.11, "violet")
+grad_arrow(1.88, 2.14, CX - 0.03, YA + 0.11, "violet")
 grad_arrow(1.85, SY + SH / 2, CX - 0.03, YA - 0.11, "green")
 trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="Compiler")
 
@@ -150,14 +152,14 @@ trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="
 KX, KW = 2.76, 1.62
 grad_arrow(CX + CW + 0.02, YA, KX - 0.03, YA, "blue")
 t(KX + KW / 2, 2.43, "Typed contract", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-rows = [("green", 2.15, 0.26, "possession:\n modality: date_only", "how firm is the time?"),
-        ("yellow", 1.87, 0.26, "policies: - prohibit\n purposes: [publication]", "for which use?"),
-        ("violet", 1.64, 0.21, "validation:\n required: false", "which checks?")]
+rows = [("green", 2.15, 0.26, "modality: date_only", "possession: how firm is the time?"),
+        ("yellow", 1.87, 0.26, "purposes: [publication]", "policy: for which use?"),
+        ("violet", 1.59, 0.26, "required: false", "validation: which checks?")]
 for tn, y0, h, txt_, q in rows:
     f, e, tc = TINTS[tn]
     ax.add_patch(FancyBboxPatch((KX, y0), KW, h, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=1.0, zorder=4))
-    t(KX + 0.05, y0 + h / 2, txt_, size=5.3, family="monospace", linespacing=1.12)
-    t(KX + KW - 0.04, y0 + h / 2, q, size=5.4, ha="right", style="italic", color=tc)
+    t(KX + 0.05, y0 + h * 0.70, q, size=6.6, style="italic", color=tc)
+    t(KX + 0.05, y0 + h * 0.30, txt_, size=6.6, family="monospace")
 
 # checker (code): wording-consistency filter with its checks listed
 VX, VW = 4.56, 0.44
@@ -170,19 +172,8 @@ grad_arrow(VX + VW + 0.02, YA, BX - 0.03, YA, "blue")
 stacked_bar(BX, YA - BH / 2, BW, BH, ["violet", "yellow", "green"], ["V", "P", "A"])
 t(BX + BW / 2, YA + BH / 2 + 0.05, "stored", size=6.0, ha="center", va="bottom", style="italic", color=TINTS["blue"][2])
 
-# checklist callout beside the stored bar (what the checker tests)
-LX, LY, LW, LH = 5.46, 1.40, 0.84, 0.62
-ax.add_patch(FancyBboxPatch((LX, LY), LW, LH, boxstyle="round,pad=0,rounding_size=0.04", fc="#F4F4F4", ec=TINTS["teal"][1],
-                            lw=0.9, ls=(0, (3, 2)), zorder=2))
-t(LX + 0.05, LY + LH - 0.08, "checker tests", size=6.0, weight="bold", color=TINTS["teal"][2])
-for i, (ok, s_) in enumerate([(True, "quote located"), (True, "guarantee wording"), (True, "scope wording"), (False, "\u2192 reject or repair")]):
-    yy = LY + LH - 0.20 - i * 0.12
-    check(LX + 0.09, yy, ok, size=6.5)
-    t(LX + 0.16, yy, s_, size=5.5)
-line_arrow(ax, VX + VW / 2, YA - 0.21, LX - 0.01, LY + 0.32, color=TINTS["teal"][1], dashed=True, style="-", lw=0.7, rad=0.25)
-
 # dashed group around compiler .. checker, label underneath
-GX0, GX1, GY0, GY1 = 1.97, 5.08, 1.56, 2.62
+GX0, GX1, GY0, GY1 = 1.97, 5.08, 1.52, 2.62
 ax.add_patch(FancyBboxPatch((GX0, GY0), GX1 - GX0, GY1 - GY0, boxstyle="round,pad=0,rounding_size=0.06", fc="none",
                             ec=TINTS["green"][1], lw=1.1, ls=(0, (4, 2.5)), zorder=2))
 t((GX0 + GX1) / 2, GY0 - 0.075, "compiled once per route and document version", size=BODY, ha="center",
@@ -219,18 +210,18 @@ RX, RW, RH = 1.80, 2.74, 0.88
 grad_arrow(QX + QW + 0.03, YB, RX - 0.03, YB, "blue")
 box(ax, RX, YB - RH / 2, RW, RH, tint="blue", round_=0.06, lw=1.2)
 t(RX + RW / 2, YB + RH / 2 + 0.05, "Resolver (code)", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-preds = [("A", "green", "is t inside the possession bound?"), ("P", "yellow", "does a policy scope cover the use?"),
-         ("V", "violet", "are required checks done?")]
+preds = [("A", "green", "t inside the possession bound?"), ("P", "yellow", "use covered by a policy?"),
+         ("V", "violet", "required checks done?")]
 for i, (k, tn, q) in enumerate(preds):
     y = YB + 0.25 - i * 0.25
     f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((RX + 0.08, y - 0.095), 1.50, 0.19, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
+    ax.add_patch(FancyBboxPatch((RX + 0.08, y - 0.095), 1.56, 0.19, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
     t(RX + 0.13, y, k, size=7.0, weight="bold", color=tc)
     t(RX + 0.26, y, q, size=5.7, style="italic")
-    line_arrow(ax, RX + 1.59, y, RX + 1.84, YB - 0.04, lw=0.7, style="-")
+    line_arrow(ax, RX + 1.65, y, RX + 1.84, YB - 0.07, lw=0.7, style="-")
 
 # strong Kleene AND as a 3x3 truth table (T, U, F)
-TX, TY, c = RX + 1.86, YB - 0.24, 0.13
+TX, TY, c = RX + 1.84, YB - 0.36, 0.155
 vals = ["T", "U", "F"]
 out = {("T", "T"): "T", ("T", "U"): "U", ("U", "T"): "U", ("U", "U"): "U"}
 col = {"T": TINTS["green"][0], "U": TINTS["yellow"][0], "F": TINTS["red"][0]}

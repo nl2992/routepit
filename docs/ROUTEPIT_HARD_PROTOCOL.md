@@ -100,3 +100,13 @@ Strict and practical labels as in the development splits, plus factorised labels
 ## Locking
 
 `scripts/hard_lock.py` hashes `cases.jsonl`, `pairs.jsonl`, the adjudicated labels and every snapshotted document into `LOCK.json`, and the lock commit is tagged `routepit-hard-locked`. Any later edit to a locked file is a protocol violation and must be logged in the decision log.
+
+## Arm C: direct prompt carrying the typed semantics (registered D-172, 2026-12-24, before any RoutePIT-Hard case exists)
+
+Arm C ("semantics prompt"), frozen at tag `v2-arm-c`: deepseek-flash answering each Hard question directly with the documentation-first QA_DOCS prompt plus, verbatim, the frozen COMPILER_V2_1 STEP 1 modality rules and the four-conventions paragraph, exactly as built by `experiments/v2/r17_rules_conventions.py` (D-169). The only change allowed at C3 is a loader for the Hard split that fills the same template with each Hard question, its route documentation and the Hard split's named practical assumptions; no prompt text changes.
+
+C3 evaluates Arms A, B and C once, side by side, with the matched baselines. Arm C is primary alongside A and B.
+
+Pre-stated reading (compiler against semantics prompt): the claim that compiled contracts at least match a prompt carrying the same semantics is supported if Arm B's strict and practical accuracy are each no more than 0.03 below Arm C's and Arm B makes no more false-safe calls than Arm C in either regime. Otherwise the paper reports that on the locked test the typed semantics, not the compiler, carries accuracy, and the contract's case rests on reuse, monotonicity and inspectable quotes.
+
+LLM budget for Arm C at C3: cap = number of Hard items, hard maximum 300 calls, with a ledger row before any call. Zero calls are made by this registration.

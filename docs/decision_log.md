@@ -766,3 +766,6 @@ Saved verbatim (docs/reviews/ARIS_OPUS_R16_2026-12-24.md). Up from 4. Agent-doab
 
 ## D-171 (2026-12-24) ARIS Opus R17: 4.5/10, not ready
 Saved verbatim (docs/reviews/ARIS_OPUS_R17_2026-12-24.md). Down from 5: the semantics-in-prompt result makes the compiler a delivery mechanism; reviewer asks for Arm C (semantics prompt) in RoutePIT-Hard. IC1 is a lead error (most-accurate claim ignores per-question extraction strict 86).
+
+## D-172 (2026-12-24) Arm C registered for RoutePIT-Hard (R17 W1), before any Hard case exists
+Arm C = deepseek-flash direct prompt with the typed semantics (D-169 K-RC prompt, frozen at tag v2-arm-c). Pre-stated reading and budget in docs/ROUTEPIT_HARD_PROTOCOL.md: the compiler-matches-semantics claim holds if Arm B is within 0.03 of Arm C on strict and practical accuracy with no more false-safe calls. No Hard case exists; zero calls made.

@@ -34,8 +34,30 @@ COL = {"AVAILABLE": "green", "UNAVAILABLE": "red", "UNRESOLVED": "yellow"}
 
 W, H = 16.0, 6.6
 fig, ax = canvas(W, H, figsize=(7.2, 7.2 * H / W))
-banner(ax, 0.2, 5.75, 7.4, 0.62, "Status quo: one stamp, ts_available = acceptanceDateTime", tint="red", fontsize=7.2)
-banner(ax, 8.0, 5.75, 7.8, 0.62, "RoutePIT: one window per route, read from documentation", tint="blue", fontsize=7.2)
+from matplotlib.patches import FancyBboxPatch  # noqa: E402
+
+
+def strip(x, y, w, h, parts, fc):
+    """Borderless header strip (VIGIL teaser): pastel fill, mixed-weight text given as (text, weight, colour) parts."""
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.12", fc=fc, ec="none", zorder=1))
+    fig.canvas.draw()
+    r, inv = fig.canvas.get_renderer(), ax.transData.inverted()
+    widths = []
+    for s_, wt, col in parts:
+        tt = ax.text(0, 0, s_, fontsize=7.6, weight=wt)
+        bb = inv.transform(tt.get_window_extent(r).get_points())
+        widths.append(bb[1][0] - bb[0][0])
+        tt.remove()
+    cx = x + (w - sum(widths)) / 2
+    for (s_, wt, col), wd in zip(parts, widths):
+        ax.text(cx, y + h / 2, s_, fontsize=7.6, weight=wt, color=col, va="center", ha="left", zorder=2)
+        cx += wd
+
+
+INK_ = PALETTE["ink"]
+BLUE_ = PALETTE["blue_main"]
+strip(0.2, 5.75, 7.4, 0.62, [("Status quo:", "normal", INK_), (" one stamp,", "bold", INK_), (" ts_available = acceptanceDateTime", "normal", INK_)], "#EBEBEB")
+strip(8.0, 5.75, 7.8, 0.62, [("RoutePIT: one window per route, read from documentation", "bold", BLUE_)], "#DCE9F5")
 
 # time axis (symbolic, not to scale)
 x0, x1 = 3.0, 12.0

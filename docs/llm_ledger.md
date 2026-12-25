@@ -85,3 +85,4 @@
 | 2026-12-24 | K-M4 modality direct, Arm C prompt + time zone | deepseek-flash API | 130 | 126 | D-173, D-174; 0 errors, 0 cache hits; 138,636 prompt + 45,429 completion tokens |
 | 2026-12-24 | K-M5 modality direct, documentation-first, neutral headers | deepseek-flash API | 129 | 126 | D-181, D-182; 0 errors, 0 cache hits; 51,858 prompt + 57,942 completion tokens |
 | 2026-12-24 | K-M6 modality clause-level NLI, neutral headers | deepseek-flash API | 0 | 0 | D-181; not run: the prompts carry no document header (126/126 byte-identical to the sent prompts) |
+| 2026-12-25 | K-M7 modality direct, Arm C prompt + time zone, neutral headers | deepseek-flash API | 130 | (pending) | D-183 |

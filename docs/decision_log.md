@@ -816,3 +816,6 @@ Stage K-M7: experiments/v2/r22_modality_armc_tz_neutral.py, identical to r18 (D-
 
 ## D-184 (2026-12-25) D-183 result: K-M7 neutral headers (126 of 130 calls, no cap hit)
 126 of 126 in both regimes, 0 false-safe, 0 invalid, identical to the variant-header run (D-174). Reading, as declared: the claim that the typed semantics and time zone close the modality gap stands; the paper now says the 126 holds with variant or neutral headers alike, and that only the 119 rubric run saw variant headers.
+
+## D-185 (2026-12-25) R21: 4/10; text-only loop paused at a plateau
+Saved verbatim in docs/reviews/ARIS_OPUS_R21_2026-12-25.md. Twelve text-only rounds (R10 to R21) range 4 to 5.5 with no upward trend; each round of candid fixes surfaces new criticisms at the same rate. All levers the reviewers price above 6 need humans (RoutePIT-Hard; blind relabel of 34 moved cells plus 15 selected items; purpose-label decision; quote-audit study; a second scheduled-time template). The lead pauses further text rounds and reports to the user rather than spending more reviewer and worker budget on churn.

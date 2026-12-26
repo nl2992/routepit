@@ -236,7 +236,7 @@ def answer(ax, x, y, w, h, lab, fs=7.4, z=5):
     c, fc = ANSWER[lab]
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.4", fc=fc, ec=c, lw=1.0,
                                 hatch="////", zorder=z))
-    card(ax, x + 0.35, y + 0.3, w - 0.7, h - 0.6, fc="white", ec="none", r=0.3, z=z + 0.2)
+    card(ax, x + 0.2, y + 0.22, w - 0.4, h - 0.44, fc="white", ec="none", r=0.3, z=z + 0.2)
     text(ax, x + w / 2, y + h / 2, lab.upper(), fs=fs, c=c, fontweight="bold", z=z + 1)
 
 

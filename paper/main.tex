@@ -13,10 +13,9 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{xurl}
-% xurl breaks minus h, t, p, s, so that "https" is never split
-\renewcommand{\UrlBreaks}{\do\.\do\/\do\-\do\_\do\?\do\&\do\=\do\#\do:%
-\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\q\do\r\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
-\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
+% URLs in the body font, breaking only at punctuation, so no word is split
+\urlstyle{same}
+\renewcommand{\UrlBreaks}{\do\.\do\/\do\-\do\_\do\?\do\&\do\=\do\#}
 \usepackage{placeins}
 \hyphenation{available unavailable unresolved}
 \raggedbottom
@@ -317,10 +316,10 @@ RoutePIT & executable contract, & route, recipient, purpose, \\
 
 \section{A Compiled Contract}
 \label{app:contract}
-Below is deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any checker rule runs (quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
+Figure~\ref{fig:contract} shows deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any checker rule runs (quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
 
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
+\begin{figure}[t]
 \scriptsize
 \begin{verbatim}
 possession:
@@ -343,7 +342,10 @@ policies:
       prematurely to any one,"
 validation: {required: false}
 \end{verbatim}
-\end{minipage}\par\medskip
+\normalsize
+\caption{deepseek-flash's first-run contract for USDA's WASDE lock-up (transfer split), before quotes are located.}
+\label{fig:contract}
+\end{figure}
 
 
 \section{Systems and Budget}
@@ -644,7 +646,7 @@ System & Acc & Flip & Acc & Acc$_4$ & Flip \\
 \midrule
 Null contract, rules & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
 Direct, plain & 0.57 & 0.50 & 0.51 & 0.55 & 0.33 \\
-Direct, decomposed v2$^\S$ & -- & -- & -- & 0.71 & -- \\
+Direct, decomposed v2\textsuperscript{\S} & -- & -- & -- & 0.71 & -- \\
 Compiler v0 & 0.68 & 0.50--0.58 & 0.79--0.83 & 0.88--0.92 & 0.71 \\
 Compiler v1 & 0.85--0.95$^\dagger$ & 0.75--0.83$^\dagger$ & 0.96--1.00 & 1.00 & 0.83--1.00 \\
 qwen3:8b direct$^\ddagger$ & -- & -- & 0.11 & 0.11 & 0.00 \\
@@ -736,6 +738,6 @@ held-out + modality runs & results\_r15\_deepseek\_runs.json \\
 \end{tabular}
 \end{center}
 
-We release the six splits with labels and evidence spans, hashed documentation snapshots (as URL and hash, with a fetch script, where a provider's terms do not allow redistribution), the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and the second annotator's labels with a scoring script. Two compile calls of the v2 runs were served from the smoke-test cache, and an incomplete first attempt at the second documentation-first run (76 of 95 questions answered) is not analysed. Code is released under the MIT licence and the benchmark under CC BY 4.0.
+We release the six splits with labels and evidence spans, hashed documentation snapshots (as URL and hash, with a fetch script, where a provider's terms do not allow redistribution), the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and the second annotator's labels with a scoring script. Two compile calls of the v2 runs were served from the smoke-test cache, and an incomplete first attempt at the second documentation-first run (76 of 95 questions answered) is not analysed. Code is released under the MIT licence and the benchmark under CC~BY~4.0.
 
 \end{document}

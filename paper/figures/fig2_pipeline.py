@@ -139,7 +139,7 @@ flow(ax, 38.6, 4.75, 40.0, 4.75, lw=0.8)
 text(ax, 40.3, 4.75, "one LLM call per question, same answers", fs=7.0, ha="left")
 # banner
 card(ax, 1.3, 0.8, 60.4, 2.3, fc="#DCEBFA", ec=NAVY, r=0.8, dashed=True, z=3)
-text(ax, 31.5, 1.95, "126 of 126 with no false-safe call  \u00b7  no contract false-safe call on any of the 58 real records", fs=7.4, c=NAVY, fontweight="bold", fontfamily=HAND)
+text(ax, 31.5, 1.95, "126 of 126 with no false-safe call  \u00b7  deepseek-flash contracts: none at a labelled time on any of 58 real records", fs=7.4, c=NAVY, fontweight="bold", fontfamily=HAND)
 # legend
 flame(ax, 49.4, 18.85, 0.5)
 text(ax, 50.2, 18.85, "LLM call", fs=7.0, ha="left")

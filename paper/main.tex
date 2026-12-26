@@ -30,11 +30,12 @@
 
 \begin{abstract}
 Data documentation states when a record can be obtained, through which route, by whom and for what purpose, while a point-in-time pipeline keeps one timestamp and admits records the documentation does not support.
-We present RoutePIT: a typed semantics for route-conditioned availability, with three answers (\textsc{available}, \textsc{unavailable}, \textsc{unresolved}), and a benchmark of 718 items.
-The semantics types every stated time (guaranteed, scheduled or typical), states possession apart from permission and gives each policy a scope; it works in a direct prompt or compiled once per access route into a contract that code evaluates.
-Typing the time makes a model safe: given the typed rules, deepseek-flash answers all 126 items of a timing-wording set correctly with no false-safe call (admitting a record that is not provably usable), up from 105 with 8 such calls when it reads the documentation first, and the timing categories alone remove all 8.
-Compiled contracts also score 126 of 126; on real documentation from 12 providers they make no false-safe call on any of the 58 records, and the typed-rules prompt is the most accurate system on transfer providers that appear in no other split (87 of 95).
-Compiling pays off after about 1.5 questions per route: 1.4\,s per question against 10.9\,s, with every quote located in the source and answers that never move backwards in time.
+We present RoutePIT, a typed semantics for route-conditioned availability with three answers (\textsc{available}, \textsc{unavailable}, \textsc{unresolved}), and a benchmark of 718 items.
+Typing every stated time as guaranteed, scheduled or typical removes false-safe calls (admitting a record that is not provably usable).
+The semantics also separates possession from permission and scopes every policy; it works in a direct prompt, or compiled once per access route into a contract that code evaluates.
+For the DeepSeek API model deepseek-flash, the timing categories alone take false-safe calls on a timing-wording set from 8 to 0, and with the full typed rules it answers all 126 items correctly, against 105 when it reads the documentation first; its compiled contracts also score 126 of 126.
+On real documentation from 12 providers, its contracts make no false-safe call at a labelled time on any of the 58 records, and typed-semantics systems are the most accurate on transfer providers in both label regimes (86 strict, 87 practical, with no false-safe call).
+Compiling pays off after about 1.5 questions per route: 1.4\,s per question against 10.9\,s, with every non-empty quote located in the source and answers that never move backwards in time.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -67,15 +68,15 @@ Policies have scope: an embargo may cover publication and not other uses.
 We give these questions a typed semantics and treat compilation as a way to reuse one reading of the documentation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; a \emph{checker}, deterministic code, tests each claim against its quote.
 
-Typing the time is what makes reading safe.
-Given the modality categories, deepseek-flash, a DeepSeek API model, no longer admits records on the strength of a schedule: with the typed rules and time zones it answers all 126 timing-wording items with no false-safe call, and so do its compiled contracts.
-On documentation from real providers, its contracts make no false-safe call on any of 58 records, and the semantics written into its prompt is the most accurate system on providers that appear in no other split.
+Typing the time makes reading safe, in both uses of the semantics: in a prompt it gives the most accurate answers; compiled, contracts that admit no unsupported record at a labelled time.
+Given only the modality categories, deepseek-flash, a DeepSeek API model, stops admitting records on the strength of a schedule (false-safe calls fall from 8 to 0); with the typed rules and time zones it answers all 126 timing-wording items with no false-safe call, and so do its compiled contracts.
+On documentation from real providers, its contracts make no false-safe call at a labelled time on any of 58 records, and typed-semantics systems are the most accurate in both label regimes on providers that appear in no other split.
 Compiling buys reuse: one reading per route serves every later question in code, nearly eight times faster per question, with its quotes attached.
 
 \paragraph{Contributions.}
 (1) A typed, three-valued semantics of route-, recipient- and purpose-conditioned availability, with timing modalities, scoped policies and a shared resolver (\S\S\ref{sec:problem}--\ref{sec:method}).
 (2) RoutePIT, a benchmark of 718 questions in six splits, mostly in minimal pairs, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
-(3) Experiments showing that typing the time removes every false-safe call on timing wordings, that contracts stay safe on all 58 real records while the typed-rules prompt is the most accurate system, and that compiling adds reuse, located quotes and monotone answers, breaking even after about 1.5 questions (\S\ref{sec:results}).
+(3) Experiments showing that typing the time removes deepseek-flash's false-safe calls on timing wordings, that its contracts stay safe at labelled times on all 58 real records while typed-semantics systems are the most accurate in both label regimes, and that compiling adds reuse, located quotes and monotone answers, breaking even after about 1.5 questions (\S\ref{sec:results}).
 
 \section{Related Work}
 
@@ -173,8 +174,8 @@ We report accuracy, false-safe rate, and pair accuracy, the number of pairs with
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-RoutePIT shows that documentation can be read safely once every stated time is typed: with the typed semantics a model makes no false-safe call on timing wordings, its compiled contracts make none on any real record, and code scores every three-valued answer against human labels.
-For one-off questions, put the typed rules in a direct prompt, the most accurate system on transfer providers; when questions repeat, compile once per route, which for deepseek-flash breaks even after about 1.5 questions and answers every later question in code.
+RoutePIT shows that documentation can be read safely once every stated time is typed: with the typed semantics a model makes no false-safe call on timing wordings, deepseek-flash's compiled contracts make none at a labelled time on any real record, and code scores every three-valued answer against human labels.
+For one-off questions, put the typed rules in a direct prompt, the most accurate system on transfer providers under practical labels; when questions repeat, compile once per route, which for deepseek-flash breaks even after about 1.5 questions and answers every later question in code.
 RoutePIT-Hard, the locked test on providers chosen and annotated by other people, is the next step.
 
 \section{Limitations}
@@ -526,7 +527,7 @@ P2: each model's direct answers make at least one practical false-safe call on t
 
 P3: for the 3--4B models, unchecked contracts make false-safe calls that the checker removes. It is confirmed for qwen3.5:4b (53 unchecked false-safe calls summed over runs, splits and label regimes, 0 with reject or repair) and fails for phi4-mini and llama3.2:3b, where the checker changes none of their false-safe calls. As an exploratory result outside P3's registered scope, the checker removes 116 of qwen3:8b's 118 unchecked false-safe calls (held-out strict from 32--36 per run to 0, practical from 14 to 0).
 
-On the held-out split, qwen3:8b and qwen3.5:4b repair contracts score 0.74--0.86 strict, against 0.72 for the null contract and 0.60--0.67 for their own direct answers; the record-bootstrap gain over the null contract has its 95\% interval above zero in 2 of 4 runs. These are adjudicated labels; without the 8 changed cells (Appendix~\ref{app:labelsens}) the runs get 60--66 of 78 against 62, so this gain is not robust either. Under practical labels they score 0.76--0.85, below the null contract's 0.88. On transfer, these contracts make more strict false certifications than the direct answers (qwen3:8b 20--23 against 0; qwen3.5:4b 16--23 against 8).
+On the held-out split, qwen3:8b and qwen3.5:4b repair contracts score 0.74--0.86 strict, against 0.72 for the null contract and 0.60--0.67 for their own direct answers; the record-bootstrap gain over the null contract has its 95\% interval above zero in 2 of 4 runs. These are adjudicated labels; without the 8 changed cells (Appendix~\ref{app:labelsens}) the runs get 60--66 of 78 against 62, so this gain depends on those 8 adjudicated cells. Under practical labels they score 0.76--0.85, below the null contract's 0.88. On transfer, these contracts make more strict false certifications than the direct answers (qwen3:8b 20--23 against 0; qwen3.5:4b 16--23 against 8).
 
 \begin{table*}[t]
 \centering\small

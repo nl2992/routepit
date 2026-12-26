@@ -4,7 +4,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_pipeline.pdf}
-\caption{RoutePIT at a glance. (a) The typed semantics: each stated time gets a timing type that fixes which bounds it gives, and possession, permission and validation are separate parts. (b) One LLM call per route and document version compiles the documentation into a contract whose quotes code locates. (c) Code alone answers every later question with the strong Kleene AND of the three parts.}
+\caption{RoutePIT at a glance. (a) Each stated time gets a timing type that fixes which bounds it gives. (b) Possession, permission and validation are separate questions, joined by strong Kleene AND. (c) An unknown part keeps the answer \textsc{unresolved} unless another part is false. (d) One LLM call per route and document version compiles the documentation into a contract whose quotes code locates; code alone answers every later question. The dashed row is the direct-prompt option without compiling.}
 \label{fig:pipeline}
 \end{figure*}
 

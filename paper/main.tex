@@ -8,11 +8,13 @@
 \usepackage{graphicx}
 \graphicspath{{figures/}}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage{placeins}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 4pt}\setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{14pt plus 4pt}\makeatother
 
 \title{RoutePIT: A Typed Semantics and Benchmark for\\Route-Conditioned Point-in-Time Availability}
 
@@ -32,7 +34,7 @@ Third, compiling buys reuse, quotes located in the source and, when no prohibiti
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.87\textwidth]{fig1_routes.pdf}
+\includegraphics[width=\textwidth]{fig1_routes.pdf}
 \caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. The four SEC routes' windows are read from SEC documentation \citep{sec2026apis,sec2026pds,sec2026faq}; our local store's is our fetch time. Solid boxes are documented typical windows; hatched boxes are the bound added by a named practical assumption; the dotted box has no documented timing. Answers come from our hand-written contract under the practical labels (\S\ref{sec:benchmark}).}
 \label{fig:routes}
 \end{figure*}
@@ -129,7 +131,7 @@ Records come from public endpoints. They are SEC submissions data for five issue
 Each base case is a record with a question about one route, recipient, purpose and cutoff.
 Variants change one of these, the data view, or the precision of the stamp a scalar pipeline would use (some route variants also change the recipient or purpose; Appendix~\ref{app:splits}).
 Each question is labelled at one decision time, its cutoff (the \emph{labelled time}); we also probe unlabelled times up to 48 hours either side (\S\ref{sec:rq4}).
-The benchmark has six splits and 718 items (Tables~\ref{tab:status} and~\ref{tab:splits}).
+The benchmark has six splits and 718 items (Tables~\ref{tab:splits} and~\ref{tab:status}).
 Three use real documentation: the \emph{pilot} (SEC, BLS, BEA and ALFRED), the \emph{held-out providers} (Treasury TIC, Census, Eurostat and a market-data vendor, Alpha Vantage) and the \emph{transfer providers} (the Office of the Federal Register, USDA, UK DBT and UK ONS; 14 constructed records, 26 route or purpose pairs).
 The transfer providers appear in no other split, document different times for different routes, recipients or purposes, and were chosen by criteria recorded before any page was fetched.
 The other three are synthetic: two perturbation sets with fictional providers (Appendix~\ref{sec:perturb}) and the modality set below.
@@ -199,11 +201,11 @@ The benchmark is built from public data documentation and public records: corpor
 \appendix
 \raggedbottom
 \setcounter{dbltopnumber}{4}
-\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.85}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\dblfloatpagefraction}{0.7}
 
-\section{Named assumptions}
+\section{Named Assumptions}
 \label{app:assumptions}
 Table~\ref{tab:assumptions} lists the assumptions behind the practical labels. A1--A6 were fixed before any pilot system was run; H1--H5 were fixed before any held-out system was run, and H6--H8 before any transfer system was run. Unlike H1--H5, none of H6--H8 states a route time taken from the documentation, so the null contract cannot inherit one. Perturbation items use no assumptions.
 
@@ -235,11 +237,11 @@ H8 & A recipient whose documented access starts before the public release holds 
 \label{tab:assumptions}
 \end{table*}
 
-\section{Split statistics and related tasks}
+\section{Split Statistics and Related Tasks}
 \label{app:splits}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.97\textwidth]{fig3_workflow.pdf}
+\includegraphics[width=\textwidth]{fig3_workflow.pdf}
 \caption{The RoutePIT process. (a) Hashed documentation and public records give base cases, and minimal pairs change one field to form six splits. (b) People write every label: drafts from rules or hand contracts are checked by one annotator, relabelled blind by a second on a sample and adjudicated by a third. (c) Every system's three-valued answer is scored by code against those labels; RoutePIT-Hard fixes its arms before any case exists.}
 \label{fig:workflow}
 \end{figure*}
@@ -308,12 +310,13 @@ RoutePIT & executable contract, & route, recipient, purpose, \\
 \label{tab:compare}
 \end{table*}
 
-\section{A compiled contract}
+\section{A Compiled Contract}
 \label{app:contract}
 Below is deepseek-flash's first-run contract for USDA's WASDE lock-up on the transfer split, as the model wrote it, before quotes are located in the snapshot and before any checker rule runs (quotes shortened with [\dots], curly quotes normalised). The model wrote possession as the release day only (modality \texttt{date\_only}), so the resolver can place it no more precisely than that day, and it scoped the embargo to publication.
 
 
-{\scriptsize
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\scriptsize
 \begin{verbatim}
 possession:
   modality: date_only
@@ -334,10 +337,11 @@ policies:
       simultaneously to all end-users, and not
       prematurely to any one,"
 validation: {required: false}
-\end{verbatim}}
+\end{verbatim}
+\end{minipage}\par\medskip
 
 
-\section{Systems and budget}
+\section{Systems and Budget}
 \label{app:systems}
 
 \begin{table*}[t]
@@ -346,6 +350,7 @@ validation: {required: false}
 \begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
 System & Acc & FS & FC & Acc & FS & FC \\
 \midrule
 Null contract & 0.43 & 0.00 & 14 & 0.47 & 0.00 & 3 \\
@@ -386,6 +391,7 @@ v2 + repair & 0.56--0.60 & 0.00 & 17 & 0.51--0.58 & 0.00 & 6 \\
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Route pairs (14)} & \multicolumn{2}{c}{All pairs (26)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 System (transfer) & Strict & Practical & Strict & Practical \\
 \midrule
 Null contract & 2 & 6 & 2 & 6 \\
@@ -422,6 +428,7 @@ The released repository contains the predictions, compiled contracts and result 
 \begin{tabular}{lccccc}
 \toprule
  & & & & \multicolumn{2}{c}{Weekly (20)} \\
+\cmidrule(lr){5-6}
 System & Set 1 & Set 2 & Modality & Right & FS \\
 \midrule
 gpt-6-luna direct, plain & 0.57 & 0.51 & -- & -- & -- \\
@@ -447,6 +454,7 @@ gemma3:12b v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 & 12 \\
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{3}{c}{Transfer strict accuracy} & \multicolumn{2}{c}{gemma3:12b FS rate} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
 Checks on & gpt-6-luna & deepseek-flash & gemma3:12b & pilot & modality \\
 \midrule
 None & 0.59--0.71 & 0.84--0.88 & 0.60--0.62 & 0.00--0.11 & 0.10 \\
@@ -474,6 +482,7 @@ All & 0.71 & 0.78--0.82 & 0.56--0.60 & 0 & 0 \\
 \begin{tabular}{lcccc}
 \toprule
  & & \multicolumn{2}{c}{Detected} & False-safe answers \\
+\cmidrule(lr){3-4}
 Injected error & $n$ & All rules & No scope rules & unchecked / repair \\
 \midrule
 Shifted time (one hour) & 28 & 0 & 0 & 0 / 0 \\
@@ -508,7 +517,9 @@ On the held-out split, qwen3:8b and qwen3.5:4b repair contracts score 0.74--0.86
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{Transfer} & \multicolumn{4}{c}{Held-out} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
  & \multicolumn{2}{c}{Strict} & \multicolumn{2}{c}{Practical} & \multicolumn{2}{c}{Strict} & \multicolumn{2}{c}{Practical} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
 System & Acc & FS & Acc & FS & Acc & FS & Acc & FS \\
 \midrule
 Null contract & 0.43 & 0 & 0.47 & 0 & 0.72 & 0 & 0.88 & 2 \\
@@ -564,6 +575,7 @@ Transfer label sensitivity (Appendix~\ref{sec:transfer}). The 5 contested items 
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Practical, without 5 (90)} & \multicolumn{2}{c}{Strict, 12 rescored (95)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 System (transfer) & Right & FS & Right & FS \\
 \midrule
 Null contract & 45 & 0 & 53 & 0 \\
@@ -592,7 +604,7 @@ The direct-answer baseline receives the question, the record, the same assumptio
 
 \input{sections_v2/stat_checks}
 
-\section{Results for the earlier formats}
+\section{Results for the Earlier Formats}
 \label{app:legacy}
 This appendix summarises the v0 and v1 formats, the decomposed direct prompts and qwen3:8b, as run before v2.
 
@@ -608,6 +620,7 @@ This appendix summarises the v0 and v1 formats, the decomposed direct prompts an
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{2}{c}{Set 1 (120)} & \multicolumn{3}{c}{Set 2 (110)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
 System & Acc & Flip & Acc & Acc$_4$ & Flip \\
 \midrule
 Null contract, rules & 0.25 & 0.00 & 0.11 & 0.11 & 0.00 \\
@@ -633,6 +646,7 @@ qwen3:8b v1 & -- & -- & 0.84--0.89 & 0.80--0.87 & 0.75--0.92 \\
 \begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{3}{c}{Practical} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
 System & Acc & FS & Pair & Acc & FS & Pair \\
 \midrule
 Null contract, rules & 0.43 & 0.00 & 0.08 & 0.47 & 0.00 & 0.23 \\
@@ -654,7 +668,7 @@ qwen3:8b v1 & 0.69 & 0.03 & 0.00 & 0.73 & 0.00 & 0.00 \\
 
 Under practical labels v1 is the most accurate earlier system (Table~\ref{tab:transfer}), better than direct answers on 12 and 11 of 14 records. Under strict labels its lead depends on the direct prompt. No compiler run gets a strict purpose pair right: every run puts internal use under the DBT embargo, and three of four read the end of the USDA lockup as first possession. Three labelling choices go beyond the text (the USDA and DBT trading bans, 6 items, and ONS delivery at public release, 2 items; the 6 publication denials of Appendix~\ref{sec:purpose} rest on explicit bans that name no purpose), and 12 strict negatives rest on a usual release time; sensitivity to both is in Appendix~\ref{app:systems}.
 
-\section{Per-template perturbation results}
+\section{Per-Template Perturbation Results}
 \label{app:templates}
 Table~\ref{tab:templates} gives the documentation-perturbation results of Table~\ref{tab:perturb} for each template.
 
@@ -682,8 +696,34 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 \label{tab:templates}
 \end{table*}
 
-\section{Released materials}
-Outputs behind the results section: paired bootstrap, \path|experiments/v2/results_e1_paired_bootstrap.json|; oracles, \path|results_b6b_transfer_oracle.json| (earlier compilers) and \path|results_o1_oracles_v2.json| (v2); tokens, \path|results_d3_deepseek_tokens.json|; documentation-first direct prompt, \path|results_p13b_docs_first_qa.json|; recompilation, \path|results_p24_recompile.json|; decision-time replay, \path|results_p14_replay.json|; held-out direct, second documentation-first and modality baselines, \path|results_r15_deepseek_runs.json| (all under \path|experiments/v2/|).
+\section{Released Materials}
+Outputs behind the results section, all under \texttt{experiments/v2/}:
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\columnwidth}l@{}}
+\toprule
+Content & File \\
+\midrule
+paired bootstrap & \scriptsize\texttt{results\_e1\_paired\_bootstrap.json} \\
+\addlinespace
+oracles, earlier compilers & \scriptsize\texttt{results\_b6b\_transfer\_oracle.json} \\
+\addlinespace
+oracles, v2 & \scriptsize\texttt{results\_o1\_oracles\_v2.json} \\
+\addlinespace
+tokens & \scriptsize\texttt{results\_d3\_deepseek\_tokens.json} \\
+\addlinespace
+documentation-first direct prompt & \scriptsize\texttt{results\_p13b\_docs\_first\_qa.json} \\
+\addlinespace
+recompilation & \scriptsize\texttt{results\_p24\_recompile.json} \\
+\addlinespace
+decision-time replay & \scriptsize\texttt{results\_p14\_replay.json} \\
+\addlinespace
+\multicolumn{2}{@{}p{0.95\columnwidth}@{}}{held-out direct, second documentation-first and modality baselines} \\
+ & \scriptsize\texttt{results\_r15\_deepseek\_runs.json} \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 We release the six splits with labels and evidence spans, hashed documentation snapshots (as URL and hash, with a fetch script, where a provider's terms do not allow redistribution), the resolver, the rule compiler, the frozen prompts, the model's predictions for every reported run, and the second annotator's labels with a scoring script. Two compile calls of the v2 runs were served from the smoke-test cache, and an incomplete first attempt at the second documentation-first run (76 of 95 questions answered) is not analysed. Code is released under the MIT licence and the benchmark under CC BY 4.0.
 

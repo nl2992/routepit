@@ -1,4 +1,4 @@
-\section{Statistical checks}
+\section{Statistical Checks}
 \label{app:stats}
 
 We analyse the headline comparison on the transfer split, for deepseek-flash contracts without the checker against deepseek-flash answering directly with the plain prompt; the decomposed direct prompt is compared below, and the per-question extraction baseline (Appendix~\ref{app:systems}) is a compiler variant, not a direct baseline.
@@ -18,60 +18,62 @@ The gpt-6-luna contracts make none at labelled times on 276 pilot and transfer q
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{l ccccc @{\hspace{8pt}} cccc}
+\begin{tabular}{l cccc @{\hspace{12pt}} ccccc}
 \toprule
  & \multicolumn{9}{c}{Transfer (95 questions)} \\
 \cmidrule(lr){2-10}
- & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} \\
-System & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov \\
+ & \multicolumn{4}{c}{Strict} & \multicolumn{5}{c}{Practical} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+System & Right & FS & FC & Cov & Right & FS & FC & Cov & Rec \\
 \midrule
-Null contract & 45 & 0 & 3 & .49 & 12 & 41 & 0 & 14 & .24 \\
-Always \textsc{unresolved} & 15 & 0 & 0 & .00 & 0 & 46 & 0 & 0 & .00 \\
+Null contract & 41 & 0 & 14 & 0.24 & 45 & 0 & 3 & 0.49 & 12 \\
+Always \textsc{unresolved} & 46 & 0 & 0 & 0.00 & 15 & 0 & 0 & 0.00 & 0 \\
 \midrule
 \multicolumn{10}{l}{\textit{deepseek-flash}} \\
-Direct, plain & 81--83 & 4 & 1--2 & .78 & 32--34 & 76 & 0 & 0--1 & .33--.34 \\
-Direct, documentation first$^\dagger$ & 79--86 & 0 & 0 & .68--.75 & 30--32 & 76--80 & 0--2 & 1--2 & .35--.40 \\
-Direct, typed rules$^\dagger$ & 87 & 0 & 0 & .77 & 34 & 85 & 0 & 1 & .43 \\
-Clause-level NLI$^\dagger$ & 62 & 20 & 14 & .96 & 29 & 38 & 40 & 39 & .85 \\
-Contracts, no checker & 72--82 & 0 & 3 & .66--.79 & 27--31 & 80--84 & 0 & 3--5 & .42--.51 \\
+Direct, plain & 76 & 0 & 0--1 & 0.33--0.34 & 81--83 & 4 & 1--2 & 0.78 & 32--34 \\
+Direct, documentation first$^\dagger$ & 76--80 & 0--2 & 1--2 & 0.35--0.40 & 79--86 & 0 & 0 & 0.68--0.75 & 30--32 \\
+Direct, typed rules$^\dagger$ & 85 & 0 & 1 & 0.43 & 87 & 0 & 0 & 0.77 & 34 \\
+Clause-level NLI$^\dagger$ & 38 & 40 & 39 & 0.85 & 62 & 20 & 14 & 0.96 & 29 \\
+Contracts, no checker & 80--84 & 0 & 3--5 & 0.42--0.51 & 72--82 & 0 & 3 & 0.66--0.79 & 27--31 \\
 \midrule
-Contracts, repair & 66--76 & 0 & 3 & .60--.73 & 27--31 & 74--78 & 0 & 3--5 & .36--.44 \\
-Per-question extraction$^\dagger$ & 79 & 0 & 3 & .74 & 28 & 86 & 0 & 3 & .48 \\
+Contracts, repair & 74--78 & 0 & 3--5 & 0.36--0.44 & 66--76 & 0 & 3 & 0.60--0.73 & 27--31 \\
+Per-question extraction$^\dagger$ & 86 & 0 & 3 & 0.48 & 79 & 0 & 3 & 0.74 & 28 \\
 \midrule
 \multicolumn{10}{l}{\textit{gpt-6-luna}} \\
-Direct, plain & 52 & 10 & 6 & .64 & 22 & 56 & 2 & 11 & .34 \\
-Contracts, repair & 65 & 0 & 3 & .61 & 27 & 67 & 0 & 5 & .33 \\
+Direct, plain & 56 & 2 & 11 & 0.34 & 52 & 10 & 6 & 0.64 & 22 \\
+Contracts, repair & 67 & 0 & 5 & 0.33 & 65 & 0 & 3 & 0.61 & 27 \\
 \midrule
 \multicolumn{10}{l}{\textit{gemma3:12b}} \\
-Direct, plain & 35 & 59 & 15 & 1.00 & 34 & 46 & 5 & 45 & .98 \\
-Contracts, repair & 48--55 & 0 & 6 & .59--.66 & 9--12 & 53--57 & 0 & 17 & .43--.47 \\
+Direct, plain & 46 & 5 & 45 & 0.98 & 35 & 59 & 15 & 1.00 & 34 \\
+Contracts, repair & 53--57 & 0 & 17 & 0.43--0.47 & 48--55 & 0 & 6 & 0.59--0.66 & 9--12 \\
 \midrule
 \midrule
  & \multicolumn{9}{c}{Held-out (86 questions)} \\
 \cmidrule(lr){2-10}
- & \multicolumn{5}{c}{Practical} & \multicolumn{4}{c}{Strict} \\
-System & Right & FS & FC & Cov & Rec & Right & FS & FC & Cov \\
+ & \multicolumn{4}{c}{Strict} & \multicolumn{5}{c}{Practical} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+System & Right & FS & FC & Cov & Right & FS & FC & Cov & Rec \\
 \midrule
-Null contract & 76 & 2 & 0 & .67 & 31 & 62 & 0 & 0 & .05 \\
-Always \textsc{unresolved} & 20 & 0 & 0 & .00 & 0 & 58 & 0 & 0 & .00 \\
+Null contract & 62 & 0 & 0 & 0.05 & 76 & 2 & 0 & 0.67 & 31 \\
+Always \textsc{unresolved} & 58 & 0 & 0 & 0.00 & 20 & 0 & 0 & 0.00 & 0 \\
 \midrule
 \multicolumn{10}{l}{\textit{deepseek-flash}} \\
-Direct, plain & 81 & 2 & 2 & .78 & 32 & 77 & 1 & 5 & .34 \\
-Direct, documentation first$^\dagger$ & 79 & 4 & 5 & .81 & 32 & 76 & 3 & 8 & .40 \\
-Direct, typed rules$^\dagger$ & 82 & 1 & 2 & .78 & 32 & 74 & 0 & 8 & .37 \\
+Direct, plain & 77 & 1 & 5 & 0.34 & 81 & 2 & 2 & 0.78 & 32 \\
+Direct, documentation first$^\dagger$ & 76 & 3 & 8 & 0.40 & 79 & 4 & 5 & 0.81 & 32 \\
+Direct, typed rules$^\dagger$ & 74 & 0 & 8 & 0.37 & 82 & 1 & 2 & 0.78 & 32 \\
 Clause-level NLI$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
-Contracts, no checker & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
+Contracts, no checker & 69--72 & 0 & 9--10 & 0.34--0.40 & 72--75 & 0 & 2 & 0.65--0.70 & 26--27 \\
 \midrule
-Contracts, repair & 72--75 & 0 & 2 & .65--.70 & 26--27 & 69--72 & 0 & 9--10 & .34--.40 \\
+Contracts, repair & 69--72 & 0 & 9--10 & 0.34--0.40 & 72--75 & 0 & 2 & 0.65--0.70 & 26--27 \\
 Per-question extraction$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
 \multicolumn{10}{l}{\textit{gpt-6-luna}} \\
-Direct, plain & 52 & 18 & 13 & .74 & 28 & 58 & 2 & 6 & .15 \\
+Direct, plain & 58 & 2 & 6 & 0.15 & 52 & 18 & 13 & 0.74 & 28 \\
 Contracts, repair & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
 \multicolumn{10}{l}{\textit{gemma3:12b}} \\
-Direct, plain & 38 & 47 & 20 & 1.00 & 32 & 19 & 19 & 58 & 1.00 \\
-Contracts, repair & 60--64 & 0--2 & 2 & .56--.63 & 17--21 & 50 & 0 & 12 & .19 \\
+Direct, plain & 19 & 19 & 58 & 1.00 & 38 & 47 & 20 & 1.00 & 32 \\
+Contracts, repair & 50 & 0 & 12 & 0.19 & 60--64 & 0--2 & 2 & 0.56--0.63 & 17--21 \\
 \bottomrule
 \end{tabular}
 \caption{The systems of Table~\ref{tab:main}, with clause-level NLI and further arms, with coverage and recall. Right: correct answers; FS: false-safe calls at labelled times; FC: definitive answers where the gold is \textsc{unresolved}; Cov: share answered \textsc{available} or \textsc{unavailable}; Rec: correct \textsc{available} answers, of 35 (transfer) and 33 (held-out). Two runs: deepseek-flash plain and documentation first (transfer only) and all contract rows (ranges; a single number means the runs agree); other rows are one run (--: not run). $^\dagger$Added after the freeze; per-question extraction ran once, on transfer. Reject has the same false-safe counts as repair and is within 0.02 of it on all but three runs. Contracts from gpt-6-luna on transfer are in-sample. Unchecked gemma3:12b contracts make 4 strict and 2 practical false-safe calls on transfer in one run.}
@@ -84,6 +86,7 @@ Contracts, repair & 60--64 & 0--2 & 2 & .56--.63 & 17--21 & 50 & 0 & 12 & .19 \\
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Transfer} & \multicolumn{2}{c}{Held-out} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 System & Practical (50) & Strict (54) & Practical (10) & Strict (24) \\
 \midrule
 Null contract & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 2 / 0 & 0 / 0 / 0 \\
@@ -172,6 +175,7 @@ All (95, 35) & 12 / 47 & 27--31 / 57--75 & 27 / 58 & 30--32 / 65--71 & 34 / 74 \
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & Practical \\
+\cmidrule(lr){2-4}
 System (transfer) & \textsc{avail.} (4) & \textsc{unavail.} (45) & \textsc{unres.} (46) & Macro recall \\
 \midrule
 Null contract & 0 & 9 & 32 & 0.54 \\
@@ -198,6 +202,7 @@ gemma3:12b direct, plain & 1 & 44 & 1 & 0.33 \\
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{3}{c}{Strict} & \multicolumn{4}{c}{Practical} & 40 q. \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
 System (held-out) & Right & FS & FC & Right & FS & FC & Rec & S / P \\
 \midrule
 Null contract & 62 & 0 & 0 & 76 & 2 & 0 & 31 & 24 / 30 \\
@@ -269,6 +274,7 @@ We keep the C4 rule for dates, since a stricter one would remove those 6 answers
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Reference as written} & \multicolumn{2}{c}{C4 applied} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 System (strict, 126 points) & Agree & FS & Agree & FS \\
 \midrule
 deepseek-flash, direct, plain & 118 & 0 & 112 & 0 \\

@@ -35,29 +35,30 @@ On real documentation, deepseek-flash given the typed rules in a direct prompt i
 \begin{table*}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{l cc @{\hspace{8pt}} ccc @{\hspace{14pt}} cc @{\hspace{8pt}} ccc}
+\begin{tabular}{l ccc @{\hspace{14pt}} cc @{\hspace{20pt}} ccc @{\hspace{14pt}} cc}
 \toprule
  & \multicolumn{5}{c}{Transfer (95 questions)} & \multicolumn{5}{c}{Held-out (86 questions)} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}
- & \multicolumn{2}{c}{Practical} & \multicolumn{3}{c}{Strict} & \multicolumn{2}{c}{Practical} & \multicolumn{3}{c}{Strict} \\
-System & Right & FS & Right & FS & FC & Right & FS & Right & FS & FC \\
+ & \multicolumn{3}{c}{Strict} & \multicolumn{2}{c}{Practical} & \multicolumn{3}{c}{Strict} & \multicolumn{2}{c}{Practical} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+System & Right & FS & FC & Right & FS & Right & FS & FC & Right & FS \\
 \midrule
-Null contract & 45 & 0 & 41 & 0 & 14 & 76 & 2 & 62 & 0 & 0 \\
-Always \textsc{unresolved} & 15 & 0 & 46 & 0 & 0 & 20 & 0 & 58 & 0 & 0 \\
+Null contract & 41 & 0 & 14 & 45 & 0 & 62 & 0 & 0 & 76 & 2 \\
+Always \textsc{unresolved} & 46 & 0 & 0 & 15 & 0 & 58 & 0 & 0 & 20 & 0 \\
 \midrule
 \multicolumn{11}{l}{\textit{deepseek-flash}} \\
-Direct, plain & 81--83 & 4 & 76 & 0 & 0--1 & 81 & 2 & \textbf{77} & 1 & 5 \\
-Direct, documentation first$^\dagger$ & 79--86 & 0 & 76--80 & 0--2 & 1--2 & 79 & 4 & 76 & 3 & 8 \\
-Direct, typed rules$^\dagger$ & \textbf{87} & 0 & \textbf{85} & 0 & 1 & \textbf{82} & 1 & 74 & 0 & 8 \\
-Contracts, no checker & 72--82 & 0 & 80--84 & 0 & 3--5 & 72--75 & 0 & 69--72 & 0 & 9--10 \\
+Direct, plain & 76 & 0 & 0--1 & 81--83 & 4 & \textbf{77} & 1 & 5 & 81 & 2 \\
+Direct, documentation first$^\dagger$ & 76--80 & 0--2 & 1--2 & 79--86 & 0 & 76 & 3 & 8 & 79 & 4 \\
+Direct, typed rules$^\dagger$ & \textbf{85} & 0 & 1 & \textbf{87} & 0 & 74 & 0 & 8 & \textbf{82} & 1 \\
+Contracts, no checker & 80--84 & 0 & 3--5 & 72--82 & 0 & 69--72 & 0 & 9--10 & 72--75 & 0 \\
 \midrule
 \multicolumn{11}{l}{\textit{gpt-6-luna}} \\
-Direct, plain & 52 & 10 & 56 & 2 & 11 & 52 & 18 & 58 & 2 & 6 \\
-Contracts, repair & 65 & 0 & 67 & 0 & 5 & n/a & n/a & n/a & n/a & n/a \\
+Direct, plain & 56 & 2 & 11 & 52 & 10 & 58 & 2 & 6 & 52 & 18 \\
+Contracts, repair & 67 & 0 & 5 & 65 & 0 & n/a & n/a & n/a & n/a & n/a \\
 \midrule
 \multicolumn{11}{l}{\textit{gemma3:12b}} \\
-Direct, plain & 35 & 59 & 46 & 5 & 45 & 38 & 47 & 19 & 19 & 58 \\
-Contracts, repair & 48--55 & 0 & 53--57 & 0 & 17 & 60--64 & 0--2 & 50 & 0 & 12 \\
+Direct, plain & 46 & 5 & 45 & 35 & 59 & 19 & 19 & 58 & 38 & 47 \\
+Contracts, repair & 53--57 & 0 & 17 & 48--55 & 0 & 50 & 0 & 12 & 60--64 & 0--2 \\
 \bottomrule
 \end{tabular}
 \caption{On real documentation, the typed-rules direct prompt is at least as accurate as deepseek-flash's compiled contracts, and those contracts make no false-safe call at labelled times. Right: correct answers; FS: false-safe calls; adjudicated labels; bold: best Right per column. Ranges span runs; FS counts labelled times; FC: definitive answers on \textsc{unresolved} gold, shown under strict labels; n/a: not run; $^\dagger$added after the freeze. Coverage, recall and clause-level NLI: Table~\ref{tab:moved}.}

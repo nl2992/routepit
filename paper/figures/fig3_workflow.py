@@ -1,4 +1,5 @@
-"""Figure (appendix): the full RoutePIT process, drawn in the figures4papers Miscellaneous style (VIGIL header strips,
+"""Figure (appendix): the full RoutePIT process, panels restyled after the LatentStream schematics (dashed pastel panels
+with "(a) Title" headers inside), contents after the figures4papers Miscellaneous style (
 ImmunoStruct pastel boxes, gradient block arrows, monospace chips, dashed group boxes).
 a Build: hashed documentation and public records -> base cases -> minimal-pair variants -> six splits (Table splits).
 b Label: drafted from rules or hand contracts -> author check -> blind second annotator -> adjudication -> strict and
@@ -17,6 +18,9 @@ sys.path.insert(0, str(HERE))
 from figstyle import PALETTE, TINTS, apply_style, box, canvas, line_arrow, save  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
 from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
+from ls_style import panel  # noqa: E402
+
+PANEL_TINT = {"a": "teal", "b": "violet", "c": "blue"}
 
 apply_style(font_size=7)
 W, H = 6.3, 2.70
@@ -93,17 +97,19 @@ def chip(x, y, w, h, s, tint="green", size=MONO, mono=True):
         t(x + 0.05, y + h / 2, s, size=size, style="italic")
 
 
+_LETTER = {"v": "a"}
+
+
 def letter(x, y, s):
-    ax.text(x, y, s, fontsize=LETTER, weight="bold", va="top", ha="left", zorder=7)
+    """Panel letters now sit inside each panel header (LatentStream style); remember the letter for strip()."""
+    _LETTER["v"] = s
 
 
 
 
 def strip(x, y, w, h, text, tint="grey"):
-    """Borderless header strip (VIGIL teaser)."""
-    f, _, tc = TINTS[tint]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.04", fc=f, ec="none", zorder=2))
-    t(x + w / 2, y + h / 2, text, size=TITLE, ha="center", weight="bold", color=tc)
+    """Dashed pastel panel with an in-panel "(a) Title" header (LatentStream schematics)."""
+    panel(ax, x - 0.05, 0.03, w + 0.10, H - 0.06, f"({_LETTER['v']}) {text}", PANEL_TINT[_LETTER["v"]], size=TITLE + 0.4)
 
 
 def node(x, y, w, h, title, lines, tint, tsize=6.6, lsize=5.7):

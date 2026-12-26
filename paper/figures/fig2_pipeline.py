@@ -1,252 +1,160 @@
-"""Figure 2: the RoutePIT workflow, drawn after the figures4papers Miscellaneous schematics
-(assets/ImmunoStruct_schematic.png, RNAGenScape_schematic.png, VIGIL_teaser.png): bold lowercase panel letters,
-trapezoids for transform stages, pastel rounded boxes with same-hue edges for data, gradient block arrows, inputs
-converging on one block, a thin stacked bar for the stored artifact, a dashed group box labelled underneath, a red
-dashed italic side loop, a dashed legend box, and monospace chips for literal text.
+"""Figure 2: the RoutePIT method, drawn after the LatentStream schematics (three dashed pastel panels with in-panel
+"(a) Title" headers, token rows, a chevron scale, stacked cards, snowflake = code only, sparkle = the LLM call,
+italic takeaway strip).
 
-a: compile once per route and document version. Route documentation and the typed semantics (modalities, scopes,
-   validation, the four conventions) both feed the compiler (the only LLM call); its contract passes the checker
-   (code) and is stored. A documentation change triggers recompilation.
-b: every question is code only. The stored contract's A, P and V parts are evaluated at (route, recipient, purpose,
-   t) and combined by a strong Kleene AND node. The same typed semantics can instead be given to a direct prompt
-   (one LLM call per question; Section 7.2).
-The contract text is the deepseek-flash USDA WASDE contract of Appendix app:contract (field names verbatim).
-Drawn at the final width (textwidth = 6.3 in)."""
+a: the typed semantics. Each stated time gets a timing type (the paper's own examples: "always online by 10:05" is
+   guaranteed, "goes live at 10:00" is scheduled, SEC's "typically 1-3 minutes" is typical); the type sets which
+   bounds the time gives. Possession (A), permission (P) and validation (V) are separate three-valued parts.
+b: compile once per route and document version: documentation and the semantics go to the compiler (the only LLM
+   call); its contract passes the checker (code) and is stored; a documentation change triggers recompilation.
+c: every question (route, recipient, purpose, t) is answered in code: A, P and V are evaluated on the stored
+   contract and combined by strong Kleene AND into one of three answers.
+Drawn at the final width."""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from figstyle import PALETTE, TINTS, apply_style, box, canvas, line_arrow, save  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
-from matplotlib.patches import Circle, FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
+from figstyle import PALETTE, TINTS, apply_style, canvas, save  # noqa: E402
+from ls_style import SNOW, SPARK, cards, chevrons, lighten, panel, subbox, takeaway, tokens, trapezoid  # noqa: E402
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon  # noqa: E402
 
 apply_style(font_size=7)
-W, H = 6.3, 2.78
-Y0 = -0.17  # panel b sits higher; crop the empty strip below it
-fig, ax = canvas(W, H, figsize=(W, H - Y0))
-ax.set_ylim(Y0, H)
+W, H = 6.3, 2.92
+fig, ax = canvas(W, H)
 INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
-BODY, SMALL, MONO, TITLE, LETTER = 7.6, 7.0, 6.8, 8.6, 11
-FLOOR = 8.0
+FLOOR = 7.0
 
 
-def t(x, y, s, size=BODY, va="center", ha="left", **kw):
-    size = max(size, FLOOR)  # print-size floor: the figure is set at 0.87 textwidth
+def t(x, y, s, size=7.4, va="center", ha="left", **kw):
     kw.setdefault("color", INK)
-    kw.setdefault("linespacing", 1.2)
-    return ax.text(x, y, s, fontsize=size, va=va, ha=ha, zorder=6, **kw)
+    kw.setdefault("linespacing", 1.15)
+    if kw.get("family") is None:
+        kw["family"] = ["Arial", "DejaVu Sans"]  # DejaVu supplies the snowflake and sparkle glyphs
+    return ax.text(x, y, s, fontsize=max(size, FLOOR), va=va, ha=ha, zorder=7, **kw)
 
 
-def grad_arrow(x0, y0, x1, y1, tint, width=0.075, head=0.16, head_len=0.09):
-    """Block arrow filled with a left-to-right gradient (light grey -> tint), dark same-hue edge (ImmunoStruct)."""
+def arrow(x0, y0, x1, y1, color=GREY, lw=1.0, rad=0.0, ls="-", z=5):
+    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=7, lw=lw, color=color,
+                                 connectionstyle=f"arc3,rad={rad}", ls=ls, zorder=z, shrinkA=0, shrinkB=0))
+
+
+def fat(x0, y, x1, tint):
     f, e, _ = TINTS[tint]
-    a = FancyArrow(x0, y0, x1 - x0, y1 - y0, width=width, head_width=head, head_length=head_len,
-                   length_includes_head=True, fc="none", ec=e, lw=0.8, zorder=4)
-    ax.add_patch(a)
-    cmap = LinearSegmentedColormap.from_list("g", ["#F2F2F2", f, tuple(0.5 * np.array(to_rgb(f)) + 0.5 * np.array(to_rgb(e)))])
-    xs, ys = sorted((x0, x1)), sorted((y0, y1))
-    pad = head / 2
-    horiz = abs(x1 - x0) >= abs(y1 - y0)
-    g = np.linspace(0, 1, 256)
-    img = g[None, :] if horiz else g[:, None]
-    if (horiz and x1 < x0) or (not horiz and y1 > y0):
-        img = img[:, ::-1] if horiz else img[::-1, :]
-    im = ax.imshow(img, cmap=cmap, extent=(xs[0] - pad, xs[1] + pad, ys[0] - pad, ys[1] + pad), aspect="auto",
-                   origin="lower", zorder=3, interpolation="bicubic")
-    im.set_clip_path(a)
+    h = 0.07
+    ax.add_patch(Polygon([(x0, y - h / 2), (x1 - 0.07, y - h / 2), (x1 - 0.07, y - h), (x1, y), (x1 - 0.07, y + h),
+                          (x1 - 0.07, y + h / 2), (x0, y + h / 2)], closed=True, fc=f, ec=e, lw=0.8, zorder=5))
 
 
-def trapezoid(x, y, w, h_left, h_right, tint, label, sub=None, title=None):
-    """Transform stage: wide input side on the left, narrow output side on the right (RNAGenScape encoder)."""
-    f, e, tc = TINTS[tint]
-    yc = y
-    pts = [(x, yc - h_left / 2), (x + w, yc - h_right / 2), (x + w, yc + h_right / 2), (x, yc + h_left / 2)]
-    ax.add_patch(Polygon(pts, closed=True, fc=f, ec=e, lw=1.2, zorder=4))
-    t(x + w * 0.45, yc + (0.05 if sub else 0), label, size=9.5, ha="center", style="italic", family="serif", color=tc)
-    if sub:
-        t(x + w * 0.45, yc - 0.12, sub, size=SMALL, ha="center", color=tc, style="italic")
-    if title:
-        t(x + w / 2, yc + h_left / 2 + 0.06, title, size=TITLE, ha="center", va="bottom", weight="bold", color=tc)
-
-
-def doc_icon(x, y, w, h):
-    """Document glyph (VIGIL teaser): thick dark outline, folded corner, text lines."""
-    c = 0.09
+def doc_icon(x, y, s=0.26):
+    w, h, c = s * 0.78, s, s * 0.25
     ax.add_patch(Polygon([(x, y), (x + w, y), (x + w, y + h - c), (x + w - c, y + h), (x, y + h)], closed=True,
-                         fc="white", ec=INK, lw=1.3, zorder=4, joinstyle="round"))
+                         fc="white", ec=INK, lw=0.9, zorder=6))
     ax.add_patch(Polygon([(x + w - c, y + h), (x + w - c, y + h - c), (x + w, y + h - c)], closed=True, fc="#DDDDDD",
-                         ec=INK, lw=1.0, zorder=5))
-    for i in range(4):
-        yy = y + h - 0.13 - i * 0.075
-        ax.plot([x + 0.06, x + w - (0.16 if i == 0 else 0.07)], [yy, yy], color=INK, lw=1.0, zorder=5, solid_capstyle="round")
+                         ec=INK, lw=0.7, zorder=6))
+    for k in range(3):
+        ax.plot([x + 0.04, x + w - 0.05], [y + 0.06 + k * 0.05] * 2, color=GREY, lw=0.6, zorder=7)
 
 
-def stacked_bar(x, y, w, h, tints, labels):
-    seg = h / len(tints)
-    for i, (tn, lab) in enumerate(zip(tints, labels)):
-        f, e, tc = TINTS[tn]
-        ax.add_patch(FancyBboxPatch((x, y + i * seg), w, seg, boxstyle="square,pad=0", fc=f, ec=e, lw=1.0, zorder=5))
-        t(x + w + 0.04, y + (i + 0.5) * seg, lab, size=SMALL, color=tc, weight="bold")
+def pill(x, y, w, h, text, tint, size=7.2, bold=True):
+    f, e, tc = TINTS[tint]
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", fc=f, ec=e, lw=0.9, zorder=5))
+    t(x + w / 2, y + h / 2, text, size=size, ha="center", weight="bold" if bold else "normal", color=tc if bold else INK)
 
 
-def chip(x, y, w, h, s, tint="green", size=MONO, mono=True):
-    f, e, _ = TINTS[tint]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.02", fc=f, ec="none", zorder=4))
-    if mono:
-        t(x + 0.05, y + h / 2, s, size=size, family="monospace", weight="bold")
-    else:
-        t(x + 0.05, y + h / 2, s, size=size, style="italic")
-
-
-def letter(x, y, s):
-    ax.text(x, y, s, fontsize=LETTER, weight="bold", va="top", ha="left", zorder=7)
-
-
-
-def check(x, y, ok=True, size=7.5):
-    t(x, y, r"$\checkmark$" if ok else r"$\times$", size=size, ha="center", weight="bold",
-      color=TINTS["green"][1] if ok else RED)
-
-
-def brace_label(x, y0, y1, text, color):
-    """Left curly brace spanning y0..y1 with a label to its left (ImmunoStruct panel b)."""
-    ax.annotate("", xy=(x, y0), xytext=(x, y1), arrowprops=dict(arrowstyle="-[, widthB=0, lengthB=0", lw=0))
-    ax.text(x, (y0 + y1) / 2, "{", fontsize=(y1 - y0) * 72 * 1.05, va="center", ha="center", color=color,
-            family="DejaVu Sans", fontweight="light", zorder=6)
-    t(x - 0.07, (y0 + y1) / 2, text, size=5.9, ha="right", style="italic", color=color, linespacing=1.1)
-
-
-# ================= panel a: compile once per route and document version =================
-letter(0.0, H, "a")
-YA = 2.00
-
-# documentation: icon + speech-bubble quote in monospace (VIGIL)
-doc_icon(0.20, 2.13, 0.34, 0.40)
-t(0.62, 2.46, "Route documentation", size=BODY, weight="bold")
-t(0.62, 2.33, "hashed snapshot", size=5.9, style="italic", color=GREY)
-qx, qy, qw, qh = 0.44, 1.95, 1.43, 0.25
-ax.add_patch(FancyBboxPatch((qx, qy), qw, qh, boxstyle="round,pad=0,rounding_size=0.04", fc="#FBEDEB", ec=INK, lw=0.8, zorder=4))
-t(qx + 0.05, qy + qh / 2, "\u201creleased simultaneously\n to all end-users\u201d", size=6.6,
-  style="italic", linespacing=1.1)
-
-# typed semantics: one chip (Section 4 spells it out)
-SX, SY, SW, SH = 0.10, 1.53, 1.76, 0.36
-box(ax, SX, SY, SW, SH, tint="green", round_=0.05, lw=1.1)
-t(SX + SW / 2, SY + SH / 2, "Typed semantics (\u00a74)\nin the compiler prompt", size=BODY, ha="center", weight="bold", color=TINTS["green"][2])
-# compiler (only LLM call on this path)
-CX, CW = 2.06, 0.50
-grad_arrow(1.87, 2.08, CX - 0.03, YA + 0.11, "violet")
-grad_arrow(1.88, SY + SH / 2, CX - 0.03, YA - 0.11, "green")
-trapezoid(CX, YA, CW, 0.64, 0.40, "violet", r"$\mathcal{C}$", sub="LLM", title="Compiler")
-
-# contract card: three typed field blocks, each answering one difficulty
-KX, KW = 2.76, 1.62
-grad_arrow(CX + CW + 0.02, YA, KX - 0.03, YA, "blue")
-t(KX + KW / 2, 2.43, "Typed contract", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-rows = [("green", 2.15, 0.26, "modality: date_only", "possession: how firm?"),
-        ("yellow", 1.87, 0.26, "purposes: [publication]", "policy: which use?"),
-        ("violet", 1.59, 0.26, "required: false", "validation: which checks?")]
-for tn, y0, h, txt_, q in rows:
+PY, PH = 0.42, 2.46
+parts = [("A", "green", "possession: when"), ("P", "yellow", "permission: which use"), ("V", "violet", "validation: which checks")]
+# ---------------------------------------------------------------- (a) typed semantics
+AX0, AW = 0.03, 2.02
+panel(ax, AX0, PY, AW, PH, "(a) Typed semantics (\u00a74)", "green")
+t(AX0 + 0.10, 2.56, "how firm is a stated time?", size=7.2, style="italic", color=GREY)
+rows = [("\u201calways online by 10:05\u201d", "guaranteed", "teal"),
+        ("\u201cgoes live at 10:00\u201d", "scheduled", "yellow"),
+        ("\u201ctypically 1\u20133 min\u201d", "typical", "red")]
+for i, (q, typ, tn) in enumerate(rows):
+    y = 2.30 - i * 0.25
+    subbox(ax, AX0 + 0.08, y - 0.10, 1.18, 0.20, "grey", dashed=False, fill="white", lw=0.7)
+    t(AX0 + 0.13, y, q, size=7.0, style="italic")
+    arrow(AX0 + 1.28, y, AX0 + 1.38, y, lw=0.8)
+    pill(AX0 + 1.40, y - 0.10, 0.56, 0.20, typ, tn, size=7.0)
+chevrons(ax, AX0 + 0.08, 1.38, 1.72, 0.22, ["\u2113 and u", "\u2113 only", "\u2113 only"], ["teal", "yellow", "red"], size=7.0)
+t(AX0 + 0.10, 1.27, "bounds each type gives", size=7.0, va="top", style="italic", color=GREY)
+for i, (k, tn, lab) in enumerate(parts):
+    y = 0.94 - i * 0.17
+    t(AX0 + 0.10, y, k, size=8.0, weight="bold", color=TINTS[tn][2])
+    tokens(ax, AX0 + 0.27, y, 4, tn, s=0.085)
+    t(AX0 + 0.74, y, lab, size=7.0)
+# ---------------------------------------------------------------- (b) compile once
+BX0, BW = 2.11, 2.10
+panel(ax, BX0, PY, BW, PH, "(b) Compile once per route", "violet")
+doc_icon(BX0 + 0.10, 2.20)
+t(BX0 + 0.36, 2.40, "route docs", size=7.0)
+t(BX0 + 0.36, 2.27, "(hashed)", size=7.0, style="italic", color=GREY)
+pill(BX0 + 0.10, 1.86, 0.80, 0.22, "semantics (a)", "green", size=7.0)
+CX = BX0 + 1.00
+trapezoid(ax, CX, 2.08, 0.34, 0.56, 0.32, "violet")
+t(CX + 0.15, 2.13, SPARK, size=9, ha="center", color=TINTS["violet"][2])
+t(CX + 0.15, 1.98, "LLM", size=7.0, ha="center", weight="bold", color=TINTS["violet"][2])
+t(CX + 0.17, 2.42, "compiler", size=7.2, ha="center", weight="bold", color=TINTS["violet"][2])
+arrow(BX0 + 0.62, 2.30, CX - 0.01, 2.17)
+arrow(BX0 + 0.91, 1.97, CX - 0.01, 2.00)
+KX, KY, KW, KH = CX + 0.46, 1.70, 0.56, 0.58
+fat(CX + 0.35, 2.08, KX - 0.01, "violet")
+cards(ax, KX, KY, KW, KH, "violet", n=3, dx=0.04, dy=0.04)
+for i, (k, tn, _) in enumerate(parts):
+    y = KY + KH - 0.14 - i * 0.15
+    t(KX + 0.05, y, k, size=7.0, weight="bold", color=TINTS[tn][2])
+    tokens(ax, KX + 0.17, y, 3, tn, s=0.075, gap=0.02, z=9)
+t(KX + KW / 2 + 0.04, KY + KH + 0.16, "contract", size=7.2, ha="center", weight="bold", color=TINTS["violet"][2])
+VY = 1.24
+trapezoid(ax, KX + 0.05, VY, 0.42, 0.40, 0.24, "teal")
+t(KX + 0.24, VY, SNOW + " code", size=7.0, ha="center", color=TINTS["teal"][2], weight="bold")
+arrow(KX + 0.28, KY - 0.01, KX + 0.28, VY + 0.21)
+t(KX - 0.03, VY, "checker:\nquotes located", size=7.0, ha="right", color=TINTS["teal"][2])
+SY = 0.70
+subbox(ax, BX0 + 0.62, SY - 0.15, 1.40, 0.30, "violet", dashed=True, fill="white")
+for j in range(3):
+    ax.add_patch(FancyBboxPatch((BX0 + 0.70 + j * 0.13, SY - 0.09), 0.10, 0.18, boxstyle="round,pad=0,rounding_size=0.02",
+                                fc=lighten(TINTS["violet"][0], 0.1), ec=TINTS["violet"][1], lw=0.6, zorder=5))
+t(BX0 + 1.12, SY, "stored per route\nand doc version", size=7.0)
+arrow(KX + 0.28, VY - 0.13, KX + 0.28, SY + 0.16)
+ax.add_patch(FancyArrowPatch((BX0 + 0.62, SY), (BX0 + 0.19, 2.18), arrowstyle="-|>", mutation_scale=7, lw=0.9,
+                             color=RED, ls=(0, (3, 2)), connectionstyle="arc3,rad=-0.22", zorder=4))
+t(BX0 + 0.34, 1.58, "docs change:\nrecompile", size=7.0, style="italic", color=RED)
+# ---------------------------------------------------------------- (c) answer in code
+CX0, CW = 4.27, 2.00
+panel(ax, CX0, PY, CW, PH, "(c) Answer every question", "blue")
+for i, q in enumerate(["route: WASDE lock-up", "recipient: analyst", "purpose: trading", "t: 10:00 ET"]):
+    y = 2.40 - i * 0.18
+    ax.add_patch(FancyBboxPatch((CX0 + 0.10, y - 0.075), 1.18, 0.15, boxstyle="round,pad=0,rounding_size=0.03",
+                                fc="#EFEFEF", ec="none", zorder=5))
+    t(CX0 + 0.14, y, q, size=7.0, family="DejaVu Sans Mono")
+t(CX0 + 1.36, 2.31, "question", size=7.2, weight="bold", color=TINTS["blue"][2])
+RY0, RH = 0.98, 0.70
+subbox(ax, CX0 + 0.10, RY0, 1.80, RH, "blue", dashed=False, fill=lighten(TINTS["blue"][0], 0.2), lw=1.0)
+t(CX0 + 0.16, RY0 + RH - 0.03, SNOW + " resolver (code)", size=7.2, va="top", weight="bold", color=TINTS["blue"][2])
+NX, NY = CX0 + 1.68, RY0 + 0.27
+for i, (k, tn, _) in enumerate(parts):
+    y = RY0 + 0.43 - i * 0.16
     f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((KX, y0), KW, h, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=1.0, zorder=4))
-    t(KX + 0.05, y0 + h * 0.70, q, size=6.6, weight="bold", color=tc)
-    t(KX + 0.05, y0 + h * 0.30, txt_, size=6.6, family="monospace")
-
-# checker (code): wording-consistency filter with its checks listed
-VX, VW = 4.56, 0.44
-grad_arrow(KX + KW + 0.02, YA, VX - 0.03, YA, "teal")
-trapezoid(VX, YA, VW, 0.56, 0.38, "teal", r"$\mathcal{V}$", sub="code", title="Checker")
-
-# stored contract: stacked A/P/V bar
-BX, BW, BH = 5.20, 0.10, 0.50
-grad_arrow(VX + VW + 0.02, YA, BX - 0.03, YA, "blue")
-stacked_bar(BX, YA - BH / 2, BW, BH, ["violet", "yellow", "green"], ["V", "P", "A"])
-
-# dashed group around compiler .. checker, label underneath
-GX0, GX1, GY0, GY1 = 1.97, 5.08, 1.52, 2.62
-ax.add_patch(FancyBboxPatch((GX0, GY0), GX1 - GX0, GY1 - GY0, boxstyle="round,pad=0,rounding_size=0.06", fc="none",
-                            ec=TINTS["green"][1], lw=1.1, ls=(0, (4, 2.5)), zorder=2))
-t((GX0 + GX1) / 2, GY0 - 0.075, "compiled once per route and document version", size=BODY, ha="center",
-  weight="bold", color=TINTS["green"][2])
-
-# recompile loop
-yl = 2.70
-for (x0, y0, x1, y1, st) in [(0.37, 2.54, 0.37, yl, "-"), (0.37, yl, CX + CW / 2, yl, "-"),
-                             (CX + CW / 2, yl, CX + CW / 2, GY1 + 0.01, "-|>")]:
-    line_arrow(ax, x0, y0, x1, y1, color=RED, dashed=True, style=st, lw=0.9)
-t(CX + CW / 2 + 0.10, yl, "documentation changes: recompile", size=6.6, style="italic", color=RED)
-
-# legend (dashed, RNAGenScape)
-LGX, LGY, LGW, LGH = 5.50, 2.24, 0.78, 0.36
-ax.add_patch(FancyBboxPatch((LGX, LGY), LGW, LGH, boxstyle="round,pad=0,rounding_size=0.04", fc="none", ec=INK, lw=0.9,
-                            ls=(0, (3, 2)), zorder=2))
-for i, (tn, lab) in enumerate([("violet", "LLM call"), ("teal", "code only")]):
-    yy = LGY + LGH - 0.11 - i * 0.14
-    f, e, _ = TINTS[tn]
-    ax.add_patch(Polygon([(LGX + 0.07, yy - 0.05), (LGX + 0.19, yy - 0.03), (LGX + 0.19, yy + 0.03), (LGX + 0.07, yy + 0.05)],
-                         closed=True, fc=f, ec=e, lw=0.9, zorder=5))
-    t(LGX + 0.25, yy, lab, size=6.0)
-
-# ================= panel b: every question, code only =================
-letter(0.0, 1.30, "b")
-YB = 0.66
-
-QX, QW = 0.06, 1.56
-t(QX + QW / 2, YB + 0.42, "Question", size=TITLE, ha="center", va="bottom", weight="bold")
-for i, s_ in enumerate(["route: WASDE lock-up", "recipient: analyst", "purpose: trading", "t: 2026-10-09 10:00 ET"]):
-    chip(QX, YB + 0.25 - i * 0.16, QW, 0.13, s_, tint="grey", size=5.8)
-
-RX, RW, RH = 1.80, 2.74, 0.88
-grad_arrow(QX + QW + 0.03, YB, RX - 0.03, YB, "blue")
-box(ax, RX, YB - RH / 2, RW, RH, tint="blue", round_=0.06, lw=1.2)
-t(RX + RW / 2, YB + RH / 2 + 0.05, "Resolver (code)", size=TITLE, ha="center", va="bottom", weight="bold", color=TINTS["blue"][2])
-preds = [("A", "green", "t in possession bound?"), ("P", "yellow", "use covered by a policy?"),
-         ("V", "violet", "required checks done?")]
-NX = RX + 2.36  # strong Kleene AND node
-for i, (k, tn, q) in enumerate(preds):
-    y = YB + 0.27 - i * 0.27
-    f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((RX + 0.08, y - 0.11), 1.86, 0.22, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
-    t(RX + 0.14, y, k, size=8.4, weight="bold", color=tc)
-    t(RX + 0.30, y, q, size=8.0, style="italic")
-    line_arrow(ax, RX + 1.95, y, NX - 0.12, YB, lw=0.8, style="-")
-ax.add_patch(Circle((NX, YB), 0.12, fc="white", ec=TINTS["blue"][1], lw=1.2, zorder=5))
-t(NX, YB - 0.005, r"$\wedge$", size=11, ha="center", weight="bold", color=TINTS["blue"][2])
-t(NX + 0.02, YB + 0.16, "strong\nKleene", size=7.0, ha="center", va="bottom", style="italic", color=TINTS["blue"][2])
-
-# answers
-AX, AW = 4.86, 1.30
-grad_arrow(RX + RW + 0.03, YB, AX - 0.03, YB, "blue")
-for i, (lab, tn, sym) in enumerate([("available", "green", "T"), ("unresolved", "yellow", "U"), ("unavailable", "red", "F")]):
-    yy = YB + 0.21 - i * 0.23
-    box(ax, AX, yy - 0.085, AW, 0.17, f"{lab.upper()}  ({sym})", tint=tn, fontsize=7.4, round_=0.04, lw=0.9, weight="bold")
-
-# stored contract feeds every question
-cx = BX + BW / 2
-line_arrow(ax, cx, YA - BH / 2 - 0.02, cx, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
-line_arrow(ax, cx, 1.28, RX + RW - 0.40, 1.28, color=TINTS["blue"][1], style="-", lw=1.1)
-line_arrow(ax, RX + RW - 0.40, 1.28, RX + RW - 0.40, YB + RH / 2 + 0.01, color=TINTS["blue"][1], lw=1.1)
-t(cx + 0.05, 1.42, "reused for\nevery question", size=6.0, ha="left", style="italic", color=TINTS["blue"][2])
-
-# the same semantics without compiling: a direct prompt, one LLM call per question
-f_, e_, tc_ = TINTS["violet"]
-ax.add_patch(FancyBboxPatch((0.06, -0.13), 6.18, 0.24, boxstyle="round,pad=0,rounding_size=0.05", fc="#F7F2F9", ec=e_,
-                            lw=1.0, ls=(0, (3, 2)), zorder=2))
-ax.add_patch(Polygon([(0.16, -0.06), (0.36, -0.03), (0.36, 0.03), (0.16, 0.06)], closed=True, fc=f_, ec=e_, lw=0.9, zorder=5))
-t(0.46, -0.01, "Without compiling: typed semantics + question + documentation in a direct prompt, one LLM call per question",
-  size=7.6, style="italic", color=tc_)
-
-fig.canvas.draw()
-r = fig.canvas.get_renderer()
-inv = ax.transData.inverted()
-for tt in ax.texts:
-    (bx0, by0), (bx1, by1) = inv.transform(tt.get_window_extent(r).get_points())
-    if bx0 < -0.01 or bx1 > W + 0.01 or by0 < -0.01 or by1 > H + 0.01:
-        print("OFF-CANVAS", repr(tt.get_text()[:30]), round(bx0, 2), round(bx1, 2), round(by0, 2), round(by1, 2))
+    ax.add_patch(FancyBboxPatch((CX0 + 0.16, y - 0.06), 1.20, 0.12, boxstyle="round,pad=0,rounding_size=0.03", fc=f,
+                                ec=e, lw=0.7, zorder=5))
+    t(CX0 + 0.20, y, k + "  " + ["t in bound?", "use covered?", "checks done?"][i], size=7.0, color=tc)
+    ax.plot([CX0 + 1.37, NX - 0.09], [y, NY], color=GREY, lw=0.7, zorder=4)
+ax.add_patch(Circle((NX, NY), 0.09, fc="white", ec=TINTS["blue"][1], lw=1.1, zorder=6))
+t(NX, NY, "$\\wedge$", size=9, ha="center", weight="bold", color=TINTS["blue"][2])
+arrow(CX0 + 0.70, 1.71, CX0 + 0.70, RY0 + RH + 0.01)
+for i, (lab, tn) in enumerate([("available", "green"), ("unresolved", "yellow"), ("unavailable", "red")]):
+    pill(CX0 + 0.08 + i * 0.62, 0.52, 0.60, 0.20, lab, tn, size=7.0, bold=False)
+arrow(NX, NY - 0.10, NX - 0.30, 0.73)
+arrow(BX0 + 1.86, SY, CX0 + 0.10, RY0 + 0.12, color=TINTS["blue"][1], lw=1.2, rad=0.3)
+t(CX0 + 0.14, 0.86, "reused for every question", size=7.0, style="italic", color=TINTS["blue"][2])
+# ---------------------------------------------------------------- takeaway + legend
+takeaway(ax, 0.03, 0.04, 4.80, 0.30, "Without compiling, the same semantics goes in a direct prompt: one LLM call per question.",
+         tint="violet", size=7.4)
+subbox(ax, 4.90, 0.04, 1.37, 0.30, "grey", dashed=True, fill="white")
+t(4.97, 0.19, SPARK + " LLM call   " + SNOW + " code only", size=7.2)
 save(fig, HERE / "fig2_pipeline")
 print("wrote", HERE / "fig2_pipeline.pdf")

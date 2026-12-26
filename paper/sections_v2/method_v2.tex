@@ -3,8 +3,8 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.87\textwidth]{fig2_pipeline.pdf}
-\caption{(a) Compiled once per route, the contract's field groups state how firm each time is, which uses a policy covers and which checks apply; code tests them against their quotes. (b) Code alone answers every later question, so the compiler is the only model call; the same semantics can instead go in a direct prompt. Contract: deepseek-flash's for USDA's WASDE lock-up, abridged (Appendix~\ref{app:contract}).}
+\includegraphics[width=\textwidth]{fig2_pipeline.pdf}
+\caption{RoutePIT at a glance. (a) The typed semantics: each stated time gets a timing type that fixes which bounds it gives, and possession, permission and validation are separate parts. (b) One LLM call per route and document version compiles the documentation into a contract whose quotes code locates. (c) Code alone answers every later question with the strong Kleene AND of the three parts.}
 \label{fig:pipeline}
 \end{figure*}
 

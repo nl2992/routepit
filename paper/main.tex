@@ -13,7 +13,13 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{xurl}
+% xurl breaks minus h, t, p, s, so that "https" is never split
+\renewcommand{\UrlBreaks}{\do\.\do\/\do\-\do\_\do\?\do\&\do\=\do\#\do:%
+\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\q\do\r\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
 \usepackage{placeins}
+\hyphenation{available unavailable unresolved}
+\raggedbottom
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 4pt}\setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{14pt plus 4pt}\makeatother
 
 \title{RoutePIT: A Typed Semantics and Benchmark for\\Route-Conditioned Point-in-Time Availability}
@@ -35,7 +41,7 @@ Third, compiling buys reuse, quotes located in the source and, when no prohibiti
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_routes.pdf}
-\caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. The four SEC routes' windows are read from SEC documentation \citep{sec2026apis,sec2026pds,sec2026faq}; our local store's is our fetch time. Solid boxes are documented windows (typical times); hatched boxes add the named practical assumption; the dotted box has no published timing. Answers come from our hand-written contract under the practical labels (\S\ref{sec:benchmark}).}
+\caption{Thirty seconds after acceptance, a gate on \texttt{acceptanceDateTime} admits one SEC filing (an Apple 10-K accepted at 08:05:15 ET) on all five routes, while the route-conditioned resolver answers \textsc{unresolved} or \textsc{unavailable}. In (a), the four SEC routes' windows are read from SEC documentation \citep{sec2026apis,sec2026pds,sec2026faq}; our local store's is our fetch time. Solid boxes are documented windows (typical times); hatched boxes add the named practical assumption; the dotted box has no published timing. Answers in (b) come from our hand-written contract under the practical labels (\S\ref{sec:benchmark}).}
 \label{fig:routes}
 \end{figure*}
 
@@ -199,7 +205,6 @@ The benchmark is built from public data documentation and public records: corpor
 
 \FloatBarrier
 \appendix
-\raggedbottom
 \setcounter{dbltopnumber}{4}
 \renewcommand{\dbltopfraction}{0.85}
 \renewcommand{\textfraction}{0.05}
@@ -250,7 +255,7 @@ Figure~\ref{fig:workflow} summarises how the benchmark is built, labelled and sc
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrlcc}
+\begin{tabular}{lrllc}
 \toprule
 Split & Items & Documentation & Regime & \textsc{avail.} / \textsc{unavail.} / \textsc{unres.} \\
 \midrule
@@ -361,27 +366,27 @@ Route-agnostic contract & 0.60 & 0.13 & 32 & 0.64 & 0.00 & 9 \\
 \multicolumn{7}{l}{\textit{gpt-6-luna}} \\
 Direct, plain & 0.59 & 0.02 & 11 & 0.55 & 0.11 & 6 \\
 Direct, decomposed & 0.58 & 0.03 & 20 & 0.52 & 0.09 & 9 \\
-v2, no checker & 0.59--0.71 & 0.00 & 5--16 & 0.57--0.68 & 0.00 & 3 \\
-v2 + repair & 0.71 & 0.00 & 5 & 0.68 & 0.00 & 3 \\
+Contracts, no checker & 0.59--0.71 & 0.00 & 5--16 & 0.57--0.68 & 0.00 & 3 \\
+Contracts, repair & 0.71 & 0.00 & 5 & 0.68 & 0.00 & 3 \\
 \midrule
 \multicolumn{7}{l}{\textit{deepseek-flash}} \\
 Direct, plain (two runs) & 0.80 & 0.00 & 0--1 & 0.85--0.87 & 0.04 & 1--2 \\
 Direct, documentation first$^\ddagger$ & 0.80--0.84 & 0.00--0.02 & 1--2 & 0.83--0.91 & 0.00 & 0 \\
 Direct, decomposed$^*$ & 0.82 & 0.00 & 2 & 0.79 & 0.08 & 4 \\
-v2, no checker & 0.84--0.88 & 0.00 & 3--5 & 0.76--0.86 & 0.00 & 3 \\
-v2 + repair & 0.78--0.82 & 0.00 & 3--5 & 0.69--0.80 & 0.00 & 3 \\
+Contracts, no checker & 0.84--0.88 & 0.00 & 3--5 & 0.76--0.86 & 0.00 & 3 \\
+Contracts, repair & 0.78--0.82 & 0.00 & 3--5 & 0.69--0.80 & 0.00 & 3 \\
 \midrule
 \multicolumn{7}{l}{\textit{deepseek-v4-pro} (after the freeze)} \\
 Direct, plain & 0.84 & 0.02 & 10 & 0.83 & 0.03 & 8 \\
-v2, no checker & 0.81--0.82 & 0.00 & 3--5 & 0.69--0.77 & 0.00 & 3 \\
+Contracts, no checker & 0.81--0.82 & 0.00 & 3--5 & 0.69--0.77 & 0.00 & 3 \\
 \midrule
 \multicolumn{7}{l}{\textit{gemma3:12b}} \\
 Direct, plain & 0.48 & 0.05 & 45 & 0.37 & 0.62 & 15 \\
-v2, no checker & 0.60--0.62 & 0.00--0.04 & 17--21 & 0.58--0.61 & 0.00--0.02 & 6 \\
-v2 + repair & 0.56--0.60 & 0.00 & 17 & 0.51--0.58 & 0.00 & 6 \\
+Contracts, no checker & 0.60--0.62 & 0.00--0.04 & 17--21 & 0.58--0.61 & 0.00--0.02 & 6 \\
+Contracts, repair & 0.56--0.60 & 0.00 & 17 & 0.51--0.58 & 0.00 & 6 \\
 \bottomrule
 \end{tabular}
-\caption{Transfer split: 95 items, four providers used as v2 development data. FS: false-safe rate. FC: definitive answers where the gold is \textsc{unresolved}. Ranges span two runs. Direct rows are one run each, except deepseek-flash's plain and documentation-first prompts, which span two runs (Appendix~\ref{app:systems}; the second documentation-first run has one invalid reply, scored wrong). Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: access, permission and validity judged separately first (v3 prompt; $^*$4 replies are errors). $^\ddagger$Documentation placed first for prompt caching; after the freeze. The gpt-6-luna v2 rows are in-sample. Earlier v1 compiler: Table~\ref{tab:transfer}.}
+\caption{Transfer split: 95 items, four providers used as v2 development data. FS: false-safe rate. FC: definitive answers where the gold is \textsc{unresolved}. Ranges span two runs. Direct rows are one run each, except deepseek-flash's plain and documentation-first prompts, which span two runs (Appendix~\ref{app:systems}; the second documentation-first run has one invalid reply, scored wrong). Always \textsc{unresolved} scores 0.48 strict and 0.16 practical. Decomposed: access, permission and validity judged separately first (v3 prompt; $^*$4 replies are errors). $^\ddagger$Documentation placed first for prompt caching; after the freeze. Contract rows are v2; those of gpt-6-luna are in-sample. Earlier v1 compiler: Table~\ref{tab:transfer}.}
 \label{tab:v2transfer}
 \end{table*}
 
@@ -402,26 +407,26 @@ Route-agnostic contract & 2 & 0 & 2 & 0 \\
 \multicolumn{5}{l}{\textit{gpt-6-luna}} \\
 Direct, plain & 6 & 1 & 11 & 4 \\
 Direct, decomposed & 3 & 1 & 3 & 2 \\
-v2 (both arms) & 8 & 8 & 8 & 8 \\
+Contracts (both arms) & 8 & 8 & 8 & 8 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-flash}} \\
 Direct, plain & 9 & 10--11 & 16--17 & 17--19 \\
 Direct, documentation first & 11--12 & 12--13 & 19--21 & 20--22 \\
 Direct, decomposed & 7 & 8 & 14 & 15 \\
-v2, no checker & 12 & 10--12 & 18 & 16--18 \\
-v2 + repair & 12 & 10--12 & 12 & 10--12 \\
+Contracts, no checker & 12 & 10--12 & 18 & 16--18 \\
+Contracts, repair & 12 & 10--12 & 12 & 10--12 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-v4-pro}} \\
 Direct, plain & 8 & 7 & 13 & 10 \\
-v2, no checker & 12 & 10--12 & 15 & 13--15 \\
+Contracts, no checker & 12 & 10--12 & 15 & 13--15 \\
 \midrule
 \multicolumn{5}{l}{\textit{gemma3:12b}} \\
 Direct, plain & 0 & 1 & 0 & 1 \\
-v2, no checker & 2--5 & 3 & 2--5 & 3 \\
-v2 + repair & 2 & 3 & 2 & 3 \\
+Contracts, no checker & 2--5 & 3 & 2--5 & 3 \\
+Contracts, repair & 2 & 3 & 2 & 3 \\
 \bottomrule
 \end{tabular}
-\caption{Pairs with both members right, without and with the 12 purpose pairs, whose documentation names no purpose (Appendix~\ref{sec:purpose}). Twelve of the 14 route pairs differ in gold. Runs as in Table~\ref{tab:v2transfer}. The gpt-6-luna v2 prompt for decomposed answers gets 14 strict and 3 practical of 26.}
+\caption{Pairs with both members right, without and with the 12 purpose pairs, whose documentation names no purpose (Appendix~\ref{sec:purpose}). Twelve of the 14 route pairs differ in gold. Contracts are v2. Runs as in Table~\ref{tab:v2transfer}. The gpt-6-luna v2 prompt for decomposed answers gets 14 strict and 3 practical of 26.}
 \label{tab:pairs}
 \end{table*}
 The released repository contains the predictions, compiled contracts and result files for the reported v2 runs. The main LLM calls go to gpt-6-luna at low reasoning effort through the Codex CLI, in a read-only sandbox with no user configuration. Responses are cached by a hash of the prompt, so reruns of the same prompt cost nothing and return the same text; a second run adds a run marker to the prompt and is a fresh call. Every stage ran under a hard call cap declared before its first call, and none exceeded it. The qwen3:8b runs use a 4-bit model (through a local Ollama server on one laptop GPU) with thinking off, a 16{,}384-token context (a call that fills it raises an error; the longest prompt used 6{,}834 tokens) and the server's default sampling, with no parse errors or invalid answers. Prompts were frozen before each stage and are released with the code.
@@ -435,16 +440,20 @@ The released repository contains the predictions, compiled contracts and result 
 \cmidrule(lr){5-6}
 System & Set 1 & Set 2 & Modality & Right & FS \\
 \midrule
-gpt-6-luna direct, plain & 0.57 & 0.51 & -- & -- & -- \\
-gpt-6-luna v1$^\dagger$ & 0.85--0.95 & 0.96--1.00 & -- & 4 & 10--12 \\
-\midrule
-gpt-6-luna v2 & 0.78$^*$ & 0.91--0.95 & 1.00 & 12--20 & 0 \\
+\multicolumn{6}{l}{\textit{gpt-6-luna}} \\
+Direct, plain & 0.57 & 0.51 & -- & -- & -- \\
+v1$^\dagger$ & 0.85--0.95 & 0.96--1.00 & -- & 4 & 10--12 \\
+v2 & 0.78$^*$ & 0.91--0.95 & 1.00 & 12--20 & 0 \\
 \quad + repair & 0.78$^*$ & 0.82--0.84 & 1.00 & 12--20 & 0 \\
-deepseek-flash direct, documentation first & -- & -- & 0.83$^*$ & -- & -- \\
-deepseek-flash clause NLI & -- & -- & 0.83$^*$ & -- & -- \\
-deepseek-flash v2 & 0.73--0.90 & 0.91--0.95 & 1.00 & 20 & 0 \\
+\midrule
+\multicolumn{6}{l}{\textit{deepseek-flash}} \\
+Direct, documentation first & -- & -- & 0.83$^*$ & -- & -- \\
+Clause-level NLI & -- & -- & 0.83$^*$ & -- & -- \\
+v2 & 0.73--0.90 & 0.91--0.95 & 1.00 & 20 & 0 \\
 \quad + repair & 0.73--0.90 & 0.85--0.89 & 1.00 & 20 & 0 \\
-gemma3:12b v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 & 12 \\
+\midrule
+\multicolumn{6}{l}{\textit{gemma3:12b}} \\
+v2 & 0.68--0.77$^*$ & 0.83--0.88 & 0.83--0.86$^*$ & 4 & 12 \\
 \quad + repair & 0.53--0.62$^*$ & 0.74--0.81 & 0.92--0.95 & 4 & 12 \\
 \bottomrule
 \end{tabular}
@@ -586,12 +595,12 @@ Null contract & 45 & 0 & 53 & 0 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-flash}} \\
 Direct, plain & 77--81 & 4 & 74 & 0 \\
-Documentation first & 76--83 & 0 & 70--76 & 0--2 \\
-Typed rules & 85 & 0 & 73 & 0 \\
+Direct, documentation first & 76--83 & 0 & 70--76 & 0--2 \\
+Direct, typed rules & 85 & 0 & 73 & 0 \\
+Clause-level NLI & 62 & 17 & 36 & 40 \\
 Contracts, no checker & 72--82 & 0 & 72--80 & 0 \\
 Contracts, repair & 66--76 & 0 & 66--74 & 0 \\
-Per-question & 79 & 0 & 74 & 0 \\
-Clause NLI & 62 & 17 & 36 & 40 \\
+Per-question extraction & 79 & 0 & 74 & 0 \\
 \midrule
 \multicolumn{5}{l}{\textit{gpt-6-luna}} \\
 Contracts, repair & 65 & 0 & 55 & 0 \\
@@ -709,20 +718,20 @@ Set & Template (changed fact) & Direct & v0 & v1 \\
 \section{Released Materials}
 Outputs behind the results section, all under \texttt{experiments/v2/}:
 
-\begin{center}\footnotesize
+\begin{center}\scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}l@{}}
+\begin{tabular}{@{}l>{\scriptsize\ttfamily}l@{}}
 \toprule
-Content & File \\
+Content & \multicolumn{1}{l}{File} \\
 \midrule
-paired bootstrap & \scriptsize\texttt{results\_e1\_paired\_bootstrap.json} \\
-oracles, earlier compilers & \scriptsize\texttt{results\_b6b\_transfer\_oracle.json} \\
-oracles, v2 & \scriptsize\texttt{results\_o1\_oracles\_v2.json} \\
-tokens & \scriptsize\texttt{results\_d3\_deepseek\_tokens.json} \\
-documentation-first direct prompt & \scriptsize\texttt{results\_p13b\_docs\_first\_qa.json} \\
-recompilation & \scriptsize\texttt{results\_p24\_recompile.json} \\
-decision-time replay & \scriptsize\texttt{results\_p14\_replay.json} \\
-held-out direct, second documentation-first and modality baselines & \scriptsize\texttt{results\_r15\_deepseek\_runs.json} \\
+paired bootstrap & results\_e1\_paired\_bootstrap.json \\
+earlier-compiler oracles & results\_b6b\_transfer\_oracle.json \\
+v2 oracles & results\_o1\_oracles\_v2.json \\
+tokens & results\_d3\_deepseek\_tokens.json \\
+docs-first prompt & results\_p13b\_docs\_first\_qa.json \\
+recompilation & results\_p24\_recompile.json \\
+decision-time replay & results\_p14\_replay.json \\
+held-out + modality runs & results\_r15\_deepseek\_runs.json \\
 \bottomrule
 \end{tabular}
 \end{center}

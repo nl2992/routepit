@@ -72,7 +72,7 @@ for i, (vals, lab) in enumerate(cases):
     for j, v in enumerate(vals):
         chip3(ax, 44.0 + 2.9 * j, y, v)
         if j < 2:
-            text(ax, 45.45 + 2.9 * j, y, "$\\wedge$", fs=7.6, c=GREY)
+            text(ax, 45.45 + 2.9 * j, y, "$\\wedge$", fs=8.0, c=INK)
     flow(ax, 50.9, y, 52.0, y, lw=0.9)
     answer(ax, 52.2, y - 1.05, 9.7, 2.1, lab, fs=7.0)
 title(ax, 52.55, 21.6, "UNRESOLVED is a correct answer", c=NAVY, fs=7.8)

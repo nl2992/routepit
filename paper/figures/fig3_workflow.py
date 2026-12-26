@@ -93,8 +93,8 @@ for y, c, fc, k, ttl, sub, blind in rows:
     person(ax, 23.6, y + 0.3, 1.0, c=c, fc=fc)
     if blind:
         ax.add_patch(Rectangle((22.8, y + 0.62), 1.6, 0.36, fc=c, ec=c, zorder=6))  # blindfold
-    ax.add_patch(Circle((24.75, y + 1.35), 0.42, fc=c, ec="white", lw=0.6, zorder=7))
-    text(ax, 24.75, y + 1.35, k, fs=7.0, c="white", fontweight="bold", z=9)
+    ax.add_patch(Circle((25.05, y + 1.55), 0.42, fc=c, ec="white", lw=0.6, zorder=7))
+    text(ax, 25.05, y + 1.55, k, fs=7.0, c="white", fontweight="bold", z=9)
     title(ax, 26.0, y + 1.0, ttl, c=c, fs=7.4, ha="left", va="baseline")
     for j, line in enumerate(sub.split("\n")):  # fixed baselines: same title-to-subtitle offset in all blocks
         text(ax, 26.0, y - 0.2 - 1.15 * j, line, fs=7.0, ha="left", va="baseline", style="italic")
@@ -115,8 +115,8 @@ for i, (a_, b_, c) in enumerate(systems):
     y = 25.6 - 2.55 * i
     card(ax, 43.0, y - 1.1, 15.2, 2.2, fc="white", ec=c, lw=0.9, r=0.45)
     if i == 2:
-        head(ax, 43.9, y - 0.05, 0.42)
-        flame(ax, 44.95, y + 0.55, 0.5)
+        head(ax, 44.28, y - 0.05, 0.38)
+        flame(ax, 45.2, y + 0.55, 0.42)
     elif i == 3:
         doc(ax, 43.75, y - 0.75, 1.15, 1.45, c=VIOLET, lines=2)
     elif i == 1:

@@ -93,21 +93,21 @@ System & Strict (54) & Practical (50) & Strict (24) & Practical (10) \\
 Null contract & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 2 / 0 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-flash}} \\
+Direct, plain & 39--40 / 0 / 4--5 & 42--44 / 0 / 6 & 20 / 0 / 5 & 7 / 2 / 2 \\
+Direct, documentation first & 39--43 / 0 / 4 & 38--43 / 0 / 2--4 & 22 / 0 / 8 & 8 / 1 / 5 \\
+Direct, typed rules & 46 / 0 / 2 & 44 / 0 / 2 & 20 / 0 / 8 & 8 / 1 / 2 \\
+Clause-level NLI & 23 / 21 / 26 & 31 / 11 / 14 & -- & -- \\
 Contracts, no checker & 39--45 / 0 / 0--2 & 27--37 / 0 / 0 & 16--20 / 0 / 9--10 & 2--6 / 0 / 6--7 \\
 Contracts, repair & 33--39 / 0 / 0--2 & 21--31 / 0 / 0 & 16--20 / 0 / 9--10 & 2--6 / 0 / 6--7 \\
 Per-question, no checker & 45 / 0 / 0 & 34 / 0 / 0 & -- & -- \\
-Typed rules & 46 / 0 / 2 & 44 / 0 / 2 & 20 / 0 / 8 & 8 / 1 / 2 \\
-Documentation first & 39--43 / 0 / 4 & 38--43 / 0 / 2--4 & 22 / 0 / 8 & 8 / 1 / 5 \\
-Direct, plain & 39--40 / 0 / 4--5 & 42--44 / 0 / 6 & 20 / 0 / 5 & 7 / 2 / 2 \\
-Clause-level NLI & 23 / 21 / 26 & 31 / 11 / 14 & -- & -- \\
 \midrule
 \multicolumn{5}{l}{\textit{gpt-6-luna}} \\
-Contracts, repair & 32 / 0 / 6 & 24 / 0 / 4 & -- & -- \\
 Direct, plain & 21 / 0 / 6 & 22 / 3 / 15 & 6 / 1 / 10 & 3 / 3 / 27 \\
+Contracts, repair & 32 / 0 / 6 & 24 / 0 / 4 & -- & -- \\
 \midrule
 \multicolumn{5}{l}{\textit{gemma3:12b}} \\
-Contracts, repair & 15--19 / 0 / 3 & 9--13 / 0 / 3--6 & 0 / 0 / 12 & 0 / 0--2 / 12--16 \\
 Direct, plain & 36 / 0 / 31 & 23 / 26 / 33 & 18 / 4 / 61 & 5 / 5 / 43 \\
+Contracts, repair & 15--19 / 0 / 3 & 9--13 / 0 / 3--6 & 0 / 0 / 12 & 0 / 0--2 / 12--16 \\
 \bottomrule
 \end{tabular}
 \caption{What reading the documentation buys. Cells: right / false-safe on the questions the null contract answers wrongly (number in brackets), then answers lost among the questions it answers rightly. All 8 adjudicated held-out strict cells are among the 24; without them deepseek-flash contracts get 8--12 of 16, documentation first 14, plain direct and the typed-rules prompt 12. There are no v2 gpt-6-luna contracts on held-out.}
@@ -147,7 +147,7 @@ The strict gain is positive on two of four providers in both runs, as above. On 
 
 On held-out at labelled times, the false-safe gaps between contracts (0) and documentation first (3 strict, 4 practical) or plain (1, 2) are not significant for the practical labels (exact McNemar $p=0.125$ and 0.5). For the second deepseek-flash contract run, the paired intervals against the plain prompt exclude zero ($-0.09$ [$-$0.18, $-$0.02] strict, $-0.105$ [$-$0.18, $-$0.03] practical), as does the strict one against documentation first. Against the typed-rules prompt (\S\ref{sec:rq1}), contract-minus-prompt intervals exclude zero for held-out run 2 (strict $-0.06$ [$-$0.11, $-$0.01], practical $-0.12$ [$-$0.20, $-$0.03]) and for transfer run 1 under practical labels ($-0.16$ [$-$0.35, $-$0.02]).
 
-The paired record-bootstrap gains of gemma3:12b contracts over its direct answers on the held-out split are 0.36 [0.17, 0.54] strict and 0.26--0.35 practical. On transfer, the gpt-6-luna contracts' strict gain over its direct answers is 0.12 [0.01, 0.21] (in-sample for its prompt), and the gemma3:12b practical gains are 0.14--0.24.
+On the held-out split, the paired record-bootstrap gains of gemma3:12b contracts over its direct answers are 0.36 [0.17, 0.54] strict and 0.26--0.35 practical. On transfer, the gpt-6-luna contracts' strict gain over its direct answers is 0.12 [0.01, 0.21] (in-sample for its prompt), and the gemma3:12b practical gains are 0.14--0.24.
 
 \paragraph{Risk and coverage.} Zero false-safe calls can be had by abstaining, so Table~\ref{tab:moved} reports them beside coverage and \textsc{available} recall, and Table~\ref{tab:perprov} by provider. On 5 of the 10 transfer questions where gpt-6-luna's direct answer is false-safe under practical labels, its contracts give a correct \textsc{unavailable}. The gemma3:12b contracts answer far fewer questions than its direct answers. Of the 35 \textsc{available} answers they find 9--12 with repair (no false-safe call at labelled times; 56--63 definitive answers) and 12--15 unchecked (0--2 false-safe; 63--68), against 34 for direct answers. All 4 practical false-safe calls of deepseek-flash's plain prompt are on the Federal Register. On held-out, the null contract gets 31 of 33 \textsc{available} with 2 false-safe calls, deepseek-flash contracts 26--27 with none at labelled times, its direct prompts 32 with 4 and 2 (documentation first, plain), and gemma3:12b direct answers 32 with 47; deepseek-flash contracts are right on none of their 6 definitive strict answers on Census.
 
@@ -156,17 +156,17 @@ The paired record-bootstrap gains of gemma3:12b contracts over its direct answer
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
-Provider (items, \textsc{avail.}) & Null & Contracts & gpt-6-luna, repair & Doc. first & Direct, plain \\
+Provider (items, \textsc{avail.}) & Null & Direct, plain & Direct, documentation first & Contracts & gpt-6-luna, repair \\
 \midrule
-Federal Register (27, 15) & 0 / 19 & 15 / 23 & 11 / 15 & 11--12 / 17--19 & 14 / 23 \\
-UK DBT (24, 6) & 6 / 12 & 6 / 15--18 & 6 / 15 & 5--6 / 16--20 & 6 / 17 \\
-UK ONS (20, 8) & 0 / 4 & 0--4 / 4--16 & 4 / 16 & 8 / 14 & 8 / 15 \\
-USDA (24, 6) & 6 / 12 & 6 / 15--18 & 6 / 12 & 6 / 18 & 6 / 19 \\
+Federal Register (27, 15) & 0 / 19 & 14 / 23 & 11--12 / 17--19 & 15 / 23 & 11 / 15 \\
+UK DBT (24, 6) & 6 / 12 & 6 / 17 & 5--6 / 16--20 & 6 / 15--18 & 6 / 15 \\
+UK ONS (20, 8) & 0 / 4 & 8 / 15 & 8 / 14 & 0--4 / 4--16 & 4 / 16 \\
+USDA (24, 6) & 6 / 12 & 6 / 19 & 6 / 18 & 6 / 15--18 & 6 / 12 \\
 \midrule
-All (95, 35) & 12 / 47 & 27--31 / 57--75 & 27 / 58 & 30--32 / 65--71 & 34 / 74 \\
+All (95, 35) & 12 / 47 & 34 / 74 & 30--32 / 65--71 & 27--31 / 57--75 & 27 / 58 \\
 \bottomrule
 \end{tabular}
-\caption{Transfer, practical labels, by provider: correct \textsc{available} answers / definitive answers. Contracts, documentation first (Doc. first) and Direct, plain are deepseek-flash (contracts: two runs, both arms; documentation first: two runs; plain: first run); gpt-6-luna contracts are in-sample. False-safe calls at labelled times: 4, all plain on the Federal Register.}
+\caption{Transfer, practical labels, by provider: correct \textsc{available} answers / definitive answers. The two direct columns and Contracts are deepseek-flash (contracts: two runs, both arms; documentation first: two runs; plain: first run); gpt-6-luna contracts are in-sample. False-safe calls at labelled times: 4, all plain on the Federal Register.}
 \label{tab:perprov}
 \end{table*}
 
@@ -184,19 +184,19 @@ Always \textsc{unresolved} & 0 & 0 & 46 & 0.33 \\
 Always \textsc{unavailable} & 0 & 45 & 0 & 0.33 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-flash}} \\
-Unchecked & 4 & 33--39 & 41--43 & 0.77--0.85 \\
-Repair & 4 & 27--33 & 41--43 & 0.72--0.81 \\
-Documentation first & 1 & 31--35 & 44 & 0.87--0.93 \\
 Direct, plain & 0--1 & 30--31 & 45 & 0.85--0.89 \\
+Direct, documentation first & 1 & 31--35 & 44 & 0.87--0.93 \\
+Contracts, no checker & 4 & 33--39 & 41--43 & 0.77--0.85 \\
+Contracts, repair & 4 & 27--33 & 41--43 & 0.72--0.81 \\
 \midrule
 \multicolumn{5}{l}{\textit{gpt-6-luna}} \\
-Repair & 0 & 26 & 41 & 0.72 \\
 Direct, plain & 0 & 21 & 35 & 0.57 \\
+Contracts, repair & 0 & 26 & 41 & 0.72 \\
 \midrule
 \multicolumn{5}{l}{\textit{gemma3:12b}} \\
-Unchecked & 0 & 28--34 & 25--29 & 0.57--0.59 \\
-Repair & 0 & 24--28 & 29 & 0.51--0.57 \\
 Direct, plain & 1 & 44 & 1 & 0.33 \\
+Contracts, no checker & 0 & 28--34 & 25--29 & 0.57--0.59 \\
+Contracts, repair & 0 & 24--28 & 29 & 0.51--0.57 \\
 \bottomrule
 \end{tabular}
 \caption{Correct answers by gold class under strict labels, with practical recall averaged over the three classes. Ranges span two runs, including both deepseek-flash direct rows; other direct rows are one run.}
@@ -213,10 +213,10 @@ Direct, plain & 1 & 44 & 1 & 0.33 \\
 System (held-out) & Right & FS & FC & Right & FS & FC & Rec & S / P \\
 \midrule
 Null contract & 62 & 0 & 0 & 76 & 2 & 0 & 31 & 24 / 30 \\
+Direct, plain & 77 & 1 & 5 & 81 & 2 & 2 & 32 & 34 / 35 \\
+Direct, documentation first & 76 & 3 & 8 & 79 & 4 & 5 & 32 & 36 / 33 \\
 Contracts, run 1 & 72 & 0 & 10 & 75 & 0 & 2 & 26 & 34 / 34 \\
 Contracts, run 2 & 69 & 0 & 9 & 72 & 0 & 2 & 27 & 30 / 30 \\
-Direct, documentation first & 76 & 3 & 8 & 79 & 4 & 5 & 32 & 36 / 33 \\
-Direct, plain & 77 & 1 & 5 & 81 & 2 & 2 & 32 & 34 / 35 \\
 \bottomrule
 \end{tabular}
 \caption{Held-out providers, deepseek-flash: correct answers of 86, false-safe calls (FS), false certifications (FC), correct \textsc{available} answers of 33 (Rec), and correct strict / practical answers on the 40 assumption-independent questions. Contract arms without and with repair are identical; direct prompts are one run each.}
@@ -252,16 +252,16 @@ System (deepseek-flash, or null) & Pre-adj. & Adjud. & Second & Adjud., same 52 
 \multicolumn{9}{l}{\textit{Strict}} \\
 Null contract & 42 & 41 & 19 & 19 & 41 & 70 & 62 & 13 \\
 Direct, plain & 71--72 & 76 & 39--40 & 39--40 & 68--69 & 69 & 77 & 16 \\
-Documentation first & 71--75 & 76--80 & 42--44 & 42--44 & 68--71 & 68 & 76 & 17 \\
-Typed rules & 80 & 85 & 45 & 45 & 79 & 66 & 74 & 17 \\
+Direct, documentation first & 71--75 & 76--80 & 42--44 & 42--44 & 68--71 & 68 & 76 & 17 \\
+Direct, typed rules & 80 & 85 & 45 & 45 & 79 & 66 & 74 & 17 \\
 Contracts, no checker & 81--85 & 80--84 & 41 & 41 & 74--78 & 61--64 & 69--72 & 16--17 \\
 Contracts, repair & 75--79 & 74--78 & 35 & 35 & 74--78 & 61--64 & 69--72 & 16--17 \\
 \midrule
 \multicolumn{9}{l}{\textit{Practical}} \\
 Null contract & 46 & 45 & 25 & 23 & 45 & 76 & 76 & 16 \\
 Direct, plain & 78--79 & 81--83 & 40--42 & 42--44 & 74--75 & 81 & 81 & 17 \\
-Documentation first & 74--81 & 79--86 & 43--46 & 45--48 & 71--77 & 79 & 79 & 17 \\
-Typed rules & 82 & 87 & 44 & 46 & 81 & 82 & 82 & 17 \\
+Direct, documentation first & 74--81 & 79--86 & 43--46 & 45--48 & 71--77 & 79 & 79 & 17 \\
+Direct, typed rules & 82 & 87 & 44 & 46 & 81 & 82 & 82 & 17 \\
 Contracts, no checker & 73--83 & 72--82 & 39--41 & 37--39 & 66--76 & 72--75 & 72--75 & 14--15 \\
 Contracts, repair & 67--77 & 66--76 & 33--35 & 31--33 & 66--76 & 72--75 & 72--75 & 14--15 \\
 \bottomrule

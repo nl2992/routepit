@@ -106,11 +106,11 @@ Compiled once, a contract answers every later question in code and, under the co
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \toprule
-deepseek-flash, transfer & Contracts & Direct, plain \\
+deepseek-flash, transfer & Direct, plain & Contracts \\
 \midrule
-Seconds per question & 1.4 & 10.9 \\
-Calls per later question & 0 & 1 \\
-Backward sequences (of 14) & 0 & 3 \\
+Seconds per question & 10.9 & 1.4 \\
+Calls per later question & 1 & 0 \\
+Backward sequences (of 14) & 3 & 0 \\
 \bottomrule
 \end{tabular}
 \caption{Compiling buys reuse and monotone answers. Contract time includes compilation, averaged over the 95 transfer questions; direct time is for uncached answers.}

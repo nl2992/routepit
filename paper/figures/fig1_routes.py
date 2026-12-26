@@ -36,8 +36,8 @@ W, H = 63.0, 23.0
 fig, ax = canvas(H, W)
 frame(ax, 0.2, 3.9, 45.0, 18.9, NAVY, "#F1F6FC")
 frame(ax, 45.5, 3.9, 17.3, 18.9, RED, "#FDF4F3")
-title(ax, 22.7, 21.7, "One filing, five routes", fs=8.6)
-title(ax, 54.15, 21.7, "Answer at cutoff", fs=8.6)
+title(ax, 22.7, 21.7, "(a) One filing, five routes", fs=8.6)
+title(ax, 54.15, 21.7, "(b) Answer at cutoff", fs=8.6)
 title(ax, 1.2, 20.2, "Apple 10-K filing", c=GREY, fs=7.4, ha="left")
 title(ax, 49.9, 20.2, "RoutePIT", c=NAVY, fs=7.4)
 title(ax, 57.5, 20.2, "scalar gate", c=RED, fs=7.4)
@@ -56,6 +56,10 @@ for u, lab in [(1.0, "acceptance\n08:05:15 ET"), (2.6, "+3 min"), (6.2, "+24 h")
     ax.plot([tx(u)] * 2, [AX - 0.2, AX + 0.2], color=GREY, lw=1.0, zorder=3)
     text(ax, tx(u) + (0.45 if lab == "+24 h" else 0), AX - 0.4, lab, c=GREY, va="top",
          ha="right" if lab == "+24 h" else "center")
+bx = tx(4.4)  # axis break between +3 min and +24 h
+ax.add_patch(Rectangle((bx - 0.3, AX - 0.2), 0.6, 0.4, fc="#F1F6FC", ec="none", zorder=3.5))
+for dx in (-0.3, 0.3):
+    ax.plot([bx + dx - 0.22, bx + dx + 0.22], [AX - 0.38, AX + 0.38], color=GREY, lw=1.0, zorder=3.6)
 text(ax, tx(0.4) - 0.4, AX, "time (not to scale)", c=GREY, style="italic", ha="right")
 ax.plot([tx(1.2)] * 2, [AX, 19.6], color=RED, lw=1.2, ls=(0, (3, 2)), zorder=3)
 text(ax, tx(1.2) + 0.35, AX + 0.65, "cutoff: +30 s", c=RED, ha="left", fontweight="bold")
@@ -88,7 +92,7 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     y = 18.4 - 2.3 * k
     card(ax, 0.9, y - 1.05, 11.4, 2.1, fc="white", ec=INK, lw=0.8, r=0.5)
     glyph(rid, 2.6, y)
-    text(ax, 8.2 if "\n" in lab else 8.0, y, lab, linespacing=0.9)
+    text(ax, 8.2 if "\n" in lab else 8.0, y, lab, linespacing=1.15)
     yb = y - 0.45
     ax.plot([tx(0.4), tx(10)], [yb] * 2, color="#BBBBBB", lw=0.6, zorder=1)
     for a, b, kind in segs:

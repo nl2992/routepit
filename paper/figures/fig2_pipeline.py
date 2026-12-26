@@ -1,15 +1,10 @@
-"""Figure 2: the RoutePIT method, drawn after the LatentStream schematics (three dashed pastel panels with in-panel
-"(a) Title" headers, token rows, a chevron scale, stacked cards, snowflake = code only, sparkle = the LLM call,
-italic takeaway strip).
-
-a: the typed semantics. Each stated time gets a timing type (the paper's own examples: "always online by 10:05" is
-   guaranteed, "goes live at 10:00" is scheduled, SEC's "typically 1-3 minutes" is typical); the type sets which
-   bounds the time gives. Possession (A), permission (P) and validation (V) are separate three-valued parts.
-b: compile once per route and document version: documentation and the semantics go to the compiler (the only LLM
-   call); its contract passes the checker (code) and is stored; a documentation change triggers recompilation.
-c: every question (route, recipient, purpose, t) is answered in code: A, P and V are evaluated on the stored
-   contract and combined by strong Kleene AND into one of three answers.
-Drawn at the final width."""
+"""Figure 2: RoutePIT at a glance, illustrated after the KPES overview figure (fig1_schematic) and the LatentStream
+samples. Top: the typed semantics in three illustrated panels, each with a hand-lettered takeaway. (a) a stated
+time's wording sets its timing type and the bounds it gives (the paper's own examples); (b) possession, permission and
+validation are separate three-valued parts joined by AND; (c) unknown stays unknown under strong Kleene AND.
+(d) compile once per route (one LLM call), answer every later question in code; a direct prompt is the option without
+compiling. Banner numbers: Section 7 (126 of 126 with no false-safe call; no contract false-safe call on the 58 real
+records). Glyphs from sketch.py."""
 from __future__ import annotations
 
 import sys
@@ -17,144 +12,141 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from figstyle import PALETTE, TINTS, apply_style, canvas, save  # noqa: E402
-from ls_style import SNOW, SPARK, cards, chevrons, lighten, panel, subbox, takeaway, tokens, trapezoid  # noqa: E402
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon  # noqa: E402
+from sketch import (AMBER, GREEN, GREEN_L, GREY, HAND, INK, MODEL, NAVY, NAVY_L, RED, SYM, TEAL, TEAL_L, VIOLET,  # noqa: E402
+                    VIOLET_L, answer, arrow, bubble, canvas, card, check_canvas, chip3, cylinder, doc_stack, flame,
+                    flow, frame, gear, head, magnifier, padlock, shield, snowflake, style, text, title, tray)
+from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
 
-apply_style(font_size=7)
-W, H = 6.3, 2.92
-fig, ax = canvas(W, H)
-INK, GREY, RED = PALETTE["ink"], PALETTE["grey_dark"], PALETTE["red_strong"]
-FLOOR = 7.0
+style()
+W, H = 63.0, 36.0
+fig, ax = canvas(H, W)
+TOP = 20.6
 
+# ============================== (a) timing type ==============================
+frame(ax, 0.3, TOP, 20.3, 15.1, TEAL, "#F2F8F8")
+title(ax, 10.45, 34.4, "(a) How firm is a stated time?", fs=8.6)
+rows = [("always by 10:05", "guaranteed", TEAL), ("goes live at 10:00", "scheduled", AMBER),
+        ("typically 1\u20133 min", "typical", RED)]
+for i, (q, typ, c) in enumerate(rows):
+    y = 31.0 - 3.2 * i
+    bubble(ax, 1.0, y - 1.0, 9.0, 2.1, f"\u201c{q}\u201d")
+    flow(ax, 10.3, y, 11.4, y, lw=0.9)
+    title(ax, 15.6, y + 0.7, typ, c=c, fs=7.4)
+    ax.plot([11.8, 19.6], [y - 0.55] * 2, color="#9A9A9A", lw=0.7, zorder=3)
+    ax.plot([13.4, 13.4], [y - 0.95, y - 0.15], color=INK, lw=1.0, zorder=5)  # lower bound tick
+    if typ == "guaranteed":
+        ax.add_patch(Rectangle((13.4, y - 0.8), 3.8, 0.5, fc=TEAL_L, ec=TEAL, lw=0.9, zorder=4))
+        ax.plot([17.2, 17.2], [y - 0.95, y - 0.15], color=INK, lw=1.0, zorder=5)
+        text(ax, 12.85, y - 1.05, "\u2113", fs=7.4, style="italic")
+        text(ax, 17.75, y - 1.05, "u", fs=7.4, style="italic")
+    else:
+        fc = "#F8E7B8" if typ == "scheduled" else "#F8D9D5"
+        ax.add_patch(Polygon([(13.4, y - 0.8), (19.0, y - 0.8), (19.6, y - 0.55), (19.0, y - 0.3), (13.4, y - 0.3)],
+                             closed=True, fc=fc, ec=c, lw=0.9, ls=(0, (3, 1.5)), zorder=4))
+        text(ax, 12.85, y - 1.05, "\u2113", fs=7.4, style="italic")
+        text(ax, 20.1, y - 0.55, "?", fs=7.4, c=c, fontweight="bold")
+title(ax, 10.45, 21.6, "A schedule is not a guarantee", c=TEAL, fs=7.8)
 
-def t(x, y, s, size=7.4, va="center", ha="left", **kw):
-    kw.setdefault("color", INK)
-    kw.setdefault("linespacing", 1.15)
-    if kw.get("family") is None:
-        kw["family"] = ["Arial", "DejaVu Sans"]  # DejaVu supplies the snowflake and sparkle glyphs
-    return ax.text(x, y, s, fontsize=max(size, FLOOR), va=va, ha=ha, zorder=7, **kw)
+# ============================== (b) three parts ==============================
+frame(ax, 21.35, TOP, 20.3, 15.1, VIOLET, "#F7F2F9")
+title(ax, 31.5, 34.4, "(b) Three separate questions", fs=8.6)
+parts = [(25.0, tray, GREEN, GREEN_L, "A", "have the\nrecord by t?"),
+         (31.5, padlock, AMBER, "#FBF0D2", "P", "may this\nrecipient use it?"),
+         (38.0, shield, VIOLET, VIOLET_L, "V", "checks\ndone?")]
+for x, glyph, c, fc, k, q in parts:
+    glyph(ax, x, 30.2, 1.2, c=c, fc=fc)
+    title(ax, x - 2.2, 32.0, k, c=c, fs=8.6)
+    text(ax, x, 26.6, q, fs=7.0)
+    flow(ax, x, 25.2, 31.5 + (x - 31.5) * 0.18, 23.75, lw=0.8)
+ax.add_patch(Circle((31.5, 22.95), 0.8, fc="white", ec=NAVY, lw=1.2, zorder=6))
+text(ax, 31.5, 22.95, "$\\wedge$", fs=9, c=NAVY, fontweight="bold")
+text(ax, 34.6, 22.95, "strong Kleene", fs=7.0, c=NAVY, ha="left", style="italic")
+title(ax, 31.5, 21.4, "Usable only if all three hold", c=VIOLET, fs=7.8)
 
+# ============================== (c) unknown stays unknown ==============================
+frame(ax, 42.4, TOP, 20.3, 15.1, NAVY, "#F1F6FC")
+title(ax, 52.55, 34.4, "(c) Unknown stays unknown", fs=8.6)
+cases = [("TTT", "available"), ("TUT", "unresolved"), ("TFU", "unavailable")]
+for i, (vals, lab) in enumerate(cases):
+    y = 31.0 - 3.2 * i
+    for j, v in enumerate(vals):
+        chip3(ax, 44.0 + 2.9 * j, y, v)
+        if j < 2:
+            text(ax, 45.45 + 2.9 * j, y, "$\\wedge$", fs=7.6, c=GREY)
+    flow(ax, 50.9, y, 52.0, y, lw=0.9)
+    answer(ax, 52.2, y - 1.05, 9.7, 2.1, lab)
+title(ax, 52.55, 21.6, "UNRESOLVED is a correct answer", c=NAVY, fs=7.8)
 
-def arrow(x0, y0, x1, y1, color=GREY, lw=1.0, rad=0.0, ls="-", z=5):
-    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=7, lw=lw, color=color,
-                                 connectionstyle=f"arc3,rad={rad}", ls=ls, zorder=z, shrinkA=0, shrinkB=0))
+# ============================== (d) compile once, answer in code ==============================
+frame(ax, 0.3, 0.3, 62.4, 19.9, NAVY, "#F1F7FD")
+title(ax, 1.6, 18.85, "(d) Compile once per route, then answer every question in code", fs=8.8, ha="left")
+# inputs
+doc_stack(ax, 2.2, 12.2, 2.4, 3.0)
+text(ax, 4.6, 11.2, "route docs, hashed", fs=7.0)
+card(ax, 1.3, 7.4, 8.6, 2.9, fc=GREEN_L, ec=GREEN, r=0.6)
+title(ax, 5.6, 9.25, "typed semantics", c=GREEN, fs=7.2)
+text(ax, 5.6, 8.15, "rules of (a)\u2013(c)", fs=7.0)
+# compiler
+flow(ax, 7.6, 13.4, 11.8, 12.2)
+flow(ax, 10.0, 8.9, 11.8, 10.6)
+head(ax, 13.7, 11.4, 1.05)
+flame(ax, 15.7, 13.6, 0.65)
+text(ax, 13.7, 8.4, "compiler:\none call\nper route", fs=7.0)
+arrow(ax, 16.3, 11.4, 2.2, c=VIOLET)
+# contract card
+card(ax, 18.7, 6.6, 12.6, 9.6, fc="white", ec=VIOLET, lw=1.2, r=0.8)
+title(ax, 25.0, 15.1, "contract", c=VIOLET, fs=8.0)
+fields = [("A", GREEN, "modality + bounds"), ("P", AMBER, "scoped policies"), ("V", VIOLET, "validation step")]
+for i, (k, c, lab) in enumerate(fields):
+    y = 13.2 - 2.0 * i
+    ax.add_patch(FancyBboxPatch((19.4, y - 0.65), 1.3, 1.3, boxstyle="round,pad=0,rounding_size=0.25", fc=c, ec=c,
+                                zorder=5))
+    text(ax, 20.05, y, k, fs=7.4, c="white", fontweight="bold")
+    text(ax, 21.2, y + 0.15, lab, fs=7.0, ha="left")
+    ax.add_patch(Rectangle((21.2, y - 0.62), 5.6, 0.32, fc="#FFE58A", ec="none", alpha=0.85, zorder=4))  # quote
+text(ax, 19.4, 7.4, "each claim quoted", fs=7.0, ha="left", style="italic", c=GREY)
+magnifier(ax, 29.1, 11.4, 0.8)
+text(ax, 29.5, 8.3, "checker", fs=7.0, c=TEAL)
+snowflake(ax, 29.5, 7.3, 0.4)
+# store
+arrow(ax, 31.7, 11.4, 2.4, c=VIOLET)
+cylinder(ax, 34.4, 7.2, 6.2, 8.4, VIOLET, VIOLET_L, lid=1.6)
+text(ax, 37.5, 12.3, "one per\nroute and\ndoc version", fs=7.0)
+text(ax, 37.5, 9.0, "new docs:\nrecompile", fs=7.0, c=RED, style="italic")
+# questions
+for i in range(3):
+    card(ax, 42.6 + 0.45 * i, 13.2 + 0.4 * i, 8.4, 2.4, fc="white", ec=INK, lw=0.8, r=0.4, z=5 + i)
+text(ax, 47.7, 15.2, "route, recipient,\npurpose, time t", fs=7.0, z=9)
+title(ax, 47.2, 17.35, "every later question", c=INK, fs=7.4)
+# resolver
+flow(ax, 40.9, 9.6, 49.2, 9.6, c=VIOLET, lw=1.0)
+flow(ax, 47.2, 13.0, 50.0, 11.0, lw=0.9)
+gear(ax, 51.3, 9.6, 1.7)
+snowflake(ax, 51.3, 9.6, 0.32, z=9)
+text(ax, 51.3, 7.2, "resolver\n(code)", fs=7.0)
+for i, lab in enumerate(["available", "unresolved", "unavailable"]):
+    y = 12.6 - 3.0 * i
+    flow(ax, 53.1, 9.6, 54.6, y, lw=0.7)
+    answer(ax, 54.8, y - 1.0, 7.4, 2.0, lab, fs=7.0)
+# direct-prompt option
+card(ax, 1.3, 3.55, 60.4, 2.4, fc="white", ec=MODEL, lw=0.9, r=0.6, dashed=True, z=2)
+title(ax, 2.0, 4.75, "Without compiling:", c=MODEL, fs=7.4, ha="left")
+text(ax, 13.4, 4.75, "semantics + docs + question in one prompt", fs=7.0, ha="left")
+flow(ax, 34.0, 4.75, 35.4, 4.75, lw=0.8)
+head(ax, 36.7, 4.6, 0.5)
+flame(ax, 38.0, 5.4, 0.38)
+flow(ax, 38.6, 4.75, 40.0, 4.75, lw=0.8)
+text(ax, 40.3, 4.75, "one LLM call per question, same answers", fs=7.0, ha="left")
+# banner
+card(ax, 1.3, 0.8, 60.4, 2.3, fc="#DCEBFA", ec=NAVY, r=0.8, dashed=True, z=3)
+text(ax, 31.5, 1.95, "126 of 126 with no false-safe call  \u00b7  no contract false-safe call on any of the 58 real records", fs=7.4, c=NAVY, fontweight="bold", fontfamily=HAND)
+# legend
+flame(ax, 51.6, 18.85, 0.45)
+text(ax, 52.4, 18.85, "LLM call", fs=7.0, ha="left")
+snowflake(ax, 57.6, 18.85, 0.45)
+text(ax, 58.4, 18.85, "code only", fs=7.0, ha="left")
 
-
-def fat(x0, y, x1, tint):
-    f, e, _ = TINTS[tint]
-    h = 0.07
-    ax.add_patch(Polygon([(x0, y - h / 2), (x1 - 0.07, y - h / 2), (x1 - 0.07, y - h), (x1, y), (x1 - 0.07, y + h),
-                          (x1 - 0.07, y + h / 2), (x0, y + h / 2)], closed=True, fc=f, ec=e, lw=0.8, zorder=5))
-
-
-def doc_icon(x, y, s=0.26):
-    w, h, c = s * 0.78, s, s * 0.25
-    ax.add_patch(Polygon([(x, y), (x + w, y), (x + w, y + h - c), (x + w - c, y + h), (x, y + h)], closed=True,
-                         fc="white", ec=INK, lw=0.9, zorder=6))
-    ax.add_patch(Polygon([(x + w - c, y + h), (x + w - c, y + h - c), (x + w, y + h - c)], closed=True, fc="#DDDDDD",
-                         ec=INK, lw=0.7, zorder=6))
-    for k in range(3):
-        ax.plot([x + 0.04, x + w - 0.05], [y + 0.06 + k * 0.05] * 2, color=GREY, lw=0.6, zorder=7)
-
-
-def pill(x, y, w, h, text, tint, size=7.2, bold=True):
-    f, e, tc = TINTS[tint]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", fc=f, ec=e, lw=0.9, zorder=5))
-    t(x + w / 2, y + h / 2, text, size=size, ha="center", weight="bold" if bold else "normal", color=tc if bold else INK)
-
-
-PY, PH = 0.42, 2.46
-parts = [("A", "green", "possession: when"), ("P", "yellow", "permission: which use"), ("V", "violet", "validation: which checks")]
-# ---------------------------------------------------------------- (a) typed semantics
-AX0, AW = 0.03, 2.02
-panel(ax, AX0, PY, AW, PH, "(a) Typed semantics (\u00a74)", "green")
-t(AX0 + 0.10, 2.56, "how firm is a stated time?", size=7.2, style="italic", color=GREY)
-rows = [("\u201calways online by 10:05\u201d", "guaranteed", "teal"),
-        ("\u201cgoes live at 10:00\u201d", "scheduled", "yellow"),
-        ("\u201ctypically 1\u20133 min\u201d", "typical", "red")]
-for i, (q, typ, tn) in enumerate(rows):
-    y = 2.30 - i * 0.25
-    subbox(ax, AX0 + 0.08, y - 0.10, 1.18, 0.20, "grey", dashed=False, fill="white", lw=0.7)
-    t(AX0 + 0.13, y, q, size=7.0, style="italic")
-    arrow(AX0 + 1.28, y, AX0 + 1.38, y, lw=0.8)
-    pill(AX0 + 1.40, y - 0.10, 0.56, 0.20, typ, tn, size=7.0)
-chevrons(ax, AX0 + 0.08, 1.38, 1.72, 0.22, ["\u2113 and u", "\u2113 only", "\u2113 only"], ["teal", "yellow", "red"], size=7.0)
-t(AX0 + 0.10, 1.27, "bounds each type gives", size=7.0, va="top", style="italic", color=GREY)
-for i, (k, tn, lab) in enumerate(parts):
-    y = 0.94 - i * 0.17
-    t(AX0 + 0.10, y, k, size=8.0, weight="bold", color=TINTS[tn][2])
-    tokens(ax, AX0 + 0.27, y, 4, tn, s=0.085)
-    t(AX0 + 0.74, y, lab, size=7.0)
-# ---------------------------------------------------------------- (b) compile once
-BX0, BW = 2.11, 2.10
-panel(ax, BX0, PY, BW, PH, "(b) Compile once per route", "violet")
-doc_icon(BX0 + 0.10, 2.20)
-t(BX0 + 0.36, 2.40, "route docs", size=7.0)
-t(BX0 + 0.36, 2.27, "(hashed)", size=7.0, style="italic", color=GREY)
-pill(BX0 + 0.10, 1.86, 0.80, 0.22, "semantics (a)", "green", size=7.0)
-CX = BX0 + 1.00
-trapezoid(ax, CX, 2.08, 0.34, 0.56, 0.32, "violet")
-t(CX + 0.15, 2.13, SPARK, size=9, ha="center", color=TINTS["violet"][2])
-t(CX + 0.15, 1.98, "LLM", size=7.0, ha="center", weight="bold", color=TINTS["violet"][2])
-t(CX + 0.17, 2.42, "compiler", size=7.2, ha="center", weight="bold", color=TINTS["violet"][2])
-arrow(BX0 + 0.62, 2.30, CX - 0.01, 2.17)
-arrow(BX0 + 0.91, 1.97, CX - 0.01, 2.00)
-KX, KY, KW, KH = CX + 0.46, 1.70, 0.56, 0.58
-fat(CX + 0.35, 2.08, KX - 0.01, "violet")
-cards(ax, KX, KY, KW, KH, "violet", n=3, dx=0.04, dy=0.04)
-for i, (k, tn, _) in enumerate(parts):
-    y = KY + KH - 0.14 - i * 0.15
-    t(KX + 0.05, y, k, size=7.0, weight="bold", color=TINTS[tn][2])
-    tokens(ax, KX + 0.17, y, 3, tn, s=0.075, gap=0.02, z=9)
-t(KX + KW / 2 + 0.04, KY + KH + 0.16, "contract", size=7.2, ha="center", weight="bold", color=TINTS["violet"][2])
-VY = 1.24
-trapezoid(ax, KX + 0.05, VY, 0.42, 0.40, 0.24, "teal")
-t(KX + 0.24, VY, SNOW + " code", size=7.0, ha="center", color=TINTS["teal"][2], weight="bold")
-arrow(KX + 0.28, KY - 0.01, KX + 0.28, VY + 0.21)
-t(KX - 0.03, VY, "checker:\nquotes located", size=7.0, ha="right", color=TINTS["teal"][2])
-SY = 0.70
-subbox(ax, BX0 + 0.62, SY - 0.15, 1.40, 0.30, "violet", dashed=True, fill="white")
-for j in range(3):
-    ax.add_patch(FancyBboxPatch((BX0 + 0.70 + j * 0.13, SY - 0.09), 0.10, 0.18, boxstyle="round,pad=0,rounding_size=0.02",
-                                fc=lighten(TINTS["violet"][0], 0.1), ec=TINTS["violet"][1], lw=0.6, zorder=5))
-t(BX0 + 1.12, SY, "stored per route\nand doc version", size=7.0)
-arrow(KX + 0.28, VY - 0.13, KX + 0.28, SY + 0.16)
-ax.add_patch(FancyArrowPatch((BX0 + 0.62, SY), (BX0 + 0.19, 2.18), arrowstyle="-|>", mutation_scale=7, lw=0.9,
-                             color=RED, ls=(0, (3, 2)), connectionstyle="arc3,rad=-0.22", zorder=4))
-t(BX0 + 0.34, 1.58, "docs change:\nrecompile", size=7.0, style="italic", color=RED)
-# ---------------------------------------------------------------- (c) answer in code
-CX0, CW = 4.27, 2.00
-panel(ax, CX0, PY, CW, PH, "(c) Answer every question", "blue")
-for i, q in enumerate(["route: WASDE lock-up", "recipient: analyst", "purpose: trading", "t: 10:00 ET"]):
-    y = 2.40 - i * 0.18
-    ax.add_patch(FancyBboxPatch((CX0 + 0.10, y - 0.075), 1.18, 0.15, boxstyle="round,pad=0,rounding_size=0.03",
-                                fc="#EFEFEF", ec="none", zorder=5))
-    t(CX0 + 0.14, y, q, size=7.0, family="DejaVu Sans Mono")
-t(CX0 + 1.36, 2.31, "question", size=7.2, weight="bold", color=TINTS["blue"][2])
-RY0, RH = 0.98, 0.70
-subbox(ax, CX0 + 0.10, RY0, 1.80, RH, "blue", dashed=False, fill=lighten(TINTS["blue"][0], 0.2), lw=1.0)
-t(CX0 + 0.16, RY0 + RH - 0.03, SNOW + " resolver (code)", size=7.2, va="top", weight="bold", color=TINTS["blue"][2])
-NX, NY = CX0 + 1.68, RY0 + 0.27
-for i, (k, tn, _) in enumerate(parts):
-    y = RY0 + 0.43 - i * 0.16
-    f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((CX0 + 0.16, y - 0.06), 1.20, 0.12, boxstyle="round,pad=0,rounding_size=0.03", fc=f,
-                                ec=e, lw=0.7, zorder=5))
-    t(CX0 + 0.20, y, k + "  " + ["t in bound?", "use covered?", "checks done?"][i], size=7.0, color=tc)
-    ax.plot([CX0 + 1.37, NX - 0.09], [y, NY], color=GREY, lw=0.7, zorder=4)
-ax.add_patch(Circle((NX, NY), 0.09, fc="white", ec=TINTS["blue"][1], lw=1.1, zorder=6))
-t(NX, NY, "$\\wedge$", size=9, ha="center", weight="bold", color=TINTS["blue"][2])
-arrow(CX0 + 0.70, 1.71, CX0 + 0.70, RY0 + RH + 0.01)
-for i, (lab, tn) in enumerate([("available", "green"), ("unresolved", "yellow"), ("unavailable", "red")]):
-    pill(CX0 + 0.08 + i * 0.62, 0.52, 0.60, 0.20, lab, tn, size=7.0, bold=False)
-arrow(NX, NY - 0.10, NX - 0.30, 0.73)
-arrow(BX0 + 1.86, SY, CX0 + 0.10, RY0 + 0.12, color=TINTS["blue"][1], lw=1.2, rad=0.3)
-t(CX0 + 0.14, 0.86, "reused for every question", size=7.0, style="italic", color=TINTS["blue"][2])
-# ---------------------------------------------------------------- takeaway + legend
-takeaway(ax, 0.03, 0.04, 4.80, 0.30, "Without compiling, the same semantics goes in a direct prompt: one LLM call per question.",
-         tint="violet", size=7.4)
-subbox(ax, 4.90, 0.04, 1.37, 0.30, "grey", dashed=True, fill="white")
-t(4.97, 0.19, SPARK + " LLM call   " + SNOW + " code only", size=7.2)
-save(fig, HERE / "fig2_pipeline")
+check_canvas(fig, ax, W, H)
+for ext in ("pdf", "png"):
+    fig.savefig(HERE / f"fig2_pipeline.{ext}", bbox_inches="tight", pad_inches=0.01, dpi=300, facecolor="white")
 print("wrote", HERE / "fig2_pipeline.pdf")

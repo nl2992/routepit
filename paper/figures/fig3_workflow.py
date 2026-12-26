@@ -1,233 +1,152 @@
-"""Figure (appendix): the full RoutePIT process, panels restyled after the LatentStream schematics (dashed pastel panels
-with "(a) Title" headers inside), contents after the figures4papers Miscellaneous style (
-ImmunoStruct pastel boxes, gradient block arrows, monospace chips, dashed group boxes).
-a Build: hashed documentation and public records -> base cases -> minimal-pair variants -> six splits (Table splits).
-b Label: drafted from rules or hand contracts -> author check -> blind second annotator -> adjudication -> strict and
-  practical labels; no model output becomes a label.
-c Evaluate: every system ends in the shared resolver and is scored against the labels; RoutePIT-Hard is registered.
-All counts are from the paper (Section 4, Table splits). Drawn at textwidth (6.3 in)."""
+"""Figure (appendix): the full RoutePIT process, illustrated after the KPES overview figures and the LatentStream
+samples (dashed tinted panels, hand-lettered titles and takeaways, glyphs from sketch.py). Counts are from the paper
+(Section 4 and Table splits): 718 items in six splits; 592 real and perturbation items checked by the first annotator;
+119 items and 52 pair items relabelled blind (kappa 0.65 strict, 0.85 practical); 15 extra items adjudicated."""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from figstyle import PALETTE, TINTS, apply_style, box, canvas, line_arrow, save  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
-from matplotlib.patches import FancyArrow, FancyBboxPatch, Polygon  # noqa: E402
-from ls_style import panel  # noqa: E402
+from sketch import (AMBER, GREEN, GREEN_L, GREY, INK, MODEL, NAVY, NAVY_L, RED, TEAL, TEAL_L, VIOLET, VIOLET_L,  # noqa: E402
+                    arrow, canvas, card, check_canvas, chip3, cylinder, doc, doc_stack, flame, flow, frame, head,
+                    padlock, person, poly, snowflake, style, text, title)
+from matplotlib.patches import Circle, FancyBboxPatch, Rectangle  # noqa: E402
 
-PANEL_TINT = {"a": "teal", "b": "violet", "c": "blue"}
-
-apply_style(font_size=7)
-W, H = 6.3, 2.70
-fig, ax = canvas(W, H, figsize=(W, H))
-INK, GREY, RED = PALETTE["ink"], "#3A3A3A", PALETTE["red_strong"]
-BODY, SMALL, MONO, TITLE, LETTER = 7.0, 6.4, 5.8, 8.0, 11
+style()
+W, H = 63.0, 30.0
+fig, ax = canvas(H, W)
 
 
-def t(x, y, s, size=BODY, va="center", ha="left", **kw):
-    size = max(size, 7.0)  # print-size floor
-    kw.setdefault("color", INK)
-    kw.setdefault("linespacing", 1.2)
-    return ax.text(x, y, s, fontsize=size, va=va, ha=ha, zorder=6, **kw)
+def scale_icon(cx, cy, s=1.0, c=NAVY):
+    """Balance scale: adjudication."""
+    ax.plot([cx, cx], [cy - 0.9 * s, cy + 0.8 * s], color=c, lw=1.2, zorder=7)
+    ax.plot([cx - 1.0 * s, cx + 1.0 * s], [cy + 0.6 * s] * 2, color=c, lw=1.2, zorder=7)
+    ax.plot([cx - 0.5 * s, cx + 0.5 * s], [cy - 0.9 * s] * 2, color=c, lw=1.2, zorder=7)
+    for sx in (-1, 1):
+        x0 = cx + sx * 1.0 * s
+        ax.plot([x0 - 0.35 * s, x0, x0 + 0.35 * s], [cy - 0.1 * s, cy + 0.6 * s, cy - 0.1 * s], color=c, lw=0.7, zorder=7)
+        poly(ax, [(x0 - 0.45 * s, cy - 0.1 * s), (x0 + 0.45 * s, cy - 0.1 * s), (x0 + 0.25 * s, cy - 0.35 * s),
+                  (x0 - 0.25 * s, cy - 0.35 * s)], fc=NAVY_L, ec=c, lw=0.8, z=7)
 
 
-def grad_arrow(x0, y0, x1, y1, tint, width=0.075, head=0.16, head_len=0.09):
-    """Block arrow filled with a left-to-right gradient (light grey -> tint), dark same-hue edge (ImmunoStruct)."""
-    f, e, _ = TINTS[tint]
-    a = FancyArrow(x0, y0, x1 - x0, y1 - y0, width=width, head_width=head, head_length=head_len,
-                   length_includes_head=True, fc="none", ec=e, lw=0.8, zorder=4)
-    ax.add_patch(a)
-    cmap = LinearSegmentedColormap.from_list("g", ["#F2F2F2", f, tuple(0.5 * np.array(to_rgb(f)) + 0.5 * np.array(to_rgb(e)))])
-    xs, ys = sorted((x0, x1)), sorted((y0, y1))
-    pad = head / 2
-    horiz = abs(x1 - x0) >= abs(y1 - y0)
-    g = np.linspace(0, 1, 256)
-    img = g[None, :] if horiz else g[:, None]
-    if (horiz and x1 < x0) or (not horiz and y1 > y0):
-        img = img[:, ::-1] if horiz else img[::-1, :]
-    im = ax.imshow(img, cmap=cmap, extent=(xs[0] - pad, xs[1] + pad, ys[0] - pad, ys[1] + pad), aspect="auto",
-                   origin="lower", zorder=3, interpolation="bicubic")
-    im.set_clip_path(a)
-
-
-def trapezoid(x, y, w, h_left, h_right, tint, label, sub=None, title=None):
-    """Transform stage: wide input side on the left, narrow output side on the right (RNAGenScape encoder)."""
-    f, e, tc = TINTS[tint]
-    yc = y
-    pts = [(x, yc - h_left / 2), (x + w, yc - h_right / 2), (x + w, yc + h_right / 2), (x, yc + h_left / 2)]
-    ax.add_patch(Polygon(pts, closed=True, fc=f, ec=e, lw=1.2, zorder=4))
-    t(x + w * 0.45, yc + (0.05 if sub else 0), label, size=9.5, ha="center", style="italic", family="serif", color=tc)
-    if sub:
-        t(x + w * 0.45, yc - 0.12, sub, size=SMALL, ha="center", color=tc, style="italic")
-    if title:
-        t(x + w / 2, yc + h_left / 2 + 0.06, title, size=TITLE, ha="center", va="bottom", weight="bold", color=tc)
-
-
-def doc_icon(x, y, w, h):
-    """Document glyph (VIGIL teaser): thick dark outline, folded corner, text lines."""
-    c = 0.09
-    ax.add_patch(Polygon([(x, y), (x + w, y), (x + w, y + h - c), (x + w - c, y + h), (x, y + h)], closed=True,
-                         fc="white", ec=INK, lw=1.3, zorder=4, joinstyle="round"))
-    ax.add_patch(Polygon([(x + w - c, y + h), (x + w - c, y + h - c), (x + w, y + h - c)], closed=True, fc="#DDDDDD",
-                         ec=INK, lw=1.0, zorder=5))
-    for i in range(4):
-        yy = y + h - 0.13 - i * 0.075
-        ax.plot([x + 0.06, x + w - (0.16 if i == 0 else 0.07)], [yy, yy], color=INK, lw=1.0, zorder=5, solid_capstyle="round")
-
-
-def stacked_bar(x, y, w, h, tints, labels):
-    seg = h / len(tints)
-    for i, (tn, lab) in enumerate(zip(tints, labels)):
-        f, e, tc = TINTS[tn]
-        ax.add_patch(FancyBboxPatch((x, y + i * seg), w, seg, boxstyle="square,pad=0", fc=f, ec=e, lw=1.0, zorder=5))
-        t(x + w + 0.04, y + (i + 0.5) * seg, lab, size=SMALL, color=tc, weight="bold")
-
-
-def chip(x, y, w, h, s, tint="green", size=MONO, mono=True):
-    f, e, _ = TINTS[tint]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.02", fc=f, ec="none", zorder=4))
-    if mono:
-        t(x + 0.05, y + h / 2, s, size=size, family="monospace", weight="bold")
-    else:
-        t(x + 0.05, y + h / 2, s, size=size, style="italic")
-
-
-_LETTER = {"v": "a"}
-
-
-def letter(x, y, s):
-    """Panel letters now sit inside each panel header (LatentStream style); remember the letter for strip()."""
-    _LETTER["v"] = s
-
-
-
-
-def strip(x, y, w, h, text, tint="grey"):
-    """Dashed pastel panel with an in-panel "(a) Title" header (LatentStream schematics)."""
-    panel(ax, x - 0.05, 0.03, w + 0.10, H - 0.06, f"({_LETTER['v']}) {text}", PANEL_TINT[_LETTER["v"]], size=TITLE + 0.4)
-
-
-def node(x, y, w, h, title, lines, tint, tsize=6.6, lsize=5.7):
-    box(ax, x, y, w, h, tint=tint, round_=0.04, lw=1.0)
-    tc = TINTS[tint][2]
-    t(x + 0.06, y + h - 0.075, title, size=tsize, weight="bold", color=tc)
-    for i, s_ in enumerate(lines):
-        t(x + 0.06, y + h - 0.185 - i * 0.098, s_, size=lsize, style="italic")
-
-
-def down(x, y0, y1, tint="grey"):
-    grad_arrow(x, y0, x, y1, tint, width=0.05, head=0.11, head_len=0.06)
-
-
-COLS = [(0.10, 1.95), (2.17, 1.95), (4.24, 1.98)]
-TOP = 2.42
-
-# ---------------- a: build ----------------
-x, w = COLS[0]
-letter(0.0, H, "a")
-strip(x, TOP, w, 0.22, "Build the benchmark")
-doc_icon(x + 0.05, 1.92, 0.26, 0.32)
-t(x + 0.38, 2.17, "Documentation", size=6.6, weight="bold")
-t(x + 0.38, 2.05, "hashed snapshots", size=5.4, style="italic", color=GREY)
-t(x + 0.38, 1.95, "+ public records", size=5.4, style="italic", color=GREY)
-down(x + w / 2, 1.86, 1.74)
-t(x + w / 2, 1.66, "Base case: a record plus", size=6.6, ha="center", weight="bold")
-cx_ = x + 0.04
-for s_, cw in [("route", 0.36), ("recipient", 0.54), ("purpose", 0.48), ("cutoff", 0.43)]:
-    chip(cx_, 1.43, cw, 0.13, s_, tint="blue", size=5.0)
-    cx_ += cw + 0.02
-down(x + w / 2, 1.38, 1.26)
-t(x + w / 2, 1.18, "Minimal pairs: change one field", size=6.4, ha="center", weight="bold")
-t(x + w / 2, 1.07, "or view mode, or stamp precision", size=5.4, ha="center", style="italic", color=GREY)
-down(x + w / 2, 1.00, 0.92)
-# six splits as a proportional stacked bar
-splits = [("pilot", 181, "green"), ("held-out", 86, "teal"), ("transfer", 95, "blue"),
-          ("pert. 1", 120, "yellow"), ("pert. 2", 110, "yellow"), ("modality", 126, "violet")]
-tot = sum(n for _, n, _ in splits)
-bx, by, bh = x + 0.02, 0.52, 0.20
-cur = bx
-for lab, n, tn in splits:
-    ww = (w - 0.04) * n / tot
-    f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((cur, by), ww, bh, boxstyle="square,pad=0", fc=f, ec=e, lw=0.8, zorder=4))
-    t(cur + ww / 2, by + bh / 2, str(n), size=5.4, ha="center", weight="bold", color=tc)
-    low = lab in ("held-out", "pert. 1", "modality")
-    if low:  # leader line so a lowered label stays attached to its bar
-        ax.plot([cur + ww / 2] * 2, [by - 0.01, by - 0.10], color=GREY, lw=0.5)
-    t(cur + ww / 2, by - (0.15 if low else 0.07), lab, size=5.0, ha="center", color=GREY)
+# ================================ (a) build ================================
+frame(ax, 0.3, 0.3, 20.3, 29.4, TEAL, "#F2F8F8")
+title(ax, 10.45, 28.4, "(a) Build the benchmark", fs=8.6)
+cylinder(ax, 1.4, 20.6, 5.0, 5.8, TEAL, TEAL_L, lid=1.3)
+text(ax, 3.9, 22.9, "docs,\nhashed", fs=7.0)
+doc_stack(ax, 7.4, 21.9, 2.0, 2.6, c=INK)
+text(ax, 9.0, 20.9, "public\nrecords", fs=7.0, va="top")
+arrow(ax, 11.6, 23.5, 2.4, c=TEAL)
+card(ax, 14.3, 20.4, 5.7, 6.0, fc="white", ec=TEAL, lw=1.0, r=0.6)
+title(ax, 17.15, 25.6, "base case", c=TEAL, fs=7.4)
+for i, f in enumerate(["route", "recipient", "purpose", "cutoff"]):
+    y = 24.4 - 1.05 * i
+    ax.add_patch(FancyBboxPatch((14.8, y - 0.42), 4.7, 0.84, boxstyle="round,pad=0,rounding_size=0.2", fc=TEAL_L,
+                                ec="none", zorder=4))
+    text(ax, 17.15, y, f, fs=7.0)
+flow(ax, 17.15, 20.2, 17.15, 19.1, lw=0.9)
+title(ax, 9.0, 18.3, "minimal pairs: change one field", c=INK, fs=7.4)
+for x, rt, hl in [(1.6, "route A", False), (11.6, "route B", True)]:
+    card(ax, x, 13.2, 7.4, 3.9, fc="white", ec=INK, lw=0.9, r=0.5)
+    ax.add_patch(Rectangle((x + 0.5, 15.35), 6.4, 1.0, fc="#FFE58A" if hl else "#EEEEEE", ec="none", zorder=4))
+    text(ax, x + 3.7, 15.85, rt, fs=7.0, fontweight="bold" if hl else "normal")
+    text(ax, x + 3.7, 14.2, "same record", fs=7.0, c=GREY)
+flow(ax, 9.3, 15.15, 11.3, 15.15, lw=0.9)
+flow(ax, 11.3, 15.15, 9.3, 15.15, lw=0.9)
+text(ax, 10.3, 12.5, "or view mode, or stamp precision", fs=7.0, c=GREY, style="italic")
+splits = [("pilot", 181, GREEN, GREEN_L), ("held-out", 86, TEAL, TEAL_L), ("transfer", 95, NAVY, NAVY_L),
+          ("pert. 1", 120, AMBER, "#FBF0D2"), ("pert. 2", 110, AMBER, "#FBF0D2"), ("modality", 126, VIOLET, VIOLET_L)]
+x0, bw, tot = 1.4, 18.4, 718
+cur = x0
+for i, (lab, n, c, fc) in enumerate(splits):
+    ww = bw * n / tot
+    ax.add_patch(Rectangle((cur, 8.7), ww, 2.0, fc=fc, ec=c, lw=0.9, zorder=4))
+    text(ax, cur + ww / 2, 9.7, str(n), fs=7.0, c=c, fontweight="bold")
+    low = i % 2 == 1
+    if low:
+        ax.plot([cur + ww / 2] * 2, [8.7, 7.0], color=GREY, lw=0.5, zorder=3)
+    text(ax, cur + ww / 2, 6.5 if low else 7.9, lab, fs=7.0, c=GREY)
     cur += ww
-t(x + w + 0.0, by + bh + 0.10, "six splits, 718 items", size=6.4, ha="right", va="bottom", weight="bold")
-ax.plot([bx, bx + (w - 0.04) * 362 / tot], [0.27, 0.27], color=TINTS["green"][1], lw=1.0)
-t(bx + (w - 0.04) * 181 / tot, 0.19, "real documentation", size=5.2, ha="center", style="italic", color=TINTS["green"][2])
-ax.plot([bx + (w - 0.04) * 362 / tot, bx + w - 0.04], [0.27, 0.27], color=TINTS["violet"][1], lw=1.0, ls=(0, (2, 1.5)))
+xr = x0 + bw * 362 / tot
+ax.plot([x0, xr - 0.2], [5.2] * 2, color=GREEN, lw=1.1)
+ax.plot([xr + 0.2, x0 + bw], [5.2] * 2, color=VIOLET, lw=1.1, ls=(0, (3, 1.5)))
+text(ax, (x0 + xr) / 2, 4.3, "real documentation", fs=7.0, c=GREEN, style="italic")
+text(ax, (xr + x0 + bw) / 2, 4.3, "synthetic providers", fs=7.0, c=VIOLET, style="italic")
+title(ax, 10.45, 1.6, "718 items in six splits", c=TEAL, fs=7.8)
 
-t(bx + (w - 0.04) * 540 / tot, 0.19, "synthetic providers", size=5.2, ha="center", style="italic", color=TINTS["violet"][2])
+# ================================ (b) label ================================
+frame(ax, 21.35, 0.3, 20.3, 29.4, VIOLET, "#F7F2F9")
+title(ax, 31.5, 28.4, "(b) Label by people", fs=8.6)
+doc(ax, 22.5, 23.7, 2.2, 2.8, c=GREY)
+ax.plot([24.3, 25.3], [24.2, 25.6], color=AMBER, lw=2.4, zorder=8, solid_capstyle="round")  # pencil
+title(ax, 26.0, 25.9, "Draft labels", c=GREY, fs=7.4, ha="left")
+text(ax, 26.0, 24.4, "from explicit rules or hand\ncontracts, with cited spans", fs=7.0, ha="left", style="italic")
+rows = [(19.2, GREEN, GREEN_L, "1", "First annotator (author)", "checks all 592 real and\nperturbation items", False),
+        (13.4, TEAL, TEAL_L, "2", "Blind second annotator", "119 items + 52 pair items\n\u03ba 0.65 strict, 0.85 practical", True),
+        (7.6, NAVY, NAVY_L, "3", "Third annotator adjudicates", "disagreements + 15 items\nunder the same rules", False)]
+prev = 23.3
+for y, c, fc, k, ttl, sub, blind in rows:
+    flow(ax, 23.6, prev, 23.6, y + 2.05, lw=0.9)
+    person(ax, 23.6, y + 0.3, 1.0, c=c, fc=fc)
+    if blind:
+        ax.add_patch(Rectangle((22.8, y + 0.62), 1.6, 0.36, fc=c, ec=c, zorder=6))  # blindfold
+    ax.add_patch(Circle((24.75, y + 1.35), 0.42, fc=c, ec="white", lw=0.6, zorder=7))
+    text(ax, 24.75, y + 1.35, k, fs=7.0, c="white", fontweight="bold", z=9)
+    title(ax, 26.0, y + 1.1, ttl, c=c, fs=7.4, ha="left")
+    text(ax, 26.0, y - 0.45, sub, fs=7.0, ha="left", style="italic")
+    prev = y - 1.0
+scale_icon(39.6, 9.6, 0.9)
+for x, lab in [(23.0, "strict label"), (32.4, "practical label")]:
+    card(ax, x, 3.9, 8.6, 1.9, fc=NAVY_L, ec=NAVY, lw=1.0, r=0.5)
+    text(ax, x + 4.3, 4.85, lab, fs=7.2, c=NAVY, fontweight="bold")
+text(ax, 31.5, 3.0, "assumptions frozen before any run", fs=7.0, c=GREY, style="italic")
+title(ax, 31.5, 1.4, "Every label is written by people", c=VIOLET, fs=7.8)
 
-grad_arrow(x + w + 0.01, 1.30, COLS[1][0] - 0.02, 1.30, "grey", width=0.06, head=0.13, head_len=0.07)
+# ================================ (c) evaluate ================================
+frame(ax, 42.4, 0.3, 20.3, 29.4, NAVY, "#F1F6FC")
+title(ax, 52.55, 28.4, "(c) Score against the labels", fs=8.6)
+systems = [("Route-blind", "scalar or route-agnostic", GREY), ("Null contract", "reads no documentation", GREY),
+           ("Direct prompts", "plain, docs-first, typed", MODEL), ("Compiled contracts", "unchecked, reject, repair", VIOLET)]
+for i, (a_, b_, c) in enumerate(systems):
+    y = 25.6 - 2.55 * i
+    card(ax, 43.1, y - 1.1, 12.1, 2.2, fc="white", ec=c, lw=0.9, r=0.45)
+    if i == 2:
+        head(ax, 44.5, y - 0.05, 0.42)
+        flame(ax, 45.4, y + 0.6, 0.3)
+    elif i == 3:
+        doc(ax, 43.75, y - 0.75, 1.15, 1.45, c=VIOLET, lines=2)
+    elif i == 1:
+        doc(ax, 43.75, y - 0.75, 1.15, 1.45, c=GREY, lines=0)
+    else:
+        ax.add_patch(Rectangle((43.7, y - 0.25), 1.6, 0.5, fc="#DDDDDD", ec=GREY, lw=0.8, zorder=5))
+    text(ax, 46.2, y + 0.42, a_, fs=7.0, ha="left", fontweight="bold", c=c if c != GREY else INK)
+    text(ax, 46.2, y - 0.5, b_, fs=7.0, ha="left", style="italic")
+    flow(ax, 55.3, y, 57.4, 22.2 + 0.4 * (1.5 - i), lw=0.7)
+text(ax, 59.6, 27.2, "answer", fs=7.0, fontweight="bold", c=NAVY)
+for j, v in enumerate("TUF"):
+    chip3(ax, 59.6, 25.0 - 2.4 * j, v)
+arrow(ax, 52.55, 16.8, 1.6, c=GREEN, direction="down")
+card(ax, 43.1, 8.6, 18.9, 6.4, fc=GREEN_L, ec=GREEN, lw=1.1, r=0.6)
+title(ax, 44.0, 14.0, "Scores: code only, no LLM judge", c=GREEN, fs=7.4, ha="left")
+snowflake(ax, 60.9, 14.0, 0.45)
+for k, v in enumerate([0.55, 0.9, 0.35, 0.75]):
+    ax.add_patch(Rectangle((44.0 + 0.75 * k, 9.4), 0.55, 3.2 * v, fc=GREEN if k % 2 else "#9CC9A7", ec="none", zorder=5))
+ax.plot([43.8, 47.1], [9.4, 9.4], color=INK, lw=0.6, zorder=6)
+text(ax, 47.7, 11.3, "accuracy, strict + practical\nfalse-safe, false certification\npair accuracy, bootstrap CIs",
+     fs=7.0, ha="left", linespacing=1.3)
+card(ax, 43.1, 3.0, 18.9, 4.7, fc="#FBF3F3", ec=RED, lw=1.0, r=0.6, dashed=True)
+padlock(ax, 45.0, 5.6, 0.85, c=RED, fc="#F8D9D5")
+title(ax, 46.8, 6.7, "Locked test: RoutePIT-Hard", c=RED, fs=7.4, ha="left")
+text(ax, 46.8, 4.75, "non-author providers,\narms fixed before any case", fs=7.0, ha="left", style="italic")
+title(ax, 52.55, 1.4, "Scored by code, never by an LLM", c=NAVY, fs=7.8)
 
-# ---------------- b: label ----------------
-x, w = COLS[1]
-letter(COLS[1][0] - 0.12, H, "b")
-strip(x, TOP, w, 0.22, "Label by people")
-node(x, 1.94, w, 0.40, "Draft", ["from explicit rules or hand contracts", "with cited evidence spans"], "grey")
-down(x + w / 2, 1.92, 1.82)
-node(x, 1.42, w, 0.38, "First annotator (author)", ["checks all 592 real and", "perturbation items"], "green")
-down(x + w / 2, 1.40, 1.30)
-node(x, 0.90, w, 0.38, "Blind second annotator", [r"119 items, $\kappa$ 0.65 strict,", "0.85 practical; + 52 pair items"], "teal")
-down(x + w / 2, 0.88, 0.78)
-node(x, 0.38, w, 0.38, "Third annotator adjudicates", ["disagreements + 15 items", "under the same rules"], "blue")
-# output labels chips
-t(x + w / 2, 0.26, "strict label  |  practical label", size=6.2, ha="center", weight="bold", color=TINTS["blue"][2])
-t(x + w / 2, 0.13, "assumptions frozen before any run", size=5.2, ha="center", style="italic", color=GREY)
+# hand-offs between panels
+arrow(ax, 19.9, 15.15, 2.6, c=TEAL)
+arrow(ax, 40.9, 11.8, 2.6, c=VIOLET)
 
-grad_arrow(x + w + 0.01, 1.30, COLS[2][0] - 0.02, 1.30, "grey", width=0.06, head=0.13, head_len=0.07)
-
-# ---------------- c: evaluate ----------------
-x, w = COLS[2]
-letter(COLS[2][0] - 0.12, H, "c")
-strip(x, TOP, w, 0.22, "Evaluate against the labels", tint="blue")
-systems = [("Route-blind", "scalar or route-agnostic", "grey"),
-           ("Null contract", "reads no documentation", "grey"),
-           ("Direct prompts", "plain, docs-first, typed", "yellow"),
-           ("Compiled contracts", "unchecked, reject, repair", "violet")]
-for i, (a_, b_, tn) in enumerate(systems):
-    y = 2.12 - i * 0.215
-    f, e, tc = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((x, y), 1.22, 0.20, boxstyle="round,pad=0,rounding_size=0.03", fc=f, ec=e, lw=0.9, zorder=4))
-    t(x + 0.05, y + 0.135, a_, size=5.9, weight="bold", color=tc)
-    t(x + 0.05, y + 0.055, b_, size=5.0, style="italic")
-    line_arrow(ax, x + 1.23, y + 0.10, x + 1.39, 1.66, lw=0.7, style="-")
-# every system returns one of three answers; contracts reach it through the shared resolver
-box(ax, x + 1.40, 1.36, 0.58, 0.60, tint="blue", round_=0.05, lw=1.1)
-t(x + 1.69, 1.86, "answer", size=6.2, ha="center", weight="bold", color=TINTS["blue"][2])
-for j, (lab, tn) in enumerate([("avail.", "green"), ("unres.", "yellow"), ("unavail.", "red")]):
-    f, e, _ = TINTS[tn]
-    ax.add_patch(FancyBboxPatch((x + 1.46, 1.66 - j * 0.12), 0.46, 0.10, boxstyle="round,pad=0,rounding_size=0.02",
-                                fc=f, ec=e, lw=0.6, zorder=5))
-    t(x + 1.69, 1.71 - j * 0.12, lab, size=5.0, ha="center", weight="bold")
-t(x + w, 1.27, "contracts: via the shared resolver", size=4.9, ha="right", style="italic", color=GREY)
-down(x + 1.69, 1.22, 1.10, "blue")
-# metrics
-node(x, 0.62, w, 0.46, "Scores (code only, no LLM judge)",
-     ["accuracy, strict and practical", "false-safe, false certification", "pair accuracy, bootstrap CIs"], "green", lsize=5.5)
-# locked test
-ax.add_patch(FancyBboxPatch((x, 0.10), w, 0.40, boxstyle="round,pad=0,rounding_size=0.04", fc="#F4F4F4", ec=RED,
-                            lw=1.0, ls=(0, (3, 2)), zorder=2))
-t(x + 0.06, 0.40, "Locked test: RoutePIT-Hard", size=6.2, weight="bold", color=RED)
-t(x + 0.06, 0.27, "non-author providers,", size=5.3, style="italic")
-t(x + 0.06, 0.16, "arms fixed before any case", size=5.3, style="italic")
-
-fig.canvas.draw()
-r = fig.canvas.get_renderer()
-inv = ax.transData.inverted()
-for tt in ax.texts:
-    (bx0, by0), (bx1, by1) = inv.transform(tt.get_window_extent(r).get_points())
-    if bx0 < -0.01 or bx1 > W + 0.01 or by0 < -0.01 or by1 > H + 0.01:
-        print("OFF-CANVAS", repr(tt.get_text()[:30]))
-save(fig, HERE / "fig3_workflow")
+check_canvas(fig, ax, W, H)
+for ext in ("pdf", "png"):
+    fig.savefig(HERE / f"fig3_workflow.{ext}", bbox_inches="tight", pad_inches=0.01, dpi=300, facecolor="white")
 print("wrote", HERE / "fig3_workflow.pdf")

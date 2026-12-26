@@ -25,7 +25,7 @@
 Data documentation states when a record can be obtained, through which route, by whom and for what purpose, while a point-in-time pipeline keeps one timestamp.
 We present RoutePIT: a typed semantics for route-conditioned availability, with three answers (\textsc{available}, \textsc{unavailable}, \textsc{unresolved}), and a benchmark of 718 items.
 The semantics types every stated time (such as guaranteed, scheduled or typical), states possession apart from permission and gives each policy a scope; it can go into a direct prompt or be compiled once per access route into a contract that code evaluates.
-First, on synthetic documents that vary only how a time is worded, the typed timing categories remove the false-safe calls (admitting a record that is not provably usable) of a strong API model, deepseek-flash.
+First, on synthetic documents that vary only how a time is worded, a strong API model, deepseek-flash, given the typed rules and time zones answers all 126 items with no false-safe call (admitting a record that is not provably usable), against 105 with 8 such calls when reading the documentation first; the typed timing categories alone already remove those calls.
 Second, on real documentation, the semantics works directly in a prompt, at least as accurate as the same model's compiled contract.
 Third, compiling buys reuse, quotes located in the source and, when no prohibition has a start time and no permit has an end time, answers that stay \textsc{available} at every later time; it is faster than plain direct answering after about 1.5 questions per route.
 \end{abstract}
@@ -60,7 +60,7 @@ Policies have scope: an embargo may cover publication and not other uses.
 We give these questions a typed semantics and treat compilation as a way to reuse one reading of the documentation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; a \emph{checker}, deterministic code, tests each claim against its quote.
 
-Supplying the modality categories stops deepseek-flash, a DeepSeek API model, from admitting records on the strength of a schedule when only the wording of a time changes.
+Supplying the modality categories stops deepseek-flash, a DeepSeek API model, from admitting records on the strength of a schedule when only the wording of a time changes; with the typed rules and time zones it answers all 126 such items with no false-safe call.
 With documentation from real providers, that model does at least as well with the semantics written into its prompt as with a contract.
 Compiling buys reuse: one reading per route serves every later question, with its quotes attached.
 

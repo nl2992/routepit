@@ -57,10 +57,10 @@ for x, glyph, c, fc, k, q in parts:
     glyph(ax, x, 30.2, 1.2, c=c, fc=fc)
     title(ax, x - 2.2, 32.0, k, c=c, fs=8.6)
     text(ax, x, 26.6, q, fs=7.0)
-    flow(ax, x, 25.2, 31.5 + (x - 31.5) * 0.18, 23.75, lw=0.8)
-ax.add_patch(Circle((31.5, 22.95), 0.8, fc="white", ec=NAVY, lw=1.2, zorder=6))
-text(ax, 31.5, 22.95, "$\\wedge$", fs=9, c=NAVY, fontweight="bold")
-text(ax, 34.6, 22.95, "strong Kleene", fs=7.0, c=NAVY, ha="left", style="italic")
+    flow(ax, x, 25.2, 31.5 + (x - 31.5) * 0.16, 24.15, lw=0.8)
+ax.add_patch(Circle((31.5, 23.45), 0.7, fc="white", ec=NAVY, lw=1.2, zorder=6))
+text(ax, 31.5, 23.45, "$\\wedge$", fs=9, c=NAVY, fontweight="bold")
+text(ax, 34.6, 23.45, "strong Kleene", fs=7.0, c=NAVY, ha="left", style="italic")
 title(ax, 31.5, 21.4, "Usable only if all three hold", c=VIOLET, fs=7.8)
 
 # ============================== (c) unknown stays unknown ==============================

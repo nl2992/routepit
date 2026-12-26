@@ -20,8 +20,8 @@ deepseek-flash system & Right/126 & FS \\
 Clause-level NLI & 104 & 12 \\
 Direct, documentation first & 105 & 8 \\
 Direct, modality rules only & 119 & 0 \\
-Direct, typed rules + time zones & 126 & 0 \\
-Compiled contracts & 126 & 0 \\
+Direct, typed rules + time zones & \textbf{126} & \textbf{0} \\
+Compiled contracts & \textbf{126} & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \caption{Modality set (126 items, 60 pairs). Adding the typed modality rules to a direct prompt removes deepseek-flash's false-safe calls (FS); gpt-6-luna contracts also score 126 of 126 with no FS.}
@@ -108,7 +108,7 @@ Compiled once, a contract answers every later question in code and, under the co
 \toprule
 deepseek-flash, transfer & Direct, plain & Contracts \\
 \midrule
-Seconds per question & 10.9 & 1.4 \\
+Seconds per question & 10.9 & \textbf{1.4} \\
 Calls per later question & 1 & 0 \\
 Backward sequences (of 14) & 3 & 0 \\
 \bottomrule

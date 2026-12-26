@@ -70,8 +70,8 @@ The format answers the three difficulties in turn. The model chooses a timing mo
 
 Typing the time makes reading safe, in both uses of the semantics: in a prompt it gives the most accurate answers; compiled, contracts that admit no unsupported record at a labelled time.
 Given only the modality categories, deepseek-flash, a DeepSeek API model, stops admitting records on the strength of a schedule (false-safe calls fall from 8 to 0); with the typed rules and time zones it answers all 126 timing-wording items with no false-safe call, and so do its compiled contracts.
-On documentation from real providers, its contracts make no false-safe call at a labelled time on any of 58 records, and typed-semantics systems are the most accurate in both label regimes on providers that appear in no other split.
-Compiling buys reuse: one reading per route serves every later question in code, nearly eight times faster per question, with its quotes attached.
+On documentation from real providers, its contracts make no false-safe call at a labelled time on any of 58 records, its typed-rules prompt finds 34 of 35 available transfer records with none, and typed-semantics systems are the most accurate in both label regimes on providers that appear in no other split.
+Compiling buys reuse: one reading per route serves every later question in code, nearly eight times faster, with its quotes attached.
 
 \paragraph{Contributions.}
 (1) A typed, three-valued semantics of route-, recipient- and purpose-conditioned availability, with timing modalities, scoped policies and a shared resolver (\S\S\ref{sec:problem}--\ref{sec:method}).
@@ -174,9 +174,8 @@ We report accuracy, false-safe rate, and pair accuracy, the number of pairs with
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-RoutePIT shows that documentation can be read safely once every stated time is typed: with the typed semantics a model makes no false-safe call on timing wordings, deepseek-flash's compiled contracts make none at a labelled time on any real record, and code scores every three-valued answer against human labels.
-For one-off questions, put the typed rules in a direct prompt, the most accurate system on transfer providers under practical labels; when questions repeat, compile once per route, which for deepseek-flash breaks even after about 1.5 questions and answers every later question in code.
-RoutePIT-Hard, the locked test on providers chosen and annotated by other people, is the next step.
+RoutePIT shows that documentation can be read safely once every stated time is typed: a typed prompt makes no false-safe call on timing wordings, deepseek-flash's compiled contracts make none at a labelled time on any real record, and code scores every three-valued answer against human labels.
+For one-off questions, put the typed rules in a direct prompt, the most accurate system on transfer in both regimes and on held-out under practical labels (82 of 86); when questions repeat, compile once per route, which for deepseek-flash breaks even after about 1.5 questions.
 
 \section{Limitations}
 \label{sec:limitations}

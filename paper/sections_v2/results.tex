@@ -54,14 +54,14 @@ Contracts, no checker & 80--84 & 0 & 3--5 & 72--82 & 0 & 69--72 & 0 & 9--10 & 72
 \midrule
 \multicolumn{11}{l}{\textit{gpt-6-luna}} \\
 Direct, plain & 56 & 2 & 11 & 52 & 10 & 58 & 2 & 6 & 52 & 18 \\
-Contracts, repair & 67 & 0 & 5 & 65 & 0 & n/a & n/a & n/a & n/a & n/a \\
+Contracts, repair & 67 & 0 & 5 & 65 & 0 & -- & -- & -- & -- & -- \\
 \midrule
 \multicolumn{11}{l}{\textit{gemma3:12b}} \\
 Direct, plain & 46 & 5 & 45 & 35 & 59 & 19 & 19 & 58 & 38 & 47 \\
 Contracts, repair & 53--57 & 0 & 17 & 48--55 & 0 & 50 & 0 & 12 & 60--64 & 0--2 \\
 \bottomrule
 \end{tabular}
-\caption{On real documentation, the typed-rules direct prompt is at least as accurate as deepseek-flash's compiled contracts, and those contracts make no false-safe call at labelled times. Right: correct answers; FS: false-safe calls; adjudicated labels; bold: best Right per column. Ranges span runs; FS counts labelled times; FC: definitive answers on \textsc{unresolved} gold, shown under strict labels; n/a: not run; $^\dagger$added after the freeze. Coverage, recall and clause-level NLI: Table~\ref{tab:moved}.}
+\caption{On real documentation, the typed-rules direct prompt is at least as accurate as deepseek-flash's compiled contracts, and those contracts make no false-safe call at labelled times. Right: correct answers; FS: false-safe calls; adjudicated labels; bold: best Right per column. Ranges span runs; FS counts labelled times; FC: definitive answers on \textsc{unresolved} gold, shown under strict labels; --: not run; $^\dagger$added after the freeze. Coverage, recall and clause-level NLI: Table~\ref{tab:moved}.}
 \label{tab:main}
 \end{table*}
 

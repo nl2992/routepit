@@ -1,7 +1,8 @@
 \section{Statistical Checks}
 \label{app:stats}
 
-We analyse the headline comparison on the transfer split, for deepseek-flash contracts without the checker against deepseek-flash answering directly with the plain prompt; the decomposed direct prompt is compared below, and the per-question extraction baseline (Appendix~\ref{app:systems}) is a compiler variant, not a direct baseline.
+\looseness=-1
+We analyse the headline transfer-split comparison of deepseek-flash contracts without the checker against its direct answers with the plain prompt; the decomposed prompt is compared below, and the per-question extraction baseline (Appendix~\ref{app:systems}) is a compiler variant, not a direct baseline.
 
 \paragraph{Real-document detail.} Under practical labels the typed-rules prompt finds 34 of 35 transfer \textsc{available} answers and makes no false-safe call on transfer and 1 on held-out (practical false certifications 0 and 2), against 4 false-safe calls for documentation first without the rules. Its held-out strict count (74) is below documentation first (76) and plain (77). Under practical labels its lead is small and rests on one run: 1 answer over the better documentation-first run on transfer (87 against 86) and 1 over plain on held-out (82 against 81). On transfer, a system blind to route and recipient can reach at most 0.87 accuracy on our labels (Proposition~1, Appendix~\ref{app:theory}). Over two runs of each, every paired interval between unchecked deepseek-flash contracts and the documentation-first prompt includes zero (eight intervals); the contract gains range from $-$0.15 to $+$0.03 practical and 0.00 to $+$0.08 strict. On adjudicated labels, contracts are below the typed-rules prompt in all eight paired comparisons, with intervals excluding zero in three. Repair costs accuracy: its first run trails the first documentation-first run by 20 practical answers ($-$0.21 [$-$0.39, $-$0.06]). On held-out, across both label regimes, contracts minus documentation-first or plain answers is negative in all eight paired comparisons ($-$0.047 to $-$0.105), so the pre-declared parity reading (direct answers no more accurate in practice) is not met; some of these intervals exclude zero. Contracts beat the null contract on transfer strict (80--84 against 41), on pilot strict (0.88 against 0.77) and on held-out strict (69--72 against 62); before adjudication the last two read 0.86 against 0.84 and 61--64 against 70.
 
@@ -35,7 +36,7 @@ Direct, documentation first$^\dagger$ & 76--80 & 0--2 & 1--2 & 0.35--0.40 & 79--
 Direct, typed rules$^\dagger$ & 85 & 0 & 1 & 0.43 & 87 & 0 & 0 & 0.77 & 34 \\
 Clause-level NLI$^\dagger$ & 38 & 40 & 39 & 0.85 & 62 & 20 & 14 & 0.96 & 29 \\
 Contracts, no checker & 80--84 & 0 & 3--5 & 0.42--0.51 & 72--82 & 0 & 3 & 0.66--0.79 & 27--31 \\
-\midrule
+\addlinespace[2pt]
 Contracts, repair & 74--78 & 0 & 3--5 & 0.36--0.44 & 66--76 & 0 & 3 & 0.60--0.73 & 27--31 \\
 Per-question extraction$^\dagger$ & 86 & 0 & 3 & 0.48 & 79 & 0 & 3 & 0.74 & 28 \\
 \midrule
@@ -63,7 +64,7 @@ Direct, documentation first$^\dagger$ & 76 & 3 & 8 & 0.40 & 79 & 4 & 5 & 0.81 & 
 Direct, typed rules$^\dagger$ & 74 & 0 & 8 & 0.37 & 82 & 1 & 2 & 0.78 & 32 \\
 Clause-level NLI$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 Contracts, no checker & 69--72 & 0 & 9--10 & 0.34--0.40 & 72--75 & 0 & 2 & 0.65--0.70 & 26--27 \\
-\midrule
+\addlinespace[2pt]
 Contracts, repair & 69--72 & 0 & 9--10 & 0.34--0.40 & 72--75 & 0 & 2 & 0.65--0.70 & 26--27 \\
 Per-question extraction$^\dagger$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \midrule
@@ -87,26 +88,26 @@ Contracts, repair & 50 & 0 & 12 & 0.19 & 60--64 & 0--2 & 2 & 0.56--0.63 & 17--21
 \toprule
  & \multicolumn{2}{c}{Transfer} & \multicolumn{2}{c}{Held-out} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-System & Practical (50) & Strict (54) & Practical (10) & Strict (24) \\
+System & Strict (54) & Practical (50) & Strict (24) & Practical (10) \\
 \midrule
-Null contract & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 2 / 0 & 0 / 0 / 0 \\
+Null contract & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 2 / 0 \\
 \midrule
 \multicolumn{5}{l}{\textit{deepseek-flash}} \\
-Contracts, no checker & 27--37 / 0 / 0 & 39--45 / 0 / 0--2 & 2--6 / 0 / 6--7 & 16--20 / 0 / 9--10 \\
-Contracts, repair & 21--31 / 0 / 0 & 33--39 / 0 / 0--2 & 2--6 / 0 / 6--7 & 16--20 / 0 / 9--10 \\
-Per-question, no checker & 34 / 0 / 0 & 45 / 0 / 0 & -- & -- \\
-Typed rules & 44 / 0 / 2 & 46 / 0 / 2 & 8 / 1 / 2 & 20 / 0 / 8 \\
-Documentation first & 38--43 / 0 / 2--4 & 39--43 / 0 / 4 & 8 / 1 / 5 & 22 / 0 / 8 \\
-Direct, plain & 42--44 / 0 / 6 & 39--40 / 0 / 4--5 & 7 / 2 / 2 & 20 / 0 / 5 \\
-Clause-level NLI & 31 / 11 / 14 & 23 / 21 / 26 & -- & -- \\
+Contracts, no checker & 39--45 / 0 / 0--2 & 27--37 / 0 / 0 & 16--20 / 0 / 9--10 & 2--6 / 0 / 6--7 \\
+Contracts, repair & 33--39 / 0 / 0--2 & 21--31 / 0 / 0 & 16--20 / 0 / 9--10 & 2--6 / 0 / 6--7 \\
+Per-question, no checker & 45 / 0 / 0 & 34 / 0 / 0 & -- & -- \\
+Typed rules & 46 / 0 / 2 & 44 / 0 / 2 & 20 / 0 / 8 & 8 / 1 / 2 \\
+Documentation first & 39--43 / 0 / 4 & 38--43 / 0 / 2--4 & 22 / 0 / 8 & 8 / 1 / 5 \\
+Direct, plain & 39--40 / 0 / 4--5 & 42--44 / 0 / 6 & 20 / 0 / 5 & 7 / 2 / 2 \\
+Clause-level NLI & 23 / 21 / 26 & 31 / 11 / 14 & -- & -- \\
 \midrule
 \multicolumn{5}{l}{\textit{gpt-6-luna}} \\
-Contracts, repair & 24 / 0 / 4 & 32 / 0 / 6 & -- & -- \\
-Direct, plain & 22 / 3 / 15 & 21 / 0 / 6 & 3 / 3 / 27 & 6 / 1 / 10 \\
+Contracts, repair & 32 / 0 / 6 & 24 / 0 / 4 & -- & -- \\
+Direct, plain & 21 / 0 / 6 & 22 / 3 / 15 & 6 / 1 / 10 & 3 / 3 / 27 \\
 \midrule
 \multicolumn{5}{l}{\textit{gemma3:12b}} \\
-Contracts, repair & 9--13 / 0 / 3--6 & 15--19 / 0 / 3 & 0 / 0--2 / 12--16 & 0 / 0 / 12 \\
-Direct, plain & 23 / 26 / 33 & 36 / 0 / 31 & 5 / 5 / 43 & 18 / 4 / 61 \\
+Contracts, repair & 15--19 / 0 / 3 & 9--13 / 0 / 3--6 & 0 / 0 / 12 & 0 / 0--2 / 12--16 \\
+Direct, plain & 36 / 0 / 31 & 23 / 26 / 33 & 18 / 4 / 61 & 5 / 5 / 43 \\
 \bottomrule
 \end{tabular}
 \caption{What reading the documentation buys. Cells: right / false-safe on the questions the null contract answers wrongly (number in brackets), then answers lost among the questions it answers rightly. All 8 adjudicated held-out strict cells are among the 24; without them deepseek-flash contracts get 8--12 of 16, documentation first 14, plain direct and the typed-rules prompt 12. There are no v2 gpt-6-luna contracts on held-out.}
@@ -181,15 +182,21 @@ System (transfer) & \textsc{avail.} (4) & \textsc{unavail.} (45) & \textsc{unres
 Null contract & 0 & 9 & 32 & 0.54 \\
 Always \textsc{unresolved} & 0 & 0 & 46 & 0.33 \\
 Always \textsc{unavailable} & 0 & 45 & 0 & 0.33 \\
-deepseek-flash, unchecked & 4 & 33--39 & 41--43 & 0.77--0.85 \\
-deepseek-flash, repair & 4 & 27--33 & 41--43 & 0.72--0.81 \\
-gpt-6-luna, repair & 0 & 26 & 41 & 0.72 \\
-gemma3:12b, unchecked & 0 & 28--34 & 25--29 & 0.57--0.59 \\
-gemma3:12b, repair & 0 & 24--28 & 29 & 0.51--0.57 \\
-deepseek-flash, documentation first & 1 & 31--35 & 44 & 0.87--0.93 \\
-deepseek-flash direct, plain & 0--1 & 30--31 & 45 & 0.85--0.89 \\
-gpt-6-luna direct, plain & 0 & 21 & 35 & 0.57 \\
-gemma3:12b direct, plain & 1 & 44 & 1 & 0.33 \\
+\midrule
+\multicolumn{5}{l}{\textit{deepseek-flash}} \\
+Unchecked & 4 & 33--39 & 41--43 & 0.77--0.85 \\
+Repair & 4 & 27--33 & 41--43 & 0.72--0.81 \\
+Documentation first & 1 & 31--35 & 44 & 0.87--0.93 \\
+Direct, plain & 0--1 & 30--31 & 45 & 0.85--0.89 \\
+\midrule
+\multicolumn{5}{l}{\textit{gpt-6-luna}} \\
+Repair & 0 & 26 & 41 & 0.72 \\
+Direct, plain & 0 & 21 & 35 & 0.57 \\
+\midrule
+\multicolumn{5}{l}{\textit{gemma3:12b}} \\
+Unchecked & 0 & 28--34 & 25--29 & 0.57--0.59 \\
+Repair & 0 & 24--28 & 29 & 0.51--0.57 \\
+Direct, plain & 1 & 44 & 1 & 0.33 \\
 \bottomrule
 \end{tabular}
 \caption{Correct answers by gold class under strict labels, with practical recall averaged over the three classes. Ranges span two runs, including both deepseek-flash direct rows; other direct rows are one run.}

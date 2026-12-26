@@ -37,13 +37,13 @@ for i, (q, typ, c) in enumerate(rows):
     if typ == "guaranteed":
         ax.add_patch(Rectangle((13.4, y - 0.8), 3.8, 0.5, fc=TEAL_L, ec=TEAL, lw=0.9, zorder=4))
         ax.plot([17.2, 17.2], [y - 0.95, y - 0.15], color=INK, lw=1.0, zorder=5)
-        text(ax, 12.85, y - 1.05, "\u2113", fs=7.4, style="italic")
-        text(ax, 17.75, y - 1.05, "u", fs=7.4, style="italic")
+        text(ax, 12.7, y - 1.05, "\u2113", fs=7.4, style="italic")
+        text(ax, 18.05, y - 1.25, "u", fs=7.4, style="italic")
     else:
         fc = NAVY_L if typ == "scheduled" else VIOLET_L
         ax.add_patch(Polygon([(13.4, y - 0.8), (18.6, y - 0.8), (19.2, y - 0.55), (18.6, y - 0.3), (13.4, y - 0.3)],
                              closed=True, fc=fc, ec=c, lw=0.9, ls=(0, (3, 1.5)), zorder=4))
-        text(ax, 12.85, y - 1.05, "\u2113", fs=7.4, style="italic")
+        text(ax, 12.7, y - 1.05, "\u2113", fs=7.4, style="italic")
         text(ax, 19.7, y - 0.55, "?", fs=7.4, c=c, fontweight="bold")
 title(ax, 10.45, 21.6, "A schedule is not a guarantee", c=TEAL, fs=7.8)
 
@@ -105,9 +105,9 @@ for i, (k, c, lab) in enumerate(fields):
     text(ax, 21.2, y + 0.15, lab, fs=7.0, ha="left")
     ax.add_patch(Rectangle((21.2, y - 0.62), 4.9, 0.32, fc="#FFE58A", ec="none", alpha=0.85, zorder=4))  # quote
 text(ax, 19.4, 7.4, "each claim quoted", fs=7.0, ha="left", style="italic", c=GREY)
-magnifier(ax, 29.0, 12.0, 0.75)
-text(ax, 29.3, 8.2, "checker", fs=7.0, c=TEAL)
-snowflake(ax, 29.3, 7.15, 0.42)
+magnifier(ax, 29.2, 12.0, 0.6)  # checker unit: centred on rows P and V
+text(ax, 29.2, 10.3, "checker", fs=7.0, c=TEAL)
+snowflake(ax, 29.2, 9.1, 0.42)
 # store
 arrow(ax, 31.7, 11.4, 2.4, c=VIOLET)
 cylinder(ax, 34.4, 7.2, 6.2, 8.4, VIOLET, VIOLET_L, lid=1.6)

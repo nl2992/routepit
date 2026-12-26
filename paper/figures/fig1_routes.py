@@ -26,24 +26,24 @@ acc = datetime.fromisoformat(item["record"]["acceptance_utc"])
 cut = acc + timedelta(seconds=30)
 
 ROUTES = [  # (route id, recipient, label, window text, segments as (x0, x1, kind))
-    ("sec_website", "public", "sec.gov\nwebsite", "typically 1\u20133 min; not guaranteed;\nno timestamp kept", [(1.0, 2.6, "typ"), (2.6, 6.2, "assume")]),
-    ("sec_submissions_api", "public", "data.sec.gov\nAPI", "typically < 1 s;\nmay be longer at peak", [(1.0, 1.5, "typ"), (1.5, 6.2, "assume")]),
-    ("sec_bulk_zip", "public", "nightly\nbulk ZIP", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "assume"), (7.18, 7.32, "typ")]),
-    ("sec_pds", "subscriber", "PDS feed\n(subscribers)", "after the website;\nno timing published", [(1.6, 9.8, "unknown")]),
-    ("local_store", "internal_system", "our local\nstore", "exact: when we\nfetched it", [(9.3, 9.3, "exact")]),
+    ("sec_website", "public", "sec.gov website", "typically 1\u20133 min; not guaranteed;\nno timestamp kept", [(1.0, 2.6, "typ"), (2.6, 6.2, "assume")]),
+    ("sec_submissions_api", "public", "data.sec.gov API", "typically < 1 s;\nmay be longer at peak", [(1.0, 1.5, "typ"), (1.5, 6.2, "assume")]),
+    ("sec_bulk_zip", "public", "nightly bulk ZIP", "republished ~03:00 ET\nthe next night", [(7.0, 8.0, "assume"), (7.18, 7.32, "typ")]),
+    ("sec_pds", "subscriber", "PDS feed\n(subscribers)", "after the website;\nno published timing", [(1.6, 9.8, "unknown")]),
+    ("local_store", "internal_system", "our local store", "exact: when we\nfetched it", [(9.3, 9.3, "exact")]),
 ]
 W, H = 63.0, 23.0
 fig, ax = canvas(H, W)
 frame(ax, 0.2, 3.9, 45.0, 18.9, NAVY, "#F1F6FC")
 frame(ax, 45.5, 3.9, 17.3, 18.9, RED, "#FDF4F3")
-title(ax, 1.2, 21.7, "One filing, five routes", fs=8.6, ha="left")
-title(ax, 54.15, 21.7, "answer at cutoff", fs=8.6)
+title(ax, 22.7, 21.7, "One filing, five routes", fs=8.6)
+title(ax, 54.15, 21.7, "Answer at cutoff", fs=8.6)
 title(ax, 1.2, 20.2, "Apple 10-K filing", c=GREY, fs=7.4, ha="left")
 title(ax, 49.9, 20.2, "RoutePIT", c=NAVY, fs=7.4)
 title(ax, 57.5, 20.2, "scalar gate", c=RED, fs=7.4)
 
 # time axis (symbolic, not to scale)
-x0, x1, AX = 13.0, 44.6, 6.6
+x0, x1, AX = 13.0, 44.6, 7.1
 
 
 def tx(u):  # u in 0..10 symbolic units -> x
@@ -56,7 +56,7 @@ for u, lab in [(1.0, "acceptance\n08:05:15 ET"), (2.6, "+3 min"), (6.2, "+24 h")
     ax.plot([tx(u)] * 2, [AX - 0.2, AX + 0.2], color=GREY, lw=1.0, zorder=3)
     text(ax, tx(u) + (0.45 if lab == "+24 h" else 0), AX - 0.4, lab, c=GREY, va="top",
          ha="right" if lab == "+24 h" else "center")
-text(ax, tx(4.4), AX - 1.9, "time (not to scale)", c=GREY, style="italic")
+text(ax, tx(0.4) - 0.4, AX, "time (not to scale)", c=GREY, style="italic", ha="right")
 ax.plot([tx(1.2)] * 2, [AX, 19.6], color=RED, lw=1.2, ls=(0, (3, 2)), zorder=3)
 text(ax, tx(1.2) + 0.35, AX + 0.65, "cutoff: +30 s", c=RED, ha="left", fontweight="bold")
 
@@ -85,10 +85,10 @@ def glyph(rid, gx, gy):
 
 scalar = "AVAILABLE" if cut >= acc else "UNAVAILABLE"
 for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
-    y = 18.4 - 2.45 * k
-    card(ax, 0.9, y - 1.1, 11.4, 2.2, fc="white", ec=INK, lw=0.8, r=0.5)
+    y = 18.4 - 2.3 * k
+    card(ax, 0.9, y - 1.05, 11.4, 2.1, fc="white", ec=INK, lw=0.8, r=0.5)
     glyph(rid, 2.6, y)
-    text(ax, 8.0, y, lab, linespacing=1.0)
+    text(ax, 8.2 if "\n" in lab else 8.0, y, lab, linespacing=0.9)
     yb = y - 0.45
     ax.plot([tx(0.4), tx(10)], [yb] * 2, color="#BBBBBB", lw=0.6, zorder=1)
     for a, b, kind in segs:
@@ -103,12 +103,14 @@ for k, (rid, recip, lab, wtxt, segs) in enumerate(ROUTES):
     if scalar == "AVAILABLE" and lab_rp != "AVAILABLE":  # the gate certifies what the documentation does not guarantee
         text(ax, 61.8, y, "\u00d7", fs=9.0, c=RED, fontweight="bold", z=9)
 
+title(ax, 54.15, 6.0, "the gate says AVAILABLE\non all five", c=RED, fs=7.8, linespacing=1.35)
+
 # takeaway banner with the legend at its right end
 card(ax, 0.2, 0.2, 62.6, 3.3, fc="#DCEBFA", ec=NAVY, r=0.8, dashed=True, z=1)
 title(ax, 17.0, 2.5, "One stamp admits all five routes at +30 s", c=NAVY, fs=8.6)
 text(ax, 17.0, 1.05, "RoutePIT: one window per route, read from documentation", c=NAVY, fontfamily=HAND)
 for lx, ly, kind, lab in [(35.0, 2.5, "typ", "documented window"), (35.0, 1.05, "assume", "named assumption"),
-                          (49.0, 2.5, "unknown", "no timing published")]:
+                          (49.0, 2.5, "unknown", "no published timing")]:
     ax.add_patch(Rectangle((lx, ly - 0.35), 1.7, 0.7, lw=0.8, zorder=4, **SEG[kind]))
     text(ax, lx + 2.3, ly, lab, ha="left")
 text(ax, 49.85, 1.05, "\u00d7", fs=9.0, c=RED, fontweight="bold")

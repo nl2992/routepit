@@ -81,8 +81,9 @@ frame(ax, 21.35, 0.3, 20.3, 29.4, VIOLET, "#F7F2F9")
 title(ax, 31.5, 28.4, "(b) Label by people", fs=8.6)
 doc(ax, 22.5, 23.7, 2.2, 2.8, c=GREY)
 ax.plot([24.3, 25.3], [24.2, 25.6], color=MODEL, lw=2.4, zorder=8, solid_capstyle="round")  # pencil
-title(ax, 26.0, 25.9, "Draft labels", c=GREY, fs=7.4, ha="left")
-text(ax, 26.0, 24.4, "from explicit rules or hand\ncontracts, with cited spans", fs=7.0, ha="left", style="italic")
+title(ax, 26.0, 25.4, "Draft labels", c=GREY, fs=7.4, ha="left", va="baseline")
+for j, line in enumerate(["from explicit rules or hand", "contracts, with cited spans"]):
+    text(ax, 26.0, 24.2 - 1.15 * j, line, fs=7.0, ha="left", va="baseline", style="italic")
 rows = [(19.2, GREEN, GREEN_L, "1", "First annotator (author)", "checks all 592 real and\nperturbation items", False),
         (13.4, TEAL, TEAL_L, "2", "Blind second annotator", "119 items + 52 pair items\n\u03ba 0.65 strict, 0.85 practical", True),
         (7.6, NAVY, NAVY_L, "3", "Third annotator adjudicates", "disagreements + 15 items\nunder the same rules", False)]
@@ -94,14 +95,15 @@ for y, c, fc, k, ttl, sub, blind in rows:
         ax.add_patch(Rectangle((22.8, y + 0.62), 1.6, 0.36, fc=c, ec=c, zorder=6))  # blindfold
     ax.add_patch(Circle((24.75, y + 1.35), 0.42, fc=c, ec="white", lw=0.6, zorder=7))
     text(ax, 24.75, y + 1.35, k, fs=7.0, c="white", fontweight="bold", z=9)
-    title(ax, 26.0, y + 1.1, ttl, c=c, fs=7.4, ha="left")
-    text(ax, 26.0, y - 0.45, sub, fs=7.0, ha="left", style="italic")
+    title(ax, 26.0, y + 1.0, ttl, c=c, fs=7.4, ha="left", va="baseline")
+    for j, line in enumerate(sub.split("\n")):  # fixed baselines: same title-to-subtitle offset in all blocks
+        text(ax, 26.0, y - 0.2 - 1.15 * j, line, fs=7.0, ha="left", va="baseline", style="italic")
     prev = y - 1.0
 scale_icon(39.4, 7.0, 0.8)
-for x, lab in [(23.0, "strict label"), (32.4, "practical label")]:
-    card(ax, x, 3.9, 8.6, 1.9, fc=NAVY_L, ec=NAVY, lw=1.0, r=0.5)
-    text(ax, x + 4.3, 4.85, lab, fs=7.2, c=NAVY, fontweight="bold")
-text(ax, 31.5, 3.0, "assumptions frozen before any run", fs=7.0, c=GREY, style="italic")
+for x, lab in [(22.5, "strict label"), (31.9, "practical label")]:
+    card(ax, x, 3.6, 8.6, 1.9, fc=NAVY_L, ec=NAVY, lw=1.0, r=0.5)
+    text(ax, x + 4.3, 4.55, lab, fs=7.2, c=NAVY, fontweight="bold")
+text(ax, 31.5, 2.75, "assumptions frozen before any run", fs=7.0, c=GREY, style="italic")
 title(ax, 31.5, 1.4, "Every label is written by people", c=VIOLET, fs=7.8)
 
 # ================================ (c) evaluate ================================
@@ -126,13 +128,13 @@ for i, (a_, b_, c) in enumerate(systems):
     flow(ax, 58.2, y, 58.5, y, lw=0.8, head=False)
 ax.plot([58.5, 58.5], [25.6 - 2.55 * 3, 25.6], color=INK, lw=0.8, zorder=4)  # one bracket over all systems
 flow(ax, 58.5, 21.8, 59.4, 21.8, lw=0.8)
-text(ax, 60.6, 26.9, "answer", fs=7.0, fontweight="bold", c=NAVY)
+text(ax, 60.45, 26.25, "answer", fs=7.0, fontweight="bold", c=NAVY)
 for j, v in enumerate("TUF"):
-    chip3(ax, 60.6, 24.2 - 2.4 * j, v)
+    chip3(ax, 60.45, 24.2 - 2.4 * j, v)
 arrow(ax, 52.55, 16.8, 1.6, c=GREEN, direction="down")
 card(ax, 43.1, 8.6, 18.9, 6.4, fc=GREEN_L, ec=GREEN, lw=1.1, r=0.6)
-title(ax, 44.0, 14.0, "Scores: code only, no LLM judge", c=GREEN, fs=7.4, ha="left")
-snowflake(ax, 61.35, 14.0, 0.42)
+title(ax, 43.55, 14.0, "Scores: code only, no LLM judge", c=GREEN, fs=7.3, ha="left")
+snowflake(ax, 60.95, 14.0, 0.42)
 for k, v in enumerate([0.55, 0.9, 0.35, 0.75]):
     ax.add_patch(Rectangle((44.0 + 0.75 * k, 9.4), 0.55, 3.2 * v, fc=GREEN if k % 2 else "#9CC9A7", ec="none", zorder=5))
 ax.plot([43.8, 47.1], [9.4, 9.4], color=INK, lw=0.6, zorder=6)

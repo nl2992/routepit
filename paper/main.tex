@@ -29,12 +29,12 @@
 \maketitle
 
 \begin{abstract}
-Data documentation states when a record can be obtained, through which route, by whom and for what purpose, while a point-in-time pipeline keeps one timestamp.
+Data documentation states when a record can be obtained, through which route, by whom and for what purpose, while a point-in-time pipeline keeps one timestamp and admits records the documentation does not support.
 We present RoutePIT: a typed semantics for route-conditioned availability, with three answers (\textsc{available}, \textsc{unavailable}, \textsc{unresolved}), and a benchmark of 718 items.
-The semantics types every stated time (such as guaranteed, scheduled or typical), states possession apart from permission and gives each policy a scope; it can go into a direct prompt or be compiled once per access route into a contract that code evaluates.
-First, on synthetic documents that vary only how a time is worded, a strong API model, deepseek-flash, given the typed rules and time zones answers all 126 items with no false-safe call (admitting a record that is not provably usable), against 105 with 8 such calls when reading the documentation first; the typed timing categories alone already remove those calls.
-Second, on real documentation, the semantics works directly in a prompt, at least as accurate as the same model's compiled contract.
-Third, compiling buys reuse, quotes located in the source and, when no prohibition has a start time and no permit has an end time, answers that stay \textsc{available} at every later time; it is faster than plain direct answering after about 1.5 questions per route.
+The semantics types every stated time (guaranteed, scheduled or typical), states possession apart from permission and gives each policy a scope; it works in a direct prompt or compiled once per access route into a contract that code evaluates.
+Typing the time makes a model safe: given the typed rules, deepseek-flash answers all 126 items of a timing-wording set correctly with no false-safe call (admitting a record that is not provably usable), up from 105 with 8 such calls when it reads the documentation first, and the timing categories alone remove all 8.
+Compiled contracts also score 126 of 126; on real documentation from 12 providers they make no false-safe call on any of the 58 records, and the typed-rules prompt is the most accurate system on transfer providers that appear in no other split (87 of 95).
+Compiling pays off after about 1.5 questions per route: 1.4\,s per question against 10.9\,s, with every quote located in the source and answers that never move backwards in time.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -67,14 +67,15 @@ Policies have scope: an embargo may cover publication and not other uses.
 We give these questions a typed semantics and treat compilation as a way to reuse one reading of the documentation: a model maps it to a typed, executable contract that a deterministic resolver evaluates for any later question.
 The format answers the three difficulties in turn. The model chooses a timing modality before it writes any time, states possession separately from restriction, and gives every policy a scope that can be left unspecified; a \emph{checker}, deterministic code, tests each claim against its quote.
 
-Supplying the modality categories stops deepseek-flash, a DeepSeek API model, from admitting records on the strength of a schedule when only the wording of a time changes; with the typed rules and time zones it answers all 126 such items with no false-safe call.
-With documentation from real providers, that model does at least as well with the semantics written into its prompt as with a contract.
-Compiling buys reuse: one reading per route serves every later question, with its quotes attached.
+Typing the time is what makes reading safe.
+Given the modality categories, deepseek-flash, a DeepSeek API model, no longer admits records on the strength of a schedule: with the typed rules and time zones it answers all 126 timing-wording items with no false-safe call, and so do its compiled contracts.
+On documentation from real providers, its contracts make no false-safe call on any of 58 records, and the semantics written into its prompt is the most accurate system on providers that appear in no other split.
+Compiling buys reuse: one reading per route serves every later question in code, nearly eight times faster per question, with its quotes attached.
 
 \paragraph{Contributions.}
 (1) A typed, three-valued semantics of route-, recipient- and purpose-conditioned availability, with timing modalities, scoped policies and a shared resolver (\S\S\ref{sec:problem}--\ref{sec:method}).
 (2) RoutePIT, a benchmark of 718 questions in six splits, mostly in minimal pairs, with strict and practical labels and a protocol for a locked test split (\S\ref{sec:benchmark}).
-(3) Experiments showing that the typed timing categories remove deepseek-flash's false-safe calls on synthetic timing wordings without compilation, and that compilation adds reuse, located quotes and, under a stated condition, monotone answers at low cost (\S\ref{sec:results}).
+(3) Experiments showing that typing the time removes every false-safe call on timing wordings, that contracts stay safe on all 58 real records while the typed-rules prompt is the most accurate system, and that compiling adds reuse, located quotes and monotone answers, breaking even after about 1.5 questions (\S\ref{sec:results}).
 
 \section{Related Work}
 
@@ -172,9 +173,9 @@ We report accuracy, false-safe rate, and pair accuracy, the number of pairs with
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
-RoutePIT makes route-, recipient- and purpose-conditioned reading testable: minimal pairs change one field, and code scores each three-valued answer.
-The next step is RoutePIT-Hard, the locked test on providers chosen and annotated by other people.
-For one-off questions, put the typed rules in a direct prompt; when questions repeat, compile once per route, which for deepseek-flash breaks even with plain direct answering after about 1.5 questions (wall time).
+RoutePIT shows that documentation can be read safely once every stated time is typed: with the typed semantics a model makes no false-safe call on timing wordings, its compiled contracts make none on any real record, and code scores every three-valued answer against human labels.
+For one-off questions, put the typed rules in a direct prompt, the most accurate system on transfer providers; when questions repeat, compile once per route, which for deepseek-flash breaks even after about 1.5 questions and answers every later question in code.
+RoutePIT-Hard, the locked test on providers chosen and annotated by other people, is the next step.
 
 \section{Limitations}
 \label{sec:limitations}

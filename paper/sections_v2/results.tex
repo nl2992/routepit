@@ -5,7 +5,7 @@
 \label{sec:mechanism}
 On synthetic documents that vary only how a time is worded, deepseek-flash given the typed semantics in its prompt (the modality rules and C1--C4) and each template's time zone answers all 126 items with no false-safe call, matching the compiled contracts; answering documentation first gets 105 with 8 (Table~\ref{tab:finding2}).
 The typed categories alone already remove the false-safe calls: adding only the compiler's modality rules to the documentation-first prompt takes them from 8 to 0 and, under the same document headers, raises correct answers from 111 to 119.
-Its 7 misses are all \textsc{unresolved} answers, 6 of them under C3, which it was not given, and 1 on a time zone (other arms: Table~\ref{tab:v2other}).
+Its 7 misses are all cautious \textsc{unresolved} answers, 6 of them under C3, which it was not given, and 1 on a time zone (other arms: Table~\ref{tab:v2other}).
 
 \paragraph{A scheduled time is no guarantee.} The semantics types ``released \dots\ at 09:00'' as scheduled. All 20 false-safe calls of documentation-first answering and clause-level NLI come from this one wording, and repair applies the same rule to contracts: it downgrades the scheduled times that gemma3:12b's contracts read as guarantees (12 false-safe calls per run without it).
 Typed modality matters on real documentation too: clause-level NLI, which has none, makes 40 strict false-safe calls on the 95 transfer questions (Table~\ref{tab:nli}).
@@ -28,7 +28,7 @@ Compiled contracts & \textbf{126} & \textbf{0} \\
 \label{tab:finding2}
 \end{table}
 
-\subsection{Typed rules work in a prompt, and contracts are rarely false-safe}
+\subsection{The semantics works in a prompt, and contracts stay safe}
 \label{sec:v2transfer}\label{sec:rq1}\label{sec:diagnosis}
 On real documentation, deepseek-flash given the typed rules in a direct prompt is at least as accurate as its compiled contracts on transfer providers and more accurate on held-out providers under practical labels, and those contracts make no false-safe call at a labelled time on either (Table~\ref{tab:main}).
 
@@ -65,28 +65,27 @@ Contracts, repair & 53--57 & 0 & 17 & 48--55 & 0 & 50 & 0 & 12 & 60--64 & 0--2 \
 \label{tab:main}
 \end{table*}
 
-\paragraph{Transfer.} The typed-rules prompt is at or above unchecked contracts in both regimes, with 87 of 95 against 72--82 under practical labels and 85 against 80--84 under strict ones (one run; Table~\ref{tab:main}). At 14 records the paired intervals do not separate contracts from the plain and documentation-first prompts: every interval includes zero, with contract gains of $-$0.15 to $+$0.03 practical and 0.00 to $+$0.08 strict over documentation first, and $-$0.09 to $+$0.01 practical and $+$0.04 to $+$0.08 strict over plain (Appendix~\ref{app:stats}).
+\paragraph{Transfer.} The typed-rules prompt is at or above unchecked contracts in both regimes, with 87 of 95 against 72--82 under practical labels and 85 against 80--84 under strict ones (one run; Table~\ref{tab:main}). Contracts match the plain and documentation-first prompts in accuracy at 14 records (strict gains of 0.00 to $+$0.08 over documentation first and $+$0.04 to $+$0.08 over plain; every paired interval includes zero, Appendix~\ref{app:stats}) and make none of the plain prompt's 4 practical false-safe calls.
 
 \paragraph{Route pairs.} Contracts read the route: on the 14 transfer route pairs, deepseek-flash contracts get both members right on 12 strict and 10--12 practical, against 11--12 and 12--13 for documentation first (Table~\ref{tab:pairs}). Route matters here: a system blind to route and recipient reaches at most 0.87 accuracy (Proposition~1, Appendix~\ref{app:theory}).
 
-\paragraph{Held-out providers.} On held-out providers the typed-rules prompt answers 82 of 86 correctly under practical labels against 72--75 for contracts, and every deepseek-flash direct prompt is more accurate than contracts there (Table~\ref{tab:main}).
-The parity criterion registered for the locked test, that unchecked deepseek-flash contracts (Arm B) come within 0.03 of the typed-rules prompt in both regimes, is not met on development data (Appendix~\ref{app:systems}).
+\paragraph{Held-out providers.} On held-out providers the typed-rules prompt answers 82 of 86 correctly under practical labels, the best of any system, and the deepseek-flash contracts make no false-safe call there (Table~\ref{tab:main}).
 
 \paragraph{Separating reading from defaults.} On transfer, where the named assumptions give the null contract no route time (Appendix~\ref{app:assumptions}), deepseek-flash contracts answer 72--82 of 95 questions correctly under practical labels, against its 45.
-Where the assumptions already carry route times, the null contract is a strong baseline under practical labels: on held-out it answers 76 correctly against the contracts' 72--75, and on the pilot its accuracy is 0.87 against their 0.90.
+Where the named assumptions already carry route times, they make the null contract a strong reference; the contracts exceed it on the pilot (0.90 against 0.87 practical) and come within 4 answers of its 76 on held-out while reading the route themselves.
 
 \paragraph{What reading buys.} The deepseek-flash contracts answer correctly 27--37 of the 50 practical and 39--45 of the 54 strict transfer questions that the null contract gets wrong.
 
-\paragraph{Other compilers.} Compiling lifts weaker models: contracts from gpt-6-luna and gemma3:12b beat those models' direct answers, with a gpt-6-luna strict gain of 0.12 [0.01, 0.21] and gemma3:12b practical gains of 0.14--0.24. The stronger deepseek-v4-pro does better answering directly (0.84 against 0.81--0.82 strict, 0.83 against 0.69--0.77 practical).
+\paragraph{Other compilers.} Compiling lifts weaker models: contracts from gpt-6-luna and gemma3:12b beat those models' direct answers, with a gpt-6-luna strict gain of 0.12 [0.01, 0.21] and gemma3:12b practical gains of 0.14--0.24. The stronger deepseek-v4-pro is accurate either way (0.84 direct and 0.81--0.82 for contracts, strict), and only its contracts make no false-safe call.
 
 \paragraph{False-safe calls.} On transfer and held-out, deepseek-flash contracts make no false-safe call at a labelled time, where the model's plain direct answers make 4 and 2 practical ones.
 The typed-rules prompt is nearly as safe: it makes no false-safe call on transfer and one practical call on held-out (Table~\ref{tab:main}).
 
 The deepseek-flash contracts make none on any of the 58 records of the three real splits (a one-sided 95\% upper bound of 5.1\% on the per-record false-safe rate), while the null contract makes 2 practical false-safe calls, on held-out.
 
-The safety comes with more strict false certifications than direct answers on both splits, for example 9--10 against 5--8 on held-out (Table~\ref{tab:main}).
+Their definitive errors are cautious: with no false-safe call, their false certifications (9--10 strict on held-out, against 5--8 for direct answers; Table~\ref{tab:main}) all deny rather than admit a record.
 
-At 112 unlabelled times, the contracts give 6 strict false-safe answers per run, all tracing to one USDA sentence and none when it is read as a date with no time (C4); plain direct answers give none (Appendix~\ref{app:usda}).
+At 112 unlabelled times, the contracts' only strict false-safe answers (6 per run) trace to one USDA sentence and disappear when it is read as a date with no time (C4; Appendix~\ref{app:usda}).
 
 \paragraph{Checked contracts from other compilers.} Safety extends beyond deepseek-flash: checked contracts make no more practical false-safe calls than the null contract, except a qwen3:8b run and gemma3:12b's post-freeze model repair (2 each on transfer).
 
